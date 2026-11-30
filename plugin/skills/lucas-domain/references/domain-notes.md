@@ -45,6 +45,7 @@
 - 官方查询入口：`https://domain.miit.gov.cn/`（域名注册管理审批情况；备案前可在阿里云/腾讯云备案页再核验一遍）。
 - 常见已获批后缀（整理时点）：.com / .net / .cn / .xyz / .top / .vip / .site / .ltd / .icu / .club 等；Google 系（.dev/.page/.ing/.app）与 .ai 未获批。
 - 标「待查证」的后缀（.me/.blog/.moe 等）买前查，不断言。
+- 备案的硬性前提：域名要接入**国内接入商的服务器**（阿里云/腾讯云等），GitHub Pages 等海外托管**无法备案**；备案受理期间接入商会拦截该域名的 80/443 流量（未备案域名不得在国内提供 Web 服务）。
 - 想要百度 SEO：备案 + 国内服务器是硬前提；海外路线（GitHub Pages + Google 收录）不需要备案，SEO 打法见 `lucas-product-site`。
 
 ## 5. 购买渠道
@@ -62,6 +63,7 @@
 
 - 聚合入口 rdap.org 在部分网络会被重置（不稳定）；正确做法：从 IANA 引导表 `https://data.iana.org/rdap/dns.json` 取各注册局官方 RDAP 根地址直连查询：200=已注册，404=无记录，429=限流。
 - .me/.io/.sh/.so/.gg 等 ccTLD 无 RDAP 条目，用 DNS NS 探测交叉验证（NS 存在=已注册；NXDOMAIN=未注册迹象）。
+- .cn 系（.cn/.com.cn/.net.cn/.org.cn 等）不在 IANA RDAP 引导表，走 CNNIC 权威 whois：TCP 43 连 whois.cnnic.cn 发 `域名\r\n`；`No matching record.`=未注册，含 `Domain Name:`/`Sponsoring Registrar`=已注册，`can not be registered online`=受限保留判 REVIEW；serverHold（已注册但无 DNS）不会再被 DNS 佐证误判为可注册。
 - RDAP 404 + DNS NXDOMAIN 双证才标 AVAILABLE；RDAP 404 但 NS 存在=保留/溢价/注册局持有，标 REVIEW。
 - RDAP 200 响应含 events（注册/到期时间），可用于到期监控与收购评估。
 - PowerShell 解析 IANA 引导表注意单元素数组解包坑：`$svc[0]` 可能是标量字符串，索引 `[0]` 会取到首字符，需 `-is [string]` 判断后包数组。

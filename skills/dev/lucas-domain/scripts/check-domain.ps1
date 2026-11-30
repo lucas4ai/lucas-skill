@@ -3,8 +3,11 @@
   批量检查域名注册状态：注册局 RDAP + DNS NS 双重验证，输出 markdown 表格。
 .DESCRIPTION
   方法：从 IANA 官方引导表取各注册局 RDAP 根地址直连查询（200=已注册 / 404=无记录 / 429=限流）；
-  无 RDAP 的 ccTLD（.me/.io/.sh/.so/.gg 等）用 DNS NS 探测交叉验证；
-  RDAP 404 + DNS NXDOMAIN 双证才判 AVAILABLE。已注册域名尽量解析到期时间。
+  .cn 系域名（.cn/.com.cn/.net.cn/.org.cn 等）走 CNNIC 权威 whois（TCP 43 连 whois.cnnic.cn），
+  `No matching record.`=未注册 / 含 `Domain Name:` 或 `Sponsoring Registrar`=已注册 /
+  `can not be registered online`=受限保留（判 REVIEW）；serverHold（已注册但无 DNS）不会再被 DNS 佐证误判；
+  其余无 RDAP 的 ccTLD（.me/.io/.sh/.so/.gg 等）用 DNS NS 探测交叉验证；
+  权威无记录 + DNS NXDOMAIN 双证才判 AVAILABLE。已注册域名尽量解析到期时间。
   详细方法论与后缀数据见同技能 references/domain-notes.md。
 .EXAMPLE
   ./check-domain.ps1 lucas.page lucas.com lucasai.dev
@@ -45,6 +48,40 @@ function Test-DnsNs {
   }
 }
 
+# CNNIC 权威 whois：.cn 系注册局（serverHold 等已注册无 DNS 的域名只有 whois 能识别）
+# 标记规则：`No matching record.`=未注册；含 `Domain Name:` 或 `Sponsoring Registrar`=已注册；
+# `can not be registered online`=受限/保留类（判 REVIEW）；其余=异常
+function Test-CnnicWhois {
+  param([string]$Domain)
+  $fail = [pscustomobject]@{ Status = 'CNNIC 查询失败'; Resp = '' }
+  try {
+    $client = New-Object Net.Sockets.TcpClient
+    $iar = $client.BeginConnect('whois.cnnic.cn', 43, $null, $null)
+    if (-not $iar.AsyncWaitHandle.WaitOne(8000)) { $client.Close(); return $fail }
+    $client.EndConnect($iar)
+    $stream = $client.GetStream()
+    $stream.ReadTimeout = 10000
+    $req = [Text.Encoding]::UTF8.GetBytes("$Domain`r`n")
+    $stream.Write($req, 0, $req.Length)
+    $buf = New-Object byte[] 65536
+    $sb = New-Object Text.StringBuilder
+    try {
+      while ($true) {
+        $n = $stream.Read($buf, 0, $buf.Length)
+        if ($n -le 0) { break }
+        [void]$sb.Append([Text.Encoding]::UTF8.GetString($buf, 0, $n))
+      }
+    } catch { }
+    $client.Close()
+    $resp = $sb.ToString()
+    if (-not $resp) { return $fail }
+    if ($resp -match 'No matching record') { return [pscustomobject]@{ Status = 'CNNIC 无记录'; Resp = $resp } }
+    if ($resp -match 'can not be registered online') { return [pscustomobject]@{ Status = 'CNNIC 受限'; Resp = $resp } }
+    if ($resp -match 'Domain Name:' -or $resp -match 'Sponsoring Registrar') { return [pscustomobject]@{ Status = 'CNNIC 已注册'; Resp = $resp } }
+    return [pscustomobject]@{ Status = 'CNNIC 异常响应'; Resp = $resp }
+  } catch { return $fail }
+}
+
 # 1) IANA 官方 RDAP 引导表：TLD -> 注册局 RDAP 根地址
 # 注意：PowerShell 会把单元素 JSON 数组解包成标量，$svc[0][0] 会取到首字符，必须先判型
 $iana = Invoke-RestMethod -Uri $BootstrapUrl -TimeoutSec 30
@@ -65,7 +102,18 @@ foreach ($d in $Names) {
   }
   $tld = ($d -split '\.')[-1]
   $base = $tldMap[$tld]
-  if ($base) {
+  if ($d -match '\.cn$') {
+    # .cn 系：CNNIC 权威 whois 优先（.cn 不在 IANA RDAP 引导表；DNS 佐证对 serverHold 会误报）
+    $w = Test-CnnicWhois $d
+    $rdap = $w.Status
+    if ($w.Status -eq 'CNNIC 已注册') {
+      if ($w.Resp -match 'Expiration Time:\s*(\d{4}-\d{2}-\d{2})') { $note = '到期 ' + $matches[1] }
+    } elseif ($w.Status -eq 'CNNIC 受限') {
+      $note = '受限/保留类，结算页确认'
+    } elseif ($w.Status -ne 'CNNIC 无记录') {
+      $note = 'CNNIC whois 不可达，稍后重跑'
+    }
+  } elseif ($base) {
     $url = $base.TrimEnd('/') + '/domain/' + $d
     try {
       $resp = Invoke-WebRequest -Uri $url -Method GET -UseBasicParsing -TimeoutSec 20
@@ -105,6 +153,13 @@ foreach ($d in $Names) {
       else { 'REVIEW' }
     } elseif ($rdap -eq '200 已注册') {
       'REGISTERED'
+    } elseif ($rdap -eq 'CNNIC 无记录') {
+      if ($dns -eq 'NXDOMAIN' -or $dns -eq '-') { 'AVAILABLE' }
+      else { 'REVIEW' }
+    } elseif ($rdap -eq 'CNNIC 已注册') {
+      'REGISTERED'
+    } elseif ($rdap -eq 'CNNIC 受限') {
+      'REVIEW'
     } elseif ($rdap -eq '无RDAP(ccTLD)') {
       if ($dns -eq 'NXDOMAIN') { 'AVAILABLE' }
       elseif ($dns -eq 'NS存在') { 'REGISTERED' }
@@ -115,8 +170,8 @@ foreach ($d in $Names) {
       'UNKNOWN'
     }
   if ($verdict -eq 'AVAILABLE' -and $rdap -ne '404 无记录' -and $note -notmatch '结算页复核') { $note = ($note + ' 可注册迹象，结算页复核').Trim() }
-  if ($verdict -eq 'REVIEW' -and $rdap -eq '404 无记录') {
-    if ($dns -eq 'NS存在') { $note = ($note + ' RDAP无记录但DNS有NS：保留/溢价/注册局持有嫌疑').Trim() }
+  if ($verdict -eq 'REVIEW' -and ($rdap -eq '404 无记录' -or $rdap -eq 'CNNIC 无记录')) {
+    if ($dns -eq 'NS存在') { $note = ($note + ' 权威无记录但DNS有NS：保留/持有嫌疑').Trim() }
     else { $note = ($note + ' DNS交叉验证未确认（查询失败或无NS），需人工复核').Trim() }
   }
 
@@ -126,7 +181,7 @@ foreach ($d in $Names) {
 
 "### 域名检查结果"
 ""
-"| 域名 | 结论 | RDAP | DNS | 备注 |"
+"| 域名 | 结论 | 注册局 | DNS | 备注 |"
 "|---|---|---|---|---|"
 foreach ($r in $rows) { "| $($r.Domain) | $($r.Verdict) | $($r.Rdap) | $($r.Dns) | $($r.Note) |" }
 ""

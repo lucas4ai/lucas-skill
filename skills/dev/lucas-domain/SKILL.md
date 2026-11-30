@@ -40,7 +40,7 @@ powershell -ExecutionPolicy Bypass -File <本技能目录>/scripts/check-domain.
 ```
 
 - 结论四态：`AVAILABLE`（RDAP 404 + DNS NXDOMAIN 双证）/ `REGISTERED` / `REVIEW`（待复核）/ `UNKNOWN`（无法判断），脚本输出 markdown 表。
-- ⚠️ REVIEW 处理：限流 → 稍后重跑；RDAP 无记录但 DNS 有 NS → 保留/溢价域名的典型信号，按 domain-notes.md 处理；ccTLD（无 RDAP）只有 DNS 佐证 → 表述为"结算页复核"。
+- ⚠️ REVIEW 处理：限流 → 稍后重跑；RDAP 无记录但 DNS 有 NS → 保留/溢价域名的典型信号，按 domain-notes.md 处理；.cn 系走 CNNIC 权威 whois（受限类判 REVIEW）；其余 ccTLD（无 RDAP）只有 DNS 佐证 → 表述为“结算页复核”。
 
 ### 4. 补全表格
 
