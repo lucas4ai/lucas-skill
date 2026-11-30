@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-30 03:11:06 UTC",
+  "generated_at": "2026-11-30 10:44:11 UTC",
   "stats": {
-    "total": 17,
+    "total": 18,
     "categories": 6
   },
   "categories": [
@@ -128,8 +128,15 @@
       "name": "工程脚手架线",
       "emoji": "🛠️",
       "desc": "新项目脚手架、产品官网搭建",
-      "count": 2,
+      "count": 3,
       "skills": [
+        {
+          "name": "lucas-domain",
+          "version": "1.0.0",
+          "description": "域名可用性检查与选购建议：给定核心名（人名/品牌/产品），批量查域名是否已被注册（注册局 RDAP + DNS 双重验证）， 已注册自动换其他后缀再查，全被注册则推荐更合适的候选，输出 markdown 表格并给主推与购买渠道； 还能查已注册域名的到期时间、给备案资格指引。用户提到查域名、域名被注册了吗、域名可用性、这个域名能买吗、 挑域名、选域名、买个域名、域名后缀怎么选、个人域名、品牌域名、推荐个域名、domain check、 域名到期时间、域名多少钱 时使用本技能——选域名、买域名前后都走本技能。",
+          "category": "dev",
+          "command": "/lucas-domain"
+        },
         {
           "name": "lucas-product-site",
           "version": "0.2.0",
