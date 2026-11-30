@@ -14,6 +14,7 @@ lucas-skill/
 │   ├── writing/       # 写作与发布线
 │   ├── research/      # 调研线
 │   ├── dev/           # 工程脚手架线
+│   ├── patent/        # 专利与知识产权线
 │   └── meta/          # 元技能
 ├── .claude/skills/    # 项目级发现层（仅 symlink）→ ../../skills/<category>/<name>
 ├── scripts/
@@ -101,6 +102,12 @@ git clone https://github.com/yjmm10/lusca-skill && cd lusca-skill
 | Skill | 用途 |
 |-------|------|
 | `lucas-project-scaffold` | 新项目脚手架：命名、目录结构、README/agent 文件/logo、GitHub Pages CI/CD、前后端选型、环境参数管理、可选关于页 |
+
+### 🧾 patent — 专利与知识产权线
+
+| Skill | 用途 |
+|-------|------|
+| `lucas-patent` | 中国发明专利全流程：可专利性审核、论文转专利、交底书撰写与迭代、国知局查新、A4 DOCX 导出、完整申请书（review / convert / search / standards / draft / iterate / export / upgrade 八模式） |
 
 ### 🧠 meta — 元技能
 

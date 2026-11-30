@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-11-27 01:32:11 UTC",
+  "generated_at": "2026-11-30 03:07:40 UTC",
   "stats": {
-    "total": 16,
-    "categories": 5
+    "total": 17,
+    "categories": 6
   },
   "categories": [
     {
@@ -132,8 +132,8 @@
       "skills": [
         {
           "name": "lucas-product-site",
-          "version": "0.1.0",
-          "description": "为产品/工具/项目搭建静态产品官网：落地页 + 数据页 + 关于页，数据页作为事实单一源，落地页最新区块从产品数据派生；含 Astro+TS+Tailwind 骨架、深浅主题与跟随系统、中英文、SEO/GEO、组件调研、性能与缓存、品牌命名与 SVG/PNG logo、说明文档和页面截图。用户提到做产品站、产品官网、静态展示站、落地页、数据展示页、关于页、项目主页、官网改版、给产品做个网站、product site、landing page、data page、about page、SEO/GEO、多语言官网、深浅主题官网、产品 logo 与截图时使用本技能——哪怕只说“帮我给这个项目做个官网”也走本技能。",
+          "version": "0.2.0",
+          "description": "为产品/工具/项目搭建静态产品官网：落地页 + 数据页 + 关于页，数据页作为事实单一源，落地页最新区块从产品数据派生；默认技术路线 Astro+TS+Tailwind，**不套模板生成代码，由 AI 按架构理论差异化搭建**；含深浅主题与跟随系统、中英文、SEO/GEO、组件调研、性能与缓存、品牌命名与 SVG/PNG logo、说明文档和页面截图。支持审核已有站点：按本技能验收标准体检现有项目，缺失项交用户确认。用户提到做产品站、产品官网、静态展示站、落地页、数据展示页、关于页、项目主页、官网改版、给产品做个网站、官网体检、审核现有官网、检查我的官网、site audit、product site、landing page、data page、about page、SEO/GEO、多语言官网、深浅主题官网、产品 logo 与截图时使用本技能——哪怕只说“帮我给这个项目做个官网”也走本技能。",
           "category": "dev",
           "command": "/lucas-product-site"
         },
@@ -143,6 +143,22 @@
           "description": "从零搭建新项目脚手架：根据需求选合适的项目名、定项目目录结构、写说明文档（README）、 配置 agent 文件（CLAUDE.md / AGENTS.md）、绘制项目 logo；能用 github.io 部署的项目直接搭好 GitHub Pages CI/CD；前端项目挑选合适框架并建立统一设计规范（改动需整体评估）； 后端项目挑选框架，开发中暴露的环境参数用专门文件说明并随改动及时更新，设计不合理处主动反馈； 前端页面可选配「关于页」（支持用户给参考页面做引用，注意与原有样式适配，也可以不做）。 关键决策点以提供选项的方式交由用户选择，执行中发现问题随时提醒。 用户提到新建项目、搭脚手架、项目初始化、init 一个项目、新仓库起步、项目起名、 目录结构设计、搭 CI/CD、github pages 部署、项目模板、scaffold、bootstrap a project、 project starter、init project、创建一个网站/网页应用、写个官网、新开一个小工具项目、 甚至只是「帮我建个仓库开始写」时，都使用本技能——宁可多触发，不要漏掉。",
           "category": "dev",
           "command": "/lucas-project-scaffold"
+        }
+      ]
+    },
+    {
+      "id": "patent",
+      "name": "专利与知识产权线",
+      "emoji": "🧾",
+      "desc": "中国发明专利全流程：可专利性审核、论文转专利、交底书撰写与迭代、国知局查新、A4 导出",
+      "count": 1,
+      "skills": [
+        {
+          "name": "lucas-patent",
+          "version": "1.0.0",
+          "description": "中国发明专利全流程助手：创意可专利性审核（专利法/审查指南约束）、论文转专利、技术交底书撰写与迭代、联网核验国知局撰写规范、国知局查新、A4 DOCX、完整申请书。用户提到专利、交底书、可专利性、专利撰写规范、论文转专利、查新、权利要求时均应使用本技能。",
+          "category": "patent",
+          "command": "/lucas-patent"
         }
       ]
     },
