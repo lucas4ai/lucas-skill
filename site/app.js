@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var REPO = "https://github.com/yjmm10/lusca-skill";
+  var REPO = "https://github.com/lucas4ai/lucas-skill";
 
   /* ---------- utilities ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
