@@ -1,5 +1,5 @@
 {
-  "$schema": "https://yjmm10.github.io/project.schema.json",
+  "$schema": "https://lucas4ai.github.io/project.schema.json",
   "id": "lusca-skill",
   "name": {
     "en": "lucas-skill",
@@ -33,10 +33,10 @@
     }
   ],
   "links": {
-    "site": "https://yjmm10.github.io/lusca-skill/",
+    "site": "https://lucas4ai.github.io/lusca-skill/",
     "github": "https://github.com/yjmm10/lucas-skill"
   },
   "launched": "2026-07",
-  "logo": "https://yjmm10.github.io/lusca-skill/assets/logo.svg",
-  "image": "https://yjmm10.github.io/lusca-skill/assets/cover.png"
+  "logo": "https://lucas4ai.github.io/lusca-skill/assets/logo.svg",
+  "image": "https://lucas4ai.github.io/lusca-skill/assets/cover.png"
 }
