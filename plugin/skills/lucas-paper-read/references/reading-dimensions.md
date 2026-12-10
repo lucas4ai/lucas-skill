@@ -1,95 +1,92 @@
-# 六维精读框架
+# Six-Dimension Close-Reading Framework
 
-本文件是 `lucas-paper-read` **解读论文时的指导框架**——读论文时按这六个入口审视，帮助
-全面理解。**它不是笔记的输出结构**：笔记的批判性评估节写自然叙述，不逐维对号入座填表。
-维度之间有重叠是正常的——不同维度只是不同的审视入口。
+This file is the **guidance framework `lucas-paper-read` uses while interpreting a paper** — read the paper through these six entry points to understand it comprehensively. **It is not the output structure of the note**: the note's critical assessment is written as natural prose, not a row-by-row table. Overlap between dimensions is normal — they are simply different entry points for examination.
 
-## 维度 1：定位与贡献 (Positioning & Contribution)
+## Dimension 1: Positioning & Contribution
 
-**要回答**：
-- 研究问题是什么？用一句话写出"这篇论文想回答 X"
-- 核心 claim 是什么？（不是摘要，是作者主张成立的那个命题）
-- 与已有工作的差异在哪？论文自己怎么定位 contribution？
-- 这个差异是"增量改进"还是"新范式"？增量到什么程度？
+**Questions to answer**:
+- What is the research question? State in one sentence "this paper wants to answer X"
+- What is the core claim? (Not the abstract — the proposition the authors assert to hold)
+- Where does it differ from existing work? How do the authors position their contribution?
+- Is the difference an "incremental improvement" or a "new paradigm"? Incremental to what degree?
 
-**红旗**：
-- contribution 模糊（"我们探索了…"而非"我们提出了…并证明了…"）
-- 与最接近的 baseline 差异说不清
-- 用"首个/最佳"等词但无对比依据
+**Red flags**:
+- Vague contribution ("we explore…" instead of "we propose… and show that…")
+- The difference from the closest baseline cannot be articulated
+- Words such as "first / best" without comparative grounds
 
-## 维度 2：方法与设计 (Method & Design)
+## Dimension 2: Method & Design
 
-**要回答**：
-- 整体方法路线是什么？（理论 / 实验 / 系统构建 / 调研）
-- 关键假设有哪些？（显式假设 + 隐式假设）
-- 数据来源、规模、采集方式？
-- 实验设置：baseline、指标、训练/测试划分、超参选择
-- 方法是否可复现？代码/数据是否开放？
+**Questions to answer**:
+- What is the overall method route? (theory / experiment / system building / survey)
+- What are the key assumptions? (explicit assumptions + implicit ones)
+- Where do the data come from, at what scale, collected how?
+- Experimental setup: baselines, metrics, train/test splits, hyperparameter selection
+- Is the method reproducible? Are code / data released?
 
-**红旗**：
-- 假设被悄悄埋进方法里，未在 limitation 讨论
-- baseline 过时或明显偏弱
-- 指标只报有利的那一个
-- 超参在测试集上调
+**Red flags**:
+- Assumptions quietly buried inside the method and never discussed as limitations
+- Outdated or obviously weak baselines
+- Only the favourable metric reported
+- Hyperparameters tuned on the test set
 
-## 维度 3：结果与证据 (Results & Evidence)
+## Dimension 3: Results & Evidence
 
-**要回答**：
-- 主要发现是什么？
-- 证据强度：统计显著 vs 实际显著；效应量多大；多次重复还是单次
-- 结论是否被数据/实验真正支撑？还是超出证据范围
-- 误差/置信区间是否报告
+**Questions to answer**:
+- What are the main findings?
+- Strength of evidence: statistical vs. practical significance; how large is the effect size; repeated runs or a single run
+- Are the conclusions genuinely supported by the data / experiments, or do they reach beyond the evidence
+- Are errors / confidence intervals reported
 
-**红旗**：
-- 只报相对提升不报绝对值
-- 有 p-value 但无效应量
-- 在子集上挑最好结果汇报
-- 结论里的"证明"其实在数据里只是"未拒绝"
+**Red flags**:
+- Only relative gains reported, no absolute values
+- A p-value without an effect size
+- The best result on a subset cherry-picked for the report
+- A "proof" in the conclusion that is, in the data, only a failure to reject
 
-## 维度 4：逻辑与论证 (Logic & Argumentation)
+## Dimension 4: Logic & Argumentation
 
-**要回答**：
-- 从问题→方法→结果→结论的论证链完整吗？
-- 有没有逻辑跳跃（如从相关性直接跳因果）
-- 有没有过度泛化（在特定设置下的结论推广到一般）
-- 反方最强反驳是什么？（见 `critique-lenses.md` 的反方视角）
+**Questions to answer**:
+- Is the chain problem → method → results → conclusion complete?
+- Are there logical leaps (e.g. jumping straight from correlation to causation)?
+- Is there overgeneralization (conclusions from a specific setting extended to the general case)?
+- What is the strongest counterargument? (see the Devil's Advocate lens in `critique-lenses.md`)
 
-**红旗**：
-- 用流畅写作掩盖论证缺口
-- "显然"/"容易看出"后面跟了不显然的步骤
-- 把"不能排除 X"偷换成"X 成立"
+**Red flags**:
+- Fluent writing papering over gaps in the argument
+- "Obviously" / "it is easy to see" followed by a step that is not obvious
+- "Cannot rule out X" smuggled in as "X holds"
 
-## 维度 5：写作与呈现 (Writing & Presentation)
+## Dimension 5: Writing & Presentation
 
-**要回答**：
-- 表达清晰吗？非该细分领域读者能否跟上主线
-- 图表是否自洽（标签、单位、图例、caption 独立可读）
-- notation 全文一致吗
-- 摘要是否如实反映正文
+**Questions to answer**:
+- Is the exposition clear? Can a reader outside this subfield follow the main line?
+- Are figures and tables self-consistent (labels, units, legends, and captions readable on their own)?
+- Is notation consistent throughout?
+- Does the abstract faithfully reflect the body?
 
-**红旗**：
-- 图表缺轴标签/单位
-- abstract 里的数字与正文/表格对不上
-- 关键定义藏在附录且正文反复使用
-- 用复杂句式掩盖不确定性
+**Red flags**:
+- Figures and tables missing axis labels / units
+- Numbers in the abstract that do not match the body / tables
+- A key definition hidden in the appendix yet used repeatedly in the body
+- Complex sentence structures used to obscure uncertainty
 
-**注意**：写作质量是可信度的**侧面信号**而非直接证据——写得好的论文也可能错，写得糙的也可能对。不要本末倒置。
+**Note**: writing quality is a **side signal** of credibility, not direct evidence — a well-written paper can still be wrong, and a rough one can still be right. Do not invert the order of importance.
 
-## 维度 6：可复用性与影响 (Reusability & Impact)
+## Dimension 6: Reusability & Impact
 
-**要回答**：
-- 对我（读者）当前的工作有什么用？
-- 哪些可借鉴：方法组件 / 数据集 / 评估协议 / idea / baseline
-- 这篇论文在什么场景下我会引用它？
-- 若要在此基础上继续做，最自然的下一步是什么？
+**Questions to answer**:
+- What use is it to my (the reader's) current work?
+- What can be borrowed: method components / datasets / evaluation protocols / ideas / baselines
+- In which situations would I cite this paper?
+- If I were to build on it, what is the most natural next step?
 
-**红旗**：
-- 看起来有用但实际依赖未公开的数据/代码
-- 方法绑死在特定硬件/规模，难以迁移
+**Red flags**:
+- Looks useful but actually depends on unreleased data / code
+- The method is tied to specific hardware / scale and hard to transfer
 
 ---
 
-## 评分（可选）
+## Scoring (optional)
 
-每维度可给 1–5 分（5 = 该维度表现优秀且可信，1 = 严重缺陷）。评分是**给读者的快速记忆锚点**，
-不是给作者的反馈。若信息不足无法评分，写 `n/a` 而非编造。
+Each dimension can be scored 1–5 (5 = strong and trustworthy on that dimension, 1 = severe flaw). The score is a **quick memory anchor for the reader**, not feedback to the authors. If there is not enough information to score, write `n/a` instead of inventing one.

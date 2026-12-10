@@ -1,40 +1,40 @@
-# Step 4: Record — 写入 reflex 归档
+# Step 4: Record — Write the Reflex Archive
 
-**Read** `references/template-guide.md` 与 `assets/reflex-template.md` 后执行。
+Execute after **Read**ing `references/template-guide.md` and `assets/reflex-template.md`.
 
-## 目标
+## Goal
 
-把 intake + analyze 的结果按模板写入 `./outputs/lucas/`，一个 session 一份文档。
+Write the intake + analyze results into `./outputs/lucas/` following the template — one document per session.
 
-## 步骤
+## Steps
 
-1. **确定文件**：
-   - 新 session → 复制 `assets/reflex-template.md` 为 `./outputs/lucas/reflex_{YYYYMMDDHHmmss}_{slug}.md`
-   - 同 session 追加 → **编辑**既有 reflex 文档，在问题清单追加、更新汇总与确认区
-2. **填充**：按 `template-guide.md` 逐节填写；全部改进建议状态置「待确认」
-3. **质量自检**（对照 `template-guide.md` §质量标准）：
-   - 每条问题是否都定位到 skill + 组件 + 改法？
-   - 是否有与 skill 无关的问题混入？（有则删除）
-   - 确认区是否完整列出所有待确认项？
-4. **不越界复核**：确认本次仅写入 `./outputs/lucas/**`，**未**触碰 `skills/**`、`docs/**`
+1. **Determine the file**:
+   - New session → copy `assets/reflex-template.md` to `./outputs/lucas/reflex_{YYYYMMDDHHmmss}_{slug}.md`
+   - Appending within the same session → **edit** the existing reflex document: append to the problem list, update the summary and confirmation section
+2. **Fill it in**: fill section by section per `template-guide.md`; set every improvement suggestion's status to "pending confirmation"
+3. **Quality self-check** (against `template-guide.md` §Quality standards):
+   - Does every problem land on skill + component + change?
+   - Did any skill-unrelated problem slip in? (if so, delete it)
+   - Does the confirmation section list every pending-confirmation item?
+4. **No-overreach recheck**: confirm this run wrote only under `./outputs/lucas/**` and did **not** touch `skills/**` or `docs/**`
 
-## 命名与路径
+## Naming and paths
 
-- 目录：`./outputs/lucas/`（gitignored，与 `lucas-paper-search` 输出同级）
-- 文件：`reflex_{YYYYMMDDHHmmss}_{主题slug}.md`
-- slug：小写、连字符、取主问题关键词，≤6 词
+- Directory: `./outputs/lucas/` (gitignored, same level as the `lucas-paper-search` output)
+- File: `reflex_{YYYYMMDDHHmmss}_{topic-slug}.md`
+- Slug: lowercase, hyphens, keywords of the main problem, ≤6 words
 
-## 交付
+## Delivery
 
-参考 `lucas-paper-search`：落盘 + 内联展示，一次完成。
+Follow `lucas-paper-search`: write to disk + inline display, done in one pass.
 
-1. **落盘**：写 reflex 到 `./outputs/lucas/reflex_{ts}_{slug}.md`
-2. **内联展示**：把完整 reflex（问题清单 + 汇总 + 确认区）内联返回，不折叠、不截断
-3. **声明**：「未改动任何 skill 源；以下建议需您确认后，由对应 skill 维护流程在 `skills/<name>/` 源执行调整。」
+1. **Write to disk**: write the reflex to `./outputs/lucas/reflex_{ts}_{slug}.md`
+2. **Inline display**: return the complete reflex (problem list + summary + confirmation section) inline, uncollapsed and untruncated
+3. **Declaration**: "No skill source was modified; the suggestions below need your confirmation, after which the matching skill's maintenance workflow executes the change in the `skills/<name>/` source."
 
-## 禁止
+## Prohibitions
 
-- ❌ `Edit`/`Write` 到 `skills/**`
-- ❌ 写入 `docs/**`（reflex 不入库；落 `./outputs/lucas/`）
-- ❌ 在 reflex 文档里替用户"预设已同意"——状态一律「待确认」
-- ❌ 把与 skill 无关的问题写进归档
+- ❌ `Edit`/`Write` to `skills/**`
+- ❌ Writing to `docs/**` (reflex is not committed; it lands in `./outputs/lucas/`)
+- ❌ Presuming consent on the user's behalf inside the reflex document — status is always "pending confirmation"
+- ❌ Writing skill-unrelated problems into the archive

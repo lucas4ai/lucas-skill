@@ -2,6 +2,12 @@
 
 本文件记录 lucas-pdf-parse 的版本演进。版本号规则见 `SKILL.md`「版本管理」。
 
+## [1.0.4] - 2026-12-09
+
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md and bundled references to English.
+
 ## [1.0.3] — 2026-09-08
 
 ### Removed

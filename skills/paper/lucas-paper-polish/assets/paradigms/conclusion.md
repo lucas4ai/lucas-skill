@@ -1,39 +1,33 @@
-# 结论范式
+# Conclusion Paradigm
 
-## 本节专属审稿维度
+## Section-specific review dimensions
 
-**未来方向可落地（三要素）+ 首尾闭环回链引言 Gap**：未来方向须给"问题 + 使能技术 + 预期目标"
-的技术路径，忌假大空；结论的开放问题须与引言指出的 Gap 首尾呼应、形成闭环。
+**Actionable future directions (three elements) + an opening-closing loop back to the Introduction's gap**: future directions must give a technical path of "problem + enabling technology + expected goal" and never empty grandiosity; the conclusion's open questions must echo the gap the Introduction identified, closing the loop.
 
-## 组织范式：回顾 → 意义/局限 → 指向
+## Organization paradigm: review → significance/limitations → direction
 
-### 变体 A：研究型
-1. **本文贡献回顾**：凝练核心方法 + 关键结果（不引入新内容）。
-2. **局限**：诚实点出边界。
-3. **未来工作**：基于真实局限/机会的下一步。
+### Variant A: research
+1. **Review of this paper's contributions**: condense the core method + key results (introduce no new content).
+2. **Limitations**: honestly name the boundaries.
+3. **Future work**: next steps grounded in real limitations/opportunities.
 
-**常见毛病**：①把结论写成 Discussion 的复述；②引入新实验/新论断；③泛泛"未来大有可为"。
+**Common faults**: ① writing the conclusion as a restatement of the Discussion; ② introducing new experiments / new claims; ③ the vague "未来大有可为" ("the future is full of promise").
 
-### 变体 B：综述型（凝练 + 前瞻指引）
-1. **核心回顾与教训提炼**：概括全文核心机制与启示（"核心理念是[一句话]，以提升[效率/鲁棒性]"）。
-2. **系统级挑战与部署策略**：落地阻碍（资源受限、安全隐私等）。
-3. **未来方向**：新兴技术路径的具体指引（"建议未来聚焦[数据/可解释性/部署]，借助[智能体化等]推动[模型]在[下一代网络]中的可扩展与可信赖部署"）。
+### Variant B: survey (condensation + forward guidance)
+1. **Core review and distilled lessons**: summarize the paper's core mechanism and implications ("核心理念是[一句话]，以提升[效率/鲁棒性]" ("the core idea is [one sentence], in order to improve [efficiency/robustness]")).
+2. **System-level challenges and deployment strategies**: barriers to deployment (resource constraints, security and privacy, etc.).
+3. **Future directions**: concrete guidance on emerging technical paths ("建议未来聚焦[数据/可解释性/部署]，借助[智能体化等]推动[模型]在[下一代网络]中的可扩展与可信赖部署" ("recommend focusing future work on [data/interpretability/deployment], using [agentification and the like] to drive scalable and trustworthy deployment of [models] in [next-generation networks]")).
 
-## 审稿人避坑（隐性严谨性事故）
+## Reviewer pitfalls (hidden rigour accidents)
 
-- [通用] **未来方向假大空**：写"未来需进一步研究安全问题" → 审稿人批正确的废话。须给**技术
-  路径三要素**：指出问题 + 给出使能技术 + 预期目标（例："借助 Agentic system 推动 LAMs 在
-  动态环境适配""建议聚焦高质量数据构建/可解释性提升/受限部署优化"）。
-- [通用] **与引言 Gap 不闭环**：引言说前人缺 Mamba 架构关注，结论却不提 Mamba 落地 → 首尾
-  断裂、逻辑不自洽。**结论的开放问题须回链引言中指出的空白维度**（引言矩阵标了哪些 C 维度
-  缺，结论就对应提哪些方向），形成闭环。
-- [综述] **挑战表述空泛**：写"存在安全和隐私挑战" → 须具体（如"LAMs 因通信理论融合不足、
-  决策依赖统计相关，难以解决复杂通信问题"），引领域原文佐证。
-- [通用] **引入新内容**：结论里塞新实验/新论断/新引用 → 结论只凝练回顾，不引入新内容。
-- [通用] **泛泛"未来大有可为"**：空壳套话 → 删，换成具体可落地的技术路径。
+- [general] **Grandiose but empty future directions**: writing "未来需进一步研究安全问题" ("security needs further study in future work") → the reviewer calls it a correct platitude. **The three elements of a technical path** must be given: state the problem + give the enabling technology + name the expected goal (e.g. "借助 Agentic system 推动 LAMs 在动态环境适配" ("use agentic systems to drive LAM adaptation to dynamic environments"), "建议聚焦高质量数据构建/可解释性提升/受限部署优化" ("recommend focusing on high-quality data construction / interpretability improvement / constrained-deployment optimization")).
+- [general] **No closed loop with the Introduction's gap**: the Introduction says prior work lacks attention to the Mamba architecture, but the conclusion never mentions deploying Mamba → the two ends do not meet and the logic is inconsistent. **The conclusion's open questions must chain back to the gap dimensions named in the Introduction** (whichever C dimensions the Introduction's matrix marks as missing, the conclusion proposes directions for), forming a closed loop.
+- [survey] **Vague statements of challenge**: writing "存在安全和隐私挑战" ("security and privacy challenges exist") → be specific (e.g. "LAMs 因通信理论融合不足、决策依赖统计相关，难以解决复杂通信问题" ("LAMs, with insufficient integration of communication theory and decisions that rely on statistical correlation, struggle with complex communication problems")), citing the field's own literature as support.
+- [general] **Introducing new content**: stuffing new experiments / new claims / new citations into the conclusion → the conclusion only condenses and reviews; it introduces no new content.
+- [general] **Vague "未来大有可为"** ("the future is full of promise"): an empty shell → delete it and replace it with a concrete, actionable technical path.
 
-## 结论自检
-- [ ] 是否凝练（不复述正文、不引入新内容/新引用）？
-- [ ] **未来方向三要素**：每条是否含"问题 + 使能技术 + 预期目标"（非假大空）？
-- [ ] **首尾闭环**：结论的开放问题是否回链引言指出的 Gap（引言矩阵标的空白维度）？
-- [ ] 局限是否诚实、具体？挑战表述是否引领域原文佐证（非空泛）？
+## Conclusion self-check
+- [ ] Is it condensed (not restating the body, introducing no new content / citations)?
+- [ ] **Three elements for future directions**: does each contain "problem + enabling technology + expected goal" (not empty grandiosity)?
+- [ ] **Opening-closing loop**: do the conclusion's open questions chain back to the gap the Introduction named (the gap dimensions marked in the Introduction's matrix)?
+- [ ] Are the limitations honest and specific? Are statements of challenge supported by the field's own literature (rather than vague)?

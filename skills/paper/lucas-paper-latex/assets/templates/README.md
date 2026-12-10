@@ -1,65 +1,65 @@
-# 模板索引 —— 何时用哪个
+# Template index — which one to use when
 
-`article.tex` 是默认骨架（通用英文 article，pdflatex 即可编译）。用户**明确指定**会议 / 期刊时，改用对应文档类与必要宏包；本目录的 `article.tex` 是排版起点，**不是**官方模板的替代——官方 `.cls` / `.sty` 仍需从会议官网获取并放进编译目录。
+`article.tex` is the default skeleton (generic English article, compiles with plain pdflatex). When the user **explicitly specifies** a conference / journal, switch to the corresponding document class and the packages it needs; `article.tex` in this directory is a typesetting starting point, **not** a substitute for the official template — the official `.cls` / `.sty` still has to be downloaded from the venue site and placed in the compile directory.
 
-## 文档类速查
+## Document class quick reference
 
-| 场景 | 文档类 | 要点与陷阱 |
+| Scenario | Document class | Key points and pitfalls |
 |------|--------|-----------|
-| 通用预印本 / 未知期刊 / arXiv | `\documentclass[11pt,a4paper]{article}` | 默认；pdflatex 可编译；用 `article.tex` |
-| IEEE 会议 / 期刊 | `\documentclass[conference]{IEEEtran}` | 双栏；作者用 `\IEEEauthorblockN` / `\IEEEauthorblockA`；`\bibliographystyle{IEEEtran}`；关键词 `\begin{IEEEkeywords}` |
-| ACM | `\documentclass[acmsmall]{acmart}` | 需 `acmart.cls`；`\bibliographystyle{ACM-Reference-Format}`；CCS 概念码 `\ccsdesc`；版权语句 `\setcopyright{...}` |
-| NeurIPS | 官方 `neurips_202X.sty` + `article` 类 | 需官方 sty；宽高固定；匿名投稿期去掉 `\neuripsfinal` |
-| ICML | 官方 `icml_202X.sty` + `article` 类 | 需官方 sty；`\icmlauthor` 填作者 |
-| Springer LNCS | `\documentclass{llncs}` | 需 `llncs.cls`；`\bibliographystyle{splink}`；无 `\section` 编号上限较严 |
-| APA（社科） | `\documentclass[man,12pt,natbib]{apa7}` | 需 `apa7.cls`；`man` 模式**默认 raggedright**，需 `\usepackage{ragged2e}` + `\justifying` 恢复两端对齐；`\shorttitle` 设页眉 |
-| 学位论文 | 校方模板（`uthesis` / `thuthesis` / `sjtuthesis` 等） | 按校规；中文论文用 xelatex |
+| Generic preprint / unknown journal / arXiv | `\documentclass[11pt,a4paper]{article}` | Default; compiles with pdflatex; start from `article.tex` |
+| IEEE conference / journal | `\documentclass[conference]{IEEEtran}` | Two-column; authors use `\IEEEauthorblockN` / `\IEEEauthorblockA`; `\bibliographystyle{IEEEtran}`; keywords in `\begin{IEEEkeywords}` |
+| ACM | `\documentclass[acmsmall]{acmart}` | Requires `acmart.cls`; `\bibliographystyle{ACM-Reference-Format}`; CCS concept codes via `\ccsdesc`; copyright statement via `\setcopyright{...}` |
+| NeurIPS | Official `neurips_202X.sty` + the `article` class | Requires the official sty; fixed width and height; drop `\neuripsfinal` during anonymous submission |
+| ICML | Official `icml_202X.sty` + the `article` class | Requires the official sty; authors go in `\icmlauthor` |
+| Springer LNCS | `\documentclass{llncs}` | Requires `llncs.cls`; `\bibliographystyle{splink}`; strict section-numbering depth limits |
+| APA (social sciences) | `\documentclass[man,12pt,natbib]{apa7}` | Requires `apa7.cls`; `man` mode **defaults to raggedright**, so add `\usepackage{ragged2e}` + `\justifying` to restore justified text; set the running head with `\shorttitle` |
+| Thesis | The university template (`uthesis` / `thuthesis` / `sjtuthesis` etc.) | Follow the university rules; Chinese theses use xelatex |
 
-## 切换文档类的固定动作
+## Fixed steps when switching document classes
 
-1. 文档类行换成对应 `\documentclass{...}`（参数按会议要求：`[conference]` / `[acmsmall]` / `[man,12pt]`）。
-2. 作者 / 标题块换成该类要求的命令：
-   - IEEE：`\IEEEauthorblockN{Name}` + `\IEEEauthorblockA{Affiliation\\Email}`
-   - ACM：`\author{...}` + `\affiliation{...}` + `\email{...}` + CCS 概念码
-   - apa7：`\shorttitle{...}` + `\author{...}` + `\affiliation{...}` + `\authornote{...}`
-   - NeurIPS / ICML：官方 sty 的 `\author{...}` 或 `\icmlauthor{...}`
-3. `\bibliographystyle{...}` 换成该会议要求的样式（IEEEtran / ACM-Reference-Format / splink / plainnat / unsrtnat）。
-4. 关键词环境换：IEEE 用 `IEEEkeywords`，ACM / article 用 `\noindent\textbf{Keywords:}` 或 `keywords` 环境。
-5. **不要**在没有官方 `.cls` / `.sty` 时强行用 IEEE / ACM / NeurIPS / LNCS 类——编译会因缺类文件失败；此时退回 `article`，在交付时明确告知"需从官网取官方模板后替换文档类"，并在 `.tex` 顶部加注释标明目标模板。
-6. 中文 / 含中文片段时，引擎从 pdflatex 换 xelatex，启用 `\usepackage{xeCJK}` + `\setCJKmainfont{...}`（见 `article.tex` 注释块）。
+1. Replace the document class line with the matching `\documentclass{...}` (with the arguments the venue requires: `[conference]` / `[acmsmall]` / `[man,12pt]`).
+2. Replace the author / title block with the commands that class requires:
+   - IEEE: `\IEEEauthorblockN{Name}` + `\IEEEauthorblockA{Affiliation\\Email}`
+   - ACM: `\author{...}` + `\affiliation{...}` + `\email{...}` + CCS concept codes
+   - apa7: `\shorttitle{...}` + `\author{...}` + `\affiliation{...}` + `\authornote{...}`
+   - NeurIPS / ICML: the official sty's `\author{...}` or `\icmlauthor{...}`
+3. Replace `\bibliographystyle{...}` with the style the venue requires (IEEEtran / ACM-Reference-Format / splink / plainnat / unsrtnat).
+4. Switch the keywords environment: IEEE uses `IEEEkeywords`; ACM / article use `\noindent\textbf{Keywords:}` or a `keywords` environment.
+5. **Do not** force an IEEE / ACM / NeurIPS / LNCS class when the official `.cls` / `.sty` is missing — compilation will fail on the missing class file; in that case fall back to `article`, tell the user explicitly at delivery that "the official template from the venue site must be fetched and the document class replaced", and add a comment at the top of the `.tex` naming the target template.
+6. For Chinese or content containing Chinese fragments, switch the engine from pdflatex to xelatex and enable `\usepackage{xeCJK}` + `\setCJKmainfont{...}` (see the comment block in `article.tex`).
 
-## 引擎选择
+## Engine selection
 
-| 内容 | 引擎 | 命令 |
+| Content | Engine | Command |
 |------|------|------|
-| 纯英文 / 拉丁字符 | pdflatex | `latexmk -pdf main.tex` |
-| 含中文 / CJK / 复杂 Unicode | xelatex | `latexmk -xelatex main.tex` |
-| 含大量脚本 / 特殊字体 | lualatex | `latexmk -lualatex main.tex` |
+| Pure English / Latin characters | pdflatex | `latexmk -pdf main.tex` |
+| Contains Chinese / CJK / complex Unicode | xelatex | `latexmk -xelatex main.tex` |
+| Contains heavy scripts / special fonts | lualatex | `latexmk -lualatex main.tex` |
 
-本 skill 默认产物是英文（中文稿会先翻译），因此默认 pdflatex + `article`；仅当用户明确要中文 LaTeX 时才 xelatex + xeCJK。
+This skill's default output is English (Chinese manuscripts are translated first), so the default is pdflatex + `article`; use xelatex + xeCJK only when the user explicitly wants Chinese LaTeX.
 
-## 宏包加载顺序铁律
+## Iron rule for package load order
 
-不论用哪个文档类，宏包顺序都要守（详见 `references/latex-hygiene.md`）：
+Whatever the document class, the package order must hold (details in `references/latex-hygiene.md`):
 
-1. 编码 / 字体（inputenc / fontenc / lmodern，或 xelatex 下的 fontspec + xeCJK）
-2. 页面（geometry）
-3. 数学（amsmath / amssymb / mathtools）
-4. 图表（graphicx / booktabs / caption / float）
-5. 代码（listings）
-6. 文献（natbib / biblatex）
-7. **`hyperref` 最后加载**（`xurl` 在其后）
+1. Encoding / fonts (inputenc / fontenc / lmodern, or fontspec + xeCJK under xelatex)
+2. Page layout (geometry)
+3. Math (amsmath / amssymb / mathtools)
+4. Figures and tables (graphicx / booktabs / caption / float)
+5. Code (listings)
+6. Bibliography (natbib / biblatex)
+7. **`hyperref` loads last** (`xurl` after it)
 
-顺序错了（尤其 hyperref 不在最后）会出各种诡异报错。
+A wrong order (especially hyperref not last) produces all kinds of bizarre errors.
 
-## 选择流程
+## Selection flow
 
 ```
-用户指定会议/期刊？
-├─ 是 → 对应文档类（需官方 cls/sty）
-│       ├─ 本地有官方类文件 → 用之，按上述"固定动作"调整
-│       └─ 本地无 → 退回 article，告知用户需自取官方模板
-└─ 否 → article.tex（默认），pdflatex 编译
+Did the user specify a conference / journal?
+├─ Yes → the matching document class (needs the official cls/sty)
+│       ├─ Official class files available locally → use them; adjust per the "fixed steps" above
+│       └─ Not available locally → fall back to article; tell the user to fetch the official template
+└─ No → article.tex (default), compile with pdflatex
 ```
 
-无论选哪个，源稿内容（章节、公式、图表、引用）原样搬入，只换文档类与 preamble。
+Whichever you pick, the source content (sections, formulas, figures and tables, citations) is moved in as-is; only the document class and preamble change.

@@ -1,21 +1,21 @@
 # lucas-paper-poster
 
-从 `lucas-paper-read` 笔记生成 **60×36 in** 可编辑海报（`poster.pptx`）。
+Generates a **60x36 in** editable poster (`poster.pptx`) from a `lucas-paper-read` reading note.
 
-## 依赖
+## Dependencies
 
 ```bash
 pip install python-pptx qrcode pillow playwright
-# slack / html2pptx 复用已链接的 paper2poster
+# slack / html2pptx reuse the paper2poster that is already linked
 ```
 
-## 示例
+## Example
 
 ```text
 > /lucas-paper-poster outputs/lucas-paper-read/ocean-ocr/
 ```
 
-脚本干跑（已有 `poster_copy.json` 时）：
+Dry run of the scripts (when `poster_copy.json` already exists):
 
 ```bash
 OUT=outputs/lucas-paper-poster/ocean-ocr

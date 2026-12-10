@@ -1,143 +1,143 @@
 ---
-title: "事件报告：<事件简称>"
-event: "<事件全称/规范名>"
-subject: [<主题标签>]
-time_range: "<事件起止时间或 N/A>"
-platforms: [官方, 权威媒体, 社交平台, 用户评价, 垂直专业]   # 实际扫过的渠道
+title: "Event report: <event short name>"
+event: "<full / canonical event name>"
+subject: [<topic tags>]
+time_range: "<event start-end time, or N/A>"
+platforms: [official, authoritative media, social platforms, user reviews, vertical and professional]   # channels actually swept
 generated_at: "<YYYY-MM-DD HH:MM:SS>"
-generator: "lucas-news-report@1.2.0"
+generator: "lucas-news-report@1.2.1"
 uncertain_count: <N>
 ---
 
-# 事件报告：<事件简称>
+# Event report: <event short name>
 
-![事件相关图](imgs/cover.jpg)
-<!-- 封面图：优先用采集中最代表性的实拍/截图；无合适图时 picsum.photos（seed=slug-timestamp） -->
+![Event image](imgs/cover.jpg)
+<!-- Cover: prefer the most representative photo / screenshot from collection; when none fits, picsum.photos (seed=slug-timestamp) -->
 
-> 一句话概览：<1-2 句——发生了什么、当前状态、最关键的不确定/争议>
-
----
-
-## 一、事件核验
-
-> 是否真实存在、首发时间与来源、辟谣状态。这一节是"这份报告能不能成立"的前提。
-
-- **真实存在**：<是/否/部分；依据哪些权威或一手来源确认>
-- **首发**：<首发时间、首发来源/平台>
-- **消歧**：<若同名事件多，说明确认的是哪一件；无歧义写 n/a>
-- **辟谣状态**：<未被辟谣 / 已被权威辟谣（出处）/ 仅见于未证实来源——疑似谣言>
+> One-line overview: <1-2 sentences — what happened, current state, the single most important uncertainty / controversy>
 
 ---
 
-## 二、背景与核心事实
+## 1. Event verification
 
-客观陈述发生了什么，每条事实指向来源；读不清的标 `(uncertain)`。
-<!-- 如有事件现场/产品截图/数据图，嵌入此处增加直观感；每张配事实性 caption + 来源；无图不硬凑 -->
+> Whether it really exists, when and where it first appeared, and its debunking status. This section is the premise of "whether this report can stand at all".
 
-**写成 2-4 段连贯叙事**（专业记者式导语 + 主体），把 5W1H 自然织进叙述——不要 Who:/What:/When: 问答式填表；关键事实带来源序号（引用来源索引 `[序号]`），推测性内容标"评估："。
-
-<段落 1 · 导语：一句话讲清最核心的事——谁、做了什么、当前状态>
-
-<段落 2 · 经过：事件怎么发生、怎么被发现/引爆，关键数字与细节>
-
-<段落 3 ·（视需要）背景：涉事主体是谁、此前有何铺垫/前科、为什么此时受关注>
+- **Really exists**: <yes / no / partially; which authoritative or first-hand sources confirm it>
+- **First appearance**: <first-appearance time, first source / platform>
+- **Disambiguation**: <if several same-name events exist, say which one was confirmed; write n/a when unambiguous>
+- **Debunking status**: <not debunked / authoritatively debunked (source) / seen only in unverified sources — suspected rumor>
 
 ---
 
-## 三、时间线
+## 2. Background and core facts
 
-事件有发展过程的用下表；一次性事件写 n/a 并说明。**节点 = 时间 + 事件 + 意义/影响**——不只写"发生了什么"，写清"它改变了什么"；关键转折点标 🔑，关键节点带来源序号。
+State objectively what happened, with each fact pointing at a source; mark anything unclear as `(uncertain)`.
+<!-- If on-scene / product screenshots or data charts exist, embed them here for visual immediacy; give each a factual caption + source; do not force an image where none fits -->
 
-| 时间 | 事件 | 意义 / 影响 | 来源 |
+**Write 2-4 coherent paragraphs** (professional-reporter lede + body), weaving the 5W1H naturally into the narrative — not a Who:/What:/When: questionnaire; key facts carry source numbers (citing the source index `[#]`), and speculative content carries an "Assessment:" prefix.
+
+<Paragraph 1 · lede: one sentence on the single most important thing — who, did what, current state>
+
+<Paragraph 2 · course of events: how it happened, how it was discovered / set off, key figures and detail>
+
+<Paragraph 3 · (if needed) background: who the parties are, earlier groundwork / prior history, why it drew attention now>
+
+---
+
+## 3. Timeline
+
+Use the table below when the event has a course of development; for one-off events write n/a and explain. **Node = time + event + meaning / impact** — do not just write "what happened", write "what it changed"; mark key turning points with 🔑, and give key nodes source numbers.
+
+| Time | Event | Meaning / impact | Source |
 |------|------|------------|------|
-| 2026-0X-0X | <发生了什么> | <改变了什么：官方回应/立场转变/舆论转向/事态升级/辟谣纠错；转折点标 🔑> | [1] |
-| 2026-0X-0X | <发生了什么> | <改变了什么> | [2] |
+| 2026-0X-0X | <what happened> | <what it changed: official response / shift in position / turn in sentiment / escalation / debunking correction; mark turning points 🔑> | [1] |
+| 2026-0X-0X | <what happened> | <what it changed> | [2] |
 
-因果链清晰、阶段分明的事件可改用 mermaid `timeline` / `flowchart TD`（节点文案同样带意义，不用字母 ID）。
+When the causal chain is clear and the phases are distinct, switch to a mermaid `timeline` / `flowchart TD` (node text likewise carries meaning, no letter IDs).
 
-表/图下附**发展逻辑解读**（3-5 句）：各方动作如何互相触发、关键转折为何发生、当前处于哪个阶段（发酵 / 回应 / 定性 / 收尾）、接下来观察什么——禁止"起点 → 转折 → 当前状态"式空洞概括。
-
----
-
-## 四、各方反应（模块化分析）
-
-每节先一句概述该方立场/倾向，再把代表性观点织成有比较、有张力的叙述（带出处与可信度）——如「官方称 X [1]，媒体核实为 Y [2]，用户实测更接近 Z [3]」；真正并列的多条要点（争议焦点、投诉集中项）才用列表，不是每条来源一个 bullet 的罗列。
-
-### 4.1 官方（宣传方式 + 答复）
-<!-- 如有官方公告/声明/发布会 PPT 截图，嵌入此处（配事实性 caption + 来源） -->
-- 宣传方式：<怎么包装、主打话术、投放渠道>
-- 官方答复：<声明/致歉/整改承诺，带链接>
-- 口径变化：<不同时间点说法是否一致>
-
-### 4.2 权威媒体
-- 核实性报道要点：<被证实的事实、关键数字>
-- 首发来源：<追到一手报道>
-
-### 4.3 社交平台 / 社区（用户评价）
-- 舆论分布：<正/中/负大致比例与样本感>
-- 争议焦点：<大家在吵什么>
-- 代表观点：<每方 1-2 条高赞引述，注出处>
-
-### 4.4 用户评价（真实使用者）
-- 评分 / 反馈分布：<评分、典型好评/差评点>
-- 投诉集中：<集中问题>（视事件类型，无则 n/a）
-
-### 4.5 垂直专业 / KOL
-- 行业视角：<业内人士/分析师怎么看>
-- 利益相关标注：<恰饭/代言嫌疑>
+Below the table / chart, add a **reading of the logic of events** (3-5 sentences): how the sides' moves triggered each other, why the key turn happened, which phase the event is in (fermenting / responding / being characterized / wrapping up), and what to watch next — "starting point → turning point → current state" empty summaries are forbidden.
 
 ---
 
-## 五、模块化分析
+## 4. Reactions from each side (modular analysis)
 
-### 5.1 影响与受众
-<波及谁、影响面、量级。评估性，用"评估："前缀。>
+Open each subsection with one sentence on that side's position / leaning, then weave representative views into a narrative with comparisons and tension (with attribution and credibility) — e.g. "the official side says X [1], media verification puts it at Y [2], and hands-on user tests land closer to Z [3]"; use a list only for genuinely parallel points (controversy focal points, clustered complaints), not one bullet per source.
 
-### 5.2 争议与风险
-<核心争议点、各方分歧、潜在风险（法律/商业/信任）。>
+### 4.1 Official (messaging + replies)
+<!-- If official notice / statement / launch-event slide screenshots exist, embed them here (with factual caption + source) -->
+- Messaging: <how it was packaged, which talking points were fronted, which channels it was pushed through>
+- Official replies: <statements / apologies / remediation commitments, with links>
+- Shifts in the official line: <whether statements stayed consistent over time>
 
-### 5.3 对比与脉络
-<与同类事件/产品/历史对比，帮助读者定位。无则 n/a。>
+### 4.2 Authoritative media
+- Key points of verificatory reporting: <verified facts, key figures>
+- Original source: <trace to the first-hand story>
+
+### 4.3 Social platforms / communities (user reactions)
+- Sentiment distribution: <rough positive/neutral/negative proportions and a sense of sample size>
+- Controversy focal points: <what people are arguing about>
+- Representative views: <1-2 high-upvote quotes per side, with attribution>
+
+### 4.4 User reviews (real users)
+- Rating / feedback distribution: <ratings, typical praise / complaints>
+- Complaint clusters: <clustered problems> (depending on event type; n/a if none)
+
+### 4.5 Vertical and professional / KOLs
+- Industry view: <how insiders / analysts see it>
+- Conflict-of-interest flags: <suspected paid promotion / endorsement>
 
 ---
 
-## 六、信息缺口与不确定
+## 5. Modular analysis
 
-诚实列出没读清、未证实、信源冲突的地方——uncertain 汇总，让读者知道报告的边界。
+### 5.1 Impact and audience
+<Who is affected, how wide, at what scale. Analytical, prefixed with "Assessment:".>
 
-- <缺口/不确定 1>
-- <缺口/不确定 2>
+### 5.2 Controversy and risks
+<Core points of controversy, disagreements between sides, potential risks (legal / commercial / trust).>
+
+### 5.3 Comparison and lineage
+<Comparison with similar events / products / history, to help the reader place it. n/a if none.>
 
 ---
 
-## 七、信息来源索引（信源可信度分级）
+## 6. Information gaps and uncertainties
 
-按 `references/platforms.md` 的分级表标注。序号供正文 `[序号]` 引用。
+Honestly list what was unclear, unverified, or in conflict between sources — a roundup of uncertain items, so the reader knows the report's boundaries.
 
-| # | 来源 | 类型/等级 | 链接 | 一句话内容 |
+- <gap / uncertainty 1>
+- <gap / uncertainty 2>
+
+---
+
+## 7. Source index (with credibility grading)
+
+Grade per the table in `references/platforms.md`. Numbers serve the `[#]` citations in the body.
+
+| # | Source | Type / grade | Link | One-line content |
 |---|------|----------|------|-----------|
-| 1 | <来源名> | 一手/官方 | <url> | <> |
-| 2 | <来源名> | 权威媒体 | <url> | <> |
-| 3 | <来源名> | 社区/KOL | <url> | <> |
+| 1 | <source name> | First-hand / official | <url> | <> |
+| 2 | <source name> | Authoritative media | <url> | <> |
+| 3 | <source name> | Community / KOL | <url> | <> |
 
 ---
 
 
 <!-- ============================================================ -->
-<!-- 自查清单（落盘前过一遍）-->
+<!-- Self-check list (run through before writing to disk) -->
 <!-- ============================================================ -->
-<!-- [ ] 事件核验完成：真实存在已确认、消歧已确认、辟谣状态已查（疑似谣言已标注） -->
-<!-- [ ] 核心事实均指向来源，未编造；读不清的标 (uncertain) -->
-<!-- [ ] 区分了事实（1-4 节）与评估（5 节，"评估："前缀） -->
-<!-- [ ] 多平台采集按事件类型裁剪，已说明扫了/没扫哪些渠道 -->
-<!-- [ ] 官方宣传与事实分开记，冲突处并列标可信度 -->
-<!-- [ ] 用户评价给了分布而非单挑极端 -->
-<!-- [ ] 背景是连贯叙事（5W1H 织入段落），无 Who:/What: 问答式填表 -->
-<!-- [ ] 各方反应有立场概述 + 观点对照（互相比较），非逐条来源罗列；同一事实未跨节重复展开 -->
-<!-- [ ] 时间线节点带意义/影响与来源、转折点显式标注；解读讲发展逻辑（触发 / 阶段 / 下一步观察），非空洞概括 -->
-<!-- [ ] 信息缺口与 uncertain 已汇总 -->
-<!-- [ ] 来源索引含可信度分级 -->
-<!-- [ ] 关键图片已采集并嵌入（官方截图/数据图/事件照），配事实性 caption；无图节不硬凑；封面图就位 -->
-<!-- [ ] 段落一段一行（不句中折行）；并列 ≥3 已列表化 -->
-<!-- [ ] frontmatter 齐全 -->
-<!-- [ ] 结尾无免责/特别说明尾巴（"观点仅供参考，欢迎交流"等），信源边界由来源索引承担 -->
+<!-- [ ] Event verification done: really exists confirmed, disambiguation confirmed, debunking status checked (suspected rumors flagged) -->
+<!-- [ ] Core facts all point at sources, nothing fabricated; unclear items marked (uncertain) -->
+<!-- [ ] Facts (sections 1-4) separated from assessment (section 5, "Assessment:" prefix) -->
+<!-- [ ] Multi-platform collection trimmed by event type, with the swept / not-swept channels stated -->
+<!-- [ ] Official messaging recorded separately from facts, conflicts listed side by side with credibility marks -->
+<!-- [ ] User reactions given as a distribution rather than cherry-picked extremes -->
+<!-- [ ] Background is a coherent narrative (5W1H woven into paragraphs), no Who:/What: questionnaire -->
+<!-- [ ] Reactions have a position summary + contrast between views (compared against each other), not a source-by-source enumeration; no fact expanded in two sections -->
+<!-- [ ] Timeline nodes carry meaning / impact and sources, turning points marked explicitly; the reading explains the logic of events (triggers / phases / what to watch next), not empty summary -->
+<!-- [ ] Information gaps and uncertain items rounded up -->
+<!-- [ ] Source index carries credibility grading -->
+<!-- [ ] Key images collected and embedded (official screenshots / data charts / event photos) with factual captions; no forced images in image-less sections; cover image in place -->
+<!-- [ ] One paragraph per line (no mid-sentence folding); three or more parallel points turned into lists -->
+<!-- [ ] frontmatter complete -->
+<!-- [ ] No disclaimer / special-note tail at the end ("views are for reference only, feedback welcome" etc.); the source boundary is carried by the source index -->

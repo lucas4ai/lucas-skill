@@ -1,34 +1,34 @@
-# 产品数据契约
+# Product data contract
 
-数据页是唯一事实源。落地页只读派生结果，任何“最新动态”“核心指标”都从 `product.json` 生成，不手写第二份。
+The data page is the only source of truth. The landing page reads derived output only; any "latest updates" or "core metrics" is generated from `product.json`, never hand-written a second time.
 
-## 归一流程
+## Normalization flow
 
-1. 识别来源：本地 JSON/MDX/CSV、远程 API、网页表格或用户粘贴文本。
-2. 映射到 `assets/product.schema.json`：产品、作者、指标、更新、能力、画廊、FAQ、免责声明。
-3. 本地化字段用 `{ zh, en }`；没有译文时保留空字符串并在 README 标记待补，不自动把未确认译文当成事实。
-4. 运行 `scripts/normalize_data.py` 校验、排序并生成 `src/data/highlights.json`。
-5. 数据页读完整 `product.json`；落地页读 `highlights.json`。
+1. Identify the source: local JSON/MDX/CSV, a remote API, a web table, or text the user pasted.
+2. Map it onto `assets/product.schema.json`: product, author, metrics, updates, features, gallery, FAQ, disclaimer.
+3. Localizable fields use `{ zh, en }`; when a translation is missing, keep an empty string and flag it as pending in the README — never treat an unconfirmed translation as fact.
+4. Run `scripts/normalize_data.py` to validate, sort, and generate `src/data/highlights.json`.
+5. The data page reads the full `product.json`; the landing page reads `highlights.json`.
 
-## 派生规则
+## Derivation rules
 
-- `latest`：按 `updates.date` 倒序取前 3 条；要有日期、标题、摘要和来源 URL。
-- `metrics`：优先 `highlight: true`，再按 `period` 倒序，取前 3-6 条；必须带单位与时间。
-- `features`：优先 `highlight: true`，其余保留在数据页。
-- `gallery`：只引用本地 `public/images/` 或可信外链；每张图有本地化 alt。
-- `faq`：来自数据，不为了 SEO 编问题；答案必须能在数据页找到依据。
+- `latest`: sort by `updates.date` descending and take the top 3; each needs a date, title, summary, and source URL.
+- `metrics`: prefer `highlight: true`, then sort by `period` descending, taking 3-6; each must carry a unit and a period.
+- `features`: prefer `highlight: true`; the rest stay on the data page.
+- `gallery`: reference only local `public/images/` files or trusted external links; every image has a localized alt.
+- `faq`: comes from the data — never invent questions for SEO; answers must be grounded in something findable on the data page.
 
-## 单项展示规范
+## Display rules per item
 
-指标卡按“标签 → 数值+单位 → 变化 → 周期 → 来源”组织。变化值只在数据里有 `delta` 时显示；没有就留空，不写“持续增长”之类无依据措辞。表格列按读者决策顺序排列，默认列：指标、数值、周期、来源、更新时间。
+A metric card is organized as "label → value + unit → change → period → source". Show a change value only when the data has `delta`; otherwise leave it blank rather than writing unfounded phrasing such as "continuous growth". Table columns follow the reader's decision order; default columns: metric, value, period, source, last updated.
 
-## 缺失与异常
+## Missing and abnormal data
 
-- 缺字段：保留键、值为空字符串，并在 `docs/data-sources.md` 记录缺失原因。
-- 日期非法或未来日期：校验失败，要求用户确认，不自动改成今天。
-- 远程数据源失败：保留上次成功快照并标注 `sourceFetchedAt`，不让页面空白。
-- 示例数据：所有示例文案必须含“示例/Example”字样，README 列出替换点。
+- Missing field: keep the key with an empty string value and record the reason in `docs/data-sources.md`.
+- Invalid or future dates: validation fails and the user must confirm; never silently rewrite them to today.
+- Remote data source failure: keep the last successful snapshot, mark `sourceFetchedAt`, and never leave the page blank.
+- Example data: every example string must carry an explicit example marker — the word "Example", or its localized equivalent in Chinese copy — and the README lists the replacement points.
 
-## 最小可读样例
+## Minimal readable sample
 
-见 `assets/product.example.json`。它是结构参考，不是真实产品数据；生成项目时必须替换或明确标注为示例。
+See `assets/product.example.json`. It is a structural reference, not real product data; a generated project must replace it or label it clearly as an example.

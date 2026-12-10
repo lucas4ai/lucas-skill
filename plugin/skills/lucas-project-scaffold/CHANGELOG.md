@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.3.1] - 2026-12-09
+
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md and bundled references to English.
+
 ## 0.3.0 — 2026-11-20
 
 全链路具体化：每步给出可直接执行/复制的命令、代码、清单与消息模板。

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# link-pi.sh — 把仓库 skills/ 注册为 pi 的 skill 源（零维护：新增 skill 自动被发现）
-#   写入 $PI_AGENT_DIR/settings.json 的 skills 数组（默认 ~/.pi/agent/settings.json）
-#   只改配置，不拷贝、不逐 skill 建链；改写前自动备份 settings.json.bak-<时间戳>
-# 幂等；支持 --dry-run；重复执行不会重复添加。
+# link-pi.sh — register the repo's skills/ as a pi skill source (zero-maintenance: new skills are auto-discovered)
+#   appends to the skills array of $PI_AGENT_DIR/settings.json (default ~/.pi/agent/settings.json)
+#   config-only: no copies, no per-skill links; automatically backs up settings.json.bak-<timestamp> before rewriting
+# Idempotent; supports --dry-run; rerunning never duplicates entries.
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -13,11 +13,11 @@ DRY_RUN=0
 [[ "${1:-}" == "--dry-run" ]] && DRY_RUN=1
 
 if [[ ! -d "$SKILLS_DIR" ]]; then
-  echo "[ERROR] 找不到 $SKILLS_DIR" >&2
+  echo "[ERROR] $SKILLS_DIR not found" >&2
   exit 1
 fi
 
-# 转成 Windows 绝对路径（Windows 下 pi 运行在原生环境，反斜杠路径最稳）
+# Convert to a Windows absolute path (pi runs natively on Windows; backslash paths are the most robust)
 if command -v cygpath >/dev/null 2>&1; then
   SKILLS_ABS="$(cygpath -w "$SKILLS_DIR")"
 else
@@ -40,16 +40,16 @@ if not isinstance(skills, list):
     skills = []
     data["skills"] = skills
 
-# 忽略排除项（-path / !pattern）后再比对，避免把「已排除」误判成「已注册」
+# Compare only after applying exclusions (-path / !pattern), so excluded entries are not misjudged as registered
 registered = [s for s in skills if isinstance(s, str) and not s.startswith(("-", "!", "+"))]
 already = any(norm(s) == norm(skill_src) for s in registered)
 
 if already:
-    print(f"ok     settings.skills 已包含 {skill_src}")
+    print(f"ok     settings.skills already contains {skill_src}")
     sys.exit(0)
 
 if dry:
-    print(f"[dry-run] 将在 settings.skills 添加：{skill_src}")
+    print(f"[dry-run] would add to settings.skills: {skill_src}")
     sys.exit(0)
 
 os.makedirs(os.path.dirname(settings_path) or ".", exist_ok=True)
@@ -68,6 +68,6 @@ rc=$?
 
 echo ""
 echo "settings：$SETTINGS"
-echo "pi 会递归扫描该目录下所有含 SKILL.md 的 skill；新增 skill 无需再跑本脚本。"
-echo "pi 内执行 /reload 或新开会话后生效；用 /skill:<name> 可直接验证。"
+echo "pi recursively scans that directory for every skill containing SKILL.md; new skills need no rerun of this script."
+echo "Take effect via /reload inside pi or a fresh session; verify with /skill:<name>."
 exit $rc

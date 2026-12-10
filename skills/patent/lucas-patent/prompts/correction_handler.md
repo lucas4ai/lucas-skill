@@ -1,30 +1,30 @@
-# 迭代模式：对话纠正
+# Iteration Mode: Dialog Correction
 
-## 执行门禁
+## Execution gate
 
-与 `merger.md` 相同：先 **`Read`** `prompts/iteration_context.md`，再 **Read** 当前定稿；纠正结果**另存** `{案件名}_{YYYYMMDDHHmmss}.md` 及同名 `.docx`。**禁止**默认覆盖旧稿。
+Same as `merger.md`: first **`Read`** `prompts/iteration_context.md`, then **Read** the current final draft; the corrected result is **saved as** `{case-name}_{YYYYMMDDHHmmss}.md` and the same-name `.docx`. **Overwriting** the old draft by default is **forbidden**.
 
-## 何时启用
+## When to engage
 
-用户针对**已有交底书**指出错误、参数不一致、表述问题、保护点调整等时执行。**不要求**用户说「迭代」。
+Run this when the user points out, on an **existing disclosure**, errors, inconsistent parameters, wording problems, protection-point adjustments, and similar. The user does **not** need to say "iterate".
 
-## 步骤
+## Steps
 
-1. **提取纠正点**：章节、原问题、用户期望
-2. **分类**：
-   - **事实与技术** → 改第三章、实施例、3.5
-   - **符号与公式** → 改 3.4.1、3.5 符号列、第六章；全文同形
-   - **查新与区别** → 改第一章；必要时 **search**
-   - **保护点与表述** → 改第四、五章，与第三章对齐
-3. **落地修改**：写入**新时间戳文件**；勿无必要大段重写无关章节
-4. **脱敏**：按 `references/desensitization.md` 复核修改处
-5. **自检**：`references/disclosure-checklist.md`
-6. **对话记录**：`tools/iteration_dialog_log.py --kind correct`
+1. **Extract the correction points**: chapter, the original problem, the user's expectation
+2. **Classify**:
+   - **Facts and technology** → fix Chapter 3, the embodiments, 3.5
+   - **Symbols and formulas** → fix 3.4.1, the symbol column of 3.5, Chapter 6; keep the same form throughout
+   - **Prior art and distinctions** → fix Chapter 1; run **search** if necessary
+   - **Protection points and wording** → fix Chapters 4 and 5, aligned with Chapter 3
+3. **Land the change**: write into a **new timestamped file**; do not needlessly rewrite large unrelated sections
+4. **Desensitize**: recheck the modified parts per `references/desensitization.md`
+5. **Self-check**: `references/disclosure-checklist.md`
+6. **Dialog log**: `scripts/iteration_dialog_log.py --kind correct`
 
-## 输出（强制）
+## Output (mandatory)
+
+Output this exact heading (correction summary, archived), then **2–5 sentences** under it: where the change landed, on what basis, and whether the protection points or the search conclusions are affected.
 
 ## 纠正摘要（留档）
 
-其下 **2–5 句中文**：修改位置、依据、是否影响保护点或检索。
-
-定稿交付时附 `draft.md` §交付交互 的「权利要求偏向点」引导（缩写即可；禁止编造稿外偏向）。
+On a final-draft delivery, append the "claim-preference" guidance from the delivery-interaction section of `draft.md` (abbreviated form is fine; never fabricate preferences outside the draft).

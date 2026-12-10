@@ -1,247 +1,250 @@
 ---
 name: lucas-report-blog
 description: >-
-  把一份报告（事件报告 / 调研报告 / 研究报告 / 行业分析等结构化、事实密集的文档）转成面向大众或同行的通俗博文。
-  一切为给读者提供知识价值：从报告里挑高价值、读者真正关心的内容呈现（非机械转录所有模块）；作者的价值靠
-  筛选 + 组织 + 讲清楚体现，让读者"省时间、抓重点、搞清楚这事"，而非靠观点论证。总纲是整理加工、把事情说清楚——
-  不是论证/评价：作者穿插的是澄清（这处各来源一致/冲突、这数字意味着什么、这里未经证实）而非观点；读透报告后
-  用作者的话讲，澄清散落在关键处 inline（不单设"我怎么看"节），时间线按需（折进正文，不单设"时间线"节），
-  收束用承接上文的过渡（不用割裂标签）。博文自包含、与源报告解耦：不嵌入完整报告原文，资源块只放外链不放本地
-  报告路径，本地文件除 imgs 外不引用，末尾"参考来源"（供查证）而非"关键来源"（论证证据）。绝不编造，不确定标 uncertain。
-  用户提到把报告写成博客、报告通俗化、报告解读、调研报告转博文、事件报告转公众号、这份报告讲成故事、
-  report to blog、blog this report 时务必使用本技能——只要输入是一份"报告"而非"论文"，且要通俗化发布，就走本技能。
-version: "1.5.2"
-author: lucas
-user-invocable: true
-argument-hint: "[报告.md / 报告目录 / 粘贴文本]"
-allowed-tools: Read, Write, Bash, WebFetch
+  Converts a structured, fact-dense report (event, survey, research or industry report) into a
+  lay-reader- or peer-friendly blog post. Everything serves reader knowledge value: pick the
+  high-value, reader-relevant content (not a mechanical transcription of every module); the author's
+  value is selection + organization + clarity, not argumentation. The guiding principle is curating
+  and explaining: clarifications (sources agree/conflict, what a number means, what is unverified)
+  are woven inline rather than taking an opinions section, the timeline is folded into the prose when
+  needed, the closure is a transition carrying the reader forward. The post is self-contained,
+  decoupled from the source report: no full report text embedded, resource blocks link externally
+  only, no local paths except imgs/, and it ends with "References" (for verification), not "Key
+  sources". Never fabricates; marks uncertain items. Use when the user mentions report to blog, blog
+  this report, turn this report into a post, or report explainer.
+metadata:
+  version: "1.5.3"
+  author: lucas
+  user-invocable: "true"
+  command_hint: "[report.md / report directory / pasted text]"
+allowed-tools: Read Write Bash WebFetch
 ---
 
-# lucas-report-blog — 报告博客化解读
+# lucas-report-blog — turning reports into blog posts
 
-**核心理念：博文的一切为了给读者提供知识价值——把报告里有价值、读者真正关心的信息呈现出来、讲清楚，让读者读完觉得"省了时间、抓住了重点、搞清楚了这事"。作者的价值不靠观点论证体现，而靠筛选（挑出高价值、读者在意的）+ 组织（连成一张清楚的图）+ 讲明白（为什么重要、对你意味什么）。所以博文是整理加工、是说清楚，不是论证——读者感受到的是作者帮他抓住了价值，不是作者在发表观点。博文自包含，发布出去也不依赖本地报告文件。**
+**Core idea: everything in the post serves the reader's knowledge value — surface the information in the report that is valuable and that the reader actually cares about, and explain it so the reader finishes feeling "that saved me time, I caught the point, now I understand this." The author's value does not come from arguing a position; it comes from selection (picking what is high-value and matters to the reader) + organization (joining it into one clear picture) + clarity (why it matters, what it means for you). So the post curates and explains, it does not argue — the reader should feel that the author caught the value for them, not that the author is editorializing. The post is self-contained: once published it does not depend on the local report file.**
 
-输入一份报告（`lucas-news-report` 的事件报告、调研报告、研究报告、行业分析等），用**领域关切**与**行业共鸣**拉近距离，用**自问自答和轻度打趣**让语气亲和（生活类比只用于解释具体概念），产出通俗、可发布、段落短小但不丢要点的博文。立足**读者价值视角**：目标是让读者愿意点开、读完、带走知识价值并搞清楚事情，而非复述报告或做学术评估。
+Input is a report (`lucas-news-report`'s event reports, survey reports, research reports, industry analyses, …). Close the distance with **domain concerns** and **industry resonance**; keep the tone approachable with **self-questioning and light humour** (everyday analogies only to explain a specific concept). Deliver an accessible, publishable post whose paragraphs are short without losing substance. Stand on the **reader-value perspective**: the goal is for the reader to want to open it, finish it, carry away knowledge value and understand the matter — not to retell the report or to grade it academically.
 
-## 与体系内其它 skill 的分工
+## Division of labour with other skills in this ecosystem
 
-| 场景 | 使用技能 |
+| Scenario | Skill |
 |------|----------|
-| **把报告（事件/调研/研究/行业分析）写成通俗博文（给大众或同行读）** | **本技能（lucas-report-blog）** |
-| 把学术论文写成通俗科普博客 | `lucas-paper-blog` |
-| 新闻/热点事件深度调研 → 完整事件报告 | `lucas-news-report` |
-| 论文检索 / 精读 / 润色 | `lucas-paper-search` / `lucas-paper-read` / `lucas-paper-polish` |
-| 复盘本会话中 skill 暴露的问题 | `lucas` |
+| **Turning a report (event / survey / research / industry analysis) into an accessible blog post (for the public or for peers)** | **this skill (lucas-report-blog)** |
+| Turning an academic paper into an accessible science blog | `lucas-paper-blog` |
+| Deep dive on a news / hot event → full event report | `lucas-news-report` |
+| Paper search / close reading / polishing | `lucas-paper-search` / `lucas-paper-read` / `lucas-paper-polish` |
+| Retro on problems the skill exposed in this session | `lucas` |
 
-**与 `lucas-paper-blog` 的关系（关键）**：两者**风格同源**（通俗、深入浅出、行业共鸣、互动语气、TL;DR 开头、列表化、氛围图），但**内容对象不同**——paper-blog 输入论文，report-blog 输入报告。**输入是论文走 paper-blog，输入是报告走本技能。**
+**Relation to `lucas-paper-blog` (important)**: the two **share a style lineage** (accessible, explains the deep in plain terms, industry resonance, interactive tone, TL;DR up front, list-ification, mood image) but **differ in content object** — paper-blog takes papers, report-blog takes reports. **Paper input goes to paper-blog; report input goes to this skill.**
 
-**与 `lucas-news-report` 的关系**：news-report 的博文版是它**自身事件报告**的可选转换；本技能是**任意报告 → 博文**的通用转换器，更通用。
-
----
-
-## 触发条件
-
-- 明确提及：把报告写成博客、报告通俗化、报告解读、调研报告转博文、事件报告转公众号、这份报告讲成故事、报告科普、给我把这份报告讲明白
-- 英文：report to blog, blog this report, turn this report into a blog post, explain this report, report explainer
-- 斜杠指令：`/lucas-report-blog`、`/报告博客`
-- 提供了一份报告 `.md` / 报告目录 / 粘贴文本，希望产出通俗可发布的博文
-
-**不触发**：
-- 输入是**学术论文**要写博客（→ `lucas-paper-blog`）
-- 想从零**调研**一个新闻事件（→ `lucas-news-report`）
-- 只想把报告**摘要/总结**一段（直接总结即可）
-- 论文检索 / 精读 / 润色（→ 对应 skill）
+**Relation to `lucas-news-report`**: the blog version is an optional conversion of its **own event reports**; this skill is the generic **any report → blog post** converter, and therefore the more general one.
 
 ---
 
-## 输入
+## Trigger conditions
 
-从 `$ARGUMENTS` 与上下文自动识别报告来源：
+- Explicit requests: turn this report into a blog post, make this report accessible, explain this report, event report to a publishable post, tell this report as a story, report explainer, walk me through this report
+- English: report to blog, blog this report, turn this report into a blog post, explain this report, report explainer
+- Slash command: `/lucas-report-blog`
+- The user supplies a report `.md`, a report directory, or pasted text and wants an accessible, publishable blog post out of it
 
-- **报告 markdown**（默认）：一份带 frontmatter + 分模块正文的报告——典型如 `outputs/lucas-news-report/{slug}/*.md`，以及调研 / 研究 / 行业分析报告。`Read` 读全文（**仅作写博文的输入**，见 §输出解耦——产出不依赖它）
-- **报告目录**：含报告 `.md` 与 `imgs/` 的目录——图**复制**到博文自己的 `imgs/`
-- **粘贴文本**：用户直接把报告正文贴进对话——直接读
-
-**默认**按报告 markdown 处理。**只追问一次**：完全找不到报告时，问一句位置后继续。
+**Do not trigger**:
+- The input is an **academic paper** and they want a blog post (→ `lucas-paper-blog`)
+- They want a news event **researched** from scratch (→ `lucas-news-report`)
+- They only want the report **summarized** in a paragraph (just summarize it directly)
+- Paper search / close reading / polishing (→ the matching skill)
 
 ---
 
-## 主流程
+## Input
+
+Identify the report source from `$ARGUMENTS` and the context:
+
+- **Report markdown** (default): one report with frontmatter + modular body — typically `outputs/lucas-news-report/{slug}/*.md`, plus survey / research / industry analysis reports. `Read` the whole thing (**as blog input only**, see §Output decoupling — the output does not depend on it)
+- **Report directory**: a directory holding the report `.md` files and an `imgs/` folder — **copy** the images into the post's own `imgs/`
+- **Pasted text**: the user drops the report body into the conversation — read it directly
+
+**Default** to treating the input as report markdown. **Ask once, at most**: if you cannot find the report at all, ask where it is and then continue.
+
+---
+
+## Main workflow
 
 ```
 locate → read → select → outline → write → polish → save
 ```
 
-1. **定位报告**：解析 `$ARGUMENTS`，`Read` 报告全文
-2. **读透 + 筛选**：提炼六样——主题/背景、核心事实、关键数据/图表、各方立场或反应、报告自己的分析/结论、caveat/不确定；**据此筛选高价值、读者真正关心的内容**——报告可能很长、模块很多，博文只呈现读者需要知道、真正在意的部分，不必把所有模块搬进来。建立图片清单，图**复制**到博文自己的 `{slug}/imgs/`
-3. **搭骨架**：`Read` `assets/report-blog-template.md`，对照模板规划各节。**以"说清楚 + 交付价值"为纲**：围绕**读者想知道/该知道的**组织（不是围绕报告结构）；节怎么分服从于把事情讲明白（综合叙述或按视角组织皆可）；**不设**"我怎么看""时间线"这类节（见 §总纲）；澄清 inline 在关键处；时间线折进正文一句或省。选活泼标题（报告关键词 + 钩子）
-4. **写博客**：按节逐段写，遵循「核心准则」——价值导向、通俗、深入浅出、行业共鸣、互动语气、**澄清式作者在场**、篇幅、段落控制
-5. **润色语气**：通读——删官样腔与凑数段（每段都该有知识增量）、补自问自答与打趣（点缀别过密）、拆长段、确认每段 ≤4-5 行、确认没有"我怎么看/时间线"节、确认没有本地报告路径、确认末尾是"参考来源"
-6. **落盘**：写到 `./outputs/lucas-report-blog/{slug}/{YYYYMMDDHHmmss}_{slug}.md`，图**复制**到 `{slug}/imgs/`；带 frontmatter
-7. **交付**：路径 + 标题 + 一句话定位；附后续衔接；**不内联重复展示完整博客**
+1. **Locate the report**: parse `$ARGUMENTS`, `Read` the full report
+2. **Read it through + select**: extract six things — topic/background, core facts, key data/charts, the positions or reactions of each side, the report's own analysis/conclusions, caveats/uncertainties; **then select what is high-value and reader-relevant** — the report may be long with many modules, so the post presents only the parts the reader needs to know and actually cares about; there is no need to carry every module over. Build an image inventory and **copy** the images into the post's own `{slug}/imgs/`
+3. **Build the skeleton**: `Read` `assets/report-blog-template.md` and plan the sections against it. **Take "explain it + deliver value" as the organizing axis**: organize around **what the reader wants/needs to know** (not around the report's structure); how sections split is subordinate to explaining the matter (a continuous narrative or a viewpoint-based organization both work); **do not create** sections such as "my take" or "timeline" (see §Guiding principle); clarifications go inline at key points; the timeline is folded into a sentence of prose or dropped. Pick a lively title (report keyword + hook)
+4. **Write the post**: write section by section, paragraph by paragraph, following §Core guidelines — value-driven, accessible, explains the deep in plain terms, industry resonance, interactive tone, **author presence through clarification**, length, paragraph control
+5. **Polish the tone**: read the whole draft — cut officialese and filler paragraphs (every paragraph should add knowledge), add self-questioning and light humour (a garnish, not too dense), split long paragraphs, confirm every paragraph is ≤4-5 lines, confirm there is no "my take / timeline" section, confirm there are no local report paths, confirm the ending is "References"
+6. **Save**: write to `./outputs/lucas-report-blog/{slug}/{YYYYMMDDHHmmss}_{slug}.md` and **copy** the images to `{slug}/imgs/`; include frontmatter
+7. **Deliver**: path + title + one-line positioning; append the next-step handoff; **do not re-print the whole post inline**
 
 ---
 
-## 核心准则（风格同源 lucas-paper-blog，报告场景适配）
+## Core guidelines (style shared with lucas-paper-blog, adapted to reports)
 
-### 价值导向：呈现高价值、读者关心的内容（博客存在的理由）
+### Value-driven: present high-value, reader-relevant content (the reason the post exists)
 
-博文的一切为了**给读者提供知识价值**。这条是目的，下面所有准则是手段：
+Everything in the post serves **the reader's knowledge value**. That is the goal; every guideline below is a means to it:
 
-- **挑高价值、读者真正关心的内容呈现**：报告可能很长、模块很多——博文不是机械转录，而是**筛选**出读者需要知道、真正在意的部分（核心事实、关键转折、各方表态里的信号、对读者意味什么）。读报告时心里始终问："读者会想知道这个吗？这个对他有用吗？"——没用的、重复的、凑数的，砍
-- **每段都要有知识增量**：事实 / 背景 / 意义 / 对你意味什么——至少占一样；写完一段问"读者从这段拿到了什么"，拿不到就删或改
-- **围绕读者想知道/该知道的来组织**，不围绕报告的原结构；读者打开博文是带着问题的（"这模型到底强不强""这事跟我啥关系"），博文按这些问题给答案
-- **作者的价值 = 筛选 + 组织 + 讲清楚**：筛出了什么（curation）、连得清不清楚（synthesis）、点没点出"为什么重要 / 对你意味什么"（significance）——读者读完觉得"省了时间、抓住了重点、搞清楚了"，就感受到了作者的价值。**不是靠"我有独到观点"**（那反而违背下条总纲）
+- **Present what is high-value and truly matters to the reader**: the report may be long with many modules — the post is not a mechanical transcription but a **selection** of what the reader needs to know and actually cares about (core facts, key turning points, signals in what each side says, what it means for the reader). While reading, keep asking: "Would the reader want to know this? Is this useful to them?" — what is useless, repetitive or filler gets cut
+- **Every paragraph must add knowledge**: a fact / background / significance / what it means for you — at least one of them; after writing a paragraph ask "what did the reader get from this?", and if the answer is nothing, delete or rewrite it
+- **Organize around what the reader wants/needs to know**, not around the report's own structure; readers open a post with questions in mind ("is this model actually strong?", "what does this have to do with me?"), and the post answers those questions
+- **The author's value = selection + organization + clarity**: what was selected out (curation), whether the connections are clear (synthesis), whether "why it matters / what it means for you" is spelled out (significance) — a reader who finishes feeling "that saved me time, I caught the point, I understand it now" has felt the author's value. **It does not come from "I have a unique opinion"** (which would actually violate the next principle)
 
-### 总纲：整理加工、把事情说清楚，不是论证
+### Guiding principle: curate and explain, do not argue
 
-价值靠"整理加工、说清楚"来交付，而**整理加工的底线是——不是论证**。本技能产出的是**对信息的整理加工**，不是论证文：不论证某个论点、不打分评价、不替读者下结论。
+Value is delivered by **curating and explaining**, and **the floor under curation is: do not argue**. What this skill produces is **a curation of information**, not an argument: it does not argue for a thesis, does not grade or evaluate, and does not conclude on the reader's behalf.
 
-- **作者穿插的是"澄清"，不是"观点"**：消化信息后给出"这意味着什么""这点各来源一致 / 冲突""这数字最值得在意的是…""这里还没证实"——这是把价值说清楚；但**不写成"我认为…""我建议大家…"**。允许解释性澄清（"更合理的理解是…，因为…"），不允许立场性论证
-- **结构服从"说清楚"**：怎么分节，取决于哪种讲得更明白——综合叙述、按官方/媒体/社区视角、按内容主题，皆可，看哪个帮读者看清
-- **三件事不属于"说清楚"，禁用**：① **"我怎么看 / 我的看法"节**——评论专栏，非整理加工；② **"时间线"节**——报告机械构件，重要就折进正文、不单设；③ **"关键来源"标签**——论证证据清单；末尾给的是**"参考来源"**（供查证）
-- **不替读者下结论**：把"什么站得住、什么有争议、什么没证实、对不同人意味什么"说清楚即可；读者自会判断
+- **What the author weaves in is "clarification", not "opinion"**: after digesting the information, offer "what this means", "sources agree / conflict on this point", "the most notable thing about this number is…", "this is not verified yet" — that is explaining the value; but **never write "I think…" or "I suggest everyone…"**. Explanatory clarification ("a more reasonable reading is…, because…") is allowed; positional argument is not
+- **Structure serves "explaining it clearly"**: how you split sections depends on which telling is clearer — a continuous narrative, an organization by official/media/community viewpoint, or one by content theme are all fine; pick whichever helps the reader see it
+- **Three things are not "explaining clearly" and are banned**: ① a **"my take / what I think" section** — an opinion column, not curation; ② a **"timeline" section** — a mechanical report component; if it matters, fold it into the prose and do not give it a section; ③ a **"key sources" label** — an argument-evidence list; what the end carries is **"References"** (for verification)
+- **Do not conclude on the reader's behalf**: state plainly what holds up, what is disputed, what is unverified, and what it means for different people; the reader will judge for themselves
 
-### 通俗：把报告"翻译"成人话（保留专业名词让人学到）
+### Plain language: "translate" the report into human words (keep the domain terms so the reader learns)
 
-- **保留专业名词 + 配白话**：术语首次出现用「术语（白话解释）」，如"MoE（混合专家架构，总参数大但每次只激活一小部分上场）"
-- **指标给判读方向**：报数字附带"是什么量、越高/越低越好"
-- **绝不编造**：报告没说的不补；报告标了 `(uncertain)` 的沿用；事实忠于原报告
+- **Keep the domain term + attach a plain gloss**: the first occurrence of a term uses "term (plain explanation)", e.g. "MoE (mixture of experts: a large total parameter count, but only a small part is active on each token)"
+- **Give metrics a reading direction**: numbers come with "what quantity this is, whether higher or lower is better"
+- **Never fabricate**: do not add what the report does not say; carry over what the report marks `(uncertain)`; stay faithful to the original report
 
-### 深入浅出：背景 → 核心 → 影响
+### Progressive depth: background → core → impact
 
-先讲**报告为什么值得读**，再讲**核心内容**，最后讲**影响/与你何干**；复杂处配一个生活类比；循序渐进。
+First say **why the report is worth reading**, then the **core content**, and finally the **impact / what it has to do with you**; attach one everyday analogy at the complex parts; proceed step by step.
 
-### 行业共鸣：戳读者的领域关切
+### Industry resonance: hit the reader's domain concerns
 
-导语用报告主题相关的领域痛点或近期事件切入；生活类比只用于解释概念、不作共鸣主线；痛点具体到方向/场景/角色。
+Open the intro with a domain pain point or a recent event related to the report's topic; everyday analogies are only for explaining concepts and never carry the resonance line; keep pain points specific to a direction / scenario / role.
 
-### 语气：自问自答 + 轻度打趣
+### Tone: self-questioning + light humour
 
-用"为什么会这样？因为……"推进；过渡处轻度打趣拉近距离；边界：严肃处（数字、未证实点、澄清）克制不打趣。
+Advance with "why is that? Because…"; use light humour at transitions to close the distance; boundary: stay restrained at serious points (numbers, unverified points, clarifications) — no jokes there.
 
-### 澄清式作者在场：穿插澄清，不设观点节
+### Author presence through clarification: weave clarifications in, do not create an opinion section
 
-作者的价值是**消化后的澄清**（见价值导向），不是观点论证：
+The author's value is **clarification after digestion** (see §Value-driven), not arguing a position:
 
-- 在关键处给澄清性解读："这数字最值得在意的是…""各来源在这点上是一致 / 冲突的""更合理的理解是…，因为…"
-- 标出站得住 / 有争议 / 未证实：哪些被多方证实、哪些仅见于一处、哪些官方自报
-- **不单设"我怎么看 / 我的看法"节**；澄清散落在讲到对应内容的关键处 inline
-- 边界：基于报告事实；报告没有的不补；解释性澄清允许、立场性论证禁止
+- Give clarifying readings at key points: "the most notable thing about this number is…", "sources agree / conflict on this point", "a more reasonable reading is…, because…"
+- Mark what holds up / is disputed / is unverified: which parts several parties confirm, which appear in only one place, which are official self-reports
+- **Do not create a "my take / what I think" section**; clarifications are scattered inline where the corresponding content is discussed
+- Boundary: grounded in report facts; do not add what the report lacks; explanatory clarification is allowed, positional argument is forbidden
 
-### 篇幅与节奏
+### Length and rhythm
 
-目标 **2000–4500 字**；每段 ≤4-5 行；多用小标题与列表但保持叙事连贯。
+Target **2,000–4,500 characters**; every paragraph ≤4-5 lines; use subheads and lists liberally while keeping the narrative connected.
 
-### 结构：TL;DR 开头、服从说清楚、段间承接
+### Structure: TL;DR up front, organized to explain, transitions between paragraphs
 
-- **一句话总结放开头作 TL;DR**（说清楚后的图景：什么站得住/有争议/对读者意味什么），结尾不重复
-- **节怎么分服从"说清楚"**：综合叙述、按视角（官方/媒体/社区）、按内容主题——选讲得最明白的，可混搭；视角组织的节里讲清"各方怎么说、有无旁证、一致还是冲突"，不写"对/错"评价
-- **三不设**（硬规矩）：不设"我怎么看/我的看法"节、不设"时间线"节（折进一句或省）、不设"冷静一下/注意事项"割裂附录标签
-- 收束若有，用**承接上文 / 回调导语钩子的过渡**起头（"把话说明白""在你 X 之前""不过话说回来"），作为"说清楚"的自然收尾
-- 并列分点（≥3）用 markdown 列表；段间有承接
+- **Put a one-sentence summary up front as the TL;DR** (the picture after explaining: what holds up / is disputed / what it means for the reader); do not repeat it in the ending
+- **How sections split serves "explaining it clearly"**: a continuous narrative, by viewpoint (official/media/community), by content theme — pick whichever explains best, and mixing is allowed; in viewpoint-organized sections state clearly "what each side says, whether there is corroboration, whether they agree or conflict", never a right/wrong verdict
+- **Three bans** (hard rules): no "my take / what I think" section, no "timeline" section (fold into a sentence or drop it), no detached appendix labels such as "cool down / things to note"
+- If there is a closure, open it with a **transition that carries the previous text forward / calls back to the intro hook** ("to put it plainly", "before you X", "then again") as the natural close of "explaining clearly"
+- Enumerate parallel points (≥3) as markdown lists; keep transitions between paragraphs
 
-### 标题：活泼 + 报告关键词 + 钩子
+### Title: lively + report keyword + hook
 
-用易识别关键词（事件名/产品名/主题），不塞冗长全标题；加单个钩子；小标题（H2）干净直白（直白问句或主题短语），**不带"我怎么看""时间线"这类**、不带指导性括注。
+Use easily recognized keywords (event name / product name / topic) and do not cram in the long full title; add a single hook; keep subheads (H2) clean and direct (a direct question or a topic phrase), **never "my take" or "timeline" style**, and no instructional parenthetical notes.
 
-### 图片与视觉：氛围图一张 + 报告原图复制进 imgs 该嵌就嵌
+### Images and visuals: one mood image + copy the report's own charts into imgs and embed where they help
 
-- **氛围图一张（开头）**：Bing 每日一图（取不到降级 picsum.photos），H1 后正文最开头，无 caption；**正文直接用外链 URL 嵌入**（同时下载一份到 `imgs/cover.<ext>` 备份），frontmatter `cover` 记**外链 URL**、`cover_backup` 记本地备份、`cover_source` 记来源描述（`Bing 每日一图 · <copyright>` 或 `picsum · seed=<slug>`）
-- **报告原图复制进博文 imgs、该嵌就嵌**：报告里的数据图/关键截图是事实层，**复制到博文自己的 `imgs/`**（用 `imgs/xxx.png`），嵌入正文配白话 caption。严禁只写文字路径、严禁引用报告目录原路径（见 §输出解耦）
-- **emoji 适当点缀**：H2 配语义 emoji、列表关键词配相关 emoji；数字/caveat 严肃处不加
+- **One mood image (at the top)**: Bing image of the day (degrade to picsum.photos if unavailable), at the very start of the body after the H1, no caption; **embed it in the body directly via the external URL** (also download a copy to `imgs/cover.<ext>` as a backup), with frontmatter `cover` holding the **external URL**, `cover_backup` the local backup, and `cover_source` a source description (`Bing image of the day · <copyright>` or `picsum · seed=<slug>`)
+- **Copy the report's own images into the post's imgs and embed them where they help**: the report's data charts / key screenshots are the fact layer — **copy them into the post's own `imgs/`** (use `imgs/xxx.png`) and embed them in the body with a plain-language caption. Never write a bare text path, and never reference the original path inside the report directory (see §Output decoupling)
+- **Emoji in moderation**: semantic emoji on H2s, relevant emoji on list keywords; none at serious points (numbers, caveats)
 
-### 资源块：参考来源（外链）前面给
+### Resource block: give References (external links) up front
 
-- 导语后、正文前，放资源块：报告涉及的**外部公开来源**（官网/媒体报道/社区帖子/公开 demo），引用块、每条一行、markdown 链接
-- **只放外链，不放本地报告路径**（见 §输出解耦）；报告本身有公开 URL 才给
-- 用博文语气领起（"想自己动手？""参考来源在这"）
-
----
-
-## 报告特有准则（与论文博客的领域差异）
-
-### 输出解耦：博文自包含，不依赖本地报告文件（硬约束）
-
-博文是要发布出去的独立产物，必须**自包含、与源报告解耦**——读者只看这篇博文（+ 它自己 `imgs/` 的图）就能完整理解：
-
-- **不嵌入完整报告内容**：读透后用自己的话重讲，不复述大段报告原文
-- **资源块只放外链，不放本地报告路径**：外部公开来源可给；**不给本地报告文件的相对路径链接**（发布后断链）。报告 hosted 在公开 URL 才给
-- **本地文件只用 imgs/**：报告里的图**复制进博文自己的 `imgs/`**；除此之外不引用任何本地文件内容
-- **frontmatter `source_report` 只写报告标题**（出处标注，不带本地文件名/路径），同 slug 即可回溯
-
-> 为何解耦：博文一旦脱离本工作区（发公众号 / 博客平台），本地路径全断链、"见报告第 X 节"全落空。自包含才能独立传播。
-
-### 说清楚 + 交付价值，不是论证（领域落地）
-
-总纲与价值导向在报告场景的具体化——报告天然带"评估/分析"模块，很容易把博文写成"评论/评价"。守住整理加工、交付价值的定位：
-
-- **按视角组织内容是允许的**：报告的"各方反应"模块，可按官方/媒体/社区组织，帮读者看清"各方怎么说"——这本身是整理加工、是交付价值，不违反总纲
-- **但组织方式服务"说清楚 + 价值"，不是服务评价**：视角小节里讲清"这一方说了什么、有没有被旁证、和别方一致还是冲突、对读者意味什么"，不要变成"这一方对/错"的评价
-- **综合进作者的话仍是首选**：当视角分节会让信息碎片化时，用作者口吻把多方融成连贯叙述更清楚；某方有若干天然并列的具体观点，用分点列表逐条列（列表项作者口吻、不带来源标签前缀）。一句话：**按来源分"节"看是否服务说清楚，按内容点列"表"可以**
-- **作者澄清 inline，不设"我怎么看"节**（遵总纲）；事实与澄清融进同一段叙述，不拆"事实节 + 评估节"
-
-### 时间线：折进正文，不单设节
-
-报告有时间发展、且**对说清楚是必要的**，才在正文叙述里用一句话或一小段带出关键节点；**不要单设"时间线"节**。多转折的长事件非得可视化时，用 mermaid 或精简列表**嵌在相关叙述处**，也不单设"时间线"节。
-
-### 收束：澄清式收尾，不用割裂标签
-
-末尾若收束，是"把事情说清楚"的自然落点——综合出"什么站得住、什么有争议、什么没证实、对不同人意味什么"，用承接上文/回调钩子的过渡起头（"把话说明白""在你 X 之前""不过话说回来"）。**不用"冷静一下/注意事项"这类割裂附录标签**，也**不用"我怎么看"**。caveat 优先折进正文相关处。
-
-### 参考来源：供查证，不是论证证据
-
-- 末尾附**"参考来源"**（不是"关键来源"）：从报告的来源索引挑 3–8 条最关键的、**带公开外链**的，标注类型/可信度，**供读者查证出处**——呼应整理加工定位，而非论证证据
-- 只给有公开 URL 的来源，不列纯本地引用；报告标了"官方自报/showcase"的，博文传递这层保留
-
-### 数据/图表
-
-报告的关键数据图/表**复制进 imgs** 嵌入 + 白话 caption；把支撑结论的关键数字摆出来（报告里已有的表可精简转写）。
+- After the intro and before the body, place a resource block: the **external public sources** involved in the report (official site / media coverage / community posts / public demos), as a blockquote, one per line, markdown links
+- **External links only, no local report paths** (see §Output decoupling); include the report's own URL only if it has a public one
+- Lead in with the post's voice ("want to try it yourself?" / "the references are down here")
 
 ---
 
-## 输出与存放
+## Report-specific guidelines (how the domain differs from paper blogs)
 
-- **目录结构**（图**复制**到博文自己的 `imgs/`）：
+### Output decoupling: the post is self-contained and does not depend on the local report file (hard constraint)
+
+The post is an independent artifact meant for publication, so it must be **self-contained and decoupled from the source report** — a reader with only this post (plus the images in its own `imgs/`) should understand everything:
+
+- **Do not embed the full report content**: after reading it through, retell it in your own words instead of reproducing long passages
+- **The resource block carries external links only, never local report paths**: external public sources are fine; **do not link relative paths to the local report file** (they break once published). Include the report only if it is hosted at a public URL
+- **Use no local files except imgs/**: images from the report are **copied into the post's own `imgs/`**; beyond that, reference no local file content
+- **frontmatter `source_report` holds the report title only** (attribution without a local file name or path); the slug is enough to trace it back
+
+> Why decouple: once the post leaves this workspace (a publisher or blog platform), every local path is a dead link and "see section X of the report" lands nowhere. Only a self-contained post can travel on its own.
+
+### Explain and deliver value, do not argue (applied to the report domain)
+
+This is the guiding principle and value orientation made concrete for reports — reports naturally come with "assessment/analysis" modules, so it is easy to slide into writing a "review/verdict". Hold the curation-and-value-delivery positioning:
+
+- **Organizing content by viewpoint is allowed**: the report's "reactions from all sides" module can be organized by official / media / community to help the reader see what each side says — that is itself curation and value delivery and does not violate the guiding principle
+- **But the organization serves "explain + value", not evaluation**: viewpoint subsections state what this side said, whether it was corroborated, whether it agrees or conflicts with the others, and what it means for the reader; they must not turn into a right/wrong verdict on that side
+- **Synthesizing into the author's own words is still the default**: when splitting by viewpoint would fragment the information, fusing the sides into a continuous narrative in the author's voice is clearer; when one side has several naturally parallel, enumerable points, list them one per item (list items in the author's voice, with no "Official: …" source-label prefix). In one sentence: **splitting "sections" by source is fine only if it serves clarity; listing "items" by content point always is**
+- **Author clarifications inline, no "my take" section** (per the guiding principle); fact and clarification fuse into the same narrative, never a "fact section + evaluation section" split
+
+### Timeline: fold it into the prose, do not give it a section
+
+Only when the report has a time development **and that development is necessary for explaining clearly** should you carry the key milestones in a sentence or a short passage inside the narrative; **do not create a "timeline" section**. If a long, twisty event genuinely needs visualization, embed a mermaid diagram or a trimmed list **at the relevant passage of the narrative** rather than giving it a section.
+
+### Closure: a clarifying close, no detached labels
+
+If the post closes, the close is the natural landing point of "explaining the matter" — synthesize what holds up, what is disputed, what is unverified, and what it means for different people, opening with a transition that carries the previous text forward / calls back to the hook ("to put it plainly", "before you X", "then again"). **Do not use detached appendix labels such as "cool down / things to note", and do not use "my take"**. Caveats belong in the relevant passages of the body wherever possible.
+
+### References: for verification, not argument evidence
+
+- End with **"References"** (not "Key sources"): pick the 3–8 most critical entries from the report's source index that **carry public external links**, label their type/credibility, and **let the reader verify the provenance** — this echoes the curation positioning rather than serving as argument evidence
+- List only sources with public URLs, never purely local citations; if the report labels something "official self-report / showcase", carry that framing through in the post
+
+### Data and charts
+
+**Copy** the report's key data charts/tables **into imgs**, embed them, and add a plain-language caption; surface the key numbers that support the conclusions (tables already in the report may be transcribed in trimmed form).
+
+---
+
+## Output and storage
+
+- **Directory layout** (images **copied** into the post's own `imgs/`):
   ```
   outputs/lucas-report-blog/{slug}/
-    ├── {YYYYMMDDHHmmss}_{slug}.md   # 博文（自包含，不依赖本地报告）
-    └── imgs/                         # 氛围图 + 从报告复制来的图
+    ├── {YYYYMMDDHHmmss}_{slug}.md   # the post (self-contained, does not depend on the local report)
+    └── imgs/                         # mood image + images copied from the report
   ```
-- **slug**：取自报告主题或事件名（kebab-case）；可与上游同 slug 以便对照
-- **frontmatter**：`title`（活泼版）/ `subtitle`（可选）/ `source_report`（原报告**标题**，不带本地路径）/ `blog_date` / `read_minutes` / `slug` / `tags` / `abstract`（≤200 字博文摘要）/ `cover`（氛围图外链 URL）/ `cover_backup`（本地备份路径）/ `cover_source`（可选，来源描述）
-- **`abstract` 是 frontmatter 的博文摘要**（≤200 字中文）：用于平台描述/SEO/列表预览，概括"报告讲了什么、说清楚后的图景、对读者意味什么"；与正文 TL;DR（一句话钩子）互补——abstract 是完整段落、TL;DR 是一句话
-- **`cover` 必须是 http(s):// 开头的图片直链**——正文实际能加载的远程图片地址，❌ 严禁填 `Bing 每日一图 · <copyright>` 或 `picsum · seed: …` 这类文字描述（文字来源描述放 `cover_source`）；落盘前自检 `cover` 以 `http` 开头
-- **结尾不带免责 / 特别说明**：遵 CLAUDE.md——末尾「参考来源」即收尾，不写「（以上整理自公开报道，观点为作者个人看法，欢迎交流。）」这类免责式尾巴；事实与澄清的边界写在行文里
-- **段落不硬换行**：正文段落与列表项写在一行，段间空行分隔
-- **交付精简**：落盘后只返回路径 + 标题 + 一句话定位，**不内联重复展示完整博客**
+- **slug**: taken from the report topic or event name (kebab-case); it may match the upstream slug so the two line up
+- **frontmatter**: `title` (lively version) / `subtitle` (optional) / `source_report` (the original report **title**, no local path) / `blog_date` / `read_minutes` / `slug` / `tags` / `abstract` (≤200-character post summary) / `cover` (external URL of the mood image) / `cover_backup` (local backup path) / `cover_source` (optional, source description)
+- **`abstract` is the post summary in frontmatter** (≤200 characters): used for platform description / SEO / list preview, covering "what the report is about, the picture after explaining it, what it means for the reader"; it complements the body TL;DR (one-sentence hook) — abstract is a full paragraph, TL;DR is one sentence
+- **`cover` must be a direct image URL starting with http(s)://** — a remote image address the body can actually load; ❌ never put text descriptions such as `Bing image of the day · <copyright>` or `picsum · seed: …` there (the text source description goes in `cover_source`); before saving, verify that `cover` starts with `http`
+- **No disclaimer / special note at the end**: per CLAUDE.md — the closing "References" section is the end; do not append tails like "(compiled from the public reports above; opinions are the author's own; feedback welcome.)"; the boundary between fact and clarification lives in the prose
+- **No hard line breaks inside paragraphs**: write body paragraphs and list items on a single line each, separating paragraphs with blank lines
+- **Lean delivery**: after saving, return only the path + title + one-line positioning; **do not re-print the whole post inline**
 
 ---
 
-## 后续衔接
+## Next steps
 
-博文落盘后——按常用度排序：
+Once the post is saved — ordered by how often they apply:
 
-- **`/lucas-paper-poster`**：博文 + `imgs/` 可做成会议尺寸海报 pptx（框架可复用）
-- **`/lucas`**：复盘本次报告博客化中 skill 暴露的问题（价值筛选、说清楚 vs 论证的分寸、视角组织、澄清式作者在场、输出解耦、篇幅）
-- 若报告来自 `lucas-news-report`：博文即该事件报告的发布版终点
+- **`/lucas-paper-poster`**: the post + `imgs/` can become a conference-size poster pptx (the skeleton is reusable)
+- **`/lucas`**: retro on the problems this report-to-blog run exposed in the skill (value selection, the line between explaining and arguing, viewpoint organization, author presence through clarification, output decoupling, length)
+- If the report came from `lucas-news-report`: the post is the publishable endpoint of that event report
 
-> 话术示例：博文路径 + 标题后补一句「想做成一图传播的海报可用 `/lucas-paper-poster`；觉得这次报告→博文哪里不到位，可用 `/lucas` 复盘」。
+> Sample phrasing: after the path + title, add one line — "if you want a single-image poster for sharing, `/lucas-paper-poster` can build one; if this report-to-blog run fell short somewhere, `/lucas` can retro it."
 
 ---
 
-## Reference 文件索引
+## Reference file index
 
-| 文件 | 何时 Read |
+| File | When to Read |
 |------|-----------|
-| `assets/report-blog-template.md` | 落盘前必读：博文结构骨架 + 5 种标题范式 + frontmatter + 各节写法指导 + 自查清单 |
+| `assets/report-blog-template.md` | Must read before saving: post skeleton + 5 title paradigms + frontmatter + per-section writing guidance + self-check list |
 
 ---
 
-## 版本管理
+## Versioning
 
-**当前版本**：见 frontmatter `version` 与 `CHANGELOG.md` 最新条目。
+**Current version**: see the frontmatter `version` and the latest entry in `CHANGELOG.md`.
 
-每次修改本技能**必须**：递增 `version`、写 `CHANGELOG.md`、向用户说明、源目录有增删/重命名时跑 `./scripts/link-project.sh`。
+Every change to this skill **must**: bump `version`, update `CHANGELOG.md`, tell the user, and run `./scripts/link-project.sh` when the source directory gained, lost or renamed entries.
 
-版本号规则：MAJOR（流程/输出规范 breaking）/ MINOR（新节、新范式、新 reference）/ PATCH（措辞、typo）。
+Version rules: MAJOR (breaking process/output convention) / MINOR (new section, new paradigm, new reference) / PATCH (wording, typo).

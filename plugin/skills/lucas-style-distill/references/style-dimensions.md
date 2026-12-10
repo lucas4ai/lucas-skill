@@ -1,177 +1,163 @@
-# 6 维度风格判定信号 — lucas-style-distill
+# Six-Dimension Style Detection Signals — lucas-style-distill
 
-<!-- 抽画像时查这份：每维「判定信号（看到什么就算命中）」+「原文佐证要求」+「学术/技术变体侧重」+「常见误判」。 -->
-<!-- 核心红线：每条判断必带原文佐证，不脑补。下面每维的「佐证要求」是硬约束，不是建议。 -->
-<!-- 段落不硬换行（遵 CLAUDE.md）。 -->
+<!-- Read this while extracting the profile: for each dimension, "detection signals (what counts as a hit)" + "source-evidence requirements" + "academic/technical variant emphasis" + "common misjudgments". -->
+<!-- Core red line: every judgment carries source-text evidence; nothing invented. The "evidence requirements" per dimension below are hard constraints, not suggestions. -->
+<!-- No hard line breaks inside paragraphs (follow CLAUDE.md). -->
 
-## 目录
+## Contents
 
-- [A. 语态与人格](#a-语态与人格-voice--persona)
-- [B. 句法指纹](#b-句法指纹-syntax)
-- [C. 用词癖好](#c-用词癖好-diction)
-- [D. 修辞与意象](#d-修辞与意象-rhetoric--imagery)
-- [E. 节奏与结构](#e-节奏与结构-rhythm--structure)
-- [F. 立场与论证姿态](#f-立场与论证姿态-stance--argumentation)
-- [通用 vs 学术/技术的整体侧重](#通用-vs-学术技术的整体侧重)
-
----
-
-## A. 语态与人格 (Voice & Persona)
-
-作者"在场感"的样子——读起来像谁在说话。
-
-**判定信号**（扫到这些就记一笔）：
-- **人称**：第一人称单数（"我认为"）/ 第一人称复数（"我们"——含读者 vs 仅作者团队）/ 第二人称（"你"）/ 全文隐去人称的客观腔
-- **与读者的关系**：平辈交谈 / 师长授课 / 对手辩论 / 朋友闲聊 / 旁观陈述
-- **态度**：诚恳 / 戏谑 / 冷峻 / 热切 / 超然 / 居高临下 / 自嘲
-- **权威感来源**：经验（"我做过 X"）/ 数据 / 逻辑推导 / 身份 / 引用大佬
-- **幽默浓度**：无 / 点缀 / 密集；幽默类型（冷幽默、自嘲、反讽、打趣）
-- **情绪外露程度**：克制零情绪 / 适度 / 强烈（感叹号、强形容词）
-
-**佐证要求**：人称与态度必须引一句带主观色彩或带"我/你"的原句；权威感来源要引出"靠什么承重"的那句。
-
-**学术/技术变体**：传统学术文刻意**压制**人格——隐去人称、用被动语态、零幽默、零情绪；但技术博客、综述
-型学术专栏、观点类论文会**强化**第一人称与态度。判定时要分清"传统期刊体"还是"学术专栏体"，两者语态
-差别很大，别混为一谈。
-
-**常见误判**：把"克制"当"没人格"。学术文的克制本身就是一种语态选择（客观腔），要标成特征而非"无特征"。
+- [A. Voice & Persona](#a-voice--persona)
+- [B. Syntax](#b-syntax)
+- [C. Diction](#c-diction)
+- [D. Rhetoric & Imagery](#d-rhetoric--imagery)
+- [E. Rhythm & Structure](#e-rhythm--structure)
+- [F. Stance & Argumentation](#f-stance--argumentation)
+- [Overall emphasis: general vs academic/technical](#overall-emphasis-general-vs-academictechnical)
 
 ---
 
-## B. 句法指纹 (Syntax)
+## A. Voice & Persona
 
-句子怎么搭——长度、结构、标点的习惯。
+What the author's "presence on the page" feels like — who seems to be talking when you read.
 
-**判定信号**：
-- **句长分布**：取一段连续 5–8 句数字数。全短（多数 <15 字）= 短促断句型；长短交替 = 节奏型；全长（多数
-  >30 字）= 铺陈型；碎片句（词或短语独立成句）= 断裂型
-- **句式偏好**：排比（同结构 ≥3 句）/ 倒装 / 主动 vs 被动 / 省略句 / 整句对仗
-- **问句**：设问（自问自答）/ 反问 / 真提问；出现频率
-- **收尾习惯**：重音压句末（periodic，关键信息最后才给）/ 重音在句首（loose，先给要点再展开）
-- **标点癖好**：破折号（补充/转折）/ 分号（并列长句）/ 省略号（留白）/ 冒号（引出）/ 引号（特殊用法）/
-  括号（插话）/ 全大写 / 斜体 / 粗体——各自频率
+**Detection signals** (log a hit whenever you see one):
+- **Person**: first person singular ("I think") / first person plural ("we" — inclusive of the reader vs only the author's team) / second person ("you") / fully depersonalized objective register
+- **Relation to the reader**: peer-to-peer conversation / lecture from a teacher / debate with an opponent / friendly chat / detached report
+- **Attitude**: earnest / playful / austere / eager / detached / condescending / self-deprecating
+- **Source of authority**: experience ("I have done X") / data / logical derivation / credentials / citations of big names
+- **Humor density**: none / occasional / dense; humor type (deadpan, self-deprecating, irony, banter)
+- **Emotional exposure**: restrained to zero emotion / moderate / intense (exclamation marks, strong adjectives)
 
-**佐证要求**：句长判断要引连续数句的原句；标点癖好要引含该标点的原句（多个则引 2–3 处证稳定）。
+**Evidence requirements**: person and attitude must quote one sentence with subjective coloring or containing "I/you"; the source of authority must quote the sentence where the load is actually carried.
 
-**学术/技术变体**：
-- **时态纪律**（学术文核心）：陈述事实用现在时、报告实验用过去时、引述他人工作用现在或过去——抓作者的
-  时态分配习惯，混乱或一致都是特征
-- **主被动选择**：传统学科偏好被动（"was measured"），CS/现代期刊倾向主动 + "we"；同一作者跨节混用也算特征
-- **名词化堆叠**：学术文易堆"……的分析与优化"这类名词化短语，密度是辨识点
+**Academic/technical variant**: traditional academic prose deliberately **suppresses** persona — depersonalized, passive voice, zero humor, zero emotion; but technical blogs, review-style academic columns, and position papers **amplify** first person and attitude. When deciding, distinguish "traditional journal register" from "academic column register" — their voices differ sharply; do not conflate them.
 
-**常见误判**：只看单句。句法特征要**连续多句**才稳——一句短不代表短促型，要看出节奏。
+**Common misjudgment**: reading "restraint" as "no persona". Restraint in academic prose is itself a voice choice (the objective register) — record it as a feature, not as "no feature".
 
 ---
 
-## C. 用词癖好 (Diction)
+## B. Syntax
 
-词汇层面的偏好与签名。
+How sentences are built — habits in length, structure, and punctuation.
 
-**判定信号**：
-- **语域**：正式 / 口语 / 文白夹杂 / 中英混排；学术文看是否过度口语或过度生硬
-- **抽象 vs 具象**：偏好抽象大词（"本质""范式""张力"）还是具象小词（"杯子""门槛""扳手"）
-- **术语密度**：术语占比、术语是否首次出现配解释
-- **签名词与口头禅**：反复出现的标志性词或短语（"换句话说""说白了""值得注意的是"）
-- **对冲词 vs 强化词配比**：对冲（"可能""也许""在某种程度上"）与强化（"显然""必然""无疑"）的比例——
-  反映作者的确定性姿态
-- **古语 / 外来词 / 行话**：是否爱用文言、英文原词、特定圈子黑话
+**Detection signals**:
+- **Sentence-length distribution**: take a run of 5–8 consecutive sentences and count words. All short (most under ~15 words) = clipped-sentence type; alternating long and short = rhythmic type; all long (most over ~30 words) = flowing type; fragment sentences (a word or phrase standing as a sentence) = fractured type
+- **Structural preferences**: parallelism (3+ sentences with the same structure) / inversion / active vs passive / ellipsis / balanced antithesis
+- **Questions**: rhetorical self-answered ("Is X true? Yes —") / rhetorical challenge / genuine question; how often
+- **Ending habits**: stress at the end of the sentence (periodic — key information withheld until last) / stress at the front (loose — point first, elaboration after)
+- **Punctuation tics**: em dash (supplement / turn) / semicolon (coordinated long clauses) / ellipsis (deliberate blank) / colon (introducing) / quotation marks (special uses) / parentheses (asides) / all caps / italics / bold — each with its frequency
 
-**佐证要求**：签名词与口头禅要引 ≥2 处原文证"反复"；对冲/强化配比引代表性的各一处。
+**Evidence requirements**: sentence-length judgments must quote several consecutive source sentences; punctuation tics must quote sentences containing the punctuation (if multiple exist, quote 2–3 to prove stability).
 
-**学术/技术变体**：
-- **术语一致性**：同一概念是否贯穿用同一个词，还是中途换说法——学术文术语漂移是硬伤，稳定是特征
-- **缩写引入规范**：是否"全称（缩写）"首次定义后用缩写，规范与否是辨识点
-- **claim 校准词**（学术文核心）：用词强度是否匹配证据——`show/demonstrate`（强）vs `suggest/indicate`
-  （中）vs `may/appear to`（弱）的分配习惯。可参考 `lucas-paper-polish` 的措辞阶梯，但这里只**观察描述**
-  作者的用法，不改写
+**Academic/technical variant**:
+- **Tense discipline** (core of academic prose): present tense for stating facts, past tense for reporting experiments, present or past for citing others' work — capture the author's tense allocation habits; whether consistent or chaotic is itself a feature
+- **Active/passive choice**: traditional disciplines prefer passive ("was measured"), CS / modern journals lean active + "we"; a single author mixing across sections is also a feature
+- **Nominalization stacking**: academic prose tends to stack nominalized phrases like "the analysis and optimization of ..." — density is an identifying mark
 
-**常见误判**：把"用了个生僻词"当签名词。签名词要**反复出现**才算签名，一次性用词不算。
+**Common misjudgment**: judging from a single sentence. Syntactic features need **several consecutive sentences** to be stable — one short sentence does not make a clipped type; you need to see the rhythm.
 
 ---
 
-## D. 修辞与意象 (Rhetoric & Imagery)
+## C. Diction
 
-怎么用比喻、类比、反复来达成效果。
+Preferences and signatures at the vocabulary level.
 
-**判定信号**：
-- **比喻 / 类比频率**：几乎不用 / 偶尔解释概念时用 / 密集贯穿
-- **取材域**（关键）：比喻从哪取材——体育 / 烹饪 / 军事 / 生物 / 机械 / 日常生活 / 棋牌 / 身体 / 商业 ……
-  作者反复从同一域取材就是签名
-- **修辞手法**：排比 / 三连（rule of three）/ 反讽 / 夸张 / understatement（轻描淡写）/ 重复 / 对偶
-- **母题与原型意象**：反复出现的同一类意象（如反复用"光/暗""路/门""潮水"）
+**Detection signals**:
+- **Register**: formal / colloquial / mixed formal and colloquial / mixed Chinese and English; for academic prose, whether it is overly chatty or overly stiff
+- **Abstract vs concrete**: preference for big abstract words ("essence", "paradigm", "tension") or for small concrete ones ("cup", "threshold", "wrench")
+- **Terminology density**: share of terms; whether a term is explained at first occurrence
+- **Signature words and pet phrases**: recurring marker words or phrases ("in other words", "to put it bluntly", "it is worth noting")
+- **Hedge vs booster ratio**: hedges ("possibly", "perhaps", "to some extent") against boosters ("obviously", "necessarily", "undoubtedly") — reflects the author's certainty posture
+- **Archaic / foreign / jargon**: fondness for classical idiom, untranslated foreign words, in-group slang of a specific community
 
-**佐证要求**：每个修辞判断引一处原文实例；取材域要引 ≥2 处同类比喻证"反复从这域取材"。
+**Evidence requirements**: signature words and pet phrases must quote ≥2 source occurrences to prove "recurrence"; the hedge/booster ratio must quote one representative example of each.
 
-**学术/技术变体**：学术文**刻意压制**修辞——比喻只在解释抽象概念时才用（类比作脚手架，不当装饰），
-母题与意象基本缺席。技术博客相对宽松。判定学术文时，"修辞稀薄、类比只服务于解释"本身就是一条特征，
-而非"无修辞可写"。
+**Academic/technical variant**:
+- **Terminology consistency**: whether the same concept keeps the same term throughout or drifts midway — terminological drift is a hard flaw in academic prose, stability is a feature
+- **Abbreviation conventions**: whether "full name (ABBR)" is defined at first occurrence and only the abbreviation is used afterwards; whether or not this is done is an identifying mark
+- **Claim-calibration words** (core of academic prose): whether word strength matches evidence — the allocation habit across `show/demonstrate` (strong) vs `suggest/indicate` (medium) vs `may/appear to` (weak). You may borrow the phrasing ladder from `lucas-paper-polish`, but here you only **observe and describe** the author's usage — never rewrite it
 
-**常见误判**：把一个精巧比喻当"爱用比喻"。要看**频率与取材域的稳定性**，单个比喻不够。
-
----
-
-## E. 节奏与结构 (Rhythm & Structure)
-
-行文的推进方式——开篇、过渡、收尾、段落切分。
-
-**判定信号**：
-- **开篇套路**：轶事 / 大胆断言 / 提问 / 场景描写 / 数据冲击 / 定义切入 / 引用他人
-- **段落长度与切换**：均匀短段 / 长段铺陈 / 长短交替；段与段之间是硬切还是软接
-- **过渡方式**：用什么词或结构承上启下（"但是""换句话说""再往远看""问题来了"）
-- **收尾习惯**：回扣开头 / 反转 / 祈使号召 / 留白 / 金句 / 开放提问
-- **列表 vs 散文**：偏好连续散文，还是爱用列表 / 小标题切块
-- **离题与插话**：是否频繁跑题、用括号或破折号插话、再拉回主线
-- **信息密度节奏**：紧—紧—紧，还是松—紧—松，信息是匀速给还是突然堆
-
-**佐证要求**：开篇引首段、收尾引末段；过渡方式引 2–3 处过渡词原句证习惯。
-
-**学术/技术变体**：
-- **段落主题句习惯**：是否每段以一句 topic sentence 开头、后接支撑——学术文的段落纪律比通用文严格
-- **章节结构意识**：是否遵循 IMRaD 或类似骨架、节间有无"承上启下"的过渡段
-- **图表指代习惯**：怎么把读者引向图表（"as shown in Fig. X""见表 1"），是否让正文与图表重复
-
-**常见误判**：只看开头结尾。节奏要看**中段怎么推进**——开收头好抓，中段习惯才是真签名。
+**Common misjudgment**: treating "used one rare word" as a signature word. Signature words must **recur** to count as signatures; one-off words do not.
 
 ---
 
-## F. 立场与论证姿态 (Stance & Argumentation)
+## D. Rhetoric & Imagery
 
-作者怎么立论、怎么对待反对者、怎么用证据。
+How metaphor, analogy, and repetition are deployed for effect.
 
-**判定信号**：
-- **确信度**：斩钉截铁 / 留有余地 / 高度 hedging
-- **如何对待异见**：直接驳斥 / 委婉让步再转 / 假装不存在 / 树稻草人
-- **如何让步**："诚然……但是……"式结构出现的频率与诚意
-- **证据承重方式**：用数据 / 引用权威 / 案例 / 逻辑推导 / 个人经验 来撑论点；哪种为主
-- **诉求类型**：诉诸逻辑（logos）/ 情绪（pathos）/ 权威（ethos）的比例
-- **对读者的预设**：默认读者已认同 / 需要被说服 / 是对手 / 是小白
-- **预判反驳**：是否主动提出"有人会说……"再回应
+**Detection signals**:
+- **Metaphor / analogy frequency**: almost none / occasional, when explaining a concept / dense and pervasive
+- **Source domain** (key): where metaphors draw from — sports / cooking / warfare / biology / machinery / daily life / card and board games / the body / business ... An author who repeatedly draws from the same domain has a signature
+- **Devices**: parallelism / rule of three / irony / hyperbole / understatement / repetition / antithesis
+- **Motifs and archetype imagery**: the same family of image recurring (e.g. repeated "light/dark", "road/door", "tide")
 
-**佐证要求**：确信度与让步各引一处原句；证据承重方式引一段代表性论证。
+**Evidence requirements**: every rhetorical judgment quotes one source instance; a source domain must quote ≥2 same-domain metaphors to prove "repeatedly drawing from this domain".
 
-**学术/技术变体**：
-- **claim 校准姿态**（学术文核心）：claim 是否始终跟着证据强度走，还是跑在数据前面（"prove"用在薄弱
-  证据上 = 过度主张）。这是学术风格的关键辨识点，也是 `lucas-paper-polish` 校准的对立面——本技能只观察
-  描述，不改正
-- **公允度**：转述他人工作时是精确说差异，还是压成稻草人衬托自己（参考 polish 的"公允对待已有工作"）
-- **限定语纪律**：是否系统地用"仅在此数据集上""在 X 条件下"等限定语圈定结论边界
+**Academic/technical variant**: academic prose **deliberately suppresses** rhetoric — metaphor appears only when explaining an abstract concept (analogy as scaffolding, not decoration), and motifs and imagery are essentially absent. Technical blogs are looser. When profiling academic prose, "rhetoric is sparse, analogy serves explanation only" is itself a feature to record — not "no rhetoric to write about".
 
-**常见误判**：把"自信"等同于"确信度高"。要区分**语气自信**与**claim 是否真有证据撑**——两者可能错位。
+**Common misjudgment**: taking one elegant metaphor as "fond of metaphors". Look at **frequency and stability of the source domain** — a single metaphor is not enough.
 
 ---
 
-## 通用 vs 学术/技术的整体侧重
+## E. Rhythm & Structure
 
-同一篇文章不需要把 6 维平均用力——按文体调权重：
+How the text advances — openings, transitions, endings, paragraphing.
 
-| 维度 | 通用文章侧重 | 学术/技术侧重 |
-|------|------------|-------------|
-| A 语态人格 | **重**（人格是通用文的魂） | 轻（传统学术压制人格；专栏体例外） |
-| B 句法 | 中（节奏、标点癖好） | **重**（时态、主被动、名词化） |
-| C 用词 | 中（语域、签名词、对冲强化配比） | **重**（术语一致性、缩写规范、claim 校准词） |
-| D 修辞意象 | **重**（取材域、母题） | 轻（压制；类比只在解释概念时） |
-| E 节奏结构 | **重**（开收尾、过渡、段落节奏） | 中（段落主题句、章节骨架、图表指代） |
-| F 立场论证 | 中（确信度、诉求类型） | **重**（claim 校准、公允度、限定语纪律） |
+**Detection signals**:
+- **Opening formula**: anecdote / bold assertion / question / scene-setting / striking data / definition-first / quoting others
+- **Paragraph length and switching**: uniform short paragraphs / long flowing paragraphs / alternating; hard cuts or soft joints between paragraphs
+- **Transition habits**: which words or structures carry the handoff ("but", "in other words", "zooming out", "here is the problem")
+- **Ending habits**: callback to the opening / reversal / call to action / deliberate blank / aphorism / open question
+- **Lists vs prose**: preference for continuous prose, or fondness for lists and subheads to chunk the text
+- **Digressions and asides**: does the author often go off-topic, break in with parentheses or dashes, then pull back to the main line
+- **Information-density rhythm**: dense—dense—dense, or loose—dense—loose; is information delivered at an even pace or suddenly dumped
 
-判定为学术/技术时，B/C/F 三维要展开讲透；通用时 A/D/E 三维要展开讲透。这不是说其余三维可以糊——每维
-都要有判断 + 佐证，只是**深度与篇幅**向侧重维度倾斜。
+**Evidence requirements**: the opening judgment quotes the first paragraph, the ending judgment quotes the last; transition habits quote 2–3 sentences containing transition words to prove the habit.
+
+**Academic/technical variant**:
+- **Topic-sentence habits**: does each paragraph open with one topic sentence followed by support — paragraph discipline is stricter in academic prose than in general writing
+- **Section-structure awareness**: does the text follow IMRaD or a similar skeleton; are there bridge paragraphs between sections
+- **Figure/table pointing habits**: how the reader is directed to figures and tables ("as shown in Fig. X", "see Table 1"); does the prose duplicate what the figure already shows
+
+**Common misjudgment**: looking only at opening and ending. Rhythm lives in **how the middle advances** — openings and endings are easy to catch, but middle-section habits are the real signature.
+
+---
+
+## F. Stance & Argumentation
+
+How the author makes claims, treats dissenters, and uses evidence.
+
+**Detection signals**:
+- **Certainty**: categorical / leaves room / heavily hedged
+- **Handling dissent**: direct rebuttal / graceful concession then turn / pretends it does not exist / strawman
+- **How concessions are made**: frequency and sincerity of "granted ... however ..." structures
+- **How evidence carries the load**: data / appeals to authority / cases / logical derivation / personal experience — which dominates
+- **Appeal type**: ratio of logos / pathos / ethos
+- **Assumed reader**: presumes the reader already agrees / needs persuading / is an opponent / is a novice
+- **Anticipating objections**: does the author proactively raise "someone will say ..." and then respond
+
+**Evidence requirements**: certainty and concession each quote one source sentence; the evidence-carrying style quotes one representative passage of argumentation.
+
+**Academic/technical variant**:
+- **Claim-calibration posture** (core of academic prose): do claims always track the strength of the evidence, or run ahead of the data ("prove" on thin evidence = overclaiming). This is a key identifying mark of academic style, and the exact counterpart of what `lucas-paper-polish` calibrates — this skill only observes and describes, never corrects
+- **Fairness**: when paraphrasing others' work, does the author state the difference precisely, or flatten it into a strawman for contrast (compare polish's "treat prior work fairly")
+- **Qualifier discipline**: whether conclusions are systematically bounded with qualifiers like "on this dataset only", "under condition X"
+
+**Common misjudgment**: equating "confident tone" with "high certainty of claims". Distinguish **confidence of tone** from **whether the claim is actually backed by evidence** — the two can be misaligned.
+
+---
+
+## Overall emphasis: general vs academic/technical
+
+The same article does not need all 6 dimensions weighted equally — adjust weights by genre:
+
+| Dimension | General-article emphasis | Academic/technical emphasis |
+|------|------|------|
+| A Voice & persona | **heavy** (persona is the soul of general writing) | light (traditional academic suppresses persona; column register is the exception) |
+| B Syntax | medium (rhythm, punctuation tics) | **heavy** (tense, active/passive, nominalization) |
+| C Diction | medium (register, signature words, hedge/booster ratio) | **heavy** (terminology consistency, abbreviation conventions, claim-calibration words) |
+| D Rhetoric & imagery | **heavy** (source domain, motifs) | light (suppressed; analogy only when explaining a concept) |
+| E Rhythm & structure | **heavy** (opening/ending, transitions, paragraph rhythm) | medium (topic sentences, section skeleton, figure pointing) |
+| F Stance & argumentation | medium (certainty, appeal type) | **heavy** (claim calibration, fairness, qualifier discipline) |
+
+When the genre decision is academic/technical, B/C/F must be developed in depth; when general, A/D/E must be developed in depth. This does not license laxity on the other three — every dimension needs a judgment + evidence; only **depth and length** tilt toward the emphasized ones.

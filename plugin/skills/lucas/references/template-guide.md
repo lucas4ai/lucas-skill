@@ -1,53 +1,53 @@
-# Reflex 文档填写规范
+# Reflex Document Filling Rules
 
-reflex 文档 = 一个 session 的 skill 问题归档。本文件规定逐节填法与质量标准。空白模板见 `assets/reflex-template.md`。
+A reflex document = the skill-problem archive of one session. This file sets the section-by-section filling rules and quality standards. The blank template lives in `assets/reflex-template.md`.
 
-## 逐节规范
+## Section-by-section rules
 
-### 元信息（frontmatter / 头部）
+### Meta information (frontmatter / header)
 
-- **日期**：会话日期（YYYY-MM-DD）
-- **session 标识**：时间戳 + 主题 slug（与文件名一致）
-- **涉及 skill**：skill 名列表
-- **会话范围**：反省的是哪段会话（如"第 3–7 轮"或"整段"）
-- **状态**：整份文档的状态（open / confirmed / archived）
+- **date**: session date (YYYY-MM-DD)
+- **session**: timestamp + topic slug (same as the filename)
+- **skills**: list of skill names
+- **scope**: which stretch of the session is being reflected on (e.g. "turns 3–7" or "the whole session")
+- **status**: the document's overall status (open / confirmed / archived)
 
-### 问题清单（核心）
+### Problem list (core)
 
-每个问题一个子块，含：
+One sub-block per problem, containing:
 
-| 字段 | 要求 |
-|------|------|
-| ID | `P1`、`P2`…（便于确认区引用） |
-| 现象 | 一句话说清发生了什么 |
-| 涉及 skill | skill 名 |
-| 关联判定 | 为何与本 skill 相关（通过三步中的哪条；见 skill-linkage） |
-| 六维 | 场景 / 根因 / 影响 / 归属 / 改进 / 验证，各一行要点 |
-| 建议 | 指向 skill 文件 + 改法 + 类型 |
-| 状态 | 待确认 / 已确认 / 已应用 / 已驳回 / 非skill缺陷 |
+| Field | Requirement |
+|-------|-------------|
+| ID | `P1`, `P2`, … (so the confirmation section can reference them) |
+| Symptom | one sentence saying what happened |
+| Skill involved | the skill name |
+| Linkage judgement | why it is relevant to this skill (which of the three steps it passed; see skill-linkage) |
+| Six dimensions | Scenario / Root Cause / Impact / Ownership / Fix / Verify — one line of key points each |
+| Suggestion | target skill file + change + type |
+| Status | pending confirmation / confirmed / applied / rejected / not a skill defect |
 
-**直击要点**：六维用短句，不展开成段落；细节交给维护者读对应文件。
+**Hit the point**: keep the six dimensions to short sentences, not paragraphs; leave the detail to the maintainer reading the actual file.
 
-### 汇总
+### Summary
 
-- **共性问题**：多个问题指向同一根因的，合并指出。
-- **优先级排序**：按 影响 × 频率 排，阻塞 + 必现最优先。
-- **非缺陷/观察项**：单独列出，不与改进建议混。
+- **Common causes**: when multiple problems point at the same root cause, call that out as one item.
+- **Priority ordering**: sort by Impact × Frequency; blocking + always-reproducing first.
+- **Non-defects / observation items**: listed separately, never mixed into the improvement suggestions.
 
-### 确认区（关键）
+### Confirmation section (critical)
 
-- 列出所有「待确认」的改进建议（表格：ID / skill / 文件 / 建议 / 类型）。
-- 用户逐条标注：✅ 同意调整 / ❌ 驳回 / 🔄 待定。
-- **只有用户确认后**，才由对应 skill 维护流程在 `skills/<name>/` 源执行；lucas 不执行。
+- List every improvement suggestion with "pending confirmation" status (table: ID / skill / file / suggestion / type).
+- The user marks each row: ✅ approve the change / ❌ reject / 🔄 undecided.
+- **Only after the user confirms** does the matching skill's maintenance workflow execute the change in the `skills/<name>/` source; lucas does not execute it.
 
-## 质量标准（直击要点）
+## Quality standards (hit the point)
 
-1. **每条问题可执行**：读到建议就能动手改，不需要二次分析。
-2. **无无关项**：与 skill 无关的问题不混入（见 skill-linkage）。
-3. **状态诚实**：未确认就是「待确认」，不预设同意。
-4. **不越界**：文档里只提建议，不含"已修改 XXX"的表述。
-5. **可追溯**：每条建议能回溯到会话中的具体哪轮（标注轮次或引用）。
+1. **Every problem is executable**: reading the suggestion is enough to start making the change, with no second round of analysis needed.
+2. **No unrelated items**: problems unrelated to any skill are not mixed in (see skill-linkage).
+3. **Honest status**: unconfirmed means "pending confirmation"; never presume consent.
+4. **No overreach**: the document only contains suggestions — never phrasing like "already modified X".
+5. **Traceable**: every suggestion can be traced back to a specific turn of the session (annotate the turn or quote it).
 
-## 命名
+## Naming
 
-`reflex_{YYYYMMDDHHmmss}_{主题slug}.md`，slug 小写连字符、≤6 词。
+`reflex_{YYYYMMDDHHmmss}_{topic-slug}.md`; the slug is lowercase hyphenated, ≤6 words.

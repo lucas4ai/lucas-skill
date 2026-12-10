@@ -1,59 +1,59 @@
-# 完整发明专利申请书（upgrade）
+# Full Invention Patent Application (upgrade)
 
-## 前置
+## Prerequisites
 
-- 已有定稿交底书或等效完整技术素材
-1. **`Read`** `references/regulatory-standards.md` 第三节（申请书约束）
-2. **`Read`** `prompts/standards_lookup.md` 并 **WebSearch**「权利要求书 撰写规范 专利审查指南」
+- A finalized disclosure or equivalent complete technical material exists
+1. **`Read`** `references/regulatory-standards.md` Section 3 (application constraints)
+2. **`Read`** `prompts/standards_lookup.md` and **WebSearch** "权利要求书 撰写规范 专利审查指南" (claims drafting standards)
 3. **`Read`** `references/claims-rules.md`
 4. **`Read`** `references/patent-law-basics.md`
 
-## 目标
+## Goal
 
-在交底书基础上生成 **中国发明专利申请文件五大部分**（文本）：
+On the basis of the disclosure, generate the **five parts of the Chinese invention patent application documents** (text):
 
-1. 说明书摘要（≤300 字）
-2. 摘要附图说明
-3. 权利要求书（建议 ≤10 项）
-4. 说明书（技术领域、背景、发明内容、附图说明、具体实施方式）
-5. 说明书附图说明（文字描述；黑白线条框图/流程图规范）
+1. Abstract of the description (≤300 characters)
+2. Abstract-figure explanation
+3. Claims (recommended ≤10 claims)
+4. Description (technical field, background, summary of the invention, brief description of drawings, detailed embodiments)
+5. Description-figure explanation (textual; black-and-white line block/flow diagrams standard)
 
-## 转换原则
+## Conversion principles
 
-- **忠实交底书/源材料**：不添加未支持的特征、数据、硬件、场景
-- 三要素闭环必须在权利要求与发明内容中体现
-- 权利要求：**禁词**（等、大约、优选、可以、比如、不限于…）、**仅末尾一个句号**
-- 从权引用基础必须成立
-- 具体实施方式：步骤化专利语言，非论文腔；每关键步骤说明是什么、解决什么、如何操作、达到什么效果
+- **Stay faithful to the disclosure/source material**: add no unsupported features, data, hardware, or scenarios
+- The three-element loop must be reflected in the claims and the summary of the invention
+- Claims: **banned words** (等 [and the like], 大约 [about], 优选 [preferred], 可以 [may], 比如 [for example], 不限于 [not limited to], …), **exactly one period at the end**
+- The reference basis of a dependent claim must hold
+- Detailed embodiments: step-wise patent language, not paper style; for every key step state what it is, what it solves, how it operates, and what effect it achieves
 
-## 输出
+## Output
 
-### 文本模式
+### Text mode
 
-按五大部分顺序输出完整中文专利文本。
+Output the complete application text in the order of the five parts.
 
-### 文件模式（用户要求 DOCX 时）
+### File mode (when the user asks for DOCX)
 
-1. 将五部分写入 `{案件名}_申请书_{YYYYMMDDHHmmss}.md`
-2. 调用 `scripts/render_disclosure_docx.py` 生成 DOCX
-3. 附图：文字描述 + 建议选取哪幅为摘要附图；若需 SVG/PNG 附图生成，说明需额外工具链
+1. Write the five parts into `{case-name}_申请书_{YYYYMMDDHHmmss}.md` (the `_申请书_` infix, "application", marks the full-application draft)
+2. Call `scripts/render_disclosure_docx.py` to generate the DOCX
+3. Figures: textual description + a recommendation of which figure serves as the abstract figure; if SVG/PNG figure generation is needed, state that an additional toolchain is required
 
-## 内部质检
+## Internal quality check
 
-**Read** `references/disclosure-checklist.md` 中申请书相关项，后台修订后再交付。
+**Read** the application-related items in `references/disclosure-checklist.md`, revise in the background, then deliver.
 
-## 交付
+## Delivery
 
-- 文件路径
-- 材料缺口与 `【待补充】` 列表（若有）
-- **固定免责声明**
+- File paths
+- Material gaps and the `【待补充】` (pending) list (if any)
+- The **fixed disclaimer**
 
-## 与交底书的区别
+## Difference from the disclosure
 
-| 交底书 | 申请书 |
+| Disclosure | Application |
 |--------|--------|
-| 内部沟通、偏实施细节 | 法律文本、权利要求保护范围 |
-| 可含联系人、注意事项 | 五部分法定结构 |
-| 查新 URL 在 1.1 | 背景技术详述 + 权利要求布局 |
+| Internal communication, implementation-detail leaning | Legal text, claim-defined protection scope |
+| May contain contact person, notes | Five-part statutory structure |
+| Novelty-search URLs in 1.1 | Detailed prior-art discussion + claim layout |
 
-用户若仅需交底书，**不要**主动生成完整申请书。
+If the user only needs the disclosure, do **not** proactively generate the full application.

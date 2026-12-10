@@ -1,5 +1,11 @@
 # CHANGELOG — lucas-paper-read
 
+## [1.10.5] — 2026-12-09
+
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md and bundled references to English.
+
 ## [1.10.4] — 2026-09-08
 
 ### Removed

@@ -1,15 +1,15 @@
-# poster_copy 字数预算（landscape 60×36）
+# poster_copy word budget (landscape 60x36)
 
-校验由 `scripts/validate_copy.py` 执行。超预算 → 改短再验，**最多 2 次**（与 fill 的 3 轮门控分开）。
+Enforced by `scripts/validate_copy.py`. Over budget → shorten and re-validate, **at most 2 times** (separate from the 3-round fill gate).
 
-| 字段 | 上限 |
+| Field | Limit |
 |------|------|
-| `problem` | ≤ 3 条；每条中文 ≤ 28 字 **或** 英文 ≤ 18 词 |
-| `contribution` | ≤ 3 条；同上 |
-| `method` | ≤ 5 条；同上 |
-| `results` | ≤ 4 条；同上；**至少 1 条含具体数字**（笔记无数字则写明 `n/a`，禁止编造） |
-| `takeaway` | 1–2 句；合计中文 ≤ 80 字或英文 ≤ 50 词 |
-| `caveat` | 1 句；中文 ≤ 40 字或英文 ≤ 25 词 |
-| `meta.title` | 展示时可截断至 120 字 |
+| `problem` | ≤ 3 bullets; each ≤ 28 characters in Chinese **or** ≤ 18 words in English |
+| `contribution` | ≤ 3 bullets; same limits |
+| `method` | ≤ 5 bullets; same limits |
+| `results` | ≤ 4 bullets; same limits; **at least 1 bullet carries concrete numbers** (write `n/a` when the note has none — never fabricate) |
+| `takeaway` | 1–2 sentences; ≤ 80 characters in Chinese or ≤ 50 words in English in total |
+| `caveat` | 1 sentence; ≤ 40 characters in Chinese or ≤ 25 words in English |
+| `meta.title` | may be truncated to 120 characters when displayed |
 
-词数：按空白分词。中文按字计（去掉空白）。
+Counting: words split on whitespace. Chinese counts by character (whitespace removed).

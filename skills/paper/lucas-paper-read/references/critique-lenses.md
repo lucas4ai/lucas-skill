@@ -1,72 +1,65 @@
-# 批判性视角
+# Critical Lenses
 
-本文件是 `lucas-paper-read` **解读时的批判性指导**——读论文时用这五个视角帮你找问题。
-**它不是笔记的输出结构**：笔记的批判性评估节写自然叙述，不把五视角作为固定结构对号入座、
-不贴视角标签；只把真正有价值的发现融入叙述。发现按严重度（`CRITICAL`/`MAJOR`/`MINOR`）
-在脑中判级，决定哪些值得写进叙述、哪些可略。
+This file is the **critical guidance `lucas-paper-read` uses while interpreting a paper** — read the paper through these five lenses to help you find problems. **It is not the output structure of the note**: the note's critical assessment is written as natural prose, without treating the five lenses as a fixed structure matched item by item and without lens labels; only the genuinely valuable findings are woven into the prose. Grade findings by severity (`CRITICAL`/`MAJOR`/`MINOR`) in your head to decide which are worth writing into the prose and which can be dropped.
 
-## 视角 1：假设压力测试 (Assumption Stress Test)
+## Lens 1: Assumption Stress Test
 
-**做法**：
-1. 列出论文核心 claim 成立所依赖的关键假设（含隐式假设）
-2. 对每个假设问：若不成立，结论还成立吗？影响多大？
-3. 标出"一旦失效则结论崩"的**致命假设**
+**How**:
+1. List the key assumptions the paper's core claim rests on (implicit ones included)
+2. For each assumption ask: if it does not hold, does the conclusion still hold? How large is the impact?
+3. Flag the **fatal assumptions** — those where "the conclusion collapses if this fails"
 
-**示例**：
-- 论文假设数据分布 i.i.d. → 若有时序相关性，置信区间偏小
-- 论文假设用户行为 stationary → 若有 concept drift，线上效果会衰减
+**Examples**:
+- The paper assumes an i.i.d. data distribution → with temporal correlation, the confidence intervals are too narrow
+- The paper assumes stationary user behaviour → with concept drift, online performance decays
 
-## 视角 2：反方最强论证 (Devil's Advocate)
+## Lens 2: Strongest Counterargument (Devil's Advocate)
 
-**做法**：站到论文对立面，**尽最大努力**构造对核心 claim 最有力的反驳。这是五视角里最重要
-的一个——吸收自 academic-paper-reviewer 的 Devil's Advocate。
+**How**: Stand on the opposite side of the paper and make the **strongest possible** rebuttal of the core claim. This is the most important of the five lenses — adopted from the Devil's Advocate of academic-paper-reviewer.
 
-产出：
-- **最强反方论证**（200–300 字）：不是抬杠，是找出论文最可能被推翻的那个点
-- 若反方论证比论文本身的论证还强 → 标 `CRITICAL`
+Output:
+- **The strongest counterargument** (200–300 words): not contrarianism, but finding the point where the paper is most likely to be overturned
+- If the counterargument is stronger than the paper's own argument → mark `CRITICAL`
 
-**示例**：
-- 论文说"方法 A 优于 B" → 反方：B 的超参未调优，换 B 的较强配置后差距消失
-- 论文说"X 导致 Y" → 反方：存在混淆变量 Z 同时影响 X 与 Y
+**Examples**:
+- The paper says "method A beats B" → counter: B's hyperparameters were never tuned; with a stronger B configuration the gap disappears
+- The paper says "X causes Y" → counter: there is a confounder Z affecting both X and Y
 
-## 视角 3：cherry-picking / 确认偏误检测
+## Lens 3: cherry-picking / Confirmation-Bias Detection
 
-**做法**：
-- 是否只汇报有利结果，不利结果被略去或埋在附录
-- 是否在多个数据集/设置里只挑表现好的展示
-- 措辞是否引导（"显著提升"但绝对值很小）
-- 负面结果是否如实报告
+**How**:
+- Are only favourable results reported, with unfavourable ones omitted or buried in the appendix
+- Across multiple datasets / settings, are only the good-looking ones shown
+- Is the wording leading ("significant improvement" while the absolute value is tiny)
+- Are negative results reported honestly
 
-**示例**：
-- 5 个数据集只报 3 个赢的 → 标 `MAJOR`
-- 提升报百分比不报绝对值，因绝对值很小
+**Examples**:
+- Five datasets, only the three wins reported → mark `MAJOR`
+- Improvement reported as a percentage rather than an absolute value, because the absolute value is tiny
 
-## 视角 4："so what" 测试
+## Lens 4: The "so what" Test
 
-**做法**：假设论文结论完全成立，问：
-- 对领域改变了什么？是开新方向还是微小改进
-- 对实践者有什么可操作的启示
-- 三年后这篇论文还会被记得吗？因为什么
+**How**: Assume the paper's conclusions fully hold, then ask:
+- What does it change for the field? A new direction, or a marginal improvement?
+- What actionable implications does it have for practitioners?
+- Will this paper still be remembered in three years? For what?
 
-**注意**：这一视角不是否定论文——很多扎实的工作是增量贡献。目的是帮读者判断"值不值得
-现在投入时间深读"。若结论虽成立但影响有限，标 `MINOR` 并在 verdict 里建议"选读"。
+**Note**: this lens is not a denial of the paper — plenty of solid work is an incremental contribution. The purpose is to help the reader decide "is it worth investing time in a deep read right now". If the conclusion holds but the impact is limited, mark `MINOR` and recommend "skim" in the verdict.
 
-## 视角 5：替代解释 (Alternative Explanations)
+## Lens 5: Alternative Explanations
 
-**做法**：对论文的每个关键结果，问"同样的结果还有没有别的解释"：
-- 混杂变量
-- 选择偏倚（样本非随机）
-- baseline 偏弱或设置不利
-- 巧合 / 多重比较未校正
-- 实现差异（A 实现得好只是因为投入更多工程）
+**How**: For each key result of the paper, ask "is there another explanation for the same result":
+- Confounding variables
+- Selection bias (non-random sample)
+- Weak baselines or an unfavourable setting
+- Coincidence / uncorrected multiple comparisons
+- Implementation differences (A performs better only because more engineering went into it)
 
-**示例**：
-- "方法 A 训练更快" → 替代解释：A 用了更好初始化，与方法本身无关
+**Examples**:
+- "Method A trains faster" → alternative explanation: A used a better initialization, unrelated to the method itself
 
 ---
 
-## 视角间的边界
+## Boundaries between the lenses
 
-五个视角有重叠（如"替代解释"与"反方论证"），重叠不重复——每个视角是不同的提问入口，
-脑中过一遍即可，不必强求每视角都找到独立问题。最终只有**真正有价值**的发现才融入笔记的
-批判性叙述，其余略去——笔记不照搬视角结构。
+The five lenses overlap (e.g. "alternative explanations" and "counterargument"), and overlap is not duplication — each lens is a different questioning entry point, and one pass through them in your head is enough; there is no need to force an independent problem out of every lens. Only the **genuinely valuable** findings end up woven into the note's critical prose, and the rest are dropped — the note does not copy the lens structure.

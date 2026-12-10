@@ -1,37 +1,41 @@
 ---
 name: lucas-kunpeng-publish
-description: 对照鲲鹏社区发布要求审计并改进技术稿件：无外部链接、无图片、表述专业严谨、包含实际操作（代码+命令+步骤）、教程有实际应用五条硬性要求，外加 AI 痕迹与原创红线；产出审查报告 + 改进稿件 + 人工待办清单。改进路径是"真实化"（实机验证、真实数据、人工重写）而非伪装。用户提到投稿鲲鹏社区、鲲鹏社区发文、发布前合规检查、对照鲲鹏社区要求改文章、鲲鹏文章能不能发、文章合规审查、kunpeng publish、发鲲鹏社区前帮我看看 时使用本技能。
+description: Audits and improves technical drafts against the Kunpeng community publishing requirements — five hard requirements (no external links, no images, professionally rigorous wording, includes hands-on operations with code + commands + steps, tutorials show real application) plus the AI-trace and originality red lines; produces a review report + improved draft + human todo list. The improvement path is "make it real" (hands-on verification, real data, human rewriting), never disguise. Use when the user mentions kunpeng publish, submitting to the Kunpeng community, pre-submission compliance check, audit my article before publishing.
+metadata:
+  version: "1.1.1"
+  author: lucas
+  command_hint: "[draft file path / pasted draft text / directory of a draft series]"
 ---
 
-# lucas-kunpeng-publish — 鲲鹏社区发表合规审计与改进
+# lucas-kunpeng-publish — Kunpeng Community Submission Compliance Audit and Improvement
 
-输入一篇（或一组）技术稿件 → 对照鲲鹏社区发表要求做六维审计 → 产出审查报告与改进稿件。头号下线原因是 AI 痕迹，而 AI 痕迹的正解是**真实化**：实机验证、真实数据、人工重写——不是伪装。
+Take one technical draft (or a series of drafts) as input → run a six-dimension audit against the Kunpeng community publishing requirements → deliver a review report and an improved draft. The number-one reason articles get taken down is AI traces, and the correct fix for AI traces is to make the content real: hands-on verification, real data, human rewriting — never disguise.
 
-## 红线原则
+## Red-line principles
 
-- **不做检测规避**：不帮用户"降低 AI 检测率""绕过平台审核"；只做让内容真实可信、可署名发布的改进。用户问"怎么过 AI 检测"，如实答：唯一正当路径是实机验证 + 自己的数据/截图 + 亲口重写
-- **事实不动手脚**：绝不编造实测数据、运行结果、版本号；未验证的技术断言标 `(uncertain)` 并列入人工待办
-- **改动可追溯**：改稿保留原意与信息结构；参考来源只增不删；技术性修正（错误命令、错误 API）必须逐条报告
-- **规范以官方为准**：鲲鹏社区《内容发布规范》页面（见 `references/publish-requirements.md`）为 JS 渲染，AI 抓不到正文——每次审计前提醒用户人工核对最新口径，本 skill 的要求汇总只作基线
+- **No detection evasion**: do not help the user "lower the AI detection rate" or "bypass platform review"; only make changes that leave the content authentic, credible, and publishable under the author's own name. When the user asks "how do I pass AI detection", answer honestly: the only legitimate path is hands-on verification + your own data and screenshots + rewriting in your own words
+- **Never touch the facts**: never fabricate measured data, run results, or version numbers; mark unverified technical claims `(uncertain)` and list them in the human todo list
+- **Traceable changes**: the revised draft preserves the original meaning and information structure; reference sources only grow, never shrink; technical fixes (wrong commands, wrong APIs) must be reported one by one
+- **The official wording is authoritative**: the Kunpeng community Content Publishing Guidelines page (see `references/publish-requirements.md`) is JS-rendered, so AI cannot fetch its body text — before every audit, remind the user to manually verify the latest wording; the requirement summary in this skill serves only as a baseline
 
-## 主流程
+## Main workflow
 
-1. **读稿定位**：输入是什么（单篇 / 系列）、什么体裁（教程 / 实践 / 案例 / 征文）、目标栏目（社区博客 / 案例专区 / 活动）；稿件来源（AI 生成 / 人写 / 混合）如实问清或按证据推断
-2. **六维审计**（→ `references/audit-checklist.md`）：外部链接（要求：零外链）、图片（要求：零图）、表述专业严谨、实操完整性（代码+命令+步骤）、实际应用、AI 痕迹与原创——前五维对应鲲鹏发布要求五条，第六维是生态下线红线
-3. **审查报告**：问题清单表（维度 / 位置 / 问题 / 严重度 / 处理方），按「AI 可改 / 必须人工」分栏
-4. **执行 AI 可改项**（→ `references/revision-playbook.md`）：措辞去模板腔、标题摘要标签、结构层次、鲲鹏关联强化、代码技术性修复；**改稿写回前把"必须人工"清单摊给用户确认**
-5. **交付**：审查报告 + 改稿 + 人工待办清单（实机验证、真实截图、署名重写段）
+1. **Read and locate the draft**: what the input is (single article / series), the genre (tutorial / hands-on practice / case study / contest submission), the target column (community blog / case zone / campaign); establish the draft's origin (AI-generated / human-written / mixed) by asking honestly or inferring from the evidence
+2. **Six-dimension audit** (→ `references/audit-checklist.md`): external links (requirement: zero), images (requirement: zero), professionally rigorous wording, hands-on completeness (code + commands + steps), real application, and AI traces and originality — the first five dimensions map to the five Kunpeng publishing requirements, the sixth is the ecosystem takedown red line
+3. **Review report**: an issue-list table (dimension / location / problem / severity / owner), each issue assigned to "AI can fix" or "must be human"
+4. **Execute the AI-fixable items** (→ `references/revision-playbook.md`): de-template the wording, title / abstract / tags, structure and hierarchy, strengthen the Kunpeng connection, technical code fixes; **before writing the revised draft back, lay the "must be human" list in front of the user for confirmation**
+5. **Deliver**: review report + revised draft + human todo list (hands-on verification, real screenshots, passages to be rewritten in the author's own voice)
 
-## 产出与落盘
+## Outputs and where they land
 
-- 审查报告：`<原目录>/<原文件名>.audit.md`（单篇）或汇总一份（系列）
-- 改稿：默认**原地写回**（与 tech-writing 系列操作一致）；用户要求保留原稿时写 `<原文件名>.revised.md`
-- 人工待办清单并入审查报告末节，逐条可勾选
+- Review report: `<original-dir>/<original-filename>.audit.md` (single article), or one consolidated report for a series
+- Revised draft: by default **written back in place** (consistent with the lucas-tech-writing series convention); when the user asks to keep the original, write `<original-filename>.revised.md` instead
+- The human todo list is merged into the final section of the review report, one checkable item per line
 
-## Reference 文件索引
+## Reference file index
 
-| 文件 | 何时 Read |
-|------|-----------|
-| `references/publish-requirements.md` | 审计任何稿件前：鲲鹏发布要求五条权威口径 + 华为云生态下线红线 + 案例投稿通道 |
-| `references/audit-checklist.md` | 执行审计时：六维检查项、AI 痕迹信号清单、痕迹密度分级口径 |
-| `references/revision-playbook.md` | 写报告与改稿时：AI 可改 / 必须人工的分界、交付模板、用户问"过检测"时的应答口径 |
+| File | When to Read |
+|------|--------------|
+| `references/publish-requirements.md` | Before auditing any draft: the authoritative wording of the five Kunpeng publishing requirements, the Huawei Cloud ecosystem takedown red lines, and the case-submission channel |
+| `references/audit-checklist.md` | While running the audit: the six-dimension checklist, the AI-trace signal list, and the trace-density grading scale |
+| `references/revision-playbook.md` | While writing the report and revising the draft: the AI-fixable vs must-be-human boundary, the deliverable templates, and the response to use when the user asks about "passing detection" |

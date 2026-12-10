@@ -1,28 +1,27 @@
-# code-and-quickstart — 代码补全与快速上手模块
+# code-and-quickstart — filling in code and the quick-start modules
 
-新手读技术文章的目的是**动手**。代码块是动手的抓手：缺代码、代码跑不通、API 是编的，文章
-价值直接归零。本规范两条主线：**缺代码必须补，补的必须真**。
+A newcomer reads a technical article in order to **do something**. Code blocks are the handle for that: missing code, code that will not run, or invented APIs drops the article's value to zero. This spec has two main lines: **fill in missing code, and what you fill in must be real**.
 
-## 一、代码从哪来（优先级）
+## 1. Where the code comes from (priority order)
 
-1. **源文档自带的代码**：优先消化采用。注意两点——
-   - 与成文采用的版本对齐：源文档代码基于旧版本的，按官方 changelog / 最新文档调整后再用
-   - 调整过的代码要自洽：import、初始化、调用链在成文内部能对上
-2. **官方仓库的 README / examples / quickstart**：源文档缺代码时，fetch 官方仓库补
-3. **官方文档的代码片段**：API 用法以官方文档为准
-4. **自己组织编写**：以上来源只有片段、需要拼装成完整可跑示例时，基于查证过的 API 自己写
+1. **Code that ships with the source docs**: digest and adopt it first. Two cautions —
+   - Align it with the version the article targets: if the source code is written against an older version, adjust it per the official changelog / latest docs before using it
+   - Adjusted code must be self-consistent: imports, initialization, and the call chain line up inside the article
+2. **The official repository's README / examples / quickstart**: when the source docs lack code, fetch the official repository to fill in
+3. **Code snippets from the official docs**: API usage follows the official docs
+4. **Write it yourself**: when the sources above only offer fragments that must be assembled into a complete runnable example, write it yourself on top of verified APIs
 
-**禁止**：凭印象写 API、写"示意性伪代码"冒充可运行、用 `...` 省略关键步骤。
+**Forbidden**: writing APIs from memory, passing off "illustrative pseudocode" as runnable, or eliding critical steps with `...`.
 
-## 二、API 查证（写进文章前必做）
+## 2. API verification (mandatory before it goes into the article)
 
-对成文中出现的**每一个**关键 API 调用（函数名、类名、参数、import 路径）：
+For **every** key API call that appears in the article (function name, class name, parameters, import path):
 
-- 能对应到官方文档 / 仓库源码的具体位置（fetch 确认，不是"我记得有这个函数"）
-- 参数名、默认值、import 路径与该版本一致
-- **查证失败的 API 不写**：换用查证过的等价写法，或改为文字描述并标 uncertain
+- It maps to a specific place in the official docs / repository source (confirmed by fetching, not "I remember there is a function like this")
+- Parameter names, defaults, and import paths match that version
+- **An API that fails verification does not go in**: switch to a verified equivalent, or describe it in prose and mark it uncertain
 
-依赖与版本随代码标明：
+State dependencies and versions alongside the code:
 
 ````markdown
 ```bash
@@ -30,32 +29,30 @@ pip install somepkg>=2.0
 ```
 ````
 
-代码块内用注释标注版本敏感处（如 `# v2.x API；v1 用 xxx()`）。
+Flag version-sensitive spots with a comment inside the code block (e.g. `# v2.x API; use xxx() on v1`).
 
-## 三、可运行底线
+## 3. The runnable bar
 
-一段代码能进文章，必须同时满足：
+Code can only enter the article if it satisfies all of these:
 
-- import 齐全、依赖明确（含安装命令与版本）
-- 语法完整，从上到下复制粘贴能跑通最小路径
-- 输出可预期：能说出"跑通后你应该看到什么"
-- 长度克制：单块 ≤25 行为宜；更长的拆步骤分块，每块配一句"这一步在做什么"
+- Imports are complete and dependencies explicit (including install command and version)
+- Syntax is whole; copy-paste from top to bottom runs the minimal path
+- Output is predictable: you can say what "it ran" looks like
+- Length is restrained: a single block should stay ≤25 lines; split longer ones into steps, each with a one-line "what this step does"
 
-## 四、快速上手模块（模块化主题必有）
+## 4. Quick-start modules (mandatory for modular topics)
 
-主题是**多模块框架 / 工具库 / 平台**时（如"包含 CLI、SDK、Server 三部分"），文章必须有
-快速上手部分，结构固定：
+When the topic is a **multi-module framework / library / platform** (e.g. "it ships a CLI, an SDK, and a server"), the article must have a getting-started section with a fixed structure:
 
-1. **5 分钟最小示例**（整体跑通）：安装 → 最短路径代码 → 一句"跑通标志"
-   （"终端输出 `xxx` 即成功"）
-2. **逐模块 quick start**，每个核心模块一节（3–6 个为宜），每节三件套：
-   - **这模块解决什么**：一句话，接在主题叙事线上（不是干巴巴的功能罗列）
-   - **最小代码**：≤15–20 行，可独立跑，与本模块强相关
-   - **怎么验证跑通**：预期输出 / 现象一句话；该模块的"第一个坑"如有则附一句
+1. **5-minute minimal example** (the whole thing runs): install → shortest-path code → one line naming the success marker ("`xxx` in the terminal means it worked")
+2. **A quick start per module**, one section each (3–6 is the sweet spot), each with three parts:
+   - **What this module solves**: one sentence, hooked into the topic's narrative line (not a dry feature list)
+   - **Minimal code**: ≤15–20 lines, runnable on its own, tightly tied to this module
+   - **How to verify it runs**: expected output / behaviour in one sentence; add the module's "first pitfall" if it has one
 
-写法示例（示意，非真实 API）：
+Example of the writing pattern (illustrative, not a real API):
 
-> **Fetch 模块**：负责把网页拉成本地文本，是整条流水线的入口。
+> **Fetch module**: pulls web pages down into local text; it is the entry point of the whole pipeline.
 >
 > ```python
 > from somepkg.fetch import Crawler
@@ -64,14 +61,12 @@ pip install somepkg>=2.0
 > print(page.text[:200])
 > ```
 >
-> 打印出网页正文开头即跑通。第一个坑：不加 `polite_delay` 会被目标站限流。
+> Printing the opening of the page body means it works. First pitfall: without `polite_delay` the target site rate-limits you.
 
-非模块化主题（单一概念 / 协议 / 算法）不设逐模块节，快速上手并入「安装与最小示例」节，
-写清：装好 → 跑通 → 验证标志。
+For non-modular topics (a single concept / protocol / algorithm) there are no per-module sections; fold the quick start into the "install and minimal example" section and state it plainly: install → run → success marker.
 
-## 五、代码与反拼凑的关系
+## 5. How code relates to anti-pastiche
 
-- 代码同样要**消化**：不同来源的代码片段风格不一（命名、语言、版本），采用前统一成一种风格、
-  一个版本口径，**不允许上文 Python 下文突然切到没交代语境的另一种写法**
-- 补查来的代码与源文档的代码**融为一体**：读者看不出哪段来自哪篇文档——参考来源节统一致谢
-- 命令行示例标注运行语境（bash 块 + 需要的 cwd / 前置条件），Windows / macOS 差异大时各给一条
+- Code must be **digested** too: snippets from different sources differ in style (naming, language, version). Before adopting them, unify on one style and one version voice — **never Python up top and then, with no explanation of the context, a different language below**
+- Code filled in during gap-filling **merges** with the source-doc code: the reader cannot tell which paragraph came from which document — the references section thanks them collectively
+- Annotate CLI examples with their run context (a bash block plus the cwd / preconditions they need); when Windows and macOS differ a lot, give one line for each

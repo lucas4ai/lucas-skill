@@ -1,96 +1,96 @@
 # GitHub Pages CI/CD
 
-依据：GitHub 官方 Pages + Actions 部署文档、Vite 官方部署指南、`actions/starter-workflows` 官方模板。
+Sources: the official GitHub Pages + Actions deployment docs, the official Vite deployment guide, and the `actions/starter-workflows` official templates.
 
-> 部署需要准备哪些参数（域名、平台凭证、secrets）、去哪申请，见 `references/deploy-params.md`；本文件管「workflow 怎么写、坑怎么避」。
+> For which parameters a deployment needs (domain, platform credentials, secrets) and where to obtain them, see `references/deploy-params.md`; this file covers "how to write the workflow and which traps to avoid".
 
-## 适用判断
+## Applicability check
 
-**可直接上 Pages**：纯静态站、文档站、无后端 SPA（含 Next/Astro 静态导出）。
+**Can go straight onto Pages**: pure static sites, documentation sites, backend-free SPAs (including Next/Astro static exports).
 
-**不可硬上 Pages**（给替代方案并主动提醒代价）：需要服务端运行时（用户登录、数据库、定时任务、私有 API 代理）→ 建议 Vercel / Netlify / 云服务器；提醒：Pages 免费但有 100GB/月带宽与 1GB 仓库软限，商业级流量另议。私有仓库的 Pages 需要付费计划，免费账户私有仓库不可用——先确认仓库可见性。
+**Do not force Pages** (offer alternatives and proactively flag the cost): anything needing a server runtime (user login, database, scheduled jobs, private API proxy) → recommend Vercel / Netlify / a cloud server. Remind the user: Pages is free but has a 100GB/month bandwidth cap and a 1GB repository soft limit; commercial-scale traffic is a different conversation. Pages for private repositories requires a paid plan — free accounts cannot use it for private repos, so confirm repository visibility first.
 
-## 官方 action 链路（模板已内置，改动时保持此组合）
+## Official action chain (built into the template; keep this combination when editing)
 
-| Action | 作用 |
+| Action | Role |
 |--------|------|
-| `actions/checkout@v4` | 拉取代码 |
-| `actions/setup-node@v4` | Node 环境与依赖缓存（静态站无构建可省） |
-| `actions/configure-pages@v5` | 启用/配置 Pages，收集部署元数据（base path 等） |
-| `actions/upload-pages-artifact@v3` | 把构建产物打包上传为 Pages artifact |
-| `actions/deploy-pages@v5` | 真正发布到 Pages |
+| `actions/checkout@v4` | Pull the code |
+| `actions/setup-node@v4` | Node environment and dependency caching (can be dropped for no-build static sites) |
+| `actions/configure-pages@v5` | Enable/configure Pages and collect deployment metadata (base path etc.) |
+| `actions/upload-pages-artifact@v3` | Package the build output and upload it as the Pages artifact |
+| `actions/deploy-pages@v5` | Actually publish to Pages |
 
-## artifact 约束（upload-pages-artifact 的硬性要求）
+## Artifact constraints (hard requirements of upload-pages-artifact)
 
-- 产物是 **gzip 压缩的单个 tar**
-- 解压后 **≤ 10GB**
-- **不含符号链接 / 硬链接**（构建工具一般不会产生，但自写打包脚本要注意）
-- **入口文件（index.html）位于 artifact 顶层**——上传的 `path` 目录必须直接就是站点根
+- The artifact is **a single gzip-compressed tar**
+- It decompresses to **≤ 10GB**
+- **No symbolic links / hard links** (build tools rarely produce them, but hand-written packaging scripts must watch for this)
+- **The entry file (index.html) sits at the artifact top level** — the `path` directory uploaded must be the site root itself
 
-## 搭建步骤
+## Setup steps
 
-1. 复制 `assets/deploy-workflow.yml` 到 `.github/workflows/deploy.yml`
-2. 按项目修改四处：
+1. Copy `assets/deploy-workflow.yml` to `.github/workflows/deploy.yml`
+2. Adapt four spots for the project:
 
-| 改动点 | npm | pnpm | yarn |
+| Change | npm | pnpm | yarn |
 |--------|-----|------|------|
-| 安装 | `npm ci` | `pnpm install --frozen-lockfile` | `yarn --frozen-lockfile` |
+| Install | `npm ci` | `pnpm install --frozen-lockfile` | `yarn --frozen-lockfile` |
 | setup-node cache | `cache: npm` | `cache: pnpm` | `cache: yarn` |
-| （pnpm 另需） | — | 加一步 `pnpm/action-setup@v4`（在 setup-node 之前） | — |
+| (pnpm also needs) | — | add a `pnpm/action-setup@v4` step (before setup-node) | — |
 
-   以及：触发分支（默认 `main`）、构建命令（`npm run build`）、产物目录（`path: dist`；CRA=build，Next export=out，Astro=dist）
-3. 仓库 **Settings → Pages → Source 选「GitHub Actions」**——没选之前 workflow 会 403，这是最常见的「配置都对了却不部署」原因
-4. README 写清访问地址 `https://<user>.github.io/<repo>/` 与部署触发条件（push 到 main）
+   Plus: trigger branch (default `main`), build command (`npm run build`), output directory (`path: dist`; CRA=build, Next export=out, Astro=dist)
+3. In the repository, **Settings → Pages → set Source to "GitHub Actions"** — before this, the workflow gets a 403; this is the most common cause of "everything is configured correctly yet nothing deploys"
+4. Write the live URL `https://<user>.github.io/<repo>/` and the deployment trigger (push to main) into the README
 
-## 子路径 base（最容易踩的坑）
+## Subpath base (the easiest trap to hit)
 
-项目页部署在 `https://<user>.github.io/<repo>/`，**不是根路径**：
+Project pages deploy at `https://<user>.github.io/<repo>/`, **not the root path**:
 
 ```ts
-// vite.config.ts —— 仓库名 pages-demo 时：
+// vite.config.ts — when the repository is pages-demo:
 export default defineConfig({
-  base: "/pages-demo/",          // 用户主页站（仓库名=<user>.github.io）或自定义域名用 "/"
+  base: "/pages-demo/",          // for a user homepage site (repo name=<user>.github.io) or a custom domain, use "/"
 });
 ```
 
-- 代码里动态拼资源/路由 URL 用 `import.meta.env.BASE_URL`，不要手写 `/assets/...`
-- 用户主页站（`<user>.github.io` 仓库）或绑定自定义域名 → `base: "/"`
+- For dynamically assembled asset/route URLs in code, use `import.meta.env.BASE_URL`; never hand-write `/assets/...`
+- For a user homepage site (the `<user>.github.io` repository) or a bound custom domain → `base: "/"`
 
-**SPA 刷新 404 修复**（history 路由必做；简单项目直接改用 HashRouter 更省事）：
+**SPA refresh-404 fix** (required for history routing; for simple projects, switching to HashRouter is the easier route):
 
 ```yaml
       - name: Build
         run: npm run build
       - name: SPA fallback (404.html)
-        run: cp dist/index.html dist/404.html   # 路径按产物目录改
+        run: cp dist/index.html dist/404.html   # adjust the path to your output directory
 ```
 
-- `configure-pages` 会把正确的 base path 注入构建环境，模板里已调用；自定义构建脚本时留意读取它
+- `configure-pages` injects the correct base path into the build environment; the template already calls it. If you write a custom build step, make sure to read it.
 
-## 部署后验证（写完 workflow 当次就做，或提醒用户做）
+## Post-deployment verification (do it in the same session you write the workflow, or hand it to the user)
 
-1. push 后打开仓库 **Actions** 页，确认最新一次 run 全绿（build + deploy 两个 job）
-2. 打开 `https://<user>.github.io/<repo>/`，确认页面能看（不是 404 / 白屏 / GitHub 404 页）
-3. **强刷**（Ctrl+Shift+R）确认拿到的不是旧缓存
-4. F12 看 Network：js/css/图片有没有 404（有 → 大概率 base path 问题）
-5. SPA 项目：从首页点路由跳转后，**直接刷新该路由 URL**，确认不 404
-6. 手机尺寸（DevTools 切换）打开确认布局不破
+1. After pushing, open the repository's **Actions** page and confirm the latest run is green (both the build and deploy jobs)
+2. Open `https://<user>.github.io/<repo>/` and confirm the page renders (not a 404 / blank / GitHub 404 page)
+3. **Hard refresh** (Ctrl+Shift+R) to confirm you are not seeing stale cache
+4. Open DevTools → Network: check whether js/css/images 404 (if so, it is almost certainly the base path)
+5. For SPAs: navigate to a route from the home page, then **refresh that route URL directly** and confirm no 404
+6. Open at a mobile viewport (DevTools device mode) and confirm the layout holds
 
-## 故障速查表（symptom → 原因 → 修复）
+## Troubleshooting table (symptom → cause → fix)
 
-| 症状 | 原因 | 修复 |
-|------|------|------|
-| deploy job 403 | Pages Source 未设为 GitHub Actions，或私有仓库无付费计划 | Settings→Pages 改 Source；确认仓库可见性 |
-| 页面白屏，Console 大量 404（js/css） | base path 没配，资源请求打到根路径 | Vite 设 `base: '/<repo>/'`，动态 URL 用 `import.meta.env.BASE_URL` |
-| 首页正常，刷新子路由 404 | 无 SPA fallback | 复制 index.html 为 404.html，或改 HashRouter |
-| 部署成功但内容是旧版 | index.html 被浏览器/CDN 强缓存 | 确认 index.html 未带强缓存头；强刷验证 |
-| build 成功，deploy 卡住不动 | 并发部署被 cancel-in-progress 打断 | `cancel-in-progress: false`（官方建议） |
-| artifact 上传失败 | 产物里有 symlink，或 path 指错目录 | 检查构建配置；确认 `path` 指向构建产物根 |
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| deploy job 403 | Pages Source not set to GitHub Actions, or a private repo without a paid plan | Set Source in Settings→Pages; confirm repository visibility |
+| Blank page, many 404s in the console (js/css) | base path not configured; asset requests hit the root | Set `base: '/<repo>/'` in Vite; use `import.meta.env.BASE_URL` for dynamic URLs |
+| Home page works, refreshing a subroute 404s | no SPA fallback | Copy index.html to 404.html, or switch to HashRouter |
+| Deploys succeed but the content is stale | index.html is strongly cached by browser/CDN | Confirm index.html carries no strong cache headers; verify with a hard refresh |
+| build succeeds, deploy hangs | a concurrent deployment got cancelled by cancel-in-progress | `cancel-in-progress: false` (the official recommendation) |
+| Artifact upload fails | a symlink inside the artifact, or `path` points at the wrong directory | Check the build config; confirm `path` targets the build output root |
 
-## 其他常见坑（配置时主动检查）
+## Other common traps (check proactively while configuring)
 
-- **缓存策略**：`index.html` / `404.html` 不强缓存（要拿到最新版本）；带 hash 的 assets 可长缓存
-- **构建密钥**：构建期需要的 token 走 Actions secrets（`secrets.XXX`），绝不写进仓库
-- **`.nojekyll`**：用 upload-pages-artifact 时无需关心 Jekyll 处理；若是「直接 push 静态文件到 gh-pages 分支」的老式方案才需要在产物根放 `.nojekyll`（避免 `_` 开头文件被 Jekyll 吞掉）
-- **首次开启**：也可以在 `configure-pages` 步骤加 `enablement: true` 让 action 自动开启 Pages，但需要触发者有仓库管理权限；失败仍需手动到 Settings 开启
-- **自定义域名**：把 CNAME 文件放进产物根，并在 DNS 加 CNAME 记录；启用「Enforce HTTPS」
+- **Caching strategy**: do not strongly cache `index.html` / `404.html` (users must get the newest version); hashed assets may cache long-term
+- **Build secrets**: tokens needed at build time go into Actions secrets (`secrets.XXX`) — never into the repository
+- **`.nojekyll`**: with upload-pages-artifact you do not need to think about Jekyll processing. Only the legacy "push static files straight to the gh-pages branch" approach needs `.nojekyll` at the output root (to keep Jekyll from swallowing `_`-prefixed files)
+- **First-time enablement**: you can also add `enablement: true` to the `configure-pages` step to let the action enable Pages, but the triggering user needs repository admin rights; if it fails, enable it manually in Settings
+- **Custom domain**: place the CNAME file at the output root, add the CNAME record in DNS, and enable "Enforce HTTPS"

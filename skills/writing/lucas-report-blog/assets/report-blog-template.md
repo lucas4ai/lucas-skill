@@ -1,120 +1,120 @@
 ---
-title: "<活泼标题：报告关键词/事件名/产品名 + 单个钩子，不塞冗长全标题>"
-subtitle: "<可选：一句话副标题，点出读者收益>"
-source_report: "<原报告标题，便于回溯出处（不带本地路径/文件名）>"
+title: "<Lively title: report keyword / event name / product name + a single hook; don't cram in the long full title>"
+subtitle: "<Optional: one-line subtitle naming what the reader gets out of it>"
+source_report: "<Original report title, so the provenance can be traced (no local path or file name)>"
 blog_date: "<YYYY-MM-DD>"
 read_minutes: <5-10>
 slug: "<kebab-case slug>"
-tags: [<2-4 个泛化技术标签，如 人工智能 / 大模型 / 多模态 / AIGC / 智能文档 / RAG / Agent——不造报告专属细标签>]
-abstract: "<≤200 字中文博文摘要——报告讲了什么、说清楚后的图景、对读者意味什么；用于平台描述/SEO/列表预览，与正文 TL;DR 互补>"
-cover: "<开头氛围图外链 URL——必须 http(s):// 开头的图片直链；❌ 不要写 'Bing 每日一图 · …' 或 'picsum · seed: …' 文字描述，文字描述放 cover_source>"
-cover_backup: "<本地备份路径 imgs/cover.<ext>——外链失效时兜底>"
-cover_source: "<可选：图片来源描述，如 Bing 每日一图 · <copyright> 或 picsum · seed=<slug>，用于溯源/版权标注>"
+tags: [<2-4 broad technical tags, e.g. artificial intelligence / large language models / multimodal / AIGC / intelligent documents / RAG / Agent — do not invent report-specific narrow tags>]
+abstract: "<≤200-character post summary — what the report is about, the picture after explaining it, what it means for the reader; used for platform description / SEO / list preview, complementary to the body TL;DR>"
+cover: "<External URL of the opening mood image — must be a direct http(s):// image link; ❌ do not write text descriptions like 'Bing image of the day · …' or 'picsum · seed: …' here, put the text description in cover_source>"
+cover_backup: "<Local backup path imgs/cover.<ext> — the fallback when the external link dies>"
+cover_source: "<Optional: image source description, e.g. Bing image of the day · <copyright> or picsum · seed=<slug>, for provenance / copyright labelling>"
 ---
 
-<!-- 报告博客化：一切为给读者提供知识价值，用于发布。 -->
-<!-- 价值导向：挑高价值、读者真正关心的内容呈现（非机械转录所有模块）；每段有知识增量；围绕读者想知道的组织； -->
-<!--   作者价值靠筛选+组织+讲清楚（让读者"省时间、抓重点、搞清楚"），不靠观点。 -->
-<!-- 总纲：整理加工、把事情说清楚，不是论证/评价。作者穿插的是"澄清"（这点各来源一致/冲突、这数字意味着什么、这里还没证实），不是"观点/论证"。 -->
-<!-- 风格同源 lucas-paper-blog（通俗/深入浅出/行业共鸣/互动语气），内容对象是"报告"。事实层忠于报告，不确定沿用 (uncertain)。 -->
-<!-- 三不设（硬规矩）：不设"我怎么看/我的看法"节、不设"时间线"节（折进正文一句或省）、不设"冷静一下/注意事项"割裂标签。 -->
-<!-- 结构：节怎么分服从"说清楚"——综合叙述、或按视角（官方/媒体/社区）、或按内容主题，选讲得最明白的；某方有若干天然并列观点时用分点列表（作者口吻、不带来源标签前缀）。 -->
-<!-- 作者澄清 inline 在关键处，不单设节；收束用承接上文/回调钩子的过渡，作为"说清楚"的自然落点。 -->
-<!-- 输出解耦（硬约束）：博文自包含、不依赖本地报告——不嵌入完整报告原文；资源块只放外链不放本地报告路径；本地文件除 imgs 外不引用；frontmatter source_report 只写报告标题。 -->
-<!-- 末尾"参考来源"（供查证）而非"关键来源"（论证证据）。 -->
-<!-- 段落不硬换行：正文与列表项写在一行，段间空行分隔（遵 CLAUDE.md）。 -->
+<!-- Report to blog: everything serves the reader's knowledge value; meant for publication. -->
+<!-- Value-driven: present high-value, reader-relevant content (not a mechanical transcription of every module); every paragraph adds knowledge; organize around what the reader wants to know; -->
+<!--   the author's value comes from selection + organization + clarity (the reader "saves time, catches the point, understands it"), not from opinion. -->
+<!-- Guiding principle: curate and explain, do not argue/evaluate. What the author weaves in is "clarification" (sources agree/conflict here, what this number means, this is not verified yet), not "opinion/argument". -->
+<!-- Style lineage shared with lucas-paper-blog (accessible / explains the deep plainly / industry resonance / interactive tone); the content object is a "report". The fact layer stays faithful to the report; carry (uncertain) through. -->
+<!-- Three bans (hard rules): no "my take / what I think" section, no "timeline" section (fold into a sentence of prose or drop it), no detached labels like "cool down / things to note". -->
+<!-- Structure: how sections split serves "explaining it clearly" — a continuous narrative, or by viewpoint (official/media/community), or by content theme; pick whichever explains best. When one side has several naturally parallel points, use a bulleted list (author's voice, no source-label prefix). -->
+<!-- Author clarifications go inline at key points, never in a dedicated section; the closure opens with a transition that carries the previous text forward / calls back to the hook, as the natural landing point of "explaining clearly". -->
+<!-- Output decoupling (hard constraint): the post is self-contained and does not depend on the local report — no full report text embedded; resource blocks carry external links only, never local report paths; no local files except imgs/; frontmatter source_report holds only the report title. -->
+<!-- End with "References" (for verification), not "Key sources" (argument evidence). -->
+<!-- No hard line breaks inside paragraphs: body text and list items go on one line each, paragraphs separated by blank lines (per CLAUDE.md). -->
 
-![氛围图](imgs/cover.jpg)
+![Mood image](imgs/cover.jpg)
 
-<!-- 💡 一句话总结（TL;DR）：放氛围图后、导语前，引用块给"说清楚后的图景"，让读者一眼判断要不要读下去；结尾不再重复 -->
-> 💡 **一句话总结**：<1-2 句——报告讲了什么、说清楚后是什么图景（什么站得住/有争议/对读者意味什么）>
+<!-- 💡 One-sentence summary (TL;DR): after the mood image and before the intro, a blockquote giving "the picture after explaining it" so the reader can decide at a glance whether to keep reading; do not repeat it in the ending -->
+> 💡 **In one sentence**: <1-2 sentences — what the report is about, and the picture once it is explained (what holds up / what is disputed / what it means for the reader)>
 
-## 导语：把读者拉进来
+## Intro: pull the reader in
 
-<!-- 2-3 短段，约 200-400 字。用一个设问/半开玩笑的吐槽/戳关切的痛点开头，把目标读者正在头疼的事"演"成切身体验，再自然引出报告核心。 -->
-<!-- 避免一上来就堆报告标题和术语。用戳关切 + 自问的破冰。 -->
+<!-- 2-3 short paragraphs, roughly 200-400 characters. Open with a question of your own / a half-joking gripe / a pain point that hits a concern, so the target reader's current headache is "played out" as a lived experience, then lead naturally into the report's core. -->
+<!-- Avoid opening with a pile of report titles and jargon. Break the ice with a relevant concern + a question to yourself. -->
 
-<!-- 资源块：导语后、正文前，引用块给出关键一手来源链接——只放外链，不放本地报告路径（见 §输出解耦）。 -->
-<!-- 每条一行、用 markdown 链接 [显示文字](URL)，显示文字用来源名。报告若无公开 URL，就只列外部来源，不硬凑、不留"待补充"。 -->
-<!-- 例：-->
-<!-- > **想自己动手试？** -->
-<!-- > - 🌐 官方：<来源名>(<url>) -->
-<!-- > - 📰 权威媒体：<来源名>(<url>) -->
+<!-- Resource block: after the intro and before the body, a blockquote with links to the key first-hand sources — external links only, no local report paths (see §Output decoupling). -->
+<!-- One per line, markdown links [display text](URL), with the source name as display text. If the report has no public URL, list only the external sources; don't pad it and don't leave a "to be added" stub. -->
+<!-- e.g.: -->
+<!-- > **Want to try it yourself?** -->
+<!-- > - 🌐 Official: <source name>(<url>) -->
+<!-- > - 📰 Authoritative media: <source name>(<url>) -->
 
 <!-- ============================================================ -->
-<!-- 正文：先筛选——从报告里挑高价值、读者真正关心的部分讲（报告可能很长、模块很多，不必都搬进来）； -->
-<!-- 围绕读者想知道/该知道的来组织，不围绕报告原结构。每段写完问"读者从这段拿到了什么"，拿不到就删或改。 -->
-<!-- 节怎么分服从"说清楚"——综合叙述、按视角组织、按内容主题，三者可混搭，选讲得最明白的。 -->
-<!-- 每节都是"作者口吻的整理加工"：把这一块讲清楚——这一方说了什么、有没有旁证、和别方一致还是冲突、意味着什么、哪里没证实。穿插澄清，不写观点论证。 -->
-<!-- 某方有若干天然并列、可枚举的具体观点（某媒体三条保留意见、几个关键发现）时，用分点列表逐条呈现——列表项作者口吻、不带"官方：…"来源标签前缀；引出处一次 Attribution 即可。 -->
-<!-- 允许多节分别讲，也允许相关内容合在一节——看密度，别为分而分。 -->
+<!-- Body: select first — pick the high-value, reader-relevant parts of the report (the report may be long with many modules; there is no need to carry them all over); -->
+<!-- organize around what the reader wants/needs to know, not around the report's original structure. After each paragraph ask "what did the reader get from this?"; if nothing, delete or rewrite. -->
+<!-- How sections split serves "explaining clearly" — continuous narrative, by viewpoint, by content theme; the three can be mixed, pick whichever explains best. -->
+<!-- Every section is "curation in the author's voice": explain this block — what this side said, whether it was corroborated, whether it agrees or conflicts with the others, what it means, what is not verified. Weave clarifications in; do not write argument. -->
+<!-- When one side has several naturally parallel, enumerable points (a media outlet's three reservations, a handful of key findings), present them one bullet per item — list items in the author's voice, with no "Official: …" source-label prefix; attribute the source once. -->
+<!-- Several sections are fine, and merging related material into one section is fine too — judge by density, don't split for the sake of splitting. -->
 <!-- ============================================================ -->
 
-<!-- 节的几种组织方式（按报告类型与内容挑或混搭）：-->
-<!-- · 综合叙述：用作者口吻把多方融成一段或几段连贯叙述（信息碎片化时首选） -->
-<!-- · 按视角：### 官方 / ### 媒体 / ### 社区——帮读者看清"各方怎么说"，是整理加工、是"说清楚"，允许；节里讲清有没有旁证、和别方一致/冲突，不写"这一方对/错"的评价 -->
-<!-- · 按内容主题：## 怎么回事 / ## 强在哪 / ## 虚在哪 / ## 对你意味着什么 -->
+<!-- Ways to organize sections (pick or mix by report type and content): -->
+<!-- · Continuous narrative: fuse the sides into one or a few connected passages in the author's voice (the first choice when the information is fragmented) -->
+<!-- · By viewpoint: ### Official / ### Media / ### Community — helps the reader see "what each side says"; that is curation and "explaining", and is allowed; state whether there is corroboration and whether the sides agree or conflict, without a right/wrong verdict on that side -->
+<!-- · By content theme: ## What happened / ## Where it is strong / ## Where it is hollow / ## What it means for you -->
 
-## <正文节：作者的话把这一块讲清楚>
+## <Body section: explain this block in the author's own words>
 
-<!-- 约 400-800 字/节。报告核心事实——主题/背景/关键数字/发生了什么。复杂处配一个生活类比。 -->
-<!-- 报告特有术语首次出现配白话括注。时间/数字忠于报告。若事件有发展，把关键节点折进叙述一句（"从X到Y"），不单设"时间线"节。 -->
-<!-- 讲到关键处顺手给澄清："这数字最值得在意的是…""各来源在这点上一致/冲突""更合理的理解是…，因为…"——是把事情说清楚，不是给观点。 -->
+<!-- Roughly 400-800 characters per section. The report's core facts — topic / background / key numbers / what happened. Attach one everyday analogy at the complex parts. -->
+<!-- The first occurrence of a report-specific term gets a plain-language gloss. Time and numbers stay faithful to the report. If the event developed over time, fold the key milestones into one sentence of the narrative ("from X to Y"); no standalone "timeline" section. -->
+<!-- Offer a clarification where it fits: "the most notable thing about this number is…", "sources agree/conflict on this point", "a more reasonable reading is…, because…" — that is explaining the matter, not offering a position. -->
 
-![关键数据图](imgs/figX_xxx.png)
-*图说：一句话用白话告诉读者这张图说明什么、该看什么（报告的数据图复制进博文 imgs，是事实层，该嵌就嵌）*
+![Key data chart](imgs/figX_xxx.png)
+*Caption: one plain-language sentence telling the reader what this chart shows and what to look at (the report's data charts are copied into the post's imgs; they are the fact layer, so embed them where they help)*
 
-## <收束节：把话说明白——承接上文/回调钩子的过渡，别用"我怎么看""冷静一下"这类标签>
+## <Closing section: put it plainly — a transition that carries the previous text forward / calls back to the hook; no labels like "my take" or "cool down">
 
-<!-- 约 150-400 字。这是"说清楚"的自然落点：综合出"什么站得住、什么有争议、什么还没证实、对不同人意味什么"，让读者搞清楚、自会判断。 -->
-<!-- 过渡要连贯：回调导语钩子（导语抛了"有人退订"，这里就"在你动心/退订之前……"或"把话说明白……"接回）或用"不过话说回来"。 -->
-<!-- 不用"我怎么看/我的看法"（那是评论，不是澄清）；不用"冷静一下/注意事项"（割裂附录标签）。 -->
-<!-- 不替读者下结论：点出"对不同场景意味不同"可以，不写成"我建议你"。caveat 优先折进正文相关处。 -->
-
----
-
-<!-- 参考来源（不是"关键来源"）：从报告的来源索引挑 3-8 条最关键的、带公开外链的，标注类型/可信度，供读者查证出处——呼应"整理加工"定位，而非论证证据 -->
-**参考来源**
-
-- <来源名>（<类型，如 一手/权威媒体/社区>）— <url>
-- <来源名>（<类型>）— <url>
+<!-- Roughly 150-400 characters. This is the natural landing point of "explaining clearly": synthesize what holds up, what is disputed, what is still unverified, and what it means for different people, so the reader understands and judges for themselves. -->
+<!-- Keep the transition connected: call back to the intro hook (if the intro threw out "someone cancelled their subscription", pick it up here with "before you sign up / cancel…" or "to put it plainly…"), or use "then again". -->
+<!-- Do not use "my take / what I think" (that is a review, not clarification); do not use "cool down / things to note" (detached appendix labels). -->
+<!-- Do not conclude on the reader's behalf: saying "this means different things in different scenarios" is fine; "I suggest you…" is not. Caveats belong in the relevant passages of the body wherever possible. -->
 
 ---
 
+<!-- References (not "Key sources"): pick the 3-8 most critical entries from the report's source index that carry public external links, label their type/credibility, and let the reader verify the provenance — this echoes the "curation" positioning rather than serving as argument evidence -->
+**References**
+
+- <Source name> (<type, e.g. first-hand / authoritative media / community>) — <url>
+- <Source name> (<type>) — <url>
+
+---
+
 
 <!-- ============================================================ -->
-<!-- 标题范式（写之前选一种：报告关键词/事件名/产品名 + 单个钩子；别堆，别塞冗长全标题）-->
+<!-- Title paradigms (pick one before writing: report keyword / event name / product name + a single hook; don't pile them up, don't cram in the long full title) -->
 <!-- ============================================================ -->
-<!-- 1. 关切提问式：为什么 <报告主题/痛点> 让 <受众> 头疼？ -->
-<!--    例："Qwen3.8-Max 开源了：该不该从 Claude 切过去？" -->
-<!-- 2. 数字反差式：<报告里最亮的数字/反差> 背后的 <关键词> -->
-<!--    例："2.4 万亿参数第一次开源：Qwen3.8-Max 强在哪、虚在哪" -->
-<!-- 3. 悬念式：<反常识发现>：<报告关键词> 揭示了什么 -->
-<!--    例："有人退订了 Anthropic：一份 Qwen3.8-Max 报告里的真相" -->
-<!-- 4. 受益式：<受众> 该看的 <关键词>：能得到什么 -->
-<!--    例："天天挂着 Claude Code 的人，该看看这份 Qwen3.8-Max 报告" -->
-<!-- 5. 判断式：<关键词>：<一句话把事情说清楚的判断> -->
-<!--    例："Qwen3.8-Max：Max 级第一次开源，但别只看跑分" -->
-<!-- 选标题时：用易识别关键词，不塞冗长全标题；钩子只选一个 -->
+<!-- 1. Concern-as-question: why does <report topic / pain point> give <audience> a headache? -->
+<!--    e.g. "Qwen3.8-Max is open source now: should you switch off Claude?" -->
+<!-- 2. Numeric contrast: the <keyword> behind <the brightest number / contrast in the report> -->
+<!--    e.g. "2.4 trillion parameters open-sourced for the first time: where Qwen3.8-Max is strong and where it is hollow" -->
+<!-- 3. Suspense: <a counter-intuitive finding>: what <report keyword> reveals -->
+<!--    e.g. "Someone cancelled Anthropic: the real story inside a Qwen3.8-Max report" -->
+<!-- 4. Benefit-led: the <keyword> <audience> should read: what you get out of it -->
+<!--    e.g. "If you keep Claude Code running all day, read this Qwen3.8-Max report" -->
+<!-- 5. Verdict-style: <keyword>: <one sentence that puts the matter plainly> -->
+<!--    e.g. "Qwen3.8-Max: the first open Max-class model, but don't look only at the benchmark scores" -->
+<!-- When picking a title: use easily recognized keywords, don't cram in the long full title; choose a single hook -->
 
 <!-- ============================================================ -->
-<!-- 自查清单（落盘前过一遍）-->
+<!-- Self-check list (run through it before saving) -->
 <!-- ============================================================ -->
-<!-- [ ] 输入是"报告"（非论文）——论文走 lucas-paper-blog -->
-<!-- [ ] 价值导向：内容是高价值、读者真正关心的（砍了凑数/重复/读者不关心的）；每段有知识增量；围绕读者想知道的组织 -->
-<!-- [ ] 总纲守住：是整理加工、把事情说清楚，不是论证/评价——作者穿插的是澄清，不是"我认为/我建议"这种观点 -->
-<!-- [ ] 没有单设"我怎么看/我的看法"节、没有"时间线"节、没有"冷静一下/注意事项"这类割裂附录标签 -->
-<!-- [ ] 末尾是"参考来源"（供查证），不是"关键来源"（论证证据）；参考来源后不再附任何免责/特别说明尾巴（"观点为作者个人看法，欢迎交流"等） -->
-<!-- [ ] 事实层忠于报告，未编造/夸大；报告的 (uncertain) 沿用；事实与澄清融在同一叙述，没拆成"事实节+评估节" -->
-<!-- [ ] 节的组织服务"说清楚"（综合叙述/按视角/按主题可混搭）；若按视角分节，节里讲清旁证与一致/冲突，不写"对/错"评价 -->
-<!-- [ ] 若用列表枚举多方观点：列表项是作者口吻、不带"官方：…"来源标签前缀 -->
-<!-- [ ] 收束节用承接上文/回调钩子的过渡（"把话说明白""在你X之前"…），不替读者下结论 -->
-<!-- [ ] 输出解耦：未嵌入完整报告原文；资源块只有外链、没有本地报告路径；本地文件除 imgs 外没引用；frontmatter source_report 只写报告标题 -->
-<!-- [ ] 报告里的图已复制进博文自己的 imgs/，没引用报告目录原路径 -->
-<!-- [ ] 标题用报告关键词 + 单个钩子，不塞冗长全标题；小标题不带"我怎么看/时间线"这类 -->
-<!-- [ ] 导语用领域关切/痛点切入，有自问或打趣的破冰；有互动语气但严肃处克制 -->
-<!-- [ ] 每个专业术语首次出现有白话括注；指标给了判读方向 -->
-<!-- [ ] 每段 ≤ 4-5 行，长段已拆；并列 ≥3 已列表化；段间有承接 -->
-<!-- [ ] 一句话总结放开头（氛围图后）作 TL;DR，结尾不重复 -->
-<!-- [ ] emoji 适当点缀，数字/caveat 不加，不堆砌 -->
-<!-- [ ] 篇幅 2000-4500 字；frontmatter 齐全（含 abstract ≤200 字 + cover 为 http(s):// 图片直链 + cover_source）；段落一段一行 -->
+<!-- [ ] The input is a "report" (not a paper) — papers go to lucas-paper-blog -->
+<!-- [ ] Value-driven: the content is high-value and reader-relevant (filler / repetition / what the reader does not care about is cut); every paragraph adds knowledge; organized around what the reader wants to know -->
+<!-- [ ] Guiding principle held: curate and explain, do not argue/evaluate — what the author weaves in is clarification, not "I think / I suggest" opinion -->
+<!-- [ ] No dedicated "my take / what I think" section, no "timeline" section, no detached appendix labels like "cool down / things to note" -->
+<!-- [ ] The ending is "References" (for verification), not "Key sources" (argument evidence); nothing like a disclaimer / special note follows the references ("opinions are the author's own, feedback welcome" etc.) -->
+<!-- [ ] The fact layer stays faithful to the report — nothing fabricated or exaggerated; the report's (uncertain) is carried through; fact and clarification sit in the same narrative, not split into a "fact section + evaluation section" -->
+<!-- [ ] Section organization serves "explaining clearly" (continuous narrative / by viewpoint / by theme can be mixed); if sections split by viewpoint, they state corroboration and agreement/conflict without a right/wrong verdict -->
+<!-- [ ] If a list enumerates the sides' views: list items are in the author's voice, with no "Official: …" source-label prefix -->
+<!-- [ ] The closing section uses a transition that carries the previous text forward / calls back to the hook ("to put it plainly", "before you X"…), and does not conclude on the reader's behalf -->
+<!-- [ ] Output decoupling: no full report text embedded; the resource block has external links only and no local report paths; no local files referenced except imgs/; frontmatter source_report holds only the report title -->
+<!-- [ ] The report's images have been copied into the post's own imgs/, with no references to the original paths inside the report directory -->
+<!-- [ ] The title uses a report keyword + a single hook and does not cram in the long full title; subheads avoid "my take"/"timeline" style -->
+<!-- [ ] The intro enters through a domain concern / pain point, with a question or a bit of humour as an icebreaker; interactive in tone but restrained at serious points -->
+<!-- [ ] Every technical term gets a plain-language gloss at first occurrence; metrics come with a reading direction -->
+<!-- [ ] Every paragraph is ≤ 4-5 lines and long ones have been split; enumerations of ≥3 are list-ified; paragraphs are connected by transitions -->
+<!-- [ ] The one-sentence summary is up front (after the mood image) as the TL;DR, and is not repeated in the ending -->
+<!-- [ ] Emoji used in moderation, none on numbers/caveats, never piled up -->
+<!-- [ ] Length 2,000-4,500 characters; frontmatter complete (with abstract ≤200 characters + cover as a direct http(s):// image link + cover_source); paragraphs are one line each -->

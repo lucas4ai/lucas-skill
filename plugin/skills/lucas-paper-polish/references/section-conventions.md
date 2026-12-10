@@ -1,6 +1,6 @@
-<!-- 本文件为 lucas-paper-polish 的 references 单一源；改动请直接编辑此处。 -->
+<!-- Single source for this file under lucas-paper-polish; edit it here directly. -->
 
-# 分节写作惯例
+# Section Writing Conventions
 
 ## Table of contents
 

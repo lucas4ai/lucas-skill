@@ -1,55 +1,55 @@
-# 交底书问答迭代（iterate）
+# Disclosure Q&A Iteration (iterate)
 
-## 启用条件
+## When to engage
 
-用户要在**已有交底书**上：回答问题、补充章节、修正参数/事实、调整表述、合并新材料。
+The user wants to work on an **existing disclosure**: answer questions, supplement chapters, correct parameters/facts, adjust wording, merge new material.
 
-**不要求**用户说「迭代」；有交底书路径或上文刚交付草稿时默认本模式。
+The user does **not** need to say "iterate"; default to this mode when a disclosure path is given or a draft was just delivered earlier in the conversation.
 
-## 执行前（必做）
+## Before executing (mandatory)
 
 1. **`Read`** `prompts/iteration_context.md`
-2. 按意图 **`Read`**：
-   - 补充/扩展 → `prompts/merger.md`
-   - 纠错/不符 → `prompts/correction_handler.md`
-3. **`Read`** 当前交底书全文
+2. **`Read`** by intent:
+   - Supplement/extend → `prompts/merger.md`
+   - Correct/mismatch → `prompts/correction_handler.md`
+3. **`Read`** the current disclosure in full
 
-## 分支概要
+## Branch overview
 
-| 分支 | 模板 | 场景 |
+| Branch | Template | Scenario |
 |------|------|------|
-| merger | `merger.md` | 新材料、补实施例、第五章书式强化 |
-| correction | `correction_handler.md` | 错误、参数不一致、保护点调整 |
-| 问答补充 | 本节后段 | 用户提问 → 解答 → 可写入稿内 |
+| merger | `merger.md` | New material, added embodiments, claim-style strengthening of Chapter 5 |
+| correction | `correction_handler.md` | Errors, inconsistent parameters, protection-point adjustment |
+| Q&A supplement | latter part of this file | User asks → agent answers → optionally writes into the draft |
 
-## 问答补充
+## Q&A supplement
 
-用户提问 → Agent 解答 → 若答案可写入交底书：
+The user asks → the agent answers → if the answer can go into the disclosure:
 
-1. 说明将补充到哪一节
-2. 写入后走 **merger** 落盘流程
-3. 若涉及新现有技术，建议 **search**
+1. State which section it will be added to
+2. After writing it in, follow the **merger** disk-write flow
+3. If new prior art is involved, suggest **search**
 
-## 落盘与留痕（必做）
+## Writing to disk and revision logging (mandatory)
 
-- **命名**：`references/delivery-naming.md`（`{案件名}_{YYYYMMDDHHmmss}.md` + 同名 `.docx`）
-- **不覆盖**旧稿（除非用户要求）
-- **修订对话记录**：每轮交付后追加 `交底书修订对话记录.md`
+- **Naming**: `references/delivery-naming.md` (`{case-name}_{YYYYMMDDHHmmss}.md` + same-name `.docx`)
+- **Never overwrite** the old draft (unless the user asks)
+- **Revision dialog log**: after each round's delivery, append to `交底书修订对话记录.md` (the disclosure revision dialog log)
 
 ```bash
-python3 ${SKILL_DIR}/tools/iteration_dialog_log.py \
-  --case-dir "{案件目录}" --kind merge|correct \
+python3 ${SKILL_DIR}/scripts/iteration_dialog_log.py \
+  --case-dir "{case-directory}" --kind merge|correct \
   --user "..." --summary "..." --artifacts "xxx.md,xxx.docx"
 ```
 
-- 对话中输出 **「合并摘要（留档）」** 或 **「纠正摘要（留档）」**（见 merger/correction 模板）
+- In the conversation, output **「合并摘要（留档）」** (merge summary, archived) or **「纠正摘要（留档）」** (correction summary, archived) — see the merger/correction templates
 
-## 循环
+## Loop
 
-直到用户满意；满意后 **export** 或 **upgrade**。
+Continue until the user is satisfied; afterwards run **export** or **upgrade**.
 
-## 禁止
+## Prohibited
 
-- 迭代意图下默认回到 convert/draft 全流程
-- 完成迭代却不更新修订对话记录
-- 不编造用户 Q&A 中未确认的技术事实
+- Defaulting back to the full convert/draft pipeline when the intent is iteration
+- Completing an iteration without updating the revision dialog log
+- Fabricating technical facts not confirmed in the user's Q&A

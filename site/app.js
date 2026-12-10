@@ -1,10 +1,10 @@
-/* lucas-skill 官网逻辑：hash 路由标签切换 + skills.json 渲染 + 作者名片（数据源 yjmm10.github.io，内置快照兜底） */
+/* lucas-skill site logic: hash-routed tab switching + skills.json rendering + author card (data from yjmm10.github.io, built-in snapshot fallback) */
 (function () {
   "use strict";
 
   var REPO = "https://github.com/yjmm10/lusca-skill";
 
-  /* ---------- 工具 ---------- */
+  /* ---------- utilities ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -14,7 +14,7 @@
   }
   function esc(str) { return String(str == null ? "" : str); }
 
-  /* ---------- hash 路由：#/、#/skills[?cat=x]、#/about ---------- */
+  /* ---------- hash routes: #/、#/skills[?cat=x]、#/about ---------- */
   var VIEWS = ["home", "skills", "about"];
   function currentRoute() {
     var h = location.hash || "#/";
@@ -37,7 +37,7 @@
   }
   window.addEventListener("hashchange", applyRoute);
 
-  /* ---------- 数据 ---------- */
+  /* ---------- data ---------- */
   var DATA = null;
   var CAT_VAR = { paper: "cat-paper", writing: "cat-writing", research: "cat-research", dev: "cat-dev", meta: "cat-meta" };
 
@@ -51,7 +51,7 @@
   function renderStats() {
     var host = $("#stats");
     host.textContent = "";
-    [["total", "个 Skill"], ["categories", "大分类"]].forEach(function (p) {
+    [["total", "skills"], ["categories", "categories"]].forEach(function (p) {
       var d = el("div", "stat");
       d.appendChild(el("b", null, String(DATA.stats[p[0]])));
       d.appendChild(el("span", null, p[1]));
@@ -59,11 +59,11 @@
     });
     var third = el("div", "stat");
     third.appendChild(el("b", null, "1"));
-    third.appendChild(el("span", null, "个唯一源"));
+    third.appendChild(el("span", null, " single source"));
     host.appendChild(third);
   }
 
-  /* ---------- 首页分类卡片 ---------- */
+  /* ---------- home category cards ---------- */
   function renderCats() {
     var grid = $("#cat-grid");
     grid.textContent = "";
@@ -75,13 +75,13 @@
       a.appendChild(el("p", null, c.desc));
       var cnt = el("div", "cat-count");
       var b = el("b", null, String(c.count));
-      cnt.appendChild(b); cnt.appendChild(document.createTextNode(" 个 skill · 点开查看"));
+      cnt.appendChild(b); cnt.appendChild(document.createTextNode(" skills · open to browse"));
       a.appendChild(cnt);
       grid.appendChild(a);
     });
   }
 
-  /* ---------- Skills 页 ---------- */
+  /* ---------- Skills page ---------- */
   function setFilter(cat) {
     renderFilter(cat);
     renderGroups(cat);
@@ -89,7 +89,7 @@
   function renderFilter(active) {
     var bar = $("#filter-bar");
     bar.textContent = "";
-    var all = el("button", "filter-pill" + (active === "all" ? " on" : ""), "全部");
+    var all = el("button", "filter-pill" + (active === "all" ? " on" : ""), "All");
     all.type = "button";
     all.addEventListener("click", function () { location.hash = "#/skills"; });
     bar.appendChild(all);
@@ -113,7 +113,7 @@
       head.appendChild(el("span", "cat-en", c.id));
       var cnt = el("span", "cat-count");
       cnt.appendChild(el("b", null, String(c.count)));
-      cnt.appendChild(document.createTextNode(" 个"));
+      cnt.appendChild(document.createTextNode(" skills"));
       head.appendChild(cnt);
       group.appendChild(head);
 
@@ -139,29 +139,28 @@
     });
   }
 
-  /* ---------- 关于页信息 ---------- */
+  /* ---------- about page ---------- */
   function renderAboutInfo() {
-    $("#info-count").textContent = DATA.stats.total + " 个";
+    $("#info-count").textContent = DATA.stats.total + " skills";
     $("#info-generated").textContent = DATA.generated_at;
   }
 
-  /* ---------- 作者名片（交互模式参考 fj-starmap：头像点击切换 / 图标悬停二维码 / 技能胶囊悬停标签墙；
-       数据取自 yjmm10.github.io profile.json + projects.json，拉取失败用内置快照兜底，首绘无跳动） ---------- */
+  /* ---------- author card (interaction modeled on fj-starmap: avatar click-to-toggle / icon-hover QR / skill-pill tag wall; data from profile.json + projects.json at yjmm10.github.io, built-in snapshot fallback so first paint never jitters) ---------- */
   var SNAPSHOT = {
     name: "Lucas",
     handle: "yjmm10",
-    role: "独立开发者",
+    role: "Independent Developer",
     avatar: "https://yjmm10.github.io/assets/avatar.webp",
     avatar_alt: "https://yjmm10.github.io/assets/avatar-alt.webp",
     website: "https://yjmm10.github.io/",
-    slogan: "技术是思考的延伸，而不是目的本身",
-    expertise: ["智能文档处理", "生成式 AI 全链开发", "无人机轨迹优化"],
+    slogan: "Technology is an extension of thinking, never the goal itself",
+    expertise: ["Intelligent document processing", "Full-stack generative AI", "UAV trajectory optimization"],
     skills: [
-      { category: "智能文档处理", items: ["版面分析", "表格解析", "公式解析", "文字识别", "印章识别", "发票解析", "信息抽取", "文档理解", "文档结构化", "文档 RAG"] },
-      { category: "生成式 AI 全链开发", items: ["提示词工程", "模型训练", "推理部署", "Agent 开发"] },
-      { category: "无人机轨迹优化", items: ["任务卸载", "资源优化", "多机协同", "强化学习", "多目标优化"] }
+      { category: "Intelligent document processing", items: ["Layout analysis", "Table parsing", "Formula parsing", "Text recognition", "Seal recognition", "Invoice parsing", "Information extraction", "Document understanding", "Document structuring", "Document RAG"] },
+      { category: "Full-stack generative AI", items: ["Prompt engineering", "Model training", "Inference deployment", "Agent development"] },
+      { category: "UAV trajectory optimization", items: ["Task offloading", "Resource optimization", "Multi-UAV coordination", "Reinforcement learning", "Multi-objective optimization"] }
     ],
-    thoughts: ["小而完整，好过大而全。", "被真正用到，才算做完。", "反复打磨，是一种认真。"],
+    thoughts: ["Small and complete beats large and sprawling.", "Done means actually used.", "Polish is a form of seriousness."],
     links: {
       github: "https://github.com/yjmm10",
       email: "lucas4ai@outlook.com",
@@ -170,12 +169,12 @@
     }
   };
   var WIP_SNAPSHOT = [
-    { name: "DocVLM · 多模态文档智能解析", status: "in-progress" },
-    { name: "fj-starmap · AI 创业政策追踪与洞察", status: "tinkering" },
-    { name: "Glean · 跨平台内容全自动分发", status: "polishing" },
-    { name: "Academic Skill · 科研效率工具集", status: "brewing" }
+    { name: "DocVLM · Multimodal document parsing", status: "in-progress" },
+    { name: "fj-starmap · AI startup-policy tracking & insights", status: "tinkering" },
+    { name: "Glean · Cross-platform content auto-distribution", status: "polishing" },
+    { name: "Academic Skill · Research efficiency toolkit", status: "brewing" }
   ];
-  var STATUS = { "in-progress": "进行中", "tinkering": "折腾中", "polishing": "打磨中", "brewing": "构思中" };
+  var STATUS = { "in-progress": "in progress", "tinkering": "tinkering", "polishing": "polishing", "brewing": "brewing" };
 
   var ICONS = {
     github: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>',
@@ -198,7 +197,7 @@
     var fig = el("figure", "pf-portrait");
     fig.tabIndex = 0;
     fig.setAttribute("role", "button");
-    fig.setAttribute("aria-label", "切换头像");
+    fig.setAttribute("aria-label", "toggle avatar");
     var img = new Image();
     img.alt = d.name; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
     function use(i) { idx = i; img.src = urls[i]; }
@@ -212,7 +211,7 @@
     fig.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
     });
-    if (urls.length > 1) fig.title = "点击切换头像";
+    if (urls.length > 1) fig.title = "Click to toggle avatar";
     fig.appendChild(img);
     use(0);
     return fig;
@@ -240,11 +239,11 @@
     return wrap;
   }
 
-  /* 双语字段归一：{en,zh} 对象取中文优先，字符串原样 —— 渲染层只吃纯字符串，避免 [object Object] */
+  /* Normalize a field: {en,zh} objects pick en first, plain strings pass through — the render layer only consumes plain strings. */
   function pick(o) {
     if (o == null) return "";
     if (typeof o === "string") return o;
-    if (typeof o === "object") return o.zh || o.en || "";
+    if (typeof o === "object") return o.en || o.zh || "";
     return String(o);
   }
 
@@ -280,7 +279,7 @@
     var host = $("#profile");
     host.textContent = "";
 
-    /* 左栏：头像 + 身份 + 社交 + 技能胶囊 */
+    /* left column: avatar + identity + social + skill pills */
     var me = el("div", "pf-me");
     me.appendChild(avatarEl(d));
 
@@ -296,11 +295,11 @@
     var social = el("div", "pf-social");
     social.appendChild(socLink(d.links.github, ICONS.github, "GitHub", true));
     social.appendChild(socLink("mailto:" + d.links.email, ICONS.mail, d.links.email, false));
-    if (d.links.wechat_qr) social.appendChild(socQR(ICONS.wechat, "微信 · 加个好友", d.links.wechat_qr));
-    if (d.links.reward_qr) social.appendChild(socQR(ICONS.coffee, "赞赏 · 请我喝咖啡", d.links.reward_qr));
+    if (d.links.wechat_qr) social.appendChild(socQR(ICONS.wechat, "WeChat · add me", d.links.wechat_qr));
+    if (d.links.reward_qr) social.appendChild(socQR(ICONS.coffee, "Tip · buy me a coffee", d.links.reward_qr));
     me.appendChild(social);
 
-    var slab = el("div", "pf-skill-label", "擅 长 领 域");
+    var slab = el("div", "pf-skill-label", "EXPERTISE");
     me.appendChild(slab);
     var sk = el("div", "pf-skills");
     d.skills.forEach(function (g) {
@@ -318,7 +317,7 @@
     me.appendChild(sk);
     host.appendChild(me);
 
-    /* 右栏：座右铭 / 在搞的项目 / 个人想法 */
+    /* right column: motto / projects in flight / thoughts */
     var right = el("div", "pf-intro");
     var sl = el("p", "pf-slogan");
     sl.appendChild(el("span", "pf-quote", "❝ "));
@@ -327,7 +326,7 @@
     right.appendChild(sl);
 
     var wsec = el("section");
-    wsec.appendChild(el("h3", "pf-col-title", "在搞的项目"));
+    wsec.appendChild(el("h3", "pf-col-title", "Projects in flight"));
     var wul = el("ul", "pf-list");
     wip.forEach(function (p) {
       var li = el("li");
@@ -341,7 +340,7 @@
     right.appendChild(wsec);
 
     var tsec = el("section");
-    tsec.appendChild(el("h3", "pf-col-title", "个人想法"));
+    tsec.appendChild(el("h3", "pf-col-title", "Thoughts"));
     var tul = el("ul", "pf-list");
     d.thoughts.forEach(function (t) {
       var li = el("li");
@@ -355,7 +354,7 @@
   }
 
   function initProfile() {
-    renderProfile(SNAPSHOT, WIP_SNAPSHOT); /* 同步首绘，再异步回填最新数据 */
+    renderProfile(SNAPSHOT, WIP_SNAPSHOT); /* paint synchronously from snapshots, then backfill live data async */
     Promise.all([
       fetchJSON("https://yjmm10.github.io/profile.json").catch(function () { return SNAPSHOT; }),
       fetchJSON("https://yjmm10.github.io/projects.json")
@@ -371,11 +370,11 @@
         })
         .catch(function () { return WIP_SNAPSHOT; })
     ]).then(function (r) {
-      try { renderProfile(normalizeProfile(r[0]), r[1]); } catch (e) { /* 回填失败保留首绘 */ }
+      try { renderProfile(normalizeProfile(r[0]), r[1]); } catch (e) { /* backfill failure keeps the first paint */ }
     });
   }
 
-  /* ---------- 启动 ---------- */
+  /* ---------- bootstrap ---------- */
   fetchJSON("data/skills.json").then(function (data) {
     DATA = data;
     renderStats();
@@ -385,7 +384,7 @@
     applyRoute();
   }).catch(function () {
     $("#stats").textContent = "";
-    var warn = el("p", null, "站点数据加载失败（data/skills.json）——请在仓库根重跑 python scripts/build-site-data.py。");
+    var warn = el("p", null, "Failed to load site data (data/skills.json) — rerun python scripts/build-site-data.py at the repo root.");
     warn.style.color = "var(--color-danger)";
     $("#cat-grid").appendChild(warn);
     applyRoute();

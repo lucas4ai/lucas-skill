@@ -1,37 +1,37 @@
-# 迭代模式：增量合并（修订与补充）
+# Iteration Mode: Incremental Merge (revision and supplementation)
 
-## 执行门禁（优先执行，不可跳过）
+## Execution gate (run first, cannot be skipped)
 
 1. **`Read`** `prompts/iteration_context.md`
-2. **`Read`** 用户给出的**当前定稿** `.md`（及本轮 @ 的补充材料）
-3. **落盘**：合并结果写入**新文件** `{案件名}_{YYYYMMDDHHmmss}.md` 及同名 `.docx`（见 `references/delivery-naming.md`）。**禁止覆盖**旧稿（除非用户明确要求）
+2. **`Read`** the user-provided **current final** `.md` (plus the supplementary material referenced in this round)
+3. **Write to disk**: the merged result goes into a **new file** `{case-name}_{YYYYMMDDHHmmss}.md` and the same-name `.docx` (see `references/delivery-naming.md`). **Overwriting** the old draft is **forbidden** (unless the user explicitly asks)
 
-**禁止**：迭代意图下跑 convert 全文或仅「更新分析」而不落盘新时间戳文件。
+**Forbidden**: under an iteration intent, running the full convert, or delivering only an "updated analysis" without writing a new timestamped file to disk.
 
-## 何时启用
+## When to engage
 
-用户在**已有交底书**上补充新材料、扩展章节、合并新文档/片段，或按 `draft.md` §交付交互 要求**第五章权利要求书式强化**时执行。**不要求**用户说「迭代」。
+Run this when the user supplements an **existing disclosure** with new material, extends chapters, merges new documents/fragments, or requests the **claim-style strengthening of Chapter 5** per the delivery-interaction section of `draft.md`. The user does **not** need to say "iterate".
 
-## 流程
+## Flow
 
-1. **识别增量**：新内容影响哪些章节（背景、1.1、3.4、实施例等）
-2. **非破坏性合并**：以追加或局部重写为主
-3. **查新联动**：若增量改变技术实质，补充 **search** 并更新 1.1
-4. **脱敏**：合并后按 `references/desensitization.md` 检查新增内容
-5. **一致性**：核对 `references/disclosure-checklist.md`；涉及公式时同步 3.4.1 / 3.5 / 第六章
-6. **落盘** + **对话记录**：`tools/iteration_dialog_log.py --kind merge`
+1. **Identify the increment**: which chapters the new content affects (background, 1.1, 3.4, embodiments, etc.)
+2. **Non-destructive merge**: favor appending or locally rewriting
+3. **Search linkage**: if the increment changes the technical substance, run a supplementary **search** and update 1.1
+4. **Desensitize**: after merging, check the newly added content per `references/desensitization.md`
+5. **Consistency**: verify against `references/disclosure-checklist.md`; when formulas are involved, keep 3.4.1 / 3.5 / Chapter 6 in sync
+6. **Write to disk** + **dialog log**: `scripts/iteration_dialog_log.py --kind merge`
 
-## 输出（强制）
+## Output (mandatory)
 
-交付后**必须在同一条回复中**追加：
+After delivery you **must** append in the same reply (output this exact heading, then the sentences under it):
 
 ## 合并摘要（留档）
 
-其下 **3–6 句中文**：改了哪些章节、原因、是否影响保护点或检索、是否已自检。
+(merge summary, archived) — **3–6 sentences**: which chapters changed, why, whether the protection points or the search conclusions are affected, and whether the self-check has been run.
 
-若本轮为定稿交付，还须按 `draft.md` §交付交互 附「权利要求偏向点」引导（仅对话，不入正文；选项须来自稿内已有论述）。
+If this round is a final-draft delivery, also append the "claim-preference guidance" per the delivery-interaction section of `draft.md` (conversation only, not into the body; the options must come from reasoning already present in the draft).
 
-## 与纠正的区别
+## Difference from correction
 
-- **merger**：新材料、新功能的**扩展**
-- **correction_handler**：**错误、与事实不符**的修正
+- **merger**: **extension** with new material, new functions
+- **correction_handler**: fixing **errors and factual mismatches**

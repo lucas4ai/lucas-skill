@@ -1,32 +1,32 @@
-# Step 3: Analyze — 六维分析
+# Step 3: Analyze — Six-Dimension Analysis
 
-**Read** `references/dimensions.md` 后执行。
+Execute after **Read**ing `references/dimensions.md`.
 
-## 前置
+## Prerequisites
 
-已完成 intake 并通过关联判定（`skill-linkage.md`）；仅对**留存的问题**分析。
+Intake is complete and the linkage judgement (`skill-linkage.md`) has passed; analyze **only the surviving problems**.
 
-## 目标
+## Goal
 
-把每个问题拆解到可执行的程度：定位到 skill 的具体组件，给出最小改动建议与验证方式。
+Break every problem down to an executable level: locate the concrete skill component, and give a minimal change suggestion plus a verification method.
 
-## 对每个留存问题执行
+## For each surviving problem
 
-依序回答六维（判据与示例见 `references/dimensions.md`）：
+Answer the six dimensions in order (criteria and examples in `references/dimensions.md`):
 
-| 维度 | 必须给出 |
-|------|---------|
-| 场景 Scenario | 复现的输入/触发条件；预估频率（偶发/常见/必现） |
-| 根因 Root Cause | 归到一层：路由(frontmatter) / 流程(prompts) / 规范(references) / 脚本(scripts) / 边界(护栏) / 协作(跨skill) |
-| 影响 Impact | 后果类型（阻塞/降质/误导/体验）+ 范围 |
-| 归属 Ownership | 目标 skill + 文件 + 小节（如 `prompts/intake.md §模式判定`） |
-| 改进 Fix | 具体改法（补充/修正/重构/新增）；最小改动；不擅自执行 |
-| 验证 Verify | 如何确认：手测用例、触发词/路由回归、补 eval（eval 框架待建） |
+| Dimension | Must provide |
+|-----------|--------------|
+| Scenario | the input/trigger conditions that reproduce it; estimated frequency (occasional/common/always) |
+| Root Cause | one layer: routing (frontmatter) / process (prompts) / conventions (references) / script (scripts) / boundary (guardrails) / inter-skill (collaboration) |
+| Impact | consequence type (blocking/degraded/misleading/experience) + scope |
+| Ownership | target skill + file + section (e.g. `prompts/intake.md §mode routing`) |
+| Fix | concrete change (add/fix/refactor/new); minimal change; do not execute it yourself |
+| Verify | how to confirm: manual test case, trigger-word/routing regression, added eval (eval framework not yet built) |
 
-## 质量门槛（直击要点）
+## Quality gate (hit the point)
 
-每个问题的六维必须**全部可落地**；任一维度空泛（如根因写"设计不够好"、改进写"优化一下"）→ 重写，或降级为「观察项」不进改进建议。
+Every problem's six dimensions must be **fully actionable**; any vague dimension (root cause written as "the design isn't good enough", fix written as "optimize it") → rewrite it, or downgrade it to an "observation item" and keep it out of the improvement suggestions.
 
-## 输出
+## Output
 
-六维表（每问题一份），供 Step 4 填入 reflex 文档。**不**在此步写文件。
+One six-dimension table per problem, for Step 4 to fill into the reflex document. Do **not** write any file in this step.

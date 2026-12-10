@@ -1,46 +1,39 @@
-# 引言范式
+# Introduction Paradigm
 
-## 本节专属审稿维度
+## Section-specific review dimensions
 
-**贡献可验证性 + 差异化坐标 + 导航图-正文对应**：贡献条目必须具体到后文可逐一验证；综述须建
-差异化坐标轴定位与已有综述的原子级差异；导航图/组织表的小节标题须与正文一一对应。
+**Verifiable contributions + differentiation coordinates + navigation-figure/body correspondence**: each contribution item must be specific enough to be verified one by one later in the paper; a survey must build differentiation axes that position its atomic-level difference from existing surveys; the subsection titles in the navigation figure / organization table must correspond one-to-one with the body.
 
-## 组织范式：漏斗式递进（宏观 → 具体）+ 显性贡献声明
+## Organization paradigm: funnel progression (macro → specific) + explicit contribution statement
 
-从领域大背景逐步收缩到本文要解决的具体问题，末尾以条目化贡献显性收口。
+Shrink from the broad field background down to the specific problem this paper solves, and close with an itemized contribution list.
 
-### 变体 A：研究型
-1. **背景与动机**：领域趋势 + 为什么这个问题重要（克制，不树稻草人）。
-2. **现状与盲点**：现有工作做了什么、还缺什么（公允：精确说差异，不压低 prior work）。
-3. **缺口**：把盲点凝练为本文要打的靶（1-3 个耦合缺口）。
-4. **本文工作与贡献**：条目化贡献（每条 = 面向哪个缺口 + 新方法 + 量化证据）。
-5. （可选）**文章组织**：逐节导航。
+### Variant A: research
+1. **Background and motivation**: field trends + why this problem matters (restrained, no straw men).
+2. **State of the art and blind spots**: what existing work has done and what is still missing (fair: state the difference precisely, do not belittle prior work).
+3. **Gap**: condense the blind spots into the targets this paper attacks (1-3 coupled gaps).
+4. **This paper's work and contributions**: itemized contributions (each = which gap it faces + the new method + quantitative evidence).
+5. (optional) **Paper organization**: section-by-section navigation.
 
-**常见毛病**：①"现状"与"缺口"两节内容重复（同一盲点讲两遍）——收紧现状为纯描述、把凝练留给缺口，或合并；②贡献条目只罗列模块名、不说"新在哪"；③背景铺垫过长、迟迟不进 gap。
+**Common faults**: ① the "state of the art" and "gap" subsections repeat each other (the same blind spot told twice) — tighten the former into pure description and leave the condensation to the gap, or merge them; ② contribution items only list module names without saying "what is new"; ③ the background runs so long that the gap never arrives.
 
-### 变体 B：综述型
-1. **背景与动机**：技术演进的必然趋势（为何此时需要这篇综述）。
-2. **现有综述对比**：简要指出现有综述的覆盖度与盲区（可对接 §相关工作矩阵）。
-3. **本文贡献**：条目化显性列出填补的空白。
-4. **文章组织**：以"导航图"逐节说明。
+### Variant B: survey
+1. **Background and motivation**: the inevitable trend of the technology's evolution (why this survey is needed now).
+2. **Comparison with existing surveys**: briefly point out the coverage and blind spots of existing surveys (can connect to the §related work matrix).
+3. **This paper's contributions**: an explicit itemized list of the gaps filled.
+4. **Paper organization**: a section-by-section "navigation map".
 
-**表达参考**：贡献声明"通过全面总结与系统分析现有文献，本文为读者提供关于[主题]的完整知识框架，涵盖基础回顾/应用回顾/挑战与未来方向"；组织导航"如图 X，第二节介绍…，第三节探讨…，第 N 节总结全文"。
+**Expression reference**: contribution statement "通过全面总结与系统分析现有文献，本文为读者提供关于[主题]的完整知识框架，涵盖基础回顾/应用回顾/挑战与未来方向" ("By comprehensively summarizing and systematically analysing the existing literature, this paper provides the reader with a complete knowledge framework on [topic], covering foundational review / application review / challenges and future directions"); organizational navigation "如图 X，第二节介绍…，第三节探讨…，第 N 节总结全文" ("As shown in Figure X, Section 2 introduces …, Section 3 discusses …, and Section N summarizes the paper").
 
-## 审稿人避坑（隐性严谨性事故）
+## Reviewer pitfalls (hidden rigour accidents)
 
-- [通用] **贡献空泛不可验证**：写"本文全面分析了…"这种空话 → 审稿人在后文逐一寻找对应详述，
-  找不到即判虚假声明。每条贡献须具体到"面向哪个缺口 + 新方法/新分类 + 可在后文定位的章节/
-  组件"（如"提出 MEI4LLM 框架，由 AI 原生架构/参数共享缓存/分布式训练/分布式推理组成"——
-  后文必须有这四个组件的详述）。
-- [综述] **缺差异化坐标（伪综述）**：仅列举已有综述、无矩阵式对比 → 审稿人认为综述缺乏存在
-  价值。Related survey work 须建 C1-Ck 维度坐标精准定位差异（如"Most existing surveys
-  primarily focus on LLMs, paying insufficient attention to world models"）。
-- [通用] **导航图与正文不对应**：Taxonomy 图/组织表的小节标题须与正文一一对应；审稿人对照
-  图表查框架有无遗漏模块，对不上即判组织混乱。
-- [通用] **背景铺垫过长**：迟迟不进 gap，浪费版面 → 收紧背景，尽快凝练到本文要打的靶。
+- [general] **Contributions vague and unverifiable**: writing empty phrases such as "本文全面分析了…" ("this paper comprehensively analyses …") → the reviewer looks for the corresponding detail later in the paper and, not finding it, rules it a false claim. Every contribution must be specific to "which gap it faces + the new method/classification + the section/component where it can be located later" (e.g. "提出 MEI4LLM 框架，由 AI 原生架构/参数共享缓存/分布式训练/分布式推理组成" ("proposes the MEI4LLM framework, consisting of an AI-native architecture / parameter-sharing cache / distributed training / distributed inference") — the body must then detail these four components).
+- [survey] **No differentiation coordinates (pseudo-survey)**: merely listing existing surveys with no matrix-style comparison → the reviewer concludes the survey has no reason to exist. Related survey work must build C1-Ck dimension axes that position the difference precisely (e.g. "Most existing surveys primarily focus on LLMs, paying insufficient attention to world models").
+- [general] **Navigation figure does not match the body**: the subsection titles of the taxonomy figure / organization table must correspond one-to-one with the body; the reviewer checks the figure against the framework for missing modules, and any mismatch reads as disorganized structure.
+- [general] **Background runs too long**: the gap never arrives and pages are wasted → tighten the background and condense to the targets this paper attacks as fast as possible.
 
-## 引言自检
-- [ ] 漏斗是否真的在收缩（不是平行罗列）？现状与缺口有无重复？
-- [ ] 贡献是否条目化、每条点明"新在哪 + 证据"，且都能在后文定位到对应详述（可验证）？
-- [ ] 综述型有无差异化坐标矩阵？导航图/组织表的小节标题与正文一一对应？
-- [ ] 有无空套（"激发了本研究""完整知识框架"等不承载信息的套话慎用）？
+## Introduction self-check
+- [ ] Is the funnel actually narrowing (not a parallel list)? Do the state of the art and the gap repeat each other?
+- [ ] Are the contributions itemized, each stating "what is new + the evidence", and can each be located to the corresponding detail later (verifiable)?
+- [ ] For a survey, is there a differentiation-coordinate matrix? Do the subsection titles of the navigation figure / organization table correspond one-to-one with the body?
+- [ ] Is there any mechanical template application (use "激发了本研究" ("motivated this study"), "完整知识框架" ("complete knowledge framework") and similar information-free boilerplate with care)?

@@ -1,128 +1,128 @@
-# 博客文章模板 — lucas-paper-blog
+# Blog post template — lucas-paper-blog
 
-<!-- 复制即用：生成博客时严格对照本模板逐节填写。frontmatter 必填；各节有字数与写法指导。-->
-<!-- 原则：通俗（保留专业名词 + 配白话解释 + 指标给判读方向，让读者学到术语；公式只讲用途）、深入浅出（why→how→what）、行业共鸣（导语戳领域痛点）、 -->
-<!-- 互动语气（自问自答 + 轻度打趣，点缀别过密，不在严肃处抖机灵）、作者在场（给解读/判断/温和质疑，不只复述论文）、结构（一句话总结放开头作 TL;DR、并列分点用列表不塞一段、列表前后有引出与收束、段间有承接）、视觉（外部氛围图开头一张无 caption、外链保留 + 本地备份、同日不固定同一张（slug 差异化）+ 论文图该嵌就嵌配白话 caption；emoji 适当点缀——资源块平台 + H2 语义 + 列表关键词，数字/caveat 不加）、篇幅 3500-6500 字、每段 ≤4-5 行、 -->
-<!-- 标题用论文关键词/简称 + 面向开发者的钩子。绝不编造论文未说的内容。 -->
-<!-- 小标题（H2）干净直白，不带「（不钻细节）」「（小段 caveat）」这类指导括注——括注是这里的写法提示，不是成文标题。 -->
-<!-- 段落不硬换行：正文与列表项写在一行，段间空行分隔（遵 CLAUDE.md）。 -->
+<!-- Copy and use: fill in section by section against this template when generating a blog. Frontmatter is mandatory; each section carries length and writing guidance. -->
+<!-- Principles: plain language (keep technical terms + attach plain-language explanations + give metrics a reading direction so readers learn the terms; formulas: purpose only), progressive (why→how→what), industry resonance (the intro hits a domain pain point), -->
+<!-- interactive tone (self-Q&A + light humor, seasoning only, no jokes in serious places), author present (offer interpretation/judgment/gentle doubt, not a paraphrase), structure (one-sentence summary at the top as TL;DR; parallel points in lists, not stuffed into one paragraph; intro and closing sentences around lists; paragraph-to-paragraph handoffs), visuals (one external mood image at the top with no caption; keep the external link + local backup; do not reuse the same image on the same day (slug differentiates) + embed the paper's figures as needed with plain-language captions; emoji as light accents — resource-block platforms + H2 semantics + list keywords, none on numbers/caveats), length 3500-6500 characters, each paragraph ≤4-5 lines, -->
+<!-- Title uses the paper keyword/acronym + a developer-facing hook. Never fabricate anything the paper does not state. -->
+<!-- Subheadings (H2) stay clean and direct, without instructional parentheticals such as "(skip the details)" or "(short caveat section)" — those notes are writing hints here, not finished headings. -->
+<!-- No hard line breaks inside paragraphs: body text and list items on one line, blank line between paragraphs (per CLAUDE.md). -->
 
 ---
-title: "<活泼标题：论文关键词/简称 + 单个面向开发者的钩子，不塞完整论文标题>"
-subtitle: "<可选：一句话副标题，点出读者收益>"
-paper: "<原论文完整标题>"
+title: "<lively title: paper keyword/acronym + a single developer-facing hook; do not cram in the full paper title>"
+subtitle: "<optional: one-sentence subtitle stating the reader's payoff>"
+paper: "<full original paper title>"
 authors: ["..."]
-arxiv: "<arXiv ID 或空>"
+arxiv: "<arXiv ID or empty>"
 blog_date: "<YYYY-MM-DD>"
 read_minutes: <8-12>
 slug: "<kebab-case slug>"
-category: "<单一主分类（技术大类），如 人工智能 / 大模型 / 机器学习 / NLP / 计算机视觉 / 多模态 / 强化学习 / RAG / Agent / 智能文档 —— 推荐清单见 SKILL.md「输出与存放」>"
-tags: [<2-4 个泛化技术标签，如 LLM / AIGC / 人工智能 / 智能文档 / RAG / Agent / 多模态 —— 用泛化标签不造论文专属细标签，推荐清单见 SKILL.md>]
-abstract: "<≤200 字中文博文摘要——论文讲了什么、核心贡献、对读者意味什么；用于平台描述/SEO/列表预览，与正文 TL;DR 互补>"
-cover: "<开头氛围图外链 URL——必须 http(s):// 开头的图片直链（正文实际加载的远程地址）；❌ 不要写 'Bing 每日一图 · …' 文字描述，文字描述放 cover_source>"
-cover_backup: "<本地备份路径 imgs/cover.<ext>——外链失效时兜底>"
-cover_source: "<可选：图片来源描述，如 Bing 每日一图 · <copyright> 或 picsum · seed=<slug>，用于溯源/版权标注>"
+category: "<single primary category (broad technical area), e.g. Artificial Intelligence / LLM / Machine Learning / NLP / Computer Vision / Multimodal / Reinforcement Learning / RAG / Agent / Intelligent Documents — see 'Output and storage' in SKILL.md for the recommended list>"
+tags: [<2-4 generalized technical tags, e.g. LLM / AIGC / Artificial Intelligence / Intelligent Documents / RAG / Agent / Multimodal — use generalized tags, never paper-specific narrow labels; see SKILL.md for the recommended list>]
+abstract: "<≤200-character post abstract — what the paper is about, the core contribution, what it means for readers; used for platform description/SEO/list preview, complementary to the body TL;DR>"
+cover: "<external mood-image URL at the top — must be an image direct link starting with http(s):// (the remote address the body actually loads); ❌ do not write a text description like 'Bing daily image · ...', text descriptions go in cover_source>"
+cover_backup: "<local backup path imgs/cover.<ext> — fallback when the external link dies>"
+cover_source: "<optional: image source description, e.g. Bing daily image · <copyright> or picsum · seed=<slug>, for provenance/copyright attribution>"
 ---
 
-<!-- 正文从导语开始；元信息只在 frontmatter，正文不重复 -->
+<!-- The body starts with the intro; metadata lives only in frontmatter, never repeated in the body -->
 
 <!-- ============================================================ -->
-<!-- 标题范式（写之前选一种：论文关键词/简称 + 单个面向开发者的钩子；别堆，别塞完整论文标题）-->
+<!-- Title paradigms (pick one before writing: paper keyword/acronym + a single developer-facing hook; don't stack, don't cram in the full paper title)-->
 <!-- ============================================================ -->
-<!-- 1. 价值点式：<论文关键词>：把复杂价值说成一句人话 -->
-<!--    例："ExtractBench：让 AI 学会像会计一样读懂任意表格" -->
-<!-- 2. 痛点提问式：为什么 <领域痛点> 让 <受众> 头疼？ -->
-<!--    例："为什么让大模型读 5000 页财报，读到一半就开始胡编？" -->
-<!-- 3. 数字反差式：<最亮眼数字/反差> 背后的 <论文关键词> -->
-<!--    例："从 88% 暴跌到 28%：一篇论文测出了所有大模型的'阅读耐心'" -->
-<!-- 4. 悬念式：<反常识发现>：<论文关键词> 揭示了什么 -->
-<!--    例："你用的大模型可能正悄悄丢一半数据：ExtractBench 测出的真相" -->
-<!-- 5. 受益式：<受众> 该读的 <论文关键词>：能得到什么 -->
-<!--    例："做 RAG 的人该看看 ExtractBench：你的文档解析可能正丢一半数据" -->
-<!-- 选标题时：用关键词/简称（ExtractBench、Mamba、CRISPR-Kids），不塞完整冗长标题；钩子只选一个，要戳"这可能和我有关" -->
+<!-- 1. Value style: <paper keyword>: state the complex value in one plain sentence -->
+<!--    e.g. "ExtractBench: teaching AI to read any table like an accountant" -->
+<!-- 2. Pain-point question style: why does <domain pain point> give <audience> headaches? -->
+<!--    e.g. "Why does an LLM start making things up halfway through a 5,000-page financial report?" -->
+<!-- 3. Number-contrast style: the <paper keyword> behind <most striking number/contrast> -->
+<!--    e.g. "From 88% down to 28%: one paper measured every LLM's reading patience" -->
+<!-- 4. Suspense style: <counterintuitive finding>: what <paper keyword> reveals -->
+<!--    e.g. "Your LLM may be quietly dropping half your data: the truth ExtractBench measured" -->
+<!-- 5. Benefit style: the <paper keyword> <audience> should read: what you get out of it -->
+<!--    e.g. "If you build RAG, read ExtractBench: your document parsing may be dropping half your data" -->
+<!-- When picking a title: use the keyword/acronym (ExtractBench, Mamba, CRISPR-Kids), not the full verbose title; pick exactly one hook, and make it hit "this might concern me" -->
 
-<!-- 开头氛围图：放 H1 后，一张即可、无下方 caption；跑 scripts/fetch_cover.py 获取（slug+timestamp 种子，每次不同），禁止手选 -->
-<!-- 脚本输出 JSON 的 url → 正文外链 + frontmatter cover；backup → cover_backup；source → cover_source -->
-![氛围图](<脚本返回的外链 URL>)
+<!-- Opening mood image: place after the H1, one only, no caption below; run scripts/fetch_cover.py to get it (slug + timestamp seed, different every time), manual picking forbidden -->
+<!-- Script JSON: url → body external link + frontmatter cover; backup → cover_backup; source → cover_source -->
+![mood image](<the external URL returned by the script>)
 
-<!-- 💡 一句话总结（TL;DR）：放氛围图后、导语前，引用块给核心结论，让读者一眼判断要不要读下去；结尾不再重复 -->
-> 💡 **一句话总结**：<1-2 句核心结论——用什么方法解决什么问题、对谁有用、值不值得读>
+<!-- 💡 One-sentence summary (TL;DR): after the mood image, before the intro, a blockquote with the core conclusion so readers can judge at a glance whether to keep reading; not repeated at the end -->
+> 💡 **TL;DR**: <1-2 sentences of core conclusion — which method solves which problem, who it is useful to, whether it is worth the read>
 
-## 导语：用领域痛点把同行拉进来
+## Intro: pull your peers in with a domain pain point
 
-<!-- 2-3 短段，约 300-500 字。可以用一个设问或半开玩笑的吐槽开头（"先问一个可能戳到你的问题……"），把目标读者正在头疼的领域痛点"演"成切身体验，再自然引出论文。 -->
-<!-- 避免一上来就堆论文标题和术语。例："你那个跑得好好的文档抽取 pipeline，你真的确定它把整份文档读完了吗？"这种戳痛点 + 自问的破冰。 -->
+<!-- 2-3 short paragraphs, about 300-500 characters. You may open with a question or a half-joking complaint ("let me start with a question that may hit close to home ..."), staging the target reader's domain pain point as their own experience, then leading naturally into the paper. -->
+<!-- Avoid opening with the paper title and a pile of terminology. e.g. the ice-breaking pattern "that document-extraction pipeline of yours is running fine — are you sure it read the whole document?" — hits the pain point and asks a question at once. -->
 
-<!-- 项目资源块：导语后、正文前，引用块给出论文/代码/数据集/项目主页链接，用"想自己动手？"等提示语领起。 -->
-<!-- 每条一行、用 markdown 链接 [显示文字](URL)，显示文字用平台/资源名（如 GitHub · org/repo），别堆一行、别裸贴长 URL。无则省略，不编造。 -->
-<!-- 例：-->
-<!-- > **想自己动手试？** -->
-<!-- > - 📄 论文：[arXiv <id>](<url>) -->
-<!-- > - 💻 代码：[GitHub · org/repo](<url>) -->
-<!-- > - 📊 数据集：[HuggingFace · <name>](<url>) -->
+<!-- Project resource block: after the intro, before the body, a blockquote with paper/code/dataset/project-page links, led by a prompt like "want to try it yourself?". -->
+<!-- One line each, markdown links [display text](URL), display text is the platform/resource name (e.g. GitHub · org/repo) — don't cram onto one line, don't paste long bare URLs. Omit when absent; never invent. -->
+<!-- e.g.: -->
+<!-- > **Want to try it yourself?** -->
+<!-- > - 📄 Paper: [arXiv <id>](<url>) -->
+<!-- > - 💻 Code: [GitHub · org/repo](<url>) -->
+<!-- > - 📊 Dataset: [HuggingFace · <name>](<url>) -->
 
-## 这篇论文到底想解决什么问题？
+## What problem is this paper actually trying to solve?
 
-<!-- 约 500-800 字。用白话讲清"痛点"——现在哪里不行、为什么不行、谁在头疼。用一个类比让非同行也秒懂。点出论文的一句话研究问题。 -->
-<!-- 这里第一次自然带出论文全名 + 作者 + 出处链接，不堆元信息块。 -->
+<!-- About 500-800 characters. Explain the "pain point" in plain words — what is broken now, why it is broken, who is suffering. Use one analogy so non-specialists get it instantly. State the paper's research question in one sentence. -->
+<!-- This is where the full paper name + authors + venue link first appear naturally, without a metadata dump. -->
 
-## 它的思路是什么？
+## What is its approach?
 
-<!-- 约 800-1200 字。讲"作者怎么想的"，不是实现细节。关键机制用类比；公式只说"它的工作是 X"，最多给一个核心公式并用文字解释用途。 -->
-<!-- 技术名词首次出现配白话括注。可用"为什么会这样？因为……"的自问自答推进。如有架构图，嵌入并用白话 caption。 -->
+<!-- About 800-1200 characters. Cover "how the authors thought about it", not implementation details. Use analogies for key mechanisms; for formulas say only "its job is X" — give at most one core formula and explain its purpose in words. -->
+<!-- Attach a plain-language parenthetical to each technical term on first appearance. You may advance with self-Q&A such as "why does this happen? because ...". If there is an architecture diagram, embed it with a plain-language caption. -->
 
-![架构图](imgs/figX_xxx.png)
-*图说：一句话用白话告诉读者这张图想说明什么*
+![architecture diagram](imgs/figX_xxx.png)
+*Caption: one plain-language sentence telling readers what this figure is meant to show*
 
-## 效果到底怎么样？
+## How well does it actually work?
 
-<!-- 约 600-1000 字。挑 1-3 个最亮眼的数字/对比，用生活化的方式说"好多少/差多少"。不要列全表；选最能说明问题的。配结果图 + 白话 caption。 -->
-<!-- 诚实：也提一句哪里不行（自然带出，不扫兴）。 -->
+<!-- About 600-1000 characters. Pick 1-3 of the most striking numbers/comparisons and say "how much better/worse" in everyday terms. Do not reproduce the whole table; choose what makes the point. Pair with a result figure + plain-language caption. -->
+<!-- Be honest: also mention in one line where it falls short (naturally, without killing the mood). -->
 
-![关键结果](imgs/figY_yyy.png)
-*图说：白话解读这张图的趋势/对比*
+![key results](imgs/figY_yyy.png)
+*Caption: plain-language read of the figure's trend/comparison*
 
-## 为什么你要关心？
+## Why should you care?
 
-<!-- 约 400-700 字。对开发者/技术从业者的实际意义：能解决你什么问题、你怎么用、和你的技术栈/方向什么关系。结合当下趋势（某 AI 产品、某框架、某行业动向）。给 2-3 条"这对你意味着什么"——具体到可操作。 -->
-<!-- 这是博客区别于论文摘要的关键——讲 so what，且 so what 要落到读者的工作上。 -->
+<!-- About 400-700 characters. Practical meaning for developers/technical practitioners: which of your problems it solves, how you would use it, how it relates to your stack/direction. Tie in current trends (an AI product, a framework, an industry move). Give 2-3 "what this means for you" points — concrete enough to act on. -->
+<!-- This is what separates a blog from a paper abstract — say the so-what, and land it on the reader's work. -->
 
-## 理性看待
+## A sober look
 
-<!-- 约 200-400 字，1-2 短段。诚实点出局限/争议（如利益冲突、规模、未验证的假设），但不展开成批判。语气像朋友提醒，不像审稿人。 -->
-<!-- 这里是严肃处，保持克制，不打趣。 -->
+<!-- About 200-400 characters, 1-2 short paragraphs. Honestly name the limitations/controversies (conflicts of interest, scale, unverified assumptions) without turning it into a critique. The tone is a friend's reminder, not a reviewer's. -->
+<!-- This is a serious stretch: stay restrained, no humor. -->
 
-## 一句话总结
+## One-sentence summary
 
-<!-- 已移到开头作 TL;DR（见氛围图后）；结尾不再重复，避免首尾冗余。 -->
+<!-- Already moved to the top as the TL;DR (see after the mood image); not repeated at the end, avoiding head-tail redundancy. -->
 
-<!-- 注意：结尾不带任何仓库/skill 内部信息（作者/版本/出处三行）——全仓已废除出处块，发布物保持自解耦。 -->
+<!-- Note: the ending carries no repo/skill-internal information (the three lines of author/version/source) — the attribution block is abolished repo-wide, and the published piece stays self-contained. -->
 
-<!-- 注意：结尾也不带「（数据与结论均来自论文原文，解读部分为作者观点，欢迎交流。）」这类免责/特别说明——遵 CLAUDE.md 专业标准交付，事实与解读的边界写在行文里，结尾干净收束。 -->
+<!-- Note: the ending also carries no disclaimer/special note such as "(data and conclusions all come from the original paper; the interpretation is the author's opinion, discussion welcome)" — follow CLAUDE.md's professional standard: the boundary between fact and interpretation lives in the prose, and the ending closes cleanly. -->
 
 <!-- ============================================================ -->
-<!-- 自查清单（落盘前过一遍）-->
+<!-- Self-check list (go through it before saving) -->
 <!-- ============================================================ -->
-<!-- [ ] 标题用论文关键词/简称（不塞完整标题）+ 单个面向开发者的钩子 -->
-<!-- [ ] 小标题干净，无「（不钻细节）」「（小段 caveat）」这类指导括注 -->
-<!-- [ ] 导语用领域痛点/技术圈事件切入，有自问或打趣的破冰引子，没一上来就堆术语 -->
-<!-- [ ] 有互动语气（自问自答/轻度打趣点缀），但不油滑、不在严肃处抖机灵 -->
-<!-- [ ] 有作者自己的思考（解读/判断/温和质疑，标明是推测而非论文结论），不只复述论文 -->
-<!-- [ ] 每个技术名词首次出现有白话括注 -->
-<!-- [ ] 专业名词保留（不回避），评测指标给了"是什么/越高越好"判读，让读者学到术语 -->
-<!-- [ ] 公式（若有）只讲用途，没推导 -->
-<!-- [ ] 每段 ≤ 4-5 行，长段已拆 -->
-<!-- [ ] 并列分点（≥3 个）已拆成 markdown 列表，没塞在一段 -->
-<!-- [ ] 段间有承接词，列表前后有引出/收束句，全文是一条线不是散点 -->
-<!-- [ ] 一句话带走放开头（氛围图后）作 TL;DR，结尾不重复 -->
-<!-- [ ] 效果节有 1-3 个具体数字 + 生活化对比 -->
-<!-- [ ] 有"为什么你要关心"（so what 落到读者工作），不止复述论文 -->
-<!-- [ ] 共鸣主线是行业痛点（生活类比只用于解释概念，不当主线） -->
-<!-- [ ] emoji 适当点缀（资源块平台 + H2 语义 + 列表关键词），数字/caveat 不加，不堆砌 -->
-<!-- [ ] caveat 诚实但不扫兴 -->
-<!-- [ ] 篇幅 3500-6500 字 -->
-<!-- [ ] 开头一张氛围图（跑 scripts/fetch_cover.py 用 slug+timestamp 种子获取，禁止手选），无 caption；正文用脚本返回外链 URL + 备份已下载到 imgs/，frontmatter cover（**必须 http(s):// 图片直链，不是文字描述**）/cover_backup/cover_source 齐全 -->
-<!-- [ ] frontmatter 齐全（含 category 单一主分类 + tags 2-4 个泛化技术标签，不造论文专属细标签） -->
-<!-- [ ] 全文无仓库/skill 内部信息：结尾不带三行出处块（作者/版本/出处） -->
-<!-- [ ] 结尾无免责/特别说明尾巴（「解读为作者观点，欢迎交流」「仅供参考」等），干净收束 -->
-<!-- [ ] 论文事实忠于原文，未编造；不确定标 (uncertain) -->
+<!-- [ ] Title uses the paper keyword/acronym (not the full title) + a single developer-facing hook -->
+<!-- [ ] Subheadings are clean, with no instructional parentheticals like "(skip the details)" or "(short caveat section)" -->
+<!-- [ ] The intro enters via a domain pain point / tech-community event, with a question or humorous ice-breaker, not a pile of terminology -->
+<!-- [ ] Interactive tone present (self-Q&A / light humor as accents), never slick, no jokes in serious places -->
+<!-- [ ] The author's own thinking is present (interpretation/judgment/gentle doubt, labelled as conjecture rather than paper conclusion), not a paraphrase -->
+<!-- [ ] Every technical term gets a plain-language parenthetical on first appearance -->
+<!-- [ ] Technical terms are kept (not dodged), and metrics get a "what it is / higher is better?" reading so readers learn the terms -->
+<!-- [ ] Formulas (if any) give purpose only, no derivation -->
+<!-- [ ] Each paragraph ≤ 4-5 lines, long ones split -->
+<!-- [ ] Parallel points (≥3) are split into markdown lists, not stuffed into one paragraph -->
+<!-- [ ] Paragraphs hand off to each other, lists have introducing/closing sentences, the whole piece is one line rather than scattered dots -->
+<!-- [ ] The one-sentence takeaway sits at the top (after the mood image) as the TL;DR, not repeated at the end -->
+<!-- [ ] The results section has 1-3 concrete numbers + an everyday comparison -->
+<!-- [ ] There is a "why should you care" section (so-what lands on the reader's work), not just a paraphrase -->
+<!-- [ ] The resonance line is industry pain points (everyday analogies only explain concepts, never the main line) -->
+<!-- [ ] Emoji as light accents (resource-block platforms + H2 semantics + list keywords), none on numbers/caveats, not piled up -->
+<!-- [ ] Caveats are honest but not mood-killing -->
+<!-- [ ] Length 3500-6500 characters -->
+<!-- [ ] One opening mood image (fetched by running scripts/fetch_cover.py with a slug + timestamp seed, manual picking forbidden), no caption; the body uses the external URL the script returned and the backup is already downloaded to imgs/, with frontmatter cover (**must be an http(s):// image direct link, not a text description**) / cover_backup / cover_source all present -->
+<!-- [ ] frontmatter complete (including a single primary `category` + 2-4 generalized `tags`, no paper-specific narrow labels) -->
+<!-- [ ] No repo/skill-internal information anywhere: the ending has no three-line attribution block (author/version/source) -->
+<!-- [ ] No disclaimer/special-note tail at the end ("interpretation is the author's opinion, discussion welcome", "for reference only", etc.), closes cleanly -->
+<!-- [ ] Paper facts are faithful to the original, nothing invented; anything uncertain marked (uncertain) -->

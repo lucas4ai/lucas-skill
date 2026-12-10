@@ -1,181 +1,162 @@
 ---
 name: lucas-tech-writing
 description: >-
-  输入一个技术主题，检索多篇 Web 技术文档（官方文档/技术博客/教程，核心参考 ≥3 篇）做调研素材，
-  把散落各处的碎片知识消化成一篇新手可读、完整自洽、带图带代码的技术博客——读者不需要再点开
-  任何源文档。模块化主题给出逐模块快速上手；源文档缺代码时主动查官方文档/GitHub 补齐并查证
-  API 真实存在；图片取自源文档，AI 逐张检查水印（无水印直接用+署名，能换就换，稀缺必要的
-  保留原样+显著标注，绝不裁剪涂抹）。反拼凑：一条叙事线消化所有来源，来源只出现在文末参考。
-  产出干货向：反冗余、反课程腔，每段都要有信息量，基础讲清后必给进阶拓展（调优/生态/边界）。
-  用户提到写篇 XX 的博客、调研这个技术写成文章、把零散资料整理成完整教程、XX 入门文章帮我
-  写一篇、这个主题写成博文、写篇 XX 的干货文、tech writing、topic to blog、write a
-  tutorial/blog about X 时使用本技能。
-version: "1.1.1"
-author: lucas
-user-invocable: true
-argument-hint: "[技术主题，可带版本/语言/平台等范围限定]"
-allowed-tools: Read, Write, Bash, WebSearch, WebFetch
+  Given a technical topic, researches multiple web docs (official docs, blogs, tutorials; at
+  least three core sources) and digests those scattered fragments into one
+  beginner-readable, complete, self-contained technical blog with images and code, so the
+  reader never opens a source doc. Modular topics get a per-module quick start; when sources
+  lack code it proactively checks official docs and GitHub and verifies the APIs exist;
+  images come from the source docs with a per-image watermark check (use when clean and
+  credit it, replace when possible, keep and flag prominently when scarce and necessary,
+  never crop or scrub). Anti-pastiche: one narrative line digests all sources; sources appear
+  only in the final references. Delivery is substance-first, anti-redundant, anti-course-tone,
+  and every topic gets an expansion (tuning, ecosystem, limits) once the basics are covered.
+  Use when the user mentions write a tutorial about X, tech writing, topic to blog, turning
+  scattered docs into one tutorial, or a post about X.
+metadata:
+  version: "1.1.2"
+  author: lucas
+  user-invocable: true
+  command_hint: "[technical topic, optionally scoped by version / language / platform]"
+allowed-tools: Read Write Bash WebSearch WebFetch
 ---
 
-# lucas-tech-writing — 技术主题多文档调研成文
+# lucas-tech-writing — multi-document research into a finished technical post
 
-**核心理念：把散落在多篇文档里的碎片知识，消化成一篇新手读得懂、读完能动手、带图带代码的完整博客——读者不需要点开任何一篇源文档。不是把文档拼起来，而是像一位懂行的作者自己研究后独立写出来的。**
+**Core idea: digest the fragments scattered across several documents into one complete blog post that a newcomer can understand, act on, and follow with images and code — the reader never has to open a single source document. This is not stitching documents together; it reads like an author who knows the field did the research and then wrote the piece independently.**
 
-输入一个技术主题，检索多篇 Web 技术文档（官方文档 / 权威技术博客 / 教程，**核心参考 ≥3 篇**）作为调研素材。每篇往往只讲清主题的一个碎片：有的讲概念不讲实操、有的有步骤但缺原理、有的代码缺失或版本过时。本技能逐篇消化形成**知识地图**（哪些块已覆盖、哪些是缺口），补齐缺口，再按**主题自身逻辑**重写成一条叙事线的博文。
+Given a technical topic, search multiple web technical documents (official docs / authoritative technical blogs / tutorials, **at least three core sources**) as research material. Each one usually covers a single fragment: one explains the concept but not the practice, one has steps but no rationale, one is missing code or is on an outdated version. This skill digests them one by one into a **knowledge map** (which blocks are covered, which are gaps), fills the gaps, then rewrites everything into a single narrative that follows **the topic's own logic**.
 
-## 路径约定
+## Path conventions
 
-- **`${SKILL_DIR}`**：本技能根目录（含本 `SKILL.md` 的文件夹）。经 symlink 发现层加载时即为
-  `skills/lucas-tech-writing/`。
-- 下文用 `$IMGFETCH` 指代 `${SKILL_DIR}/scripts/fetch_images.py`。**始终用绝对路径调用**。
-- 封面图与孤儿图自检**复用兄弟 skill 的脚本**（跨 skill 复用是既有惯例）：
-  - 封面：`python3 skills/lucas-paper-blog/scripts/fetch_cover.py <slug> <YYYYMMDDHHmmss> outputs/lucas-tech-writing/<slug>/`（仓库根相对路径；禁止手选）
-  - 自检：`python3 skills/lucas-paper-read/scripts/check_imgs.py outputs/lucas-tech-writing/<slug>/`
-- 产出默认落盘到 `./outputs/lucas-tech-writing/{slug}/`（用户指定路径时从其指定）。
+- **`${SKILL_DIR}`**: the root directory of this skill (the folder containing this `SKILL.md`). When loaded through the symlink discovery layer it resolves to `skills/lucas-tech-writing/`.
+- Below, `$IMGFETCH` stands for `${SKILL_DIR}/scripts/fetch_images.py`. **Always invoke it by absolute path**.
+- Cover image and orphan-image checks **reuse sibling-skill scripts** (cross-skill reuse is an established convention here):
+  - Cover: `python3 skills/lucas-paper-blog/scripts/fetch_cover.py <slug> <YYYYMMDDHHmmss> outputs/lucas-tech-writing/<slug>/` (repo-root-relative path; picking a cover by hand is forbidden)
+  - Self-check: `python3 skills/lucas-paper-read/scripts/check_imgs.py outputs/lucas-tech-writing/<slug>/`
+- Output lands in `./outputs/lucas-tech-writing/{slug}/` by default (follow the user's path when one is given).
 
-## 与体系内其它 skill 的分工
+## Division of labour with other skills in the suite
 
-| 场景 | 使用技能 |
+| Scenario | Skill to use |
 |------|----------|
-| **技术主题 → 多文档调研 → 完整入门博客** | **本技能（lucas-tech-writing）** |
-| 单篇论文 → 通俗科普博客 | `lucas-paper-blog` |
-| 已有报告 / 事件报告 → 通俗博文 | `lucas-report-blog` |
-| 学术文献检索（论文线） | `lucas-paper-search` |
-| 新闻 / 热点事件调研报告 | `lucas-news-report` |
-| 复盘本会话中 skill 暴露的问题 | `lucas` |
+| **Technical topic → multi-document research → complete getting-started blog** | **this skill (lucas-tech-writing)** |
+| Single paper → accessible explainer blog | `lucas-paper-blog` |
+| Existing report / incident report → accessible blog post | `lucas-report-blog` |
+| Academic literature search (paper track) | `lucas-paper-search` |
+| News / current-event research report | `lucas-news-report` |
+| Retrospective on problems this session exposed in the skill | `lucas` |
 
-**与 `lucas-paper-blog` 的边界**：同属博客体裁、语气规范一致；输入不同——paper-blog 输入是**单篇论文**（parse 结果 / 精读笔记 / 论文地址），本技能输入是**主题**，需自行多源检索并消化整合。
-
----
-
-## 触发条件
-
-- 明确提及：写篇 XX 的博客 / 教程 / 入门文章、调研 XX 写成文章、把零散资料整理成完整教程、
-  帮我写一篇 XX 怎么上手、这个主题写成博文、整理成一篇完整的
-- 英文：tech writing, topic to blog, write a blog/tutorial about X, research and write an article on X
-- 斜杠指令：`/lucas-tech-writing`、`/技术写作`
-- 给了一个技术主题（框架 / 工具 / 协议 / 概念 / 方向），要的产出是**一篇文章**
-
-**不触发**：
-- 单篇论文解读 / 科普（→ `lucas-paper-blog`）
-- 已有报告要转博文（→ `lucas-report-blog`）
-- 新闻 / 事件来龙去脉（→ `lucas-news-report`）
-- 只检索文献不成文（→ `lucas-paper-search`）
+**Boundary with `lucas-paper-blog`**: both are blog genre with the same tone rules, but the inputs differ — paper-blog takes **a single paper** (parse output / close-reading notes / paper URL), while this skill takes **a topic** and must search multiple sources itself before digesting and integrating them.
 
 ---
 
-## 输入（自动推断——绝不追问确认）
+## Trigger conditions
 
-从 `$ARGUMENTS` 自动推导，首轮即跑：
+- Explicit mentions: write a blog post / tutorial / getting-started article about X, research X and write it up, turn these scattered notes into a complete tutorial, help me write an intro to X, turn this topic into a post, organize this into one complete piece
+- English: tech writing, topic to blog, write a blog/tutorial about X, research and write an article on X
+- Slash commands: `/lucas-tech-writing`, `/tech-writing`
+- A technical topic is given (framework / tool / protocol / concept / field) and the expected output is **an article**
 
-- **主题**：一个技术 / 框架 / 工具库 / 协议 / 概念 / 方向。用户给的范围限定（版本、语言、
-  平台、场景）原样保留，检索与成文都限定在该范围内
-- **深浅**：默认新手向（见核心准则）；用户明确说"进阶""面向资深"时才上调假设的读者水平
-- **语言**：默认中文成文；检索中英并用（英文一手资料通常更全）
-
-**唯一允许的停顿**：两轮多角度补搜后核心参考仍 <3 篇 → 停下如实报告（找到哪些、主题是否
-太窄 / 太新 / 有歧义），与用户确认后再继续。**绝不硬凑不相关文档充数。**
+**Do not trigger**:
+- Single-paper explanation / popular science (→ `lucas-paper-blog`)
+- An existing report that needs converting into a blog post (→ `lucas-report-blog`)
+- The background and trajectory of a news event (→ `lucas-news-report`)
+- Literature search without writing (→ `lucas-paper-search`)
 
 ---
 
-## 主流程
+## Inputs (infer automatically — never ask for confirmation)
+
+Derive from `$ARGUMENTS` and start on the first turn:
+
+- **Topic**: a technology / framework / library / protocol / concept / field. Any scope the user gives (version, language, platform, scenario) is preserved verbatim, and both the search and the writing stay inside it
+- **Level**: beginner-oriented by default (see Core principles); raise the assumed reader level only when the user explicitly says "advanced" / "for experienced practitioners"
+- **Language**: write in Chinese by default; search in both Chinese and English (English primary sources are usually more complete)
+
+**The only permitted pause**: if core sources are still <3 after two rounds of multi-angle follow-up search → stop and report honestly (what was found, whether the topic is too narrow / too new / ambiguous), and continue only after confirming with the user. **Never pad the list with irrelevant documents.**
+
+---
+
+## Main flow
 
 ```
 parse-topic → search-docs → digest → fill-gaps → outline-and-write → images → save-and-check → deliver
 ```
 
-1. **解析主题**：从 `$ARGUMENTS` 推断主题与范围限定
-2. **多源检索**（→ `references/research-workflow.md`）：WebSearch 多角度（是什么 / 怎么上手 /
-   原理 / 对比 / 踩坑 / 进阶调优，中英各查），筛出**核心参考 ≥3 篇**（官方文档优先）
-3. **逐篇消化**（→ `references/research-workflow.md`）：逐篇读全文，填知识地图（概念 / 原理 /
-   安装 / 最小示例 / 模块用法 / 对比 / 坑 / 进阶拓展 各块覆盖情况）+ 时效标注 + 代码缺口 +
-   图片候选清单（知识地图在会话内完成，**不落盘中间文件**）
-4. **缺口补查**（→ `references/code-and-quickstart.md`）：知识缺口查官方文档 / GitHub 仓库补齐；
-   **缺代码必须补**，补的代码 API 经 fetch 查证真实存在、可运行
-5. **大纲与写作**：`Read` `assets/blog-template.md`，按新手向叙事线出大纲再写；反拼凑准则见
-   `references/anti-patchwork.md`——一条叙事线消化所有来源，正文无来源痕迹
-6. **图片处理**（→ `references/image-workflow.md`）：候选图清单 → `python3 "$IMGFETCH" --manifest ... --output-dir ...`
-   下载 → `Read` 逐张查看（内容匹配 + **水印分级**）→ 按叙事需要嵌入；封面跑 fetch_cover.py
-7. **落盘自检**：写到 `./outputs/lucas-tech-writing/{slug}/{YYYYMMDDHHmmss}_{slug}.md`；
-   跑 check_imgs.py 查孤儿图；frontmatter 自检（`cover` http 开头、`sources` 列全核心参考）
-8. **交付**：路径 + 标题 + 一两句要点（消化了几篇、配图几张、水印处理情况）；**不内联重贴
-   全文**；附后续衔接（见 §后续衔接）
+1. **Parse the topic**: infer the topic and any scope from `$ARGUMENTS`
+2. **Multi-source search** (→ `references/research-workflow.md`): WebSearch from multiple angles (what it is / how to get started / how it works / comparisons / pitfalls / advanced tuning, in Chinese and English), and shortlist **at least three core sources** (official docs first)
+3. **Digest document by document** (→ `references/research-workflow.md`): read each one in full, fill the knowledge map (coverage of concept / mechanism / install / minimal example / module usage / comparison / pitfalls / advanced expansion) plus freshness notes, code gaps, and an image candidate list (the knowledge map is built in-session; **no intermediate files on disk**)
+4. **Fill the gaps** (→ `references/code-and-quickstart.md`): close knowledge gaps from official docs / the GitHub repository; **missing code must be filled in**, and any code you add must have its APIs verified by fetching that they really exist and run
+5. **Outline and write**: `Read` `assets/blog-template.md`, outline along the beginner narrative line before writing; the anti-pastiche rules are in `references/anti-patchwork.md` — one narrative line digests every source, with no source traces in the body
+6. **Image handling** (→ `references/image-workflow.md`): image candidate list → `python3 "$IMGFETCH" --manifest ... --output-dir ...` to download → `Read` each image (content match + **watermark grading**) → embed where the narrative needs them; run fetch_cover.py for the cover
+7. **Save and self-check**: write to `./outputs/lucas-tech-writing/{slug}/{YYYYMMDDHHmmss}_{slug}.md`; run check_imgs.py for orphan images; check the frontmatter (`cover` starts with http, `sources` lists every core source)
+8. **Deliver**: path + title + one or two lines of highlights (how many documents were digested, how many images, how watermarks were handled); **do not re-paste the full text inline**; append the follow-up handoff (see §Follow-up handoff)
 
 ---
 
-## 核心准则
+## Core principles
 
-- **新手可读**：默认读者刚接触这个主题——术语首次出现配白话解释、先 why 后 how、机制配一个
-  生活类比、循序渐进不堆术语；读完能建立完整认知并动手跑起来
-- **干货密度**：每段都要有信息量——命令、参数、数字、版本、结论；砍掉课程腔（"本节我们将
-  学习……"）、客套铺垫与重复解释；空评价换具体事实（"非常快"→"官方基准 X 场景比 Y 快 30%"）
-- **有拓展**：基础讲清后必给进阶一层——调优参数、生态工具、组合用法、边界与局限，不让文章
-  停在入门；拓展同样要具体可带走，不是罗列关键词（写法见 `assets/blog-template.md` §五）
-- **完整自洽**：读者不点开任何源文档也能完整搞懂主题；源文档的缺口（没讲的机制、缺的代码、
-  过时的步骤）必须补齐，而不是跟着缺
-- **反拼凑**：章节按主题自身逻辑组织，不按来源组织；所有事实消化进统一口径，正文不出现
-  "根据官方文档""某博客说"式痕迹；来源只出现在文末参考来源与图注署名
-- **模块化主题给快速上手**：主题是多模块框架 / 工具库时，必有「5 分钟跑通最小示例 + 每个核心
-  模块一个 quick start（干什么 + 最小代码 + 怎么验证跑通）」
-- **代码真实**：可运行、API 查证过、依赖与版本标明；禁止编造 API、禁止伪代码糊弄；验证不了的
-  不写
-- **水印分级**：无明显水印 → 直接用 + 图注署名；有水印且有替代 → 弃用换图；有水印但稀缺必要
-  → 保留原样 + 显著来源标注；**绝不裁剪、涂抹、遮挡水印**；图库大水印一律不用
-- **绝不编造**：事实忠于来源，冲突按版本 / 场景澄清，裁不断标 uncertain；错误如实上报
-- **体裁规范**：TL;DR、资源块、自问自答、段落 ≤4-5 行、一段一行（不硬换行）——与
-  `lucas-paper-blog` 同语气，细节见 `assets/blog-template.md`
+- **Beginner-readable**: assume the reader has just met the topic — explain each term in plain language the first time it appears, give the why before the how, back each mechanism with an everyday analogy, and move step by step instead of piling on jargon; after reading, the reader should have a complete picture and be able to run it
+- **Substance density**: every paragraph must carry information — commands, parameters, numbers, versions, conclusions. Cut course tone ("in this section we will learn…"), courtesy filler, and repeated explanations; replace empty evaluations with concrete facts ("very fast" → "the official benchmark puts it 30% ahead of Y in scenario X")
+- **Expansion required**: once the basics are explained, always add one advanced layer — tuning parameters, ecosystem tools, combined usage, boundaries and limitations — so the article does not stop at the beginner level; the expansion must be just as concrete and take-away-able, not a list of keywords (see `assets/blog-template.md` §5 for the writing pattern)
+- **Complete and self-contained**: the reader must be able to understand the topic fully without opening any source document; gaps in the sources (an unexplained mechanism, missing code, outdated steps) must be filled rather than inherited
+- **Anti-pastiche**: organize sections by the topic's own logic, never by source; digest every fact into one consistent voice, and keep traces like "according to the official docs" or "one blog says" out of the body; sources appear only in the closing references and image credits
+- **Modular topics get a quick start**: when the topic is a multi-module framework / library, the article must include "run the minimal example in 5 minutes + one quick start per core module (what it does + minimal code + how to verify it runs)"
+- **Real code**: runnable, APIs verified, dependencies and versions stated; inventing APIs or faking it with pseudocode is forbidden; anything you cannot verify does not go in
+- **Watermark grading**: no visible watermark → use it as is + credit it in the caption; watermark present and a replacement exists → drop it and swap the image; watermark present but the image is scarce and necessary → keep it as is + label the source prominently; **never crop, scrub, or cover a watermark**; stock-photo watermarks are never used
+- **Never fabricate**: facts stay faithful to the sources, conflicts are resolved by version / scenario, and anything unresolved is marked uncertain; errors are reported honestly
+- **Genre conventions**: TL;DR, resource block, self-questioning rhythm, paragraphs ≤4–5 lines, one paragraph per line (no hard wrapping) — same tone as `lucas-paper-blog`, details in `assets/blog-template.md`
 
 ---
 
-## 输出与存放
+## Output and location
 
 ```
 outputs/lucas-tech-writing/{slug}/
-  ├── {YYYYMMDDHHmmss}_{slug}.md   # 博客文章
-  └── imgs/                         # 取自源文档的图 + 封面备份
+  ├── {YYYYMMDDHHmmss}_{slug}.md   # the blog post
+  └── imgs/                         # images taken from the source docs + cover backup
 ```
 
-- **slug**：主题 kebab-case（如 `mcp-quickstart`、`vector-db-intro`）
-- **frontmatter**：`title` / `topic` / `slug` / `category` / `tags` / `abstract` / `read_minutes` /
-  `blog_date` / `cover` / `cover_backup` / `cover_source` / `sources` / `generator` / `generated_at`
-  ——完整字段与成文骨架见 `assets/blog-template.md`
-- **不带文末出处块、不带免责 / 特别说明尾巴**（出处块仓库已废除；免责尾巴遵 CLAUDE.md「按专业标准交付」——不写「仅供参考」「欢迎交流」这类结尾）；参考来源节属于文章内容，保留
+- **slug**: kebab-case version of the topic (e.g. `mcp-quickstart`, `vector-db-intro`)
+- **frontmatter**: `title` / `topic` / `slug` / `category` / `tags` / `abstract` / `read_minutes` / `blog_date` / `cover` / `cover_backup` / `cover_source` / `sources` / `generator` / `generated_at` — full field list and article skeleton in `assets/blog-template.md`
+- **No closing provenance block and no disclaimer / special-note tail** (the provenance block has been retired repo-wide; the disclaimer tail follows the CLAUDE.md rule of delivering to professional standards — do not write closers like "for reference only" or "feedback welcome"); the references section is article content and stays
 
 ---
 
-## 后续衔接
+## Follow-up handoff
 
-博客落盘后附一句最相关的下一步：
+After the blog is saved, append one line with the most relevant next step:
 
-- **`/lucas`**：复盘本次成文（检索质量、知识地图完整性、反拼凑与新手向是否到位、水印处理）
-- **`/lucas-paper-search`**：若主题有学术侧值得深挖（原理 / 论文线），转论文检索继续
-- 若这篇博客基于的某个事实需要核对原文，参考来源节已列全部文档 URL，可直接回查
+- **`/lucas`**: retrospective on this writing run (search quality, knowledge-map completeness, anti-pastiche and beginner-readability, watermark handling)
+- **`/lucas-paper-search`**: when the topic has an academic side worth digging into (mechanisms / paper track), continue with literature search
+- If a fact in this blog needs checking against the original, the references section already lists every document URL for direct lookup
 
-> 话术示例：路径 + 要点后补一句「想复盘这次成文质量可用 `/lucas`；想深挖学术侧可用 `/lucas-paper-search`」。
+> Phrasing example: after the path and highlights, add "run `/lucas` to review this run, or `/lucas-paper-search` to dig into the academic side".
 
 ---
 
-## Reference 文件索引
+## Reference file index
 
-| 文件 | 何时 Read |
+| File | When to Read |
 |------|-----------|
-| `references/research-workflow.md` | 开始检索前：多角度检索、来源分级、逐篇消化与知识地图填法 |
-| `references/code-and-quickstart.md` | 进入写作前：代码缺口补查渠道、API 查证、可运行底线、快速上手模块写法 |
-| `references/image-workflow.md` | 处理图片时：候选图清单、下载、逐张查看、水印分级、署名格式 |
-| `references/anti-patchwork.md` | 动笔前与通读自检时：叙事线组织、来源消化、冲突澄清的正反例与清单 |
-| `assets/blog-template.md` | 大纲与落盘时：标题范式、章节骨架、frontmatter、干货与拓展写法、图注与参考来源格式 |
-| `scripts/fetch_images.py` | 下载源文档图片时**必跑**：格式校验、大小校验、hash 去重 |
+| `references/research-workflow.md` | Before searching: multi-angle search, source grading, per-document digestion and how to fill the knowledge map |
+| `references/code-and-quickstart.md` | Before writing: where to fill code gaps, API verification, the runnable bar, how to write the quick-start modules |
+| `references/image-workflow.md` | When handling images: candidate list, download, per-image inspection, watermark grading, credit format |
+| `references/anti-patchwork.md` | Before drafting and when reading through for self-check: narrative organization, source digestion, conflict resolution — with good and bad examples |
+| `assets/blog-template.md` | When outlining and saving: title patterns, section skeleton, frontmatter, substance and expansion patterns, caption and reference formats |
+| `scripts/fetch_images.py` | **Must run** when downloading source-doc images: format sniffing, size validation, hash de-duplication |
 
 ---
 
-## 版本管理
+## Version management
 
-**当前版本**：见 frontmatter `version` 与 `CHANGELOG.md` 最新条目。
+**Current version**: see the frontmatter `version` and the newest entry in `CHANGELOG.md`.
 
-每次修改本技能**必须**：
-1. 递增 `SKILL.md` frontmatter `version`
-2. 写入 `CHANGELOG.md`（Added / Changed / Fixed / Removed）
-3. 向用户说明版本号与变更要点
-4. 本 skill 源目录有增删 / 重命名时，跑 `./scripts/link-project.sh` 同步发现层
+Every change to this skill **must**:
+1. Bump `version` in the `SKILL.md` frontmatter
+2. Add an entry to `CHANGELOG.md` (Added / Changed / Fixed / Removed)
+3. Tell the user the version number and the key changes
+4. Run `./scripts/link-project.sh` to sync the discovery layer whenever this skill's source directory has additions, deletions, or renames
 
-版本号规则：MAJOR（流程 / 输出规范 breaking）/ MINOR（新 reference、新脚本能力、新准则）/ PATCH（措辞、typo）。
+Versioning rules: MAJOR (breaking changes to flow / output conventions) / MINOR (new reference, new script capability, new principle) / PATCH (wording, typos).

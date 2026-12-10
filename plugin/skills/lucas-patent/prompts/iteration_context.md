@@ -1,71 +1,71 @@
-# 迭代上下文（进入 merger / correction 前必读）
+# Iteration Context (read before entering merger / correction)
 
-## 本文作用
+## Role of this file
 
-约定**迭代时先干什么、产出什么**，避免 Agent 只输出分析段落而不落盘新稿，或错误回到 convert/draft 全流程。
+It fixes **what to do first when iterating and what to produce**, preventing the Agent from outputting analysis paragraphs without writing a new draft to disk, or wrongly falling back to the full convert/draft pipeline.
 
-## 何时读本文
+## When to read this file
 
-用户明显在**已有交底书或上一轮交付稿**上继续工作时（补材料、改章节、纠错、调保护点表述等），在 **`Read` `merger.md` 或 `correction_handler.md` 之前**先读本文。
+When the user is clearly continuing work on an **existing disclosure or a previously delivered draft** (adding material, changing chapters, correcting errors, adjusting protection-point wording, etc.), read this **before** **`Read`** `merger.md` or `correction_handler.md`.
 
-| 意图 | 下一步模板 |
+| Intent | Next template |
 |------|------------|
-| 补充文档、扩展方案、合并新材料 | `merger.md` |
-| 指出错误、与事实/参数不符、风格或保护点调整 | `correction_handler.md` |
-| 用户要求第五章「权利要求书式」强化（须与稿内已有保护点一致，禁止编造新场景） | `merger.md`（以第五章为主） |
+| Supplement documents, extend the solution, merge new material | `merger.md` |
+| Point out errors, factual/parameter mismatches, style or protection-point adjustments | `correction_handler.md` |
+| The user requests claim-style strengthening of Chapter 5 (must stay consistent with the protection points already in the draft; inventing new scenarios is forbidden) | `merger.md` (with Chapter 5 as the focus) |
 
-## 输入与输出
+## Input and output
 
-**输入**
+**Input**
 
-- 对话中的本轮说明；用户 @ 的文件或粘贴片段
-- **`Read`** 当前基准交底书 `.md`（用户路径或对话中最新交付稿）
+- This round's instructions in the conversation; files the user references or pasted fragments
+- **`Read`** the current baseline disclosure `.md` (the user's path or the latest delivered draft in the conversation)
 
-**输出**
+**Output**
 
-- 合并或纠正后的全文写入**新文件**（命名见 `references/delivery-naming.md`）
-- 同步生成同名 `.docx`
-- 旧版保留同目录，便于对照
+- The merged or corrected full text written into a **new file** (naming per `references/delivery-naming.md`)
+- The same-name `.docx` generated in sync
+- The old version stays in the same directory for comparison
 
-### 修订对话记录（必做）
+### Revision dialog log (mandatory)
 
-每完成一轮合并或纠正并落盘新 `.md`/`.docx` 后，须在**案件产出目录**维护：
+After each round of merging or correcting lands a new `.md`/`.docx`, maintain in the **case output directory**:
 
-- **文件名**：`交底书修订对话记录.md`（英文环境可用 `disclosure_revision_log.md`）
+- **File name**: `交底书修订对话记录.md` (in an English environment `disclosure_revision_log.md` is acceptable)
 
-**每条记录须含**：
+**Every entry must contain**:
 
-1. **记录时间**：本地时间 + UTC
-2. **类型**：合并迭代 / 纠正迭代
-3. **用户说明摘要**
-4. **本轮交付文件**：新时间戳 `.md`、`.docx` 文件名
-5. **合并/纠正摘要摘录**
+1. **Timestamp**: local time + UTC
+2. **Type**: merge iteration / correction iteration
+3. **Summary of the user's instructions**
+4. **This round's delivered files**: the new timestamped `.md`, `.docx` file names
+5. **Excerpt of the merge/correction summary**
 
-**推荐命令**：
+**Recommended command**:
 
 ```bash
-python3 ${SKILL_DIR}/tools/iteration_dialog_log.py \
-  --case-dir "{案件目录}" \
+python3 ${SKILL_DIR}/scripts/iteration_dialog_log.py \
+  --case-dir "{case-directory}" \
   --kind merge \
-  --user "{用户说明摘要}" \
-  --summary "{摘要摘录}" \
-  --artifacts "{案件名_时间戳.md},{案件名_时间戳.docx}"
+  --user "{summary of the user's instructions}" \
+  --summary "{summary excerpt}" \
+  --artifacts "{case-name_timestamp.md},{case-name_timestamp.docx}"
 ```
 
-`--kind correct` 用于纠正迭代。无法执行脚本时，**Read** 已有日志（无则 **Write** 创建），在文末**追加**结构相同的一条。
+`--kind correct` is for correction iterations. When the script cannot run, **Read** the existing log (or **Write** to create it if none), and **append** one entry with the same structure at the end.
 
-**禁止**：完成迭代交付却完全不更新对话记录文件。
+**Forbidden**: completing an iteration delivery without updating the dialog log file at all.
 
-## 建议执行顺序
+## Recommended execution order
 
-1. 读本文 → 选 `merger.md` 或 `correction_handler.md` 并 **Read**
-2. **Read** 基准稿 + 本轮补充材料
-3. 完成合并或纠正（自检见 `references/disclosure-checklist.md`）
-4. **Write** 新时间戳 `.md` → **export** 生成 `.docx`
-5. 追加 **`交底书修订对话记录.md`**
-6. 回复中写明新文件路径，并输出 **「合并摘要（留档）」** 或 **「纠正摘要（留档）」**
+1. Read this file → pick `merger.md` or `correction_handler.md` and **Read** it
+2. **Read** the baseline draft + this round's supplementary material
+3. Complete the merge or correction (self-check per `references/disclosure-checklist.md`)
+4. **Write** the new timestamped `.md` → run **export** to generate the `.docx`
+5. Append to **`交底书修订对话记录.md`** (the disclosure revision dialog log)
+6. State the new file path in the reply, and output **「合并摘要（留档）」** (merge summary, archived) or **「纠正摘要（留档）」** (correction summary, archived)
 
-## 禁止
+## Prohibited
 
-- 已判定迭代意图时，不经合并/纠正、不写入新时间戳文件，却去跑全文 convert 或仅输出分析
-- 例外：用户**明确要求**「重新挖掘 / 从头查新 / 重写交底书」
+- Once an iteration intent has been established, skipping the merge/correction and the new timestamped file, yet running a full convert or outputting only an analysis
+- Exception: the user **explicitly requests** "re-excavate / re-run the novelty search from scratch / rewrite the disclosure"

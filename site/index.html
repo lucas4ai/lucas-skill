@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>lucas-skill · Claude Code 多 Skill 工作区</title>
-  <meta name="description" content="lucas-skill：单一源 + symlink 发现层维护的 Claude Code / pi 多 Skill 工作区——改一处，处处最新。论文科研、写作发布、调研、工程脚手架四线 16 个技能。">
+  <title>lucas-skill · Claude Code Multi-Skill Workspace</title>
+  <meta name="description" content="lucas-skill: a Claude Code / pi multi-skill workspace maintained as a single source + symlink discovery layer — edit once, current everywhere. Paper research, writing & publishing, research, and engineering lines, 16+ skills.">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/logo-32.png">
   <link rel="stylesheet" href="styles/tokens.css">
@@ -16,18 +16,18 @@
 <header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="#/">
-      <img class="brand-logo" src="assets/logo.svg" alt="lucas-skill logo：中心实心块为 skills/ 唯一源，四条链路连接空心块为 symlink 发现层">
+      <img class="brand-logo" src="assets/logo.svg" alt="lucas-skill logo: solid center block is the single skills/ source, four links connect hollow blocks for the symlink discovery layer">
       <span class="brand-text">
         <span class="brand-name">lucas-skill</span>
         <span class="brand-sub">Claude Code Skill Workspace</span>
       </span>
     </a>
-    <nav class="tabs" id="nav" aria-label="站点导航">
-      <a href="#/" data-view="home" class="on">首页</a>
+    <nav class="tabs" id="nav" aria-label="site navigation">
+      <a href="#/" data-view="home" class="on">Home</a>
       <a href="#/skills" data-view="skills">Skills</a>
-      <a href="#/about" data-view="about">关于</a>
+      <a href="#/about" data-view="about">About</a>
     </nav>
-    <a class="gh-link" href="https://github.com/yjmm10/lusca-skill" target="_blank" rel="noopener" aria-label="GitHub 仓库">
+    <a class="gh-link" href="https://github.com/yjmm10/lusca-skill" target="_blank" rel="noopener" aria-label="GitHub repository">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
     </a>
   </div>
@@ -35,22 +35,22 @@
 
 <main class="wrap">
 
-  <!-- ========== 视图一：落地页 ========== -->
-  <section id="view-home" class="view" aria-label="首页">
+  <!-- ========== view 1: landing ========== -->
+  <section id="view-home" class="view" aria-label="home">
     <div class="hero">
       <div class="hero-grid">
         <div class="hero-copy">
-          <span class="hero-chip">单一源 · 处处最新</span>
+          <span class="hero-chip">Single source · current everywhere</span>
           <h1><span class="grad-text">lucas-skill</span></h1>
-          <p class="hero-tagline">用<strong>单一源 + symlink 发现层</strong>维护的 Claude Code / pi 多 Skill 工作区——<strong>改一处，处处最新</strong>。</p>
+          <p class="hero-tagline">A Claude Code / pi multi-skill workspace maintained as a <strong>single source + symlink discovery layer</strong> — <strong>edit once, current everywhere</strong>.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#/skills">浏览 Skills</a>
-            <a class="btn btn-outline" href="https://github.com/yjmm10/lusca-skill" target="_blank" rel="noopener">GitHub 仓库</a>
+            <a class="btn btn-primary" href="#/skills">Browse Skills</a>
+            <a class="btn btn-outline" href="https://github.com/yjmm10/lusca-skill" target="_blank" rel="noopener">GitHub repo</a>
           </div>
           <div class="hero-badges">
-            <span class="hero-badge">🗃️ 单一源管理</span>
-            <span class="hero-badge">🔗 symlink 发现层</span>
-            <span class="hero-badge">🖥️ cc + pi 双端发现</span>
+            <span class="hero-badge">🗃️ Single-source management</span>
+            <span class="hero-badge">🔗 Symlink discovery layer</span>
+            <span class="hero-badge">🖥️ cc + pi dual discovery</span>
           </div>
         </div>
         <div class="hero-emblem" aria-hidden="true">
@@ -59,92 +59,92 @@
       </div>
     </div>
 
-    <div class="stats" id="stats"><!-- JS 填充 --></div>
+    <div class="stats" id="stats"><!-- filled by JS --></div>
 
     <div class="chain-card">
-      <span class="chain-label">论文主线</span>
-      <span class="chain-node">lucas-paper-search<small>检索</small></span>
+      <span class="chain-label">Paper pipeline</span>
+      <span class="chain-node">lucas-paper-search<small>search</small></span>
       <span class="chain-arrow">→</span>
-      <span class="chain-node">lucas-pdf-parse<small>解析</small></span>
+      <span class="chain-node">lucas-pdf-parse<small>parse</small></span>
       <span class="chain-arrow">→</span>
-      <span class="chain-node">lucas-paper-read<small>精读</small></span>
+      <span class="chain-node">lucas-paper-read<small>read</small></span>
     </div>
 
-    <h2 class="section-title"><span class="kicker">Categories</span>五大分类</h2>
-    <div class="cat-grid" id="cat-grid"><!-- JS 填充 --></div>
+    <h2 class="section-title"><span class="kicker">Categories</span>Six categories</h2>
+    <div class="cat-grid" id="cat-grid"><!-- filled by JS --></div>
 
     <div class="howto">
-      <h2 class="section-title howto-title"><span class="kicker">Install</span>安装与使用</h2>
-      <p class="howto-prereq">前置：Claude Code（cc）或 pi；git。按场景四选一，都不用改本仓库内容。</p>
+      <h2 class="section-title howto-title"><span class="kicker">Install</span>Install & use</h2>
+      <p class="howto-prereq">Prerequisites: Claude Code (cc) or pi; git. Pick one of the four options per scenario — none require editing this repository.</p>
 
       <div class="method">
-        <h3 class="method-title"><span class="method-tag">推荐</span>一键安装（cc · 实体拷贝，无软链）</h3>
-        <pre class="code-block"># 全部安装（macOS / Linux / Windows Git Bash 通用）
+        <h3 class="method-title"><span class="method-tag">Recommended</span>One-line install (cc · real copy, no symlinks)</h3>
+        <pre class="code-block"># install everything (macOS / Linux / Windows Git Bash)
 curl -fsSL https://raw.githubusercontent.com/yjmm10/lusca-skill/main/scripts/install.sh | bash
 
-# 只装想要的（空格分隔名字）
+# install only the ones you want (space-separated names)
 curl -fsSL https://raw.githubusercontent.com/yjmm10/lusca-skill/main/scripts/install.sh | bash -s -- lucas-paper-read lucas-paper-blog</pre>
-        <p class="method-note">装到 <code>~/.claude/skills/</code>，所有项目可用；重复运行即整目录更新。</p>
+        <p class="method-note">Installs into <code>~/.claude/skills/</code>, available in all projects; rerunning updates the whole directory.</p>
       </div>
 
       <div class="method">
-        <h3 class="method-title">Plugin marketplace（cc 官方分发渠道 · 可版本管理）</h3>
+        <h3 class="method-title">Plugin marketplace (cc official channel · version-managed)</h3>
         <pre class="code-block">/plugin marketplace add yjmm10/lusca-skill
 /plugin install lucas-skills@lucas-skill</pre>
-        <p class="method-note">指令带插件前缀（如 <code>/lucas-skills:lucas-paper-read</code>）；按 description 自动触发不受影响，<code>/plugin</code> 面板里可随时升级/卸载。</p>
+        <p class="method-note">Commands carry the plugin prefix (e.g. <code>/lucas-skills:lucas-paper-read</code>); description-based auto-triggering is unaffected, and the <code>/plugin</code> panel allows upgrading/removing anytime.</p>
       </div>
 
       <div class="method">
         <h3 class="method-title">pi</h3>
         <pre class="code-block">pi install git:github.com/yjmm10/lusca-skill</pre>
-        <p class="method-note">一条命令装好；pi 启动时自动对齐远端 main，更新无感。本地开发试用：<code>pi -e /path/to/lusca-skill</code>。注意：已用 <code>link-pi.sh</code> 注册过的机器不要再装，同名 skill 会双重加载。</p>
+        <p class="method-note">One command installs everything; pi auto-tracks remote main at startup, updating silently. Local dev tryout: <code>pi -e /path/to/lusca-skill</code>. Note: machines already registered via <code>link-pi.sh</code> should not install again — same-name skills would double-load.</p>
       </div>
 
       <div class="method">
-        <h3 class="method-title"><span class="method-tag ghost">维护者</span>克隆 + 软链（单一源开发，改一处处处最新）</h3>
+        <h3 class="method-title"><span class="method-tag ghost">Maintainer</span>Clone + symlink (single-source development, edit once current everywhere)</h3>
         <pre class="code-block">git clone https://github.com/yjmm10/lusca-skill &amp;&amp; cd lusca-skill
-./scripts/link-project.sh   # 仅本仓库内可用（项目级 .claude/skills/）
-./scripts/link-global.sh    # 任意目录开 cc 都可用（~/.claude/skills/）</pre>
-        <p class="method-note">软链在 Windows 需开发者模式或 WSL——只想用 skill 请选上面的一键安装；脚本幂等，遇实体冲突报错不覆盖（<code>--dry-run</code> 预览）。只改 SKILL.md 正文无需重跑，新开会话即生效。</p>
+./scripts/link-project.sh   # usable inside this repo only (project-level .claude/skills/)
+./scripts/link-global.sh    # cc works from any directory (~/.claude/skills/)</pre>
+        <p class="method-note">Symlinks on Windows need Developer Mode or WSL — if you just want to use the skills, pick the one-line install above; scripts are idempotent and error out without overwriting on real-directory conflicts (<code>--dry-run</code> previews). Body-only SKILL.md edits need no rerun — a fresh session picks them up.</p>
       </div>
     </div>
   </section>
 
-  <!-- ========== 视图二：Skills ========== -->
-  <section id="view-skills" class="view" hidden aria-label="Skills 列表">
-    <p class="tab-hint">首次使用：先到<a href="#/">首页「快速上手」</a>完成 clone + link 挂载，本页的斜杠指令才能在会话里触发。</p>
-    <div class="filter-bar" id="filter-bar"><!-- JS 填充 --></div>
-    <div id="skill-groups"><!-- JS 填充 --></div>
+  <!-- ========== view 2: skills ========== -->
+  <section id="view-skills" class="view" hidden aria-label="skill list">
+    <p class="tab-hint">First use: complete clone + link from the <a href="#/">home quick start</a> so this page's slash commands can trigger in your sessions.</p>
+    <div class="filter-bar" id="filter-bar"><!-- filled by JS --></div>
+    <div id="skill-groups"><!-- filled by JS --></div>
   </section>
 
-  <!-- ========== 视图三：关于（布局骨架参考 fj-starmap 暖瓷卡片流） ========== -->
-  <section id="view-about" class="view" hidden aria-label="关于">
+  <!-- ========== view 3: about (layout skeleton modeled on fj-starmap warm-ceramic card flow) ========== -->
+  <section id="view-about" class="view" hidden aria-label="about">
     <div class="about-page">
 
       <section class="about-card">
-        <div class="panel-head"><h2>👋 关于作者</h2></div>
-        <div class="profile" id="profile" aria-live="polite"><!-- JS 渲染：数据取自 yjmm10.github.io profile.json，内置快照兜底 --></div>
-        <noscript><p>作者信息需启用 JavaScript 加载，也可直接访问 <a href="https://yjmm10.github.io/" target="_blank" rel="noopener">yjmm10.github.io</a> 查看。</p></noscript>
+        <div class="panel-head"><h2>👋 About the author</h2></div>
+        <div class="profile" id="profile" aria-live="polite"><!-- rendered by JS: data from yjmm10.github.io profile.json, built-in snapshot fallback --></div>
+        <noscript><p>The author card needs JavaScript; or visit <a href="https://yjmm10.github.io/" target="_blank" rel="noopener">yjmm10.github.io</a> directly.</p></noscript>
       </section>
 
       <section class="about-card">
-        <div class="panel-head"><h2>🧩 关于 lucas-skill</h2></div>
-        <p class="hero-sub">Claude Code 多 Skill 工作区 · 单一源，处处最新</p>
-        <p>本仓库用<strong>单一源 + symlink 发现层</strong>维护多个 Claude Code（cc）与 pi skill：所有 skill 源只在 <code style="font-family:var(--font-mono);font-size:var(--text-xs)">skills/&lt;category&gt;/&lt;name&gt;/</code>，<code style="font-family:var(--font-mono);font-size:var(--text-xs)">.claude/skills/</code>、<code style="font-family:var(--font-mono);font-size:var(--text-xs)">~/.claude/skills/</code> 一律是符号链接——改动只发生在唯一源，所有发现层即时同步，从根上杜绝「改了这份忘了那份」。</p>
-        <p>技能按<strong>论文科研 / 写作发布 / 调研 / 工程脚手架 / 元技能</strong>五线管理，覆盖论文检索、解析、精读、润色、LaTeX、海报，到论文与报告博客化、技术教程、事件调研，再到项目脚手架与产品官网的完整生产力链。</p>
+        <div class="panel-head"><h2>🧩 About lucas-skill</h2></div>
+        <p class="hero-sub">Claude Code multi-skill workspace · single source, current everywhere</p>
+        <p>This repo maintains multiple Claude Code (cc) and pi skills as a <strong>single source + symlink discovery layer</strong>: all skill sources live only in <code style="white-space:nowrap">skills/&lt;category&gt;/&lt;name&gt;/</code> (category subdirectories), and the discovery layer <code>~/.claude/skills/</code> is always symlinks — edits happen only at the single source, every discovery layer syncs instantly, killing "edited this copy, forgot that one" at the root.</p>
+        <p>Skills are organized in five lines — <strong>paper research / writing & publishing / research / engineering / meta</strong> — covering the full productivity chain from literature search, parsing, deep reading, polishing, LaTeX, and posters, through paper & report blogging, tech tutorials, and event research, to project scaffolding and product sites.</p>
         <div class="hero-badges">
-          <span class="hero-badge">🗃️ 单一源管理</span>
-          <span class="hero-badge">🔗 symlink 发现层</span>
-          <span class="hero-badge">🖥️ cc + pi 双端发现</span>
-          <span class="hero-badge">🤖 AI 原生工作流</span>
+          <span class="hero-badge">🗃️ Single-source management</span>
+          <span class="hero-badge">🔗 Symlink discovery layer</span>
+          <span class="hero-badge">🖥️ cc + pi dual discovery</span>
+          <span class="hero-badge">🤖 AI-native workflow</span>
         </div>
         <div class="info-grid">
-          <div class="info-item"><span class="info-k">Skill 总数</span><span class="info-v" id="info-count">—</span></div>
-          <div class="info-item"><span class="info-k">技能分类</span><span class="info-v">5 线管理</span></div>
-          <div class="info-item"><span class="info-k">论文主链</span><span class="info-v">检索 → 解析 → 精读</span></div>
-          <div class="info-item"><span class="info-k">源码仓库</span><span class="info-v"><a href="https://github.com/yjmm10/lusca-skill" target="_blank" rel="noopener">GitHub · lusca-skill</a></span></div>
-          <div class="info-item"><span class="info-k">本站部署</span><span class="info-v">GitHub Pages · Actions 自动部署</span></div>
-          <div class="info-item"><span class="info-k">站点数据</span><span class="info-v" id="info-generated">—</span></div>
+          <div class="info-item"><span class="info-k">Total skills</span><span class="info-v" id="info-count">—</span></div>
+          <div class="info-item"><span class="info-k">Skill categories</span><span class="info-v">5 lines</span></div>
+          <div class="info-item"><span class="info-k">Paper pipeline</span><span class="info-v">search → parse → read</span></div>
+          <div class="info-item"><span class="info-k">Source repository</span><span class="info-v"><a href="https://github.com/yjmm10/lusca-skill" target="_blank" rel="noopener">GitHub · lusca-skill</a></span></div>
+          <div class="info-item"><span class="info-k">Site hosting</span><span class="info-v">GitHub Pages · auto-deployed by Actions</span></div>
+          <div class="info-item"><span class="info-k">Site data</span><span class="info-v" id="info-generated">—</span></div>
         </div>
       </section>
 
@@ -157,12 +157,12 @@ curl -fsSL https://raw.githubusercontent.com/yjmm10/lusca-skill/main/scripts/ins
   <div class="wrap foot-row">
     <div class="foot-brand">
       <img src="assets/logo-32.png" alt="" width="22" height="22">
-      <span>lucas-skill · 单一源，处处最新</span>
+      <span>lucas-skill · single source, current everywhere</span>
     </div>
     <div class="foot-links">
       <a href="https://github.com/yjmm10/lusca-skill" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://yjmm10.github.io" target="_blank" rel="noopener">作者主页</a>
-      <a href="#/about">关于</a>
+      <a href="https://yjmm10.github.io" target="_blank" rel="noopener">Author homepage</a>
+      <a href="#/about">About</a>
     </div>
   </div>
 </footer>

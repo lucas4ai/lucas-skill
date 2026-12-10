@@ -1,226 +1,201 @@
 ---
 name: lucas-style-distill
 description: >-
-  从一篇文章（或同一作者的若干篇）里提取写作风格 DNA：把"这段文字听起来像谁在说话"拆成
-  语态与人格、句法指纹、用词癖好、修辞与意象、节奏与结构、立场与论证姿态六个维度，每条判断
-  都附原文佐证，产出一份可被 agent 复用的风格画像（含签名清单、可迁移 Do/Don't、反例）。
-  内置通用文章与学术/技术写作两套模板；支持单篇风格画像与多篇合并的作者 DNA。绝不臆造原文
-  没有的风格特征，每条结论都能指回原文。用户提到提取写作风格、分析作者文风、风格画像、风格
-  DNA、抓一下这位作者的文风、模仿某人文风前先抓风格、writing style analysis、extract the voice、
-  author voice 时使用本技能。
-version: "1.0.1"
-author: lucas
-user-invocable: true
-argument-hint: "[文章文件路径 / 粘贴文本 / 多篇路径]"
-allowed-tools: Read, Write, Edit, Glob
+  Extracts the writing-style DNA from one article (or several by the same author): decomposes
+  "who does this text sound like" into six dimensions — voice & persona, syntactic fingerprints,
+  lexical tics, rhetoric & imagery, rhythm & structure, stance & argumentation — every judgment
+  backed by source-text evidence, producing a reusable style profile (signature list, transferable
+  Do/Don'ts, counter-examples). Two built-in templates: general articles and academic/technical
+  writing; supports single-article profiles and multi-article merged author DNA. Never invents
+  style features the source lacks. Use when the user mentions writing style analysis, extract
+  the voice, author voice, style DNA, capture this author's style.
 license: CC-BY-NC-SA-4.0
+metadata:
+  version: "1.0.2"
+  author: lucas
+  user-invocable: true
+  command_hint: "[article file path / pasted text / multiple article paths]"
+allowed-tools: Read Write Edit Glob
 ---
 
-# lucas-style-distill — 写作风格提取
+# lucas-style-distill — Writing Style Extraction
 
-**核心理念：提取风格是把"这段文字听起来像谁在说话"变成一份可被复用的工程化画像——每条判断都能指回原文，不是文学赏析。**
+**Core idea: extracting style turns "who does this text sound like" into a reusable, engineered profile — every judgment points back to the source text. This is not literary appreciation.**
 
-给一篇文章（或同一作者的若干篇），按六个维度把它的写作风格抽出来，产出一份带原文佐证的"风格 DNA"：
-语态人格、句法、用词、修辞意象、节奏结构、论证姿态各是什么样、有哪些签名习惯、想写成这种风格该照做
-什么 / 别做什么。产出面向**复用**——agent 或人拿着这份画像能判断"像不像、怎么靠拢"，而不是写一段感性
-鉴赏。
+Given one article (or several by the same author), pull its writing style out along six dimensions and produce a "style DNA" with source-text evidence: what the voice and persona, syntax, diction, rhetoric and imagery, rhythm and structure, and argumentative stance look like; which signature habits exist; and what to follow or avoid to write in this style. The output is built for **reuse** — an agent or a human holding the profile can judge "does this sound like them, and how to get closer", rather than reading a piece of impressionistic appreciation.
 
-本技能只抽**"怎么说"（风格）**，不评价**"说什么"（内容）**对不对。两者正交：同一篇可先抽风格、再精读内容。
+This skill extracts only **how it is said (style)**; it never judges whether **what is said (content)** is right. The two are orthogonal: the same article can be style-extracted first, then close-read for content.
 
-## 与体系内其它 skill 的分工
+## Division of labor with other skills in the workspace
 
-| 场景 | 使用技能 |
-|------|----------|
-| 检索论文 | `lucas-paper-search` |
-| PDF / 图片 / DOCX 解析成 Markdown | `lucas-pdf-parse` |
-| 精读论文内容 / 方法 / 贡献（"说什么"） | `lucas-paper-read` |
-| **提取一篇文章 / 作者的写作风格 DNA（"怎么说"）** | **本技能（lucas-style-distill）** |
-| 润色已有初稿（保留作者自己的声音） | `lucas-paper-polish` |
-| 把论文改写成通俗博客（用固定的科普语气） | `lucas-paper-blog` |
-| 复盘本会话中 skill 暴露的问题 | `lucas` |
+| Scenario | Skill to use |
+|------|------|
+| Search for papers | `lucas-paper-search` |
+| Parse PDF / images / DOCX into Markdown | `lucas-pdf-parse` |
+| Close-read a paper's content / methods / contributions ("what is said") | `lucas-paper-read` |
+| **Extract the style DNA of an article / an author ("how it is said")** | **this skill (lucas-style-distill)** |
+| Polish an existing draft (preserve the author's own voice) | `lucas-paper-polish` |
+| Rewrite a paper as an accessible blog post (fixed popular-science tone) | `lucas-paper-blog` |
+| Retro on problems skills exposed in this session | `lucas` |
 
-> 本技能与 `lucas-paper-read` 正交：read 管"说什么"，本技能管"怎么说"。与 `lucas-paper-polish` 的边界在
-> 于——polish 润色**你自己的**文字、**保留你的声音**；本技能**抽取别人的**风格、供你参照，不替你改你的字。
-
----
-
-## 触发条件
-
-- 明确提及：提取写作风格、分析文风、风格画像、风格 DNA、抓一下这位作者的文风、提炼笔法、模仿某人文
-  风前先抓风格、这段文字像谁写的
-- 英文：writing style analysis, extract the voice, author voice, what's this writer's style, distill the
-  writing style of this article
-- 斜杠指令：`/lucas-style-distill`、`/风格提取`
-- 给了一篇或若干篇文章，想搞清"这人怎么写的"
-
-**不触发**：
-- 想读透内容 / 方法 / 贡献 → `lucas-paper-read`（本技能不评价内容）
-- 想润色自己的初稿 → `lucas-paper-polish`
-- 想把论文改写成博客 → `lucas-paper-blog`
-- 想**直接仿写成某人风格** → 本技能只**提取**风格画像，不替你写、不改你的文字；仿写请基于画像里的
-  Do/Don't 自己起草，需要时再单独润色
+> This skill is orthogonal to `lucas-paper-read`: read handles "what is said", this skill handles "how it is said". The boundary with `lucas-paper-polish`: polish improves **your own** writing and **preserves your voice**; this skill **extracts someone else's** style for you to reference — it never rewrites your words for you.
 
 ---
 
-## 输入
+## Trigger conditions
 
-从 `$ARGUMENTS` 与上下文自动解析：
+- Explicit mentions: writing style analysis, analyze the author's style, style profile, style DNA, capture this author's style, distill the craft, extract the style before imitating someone, who wrote this passage
+- English: writing style analysis, extract the voice, author voice, what's this writer's style, distill the writing style of this article
+- Slash command: `/lucas-style-distill`
+- The user provides one or several articles and wants to figure out "how does this person write"
 
-- **文件路径**：`./essay.md`、`./intro.tex`、`./column.txt`——用 `Read` 读入；Markdown / LaTeX / 纯文本均可
-- **粘贴文本**：用户直接把文章贴进对话——直接处理
-- **单篇 vs 多篇**：给一个文件 / 一段文本 → 单篇风格画像；给同一作者的多个文件 / 多段 → 合并出**作者 DNA**
-  （多篇合并方法见 `references/multi-article-merge.md`）
-- **文体自动判定**：通用 vs 学术/技术（判定见下文，用户明示优先）；**只追问一次**——完全找不到文章来源时
-  问一句位置后继续（这是唯一允许的追问）
+**Do not trigger**:
+- Wanting to digest content / methods / contributions → `lucas-paper-read` (this skill does not evaluate content)
+- Wanting to polish their own draft → `lucas-paper-polish`
+- Wanting to turn a paper into a blog post → `lucas-paper-blog`
+- Wanting to **imitate a style directly** → this skill only **extracts** the style profile; it does not write for you or edit your text. Draft the imitation yourself from the profile's Do/Don'ts, and polish separately if needed
 
 ---
 
-## 主流程
+## Input
+
+Parse automatically from `$ARGUMENTS` and context:
+
+- **File paths**: `./essay.md`, `./intro.tex`, `./column.txt` — read with `Read`; Markdown / LaTeX / plain text all work
+- **Pasted text**: the user pastes the article into the conversation — process it directly
+- **Single vs multiple**: one file / one block of text → single-article style profile; multiple files / multiple blocks by the same author → merged **author DNA** (merge method in `references/multi-article-merge.md`)
+- **Genre auto-decision**: general vs academic/technical (criteria below; an explicit statement from the user wins). **Ask at most once** — if the article's location cannot be found at all, ask where it is and then continue (this is the only allowed follow-up question)
+
+---
+
+## Main workflow
 
 ```
 locate → read-sample → genre-decide → profile → evidence-check → save
 ```
 
-1. **定位来源**：`Read` 读入文章（多篇则全部读入）
-2. **取样阅读**：超长篇不必逐字读全——取样代表性段落（开头 / 中段 / 结尾 + 风格明显变化处），让取样覆盖
-   全文而非只看开头；短文通读
-3. **文体判定**：判定通用 vs 学术/技术（见下文「文体判定」），决定用哪套模板
-4. **抽画像**：`Read` `references/style-dimensions.md`，按 6 维度逐维提取，**每条判断紧跟一句原文佐证**；
-   多篇时再 `Read` `references/multi-article-merge.md` 做合并与置信度标注
-5. **佐证自检**：逐条核对"有没有原文佐证、有没有脑补、文体侧重对不对、可迁移清单是不是具体动作"
-6. **落盘**：按对应模板（`assets/general-template.md` 或 `assets/academic-template.md`）写到输出目录，
-   带前置 frontmatter
+1. **Locate sources**: `Read` the article(s) (with multiple articles, read all of them)
+2. **Sampled reading**: for very long pieces there is no need to read every word — sample representative passages (opening / middle / ending + wherever the style visibly shifts), making sure the sampling covers the whole text rather than only the opening; read short pieces in full
+3. **Genre decision**: decide general vs academic/technical (see "Genre decision" below), which determines the template
+4. **Extract the profile**: `Read` `references/style-dimensions.md`, extract dimension by dimension across the 6 dimensions, **each judgment immediately followed by one line of source-text evidence**; with multiple articles, also `Read` `references/multi-article-merge.md` for merging and confidence labeling
+5. **Evidence self-check**: go through every judgment — does it have source evidence, is anything invented, is the genre weighting right, is the transferable list made of concrete actions
+6. **Save**: write to the output directory following the matching template (`assets/general-template.md` or `assets/academic-template.md`), with frontmatter prepended
 
 ---
 
-## 核心准则
+## Core principles
 
-### 每条判断必带原文佐证（不脑补）
+### Every judgment carries source-text evidence (no invention)
 
-任何"句式短促""爱用比喻""语气克制"都必须紧跟一句原文引用作为证据。**没有原文支撑的风格判断不要写。**
-这条是本技能的最高准则——风格提取最坑的失败模式就是甩出一堆无从核对的形容词（"语言生动""富有张力"），
-读完画像仍不知道这人到底怎么写。好画像的每一条，读者都能立刻在原文里指出来。
+Any claim like "clipped sentences", "fond of metaphors", "restrained tone" must be immediately followed by a quoted source sentence as evidence. **Never write a style judgment that has no source support.** This is the skill's highest principle — the most damaging failure mode of style extraction is a pile of unverifiable adjectives ("vivid language", "full of tension") that leave the reader still unable to tell how the person actually writes. In a good profile, the reader can point to every single item in the source text.
 
-写法上，每条判断用"特征 + 佐证"两段：先一句话点出特征，再引一句原文。例：
+Form: each judgment uses a "feature + evidence" pair — one sentence naming the feature, then one quoted source sentence. Example:
 
-> **句式以短促断句为主**：连续短句用句号切断，重音压在句末。
-> 佐证：「他没说话。把杯子放下。转身走了。」（开头三句，各 5–7 字）
+> **Sentences are predominantly short and clipped**: runs of short sentences cut by periods, with the stress landing at the end of each.
+> Evidence: "He said nothing. Put the cup down. Turned and left." (first three sentences, three to four words each)
 
-### 区分一次性文风 vs 稳定 DNA（多篇时）
+### Separate one-off style from stable DNA (multiple articles)
 
-多篇合并时，反复出现的特征才是作者的稳定 DNA；只在一篇里出现的更像那次的一次性文风。**前者标"贯穿
-N 篇 / 高置信"，后者标"仅见于《某篇》/ 低置信"**，不混为一谈。详见 `references/multi-article-merge.md`。
+When merging multiple articles, only features that recur across articles are the author's stable DNA; features seen in a single article are more likely that piece's one-off style. **Label the former "recurs across N articles / high confidence", the latter "seen only in <Article> / low confidence"** — never mix the two. See `references/multi-article-merge.md`.
 
-### 画像要可迁移、可执行
+### The profile must be transferable and executable
 
-Do / Don't 写**具体动作**，不写没法照做的空话。
+Write Do / Don'ts as **concrete actions**, not unfollowable platitudes.
 
-- ❌ "语言生动""富有节奏感""充满力量"
-- ✅ "每段收一句短促判断（≤10 字）作结""用'换句话说''也就是说'做段间承接""类比只取材于做菜与体育"
+- ❌ "vivid language", "rich in rhythm", "full of power"
+- ✅ "end every paragraph with a short verdict of ten words or fewer", "use 'in other words' / 'that is to say' as the paragraph-to-paragraph connective", "draw analogies only from cooking and sports"
 
-判断标准：拿到这条 Do/Don't，一个人能不能照着做。不能——就改成能的。
+The test: given a Do/Don't, can a person follow it? If not — rewrite it until they can.
 
-### 给反例
+### Give counter-examples
 
-写出什么样**不属于**这个风格，防止画像被滥用、被套到不合适的场景。反例同样要具体（"这段为什么不像他
-——因为……"），最好附一句"如果看到 X，那就跑偏了"。
+Write down what does **not** belong to this style, so the profile cannot be misused or applied to unsuitable occasions. Counter-examples must also be concrete ("why this passage doesn't sound like them — because ..."), ideally with a line like "if you see X, it has drifted".
 
-### 风格 ≠ 内容
+### Style ≠ content
 
-只抽"怎么说"，不评价"说什么"对不对、论证成不成立。内容质量交给 `lucas-paper-read`，本技能不越界。
+Extract only "how it is said"; never judge whether "what is said" is right or whether the argument holds. Content quality is `lucas-paper-read`'s job — this skill does not cross that line.
 
 ---
 
-## 文体判定：通用 vs 学术/技术
+## Genre decision: general vs academic/technical
 
-**学术/技术信号**（命中即倾向学术/技术）：IMRaD 或 Abstract / References / 公式 / "et al." / 实验与结果
-章节 / 被动语态密集 / 术语稳定性要求高 / claim 配 hedging（"suggest / may / consistent with"）。
+**Academic/technical signals** (any hit tilts toward academic/technical): IMRaD or Abstract / References / formulas / "et al." / experiment-and-results sections / dense passive voice / high terminological-stability requirements / claims paired with hedging ("suggest / may / consistent with").
 
-**通用信号**：专栏 / 科普 / 散文 / 评论 / 叙事，无上述结构，人格与修辞更外显。
+**General signals**: column, popular science, essay, commentary, narrative — none of the structures above, with persona and rhetoric more exposed.
 
-**两套模板侧重不同**——6 维度是统一的，但学术/技术更看重**时态与语态、术语与引用纪律、claim 校准、
-公式与数据如何嵌入散文、段落主题句习惯**；通用更看重**语态人格、修辞意象、节奏、口头禅、幽默浓度**。
-逐维的判定信号与学术变体侧重见 `references/style-dimensions.md`。
+**The two templates weight things differently** — the 6 dimensions are shared, but academic/technical cares more about **tense and voice, terminology and citation discipline, claim calibration, how formulas and data are embedded in prose, paragraph topic-sentence habits**; general cares more about **voice and persona, rhetoric and imagery, rhythm, pet phrases, humor density**. Per-dimension detection signals and the academic/technical variant emphasis are in `references/style-dimensions.md`.
 
-判定结果写入 frontmatter `genre`（`general` 或 `academic`），并据此选模板。模糊时（如带叙事笔法的学术
-专栏），按**主导文风**归一类，并在画像里点明混搭成分。
+Write the decision into the frontmatter field `genre` (`general` or `academic`), and choose the template accordingly. When ambiguous (e.g., an academic column written with narrative strokes), classify by the **dominant style** and flag the blended ingredients in the profile.
 
 ---
 
-## 输出与存放
+## Output and storage
 
-- **目录结构**（每个对象一个文件夹）：
+- **Directory layout** (one folder per subject):
   ```
   outputs/lucas-style-distill/{slug}/
-    ├── style-dna.md      # 单篇风格画像
-    └── author-dna.md     # 多篇合并的作者 DNA（同一作者同一 slug 下）
+    ├── style-dna.md      # single-article style profile
+    └── author-dna.md     # multi-article merged author DNA (same slug)
   ```
-- **slug**：单篇取自作者或标题（kebab-case，**不带时间戳**）；多篇取自作者名；同一对象的多次提取**累积到
-  同一文件**（除非用户要求新开）
-- **frontmatter**：`target`（作者 / 出处）/ `genre`（general / academic）/ `source_articles`（单篇 1、多篇
-  N）/ `article_titles`（多篇时列出各篇）/ `sample_scope`（取样范围说明）/ `created_at` / `last_updated` /
-  `generator`
-- **段落不硬换行**：遵 CLAUDE.md——正文与列表项写在一行，段间空行分隔，不在句中按列宽折行
+- **slug**: for a single article, derive from the author or the title (kebab-case, **no timestamp**); for multiple articles, use the author name; repeated extractions of the same subject **accumulate into the same file** (unless the user asks for a new one)
+- **frontmatter**: `target` (author / source) / `genre` (general / academic) / `source_articles` (1 for single, N for multiple) / `article_titles` (list each article when multiple) / `sample_scope` (what was sampled) / `created_at` / `last_updated` / `generator`
+- **No hard line breaks inside paragraphs**: follow CLAUDE.md — body paragraphs and list items are each written on one source line, paragraphs are separated by blank lines, never wrapped mid-sentence at column width
 
 ---
 
-## 后续衔接
+## Follow-up connections
 
-风格画像落盘后——按常用度排序：
+After the style profile is saved — ordered by how often they apply:
 
-- **`/lucas-paper-read`**：本技能只抽"怎么说"。同一篇若还想吃透"说什么"（研究问题 / 方法 / 贡献 / caveat），
-  可接着精读——风格与内容各司其职，两份产出对照着看最全
-- **`/lucas`**：复盘本次提取中 skill 暴露的问题（佐证密度够不够、文体判定准不准、维度边界有没有糊、
-  多篇置信度标注是否如实）
+- **`/lucas-paper-read`**: this skill only extracts "how it is said". If you also want to digest "what is said" of the same article (research question / methods / contributions / caveats), follow with a close read — style and content each do their own job; the two outputs read side by side give the fullest picture
+- **`/lucas`**: retro on the problems this skill exposed during the extraction (was the evidence density enough, was the genre decision accurate, were dimension boundaries crisp, was multi-article confidence labeled honestly)
 
-> 话术示例：「风格 DNA 已落盘 `outputs/lucas-style-distill/{slug}/style-dna.md`，6 维度各带原文佐证 + 可
-> 迁移 Do/Don't。想对同一篇吃透内容可用 `/lucas-paper-read` 精读。」
+> Sample phrasing: "Style DNA saved to `outputs/lucas-style-distill/{slug}/style-dna.md` — six dimensions, each with source-text evidence + transferable Do/Don'ts. To also digest the content of this article, close-read it with `/lucas-paper-read`."
 
 ---
 
-## 重要约定
+## Key conventions
 
-- **每条判断必带原文佐证**：不脑补、不甩无从核对的形容词；特征 + 佐证两段成对出现。
-- **可迁移清单要具体可执行**：Do/Don't 写动作不写空话，拿到就能照做。
-- **给反例**：写出不属于该风格的样子，防滥用。
-- **多篇区分稳定 vs 偶发**：稳定标高置信、偶发标"仅见于某篇"，不混。
-- **风格 ≠ 内容**：只管"怎么说"，不评判内容；内容交给 read。
-- **文体自动判定、用户明示优先**：按主导文风归类，模糊处点明混搭。
-- **不就地改原文**：源文件保持原样，画像独立落盘到输出目录。
-- **交付精简**：落盘后只给路径 + 一两句要点（文体判定、签名发现、有几条低置信），**不内联重复展示完整画像**。
-
----
-
-## 质量底线
-
-- **逐条核对原文佐证**：每条判断都能指回原文某句；指不出的删掉或补证据。
-- **可迁移清单可照做**：每条 Do/Don't 是具体动作，不是形容词。
-- **文体侧重到位**：学术/技术该重的维度（时态语态 / 术语引用 / claim 校准 / 公式嵌入）没漏；通用该重的
-  （人格 / 修辞 / 节奏 / 幽默）没漏。
-- **多篇置信度如实**：稳定 / 偶发分清，小样本（1–2 篇）不夸大成"作者 DNA"。
-- **取样覆盖全文**：长篇取样含头中尾与风格变化处，不只看开头。
+- **Every judgment carries source-text evidence**: no invention, no unverifiable adjectives; feature + evidence always appear as a pair.
+- **The transferable list is concrete and executable**: Do/Don'ts are actions, not platitudes — followable as given.
+- **Give counter-examples**: write what does not belong to this style, to prevent misuse.
+- **Separate stable from one-off across multiple articles**: stable gets high confidence, one-off gets "seen only in one article" — never mix.
+- **Style ≠ content**: handle only "how it is said"; content judgment goes to read.
+- **Genre auto-decided, explicit user statement wins**: classify by dominant style; flag blends where ambiguous.
+- **Never edit the source in place**: source files stay as they are; the profile is written independently to the output directory.
+- **Concise delivery**: after saving, give only the path + one or two key points (genre decision, signature findings, how many low-confidence items); **never inline the full profile again**.
 
 ---
 
-## Reference 文件索引
+## Quality baseline
 
-| 文件 | 何时 Read |
-|------|-----------|
-| `references/style-dimensions.md` | 抽画像时——6 维度的判定信号查表 + 每维的原文佐证要求 + 学术/技术变体侧重 + 常见误判 |
-| `references/multi-article-merge.md` | 多篇输入时——稳定 DNA vs 一次性文风的区分、矛盾信号分模式、跨篇取样、置信度标注、小样本如实说明 |
-| `assets/general-template.md` | 文体判定为**通用**时——风格 DNA 输出骨架 + frontmatter + 落盘前自查清单 |
-| `assets/academic-template.md` | 文体判定为**学术/技术**时——输出骨架（在共享 6 维上加重时态语态 / 术语引用纪律 / claim 校准 / 公式数据嵌入）+ 自查清单 |
+- **Check the source evidence item by item**: every judgment points back to a specific sentence in the source; delete or supply evidence for any that does not.
+- **The transferable list is followable**: every Do/Don't is a concrete action, not an adjective.
+- **Genre emphasis in place**: the dimensions academic/technical should weight (tense & voice / terminology & citation / claim calibration / formula embedding) are covered; the ones general should weight (persona / rhetoric / rhythm / humor) are covered.
+- **Multi-article confidence is honest**: stable vs one-off separated; small samples (1–2 articles) are not inflated into "author DNA".
+- **Sampling covers the full text**: long-article sampling includes beginning, middle, end, and style shifts — not just the opening.
 
 ---
 
-## 版本管理
+## Reference file index
 
-**当前版本**：见 frontmatter `version` 与 `CHANGELOG.md` 最新条目。
+| File | When to Read |
+|------|------|
+| `references/style-dimensions.md` | While extracting the profile — detection-signal lookup for the 6 dimensions + per-dimension source-evidence requirements + academic/technical variant emphasis + common misjudgments |
+| `references/multi-article-merge.md` | When the input is multiple articles — separating stable DNA from one-off style, splitting contradictory signals by mode, cross-article sampling, confidence labeling, honest wording for small samples |
+| `assets/general-template.md` | When the genre decision is **general** — style DNA output skeleton + frontmatter + pre-save self-check list |
+| `assets/academic-template.md` | When the genre decision is **academic/technical** — output skeleton (on the shared 6 dimensions, weighting tense & voice / terminology & citation discipline / claim calibration / formula & data embedding) + self-check list |
 
-每次修改本技能**必须**：
-1. 递增 `SKILL.md` frontmatter `version`
-2. 写入 `CHANGELOG.md`（Added / Changed / Fixed / Removed）
-3. 向用户说明版本号与变更要点
-4. 本 skill 源目录或 frontmatter 有增删/重命名时，按工作区规范跑 `./scripts/link-project.sh` 同步发现层
+---
 
-版本号规则：MAJOR（流程/输出规范 breaking）/ MINOR（新维度、新 reference、新模板侧重）/ PATCH（措辞、typo）。
+## Versioning
+
+**Current version**: see frontmatter `metadata.version` and the latest entry in `CHANGELOG.md`.
+
+Every change to this skill **must**:
+1. Increment `metadata.version` in the `SKILL.md` frontmatter
+2. Record it in `CHANGELOG.md` (Added / Changed / Fixed / Removed)
+3. Tell the user the version number and the key changes
+4. If this skill's source directory or frontmatter has additions / renames / deletions, run `./scripts/link-project.sh` per workspace convention to sync the discovery layer
+
+Version scheme: MAJOR (breaking change to workflow / output spec) / MINOR (new dimension, new reference, new template emphasis) / PATCH (wording, typo).

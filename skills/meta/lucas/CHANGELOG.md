@@ -1,13 +1,19 @@
 # Changelog
 
-本文件记录 `lucas` 每次改动的版本号与摘要。
-版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)：`MAJOR.MINOR.PATCH`
+This file records the version and summary of every change to `lucas`.
+Versions follow [Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`.
 
-- **MAJOR**：不兼容的流程/护栏删除或重命名
-- **MINOR**：新增维度、prompt、reference 或显著能力扩展
-- **PATCH**：措辞修正、检查项微调、typo
+- **MAJOR**: incompatible removal or renaming of process steps / guardrails
+- **MINOR**: new dimension, prompt, or reference, or a significant capability extension
+- **PATCH**: wording fixes, minor check tweaks, typos
 
 ---
+
+## [1.4.3] - 2026-12-09
+
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md and bundled references to English.
 
 ## [1.4.2] — 2026-07-17
 

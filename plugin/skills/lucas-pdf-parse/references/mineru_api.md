@@ -1,57 +1,57 @@
-# MinerU 精准解析 API 参考
+# MinerU Precision Parsing API reference
 
-本 skill 通过 `scripts/parse_pdf.py` 调用 MinerU（https://mineru.net）的精准解析 API v4，把 PDF / 图片 / DOCX 还原为结构化 Markdown。
+This skill calls the MinerU (https://mineru.net) precision parsing API v4 through `scripts/parse_pdf.py` to restore PDF / images / DOCX into structured Markdown.
 
 ## Token
 
-- 环境变量 **`MINERU_TOKEN`**；由 `scripts/_env.py` 从仓库根 `.env` 自动加载（shell 已导出则优先）
-- 申请：登录 https://mineru.net → 用户中心 / API Token
-- 请求头：`Authorization: Bearer <token>`，`Content-Type: application/json`
+- Environment variable **`MINERU_TOKEN`**; loaded automatically from the repo-root `.env` by `scripts/_env.py` (an already-exported shell value takes precedence)
+- Apply: sign in at https://mineru.net → user center / API Token
+- Request headers: `Authorization: Bearer <token>`, `Content-Type: application/json`
 
-## 端点
+## Endpoints
 
-| 用途 | 方法 + 路径 |
+| Purpose | Method + path |
 |------|------------|
-| 申请批量上传链接（本地文件） | `POST /api/v4/file-urls/batch` |
-| 查批量任务详情（取 task_id） | `GET /api/v4/extract/batch/{batch_id}` |
-| 提交 URL 解析任务 | `POST /api/v4/extract/task` |
-| 查单任务状态 | `GET /api/v4/extract/task/{task_id}` |
-| 结果包下载 | 任务 `data.full_zip_url`（GET，流式） |
+| Request batch upload URLs (local files) | `POST /api/v4/file-urls/batch` |
+| Query batch task details (to get task_ids) | `GET /api/v4/extract/batch/{batch_id}` |
+| Submit a URL parsing task | `POST /api/v4/extract/task` |
+| Query a single task's state | `GET /api/v4/extract/task/{task_id}` |
+| Download the result package | the task's `data.full_zip_url` (GET, streamed) |
 
-## 两种入口
+## Two entry points
 
-- **本地文件**：`POST /file-urls/batch`（`{files:[{name,data_id}], model_version}`）拿签名 URL → `PUT` 上传（不带 Content-Type）→ 系统自动提交解析 → `GET /extract/batch/{batch_id}` 取各 task_id → 逐个轮询 `wait_task`
-- **URL**：`POST /extract/task`（`{url, model_version}`）→ 取 task_id → 轮询 `wait_task`
+- **Local files**: `POST /file-urls/batch` (`{files:[{name,data_id}], model_version}`) to get signed URLs → upload with `PUT` (without Content-Type) → the system submits the parse automatically → `GET /extract/batch/{batch_id}` to collect each task_id → poll `wait_task` for each
+- **URLs**: `POST /extract/task` (`{url, model_version}`) → take the task_id → poll `wait_task`
 
 ## model_version
 
-- `vlm`：视觉语言模型（默认）。复杂版面、公式、表格、扫描件更优；较慢、消耗额度较多
-- `auto`：传统流水线。更快；规整电子 PDF 表现良好
+- `vlm`: vision-language model (default). Better on complex layouts, formulas, tables, and scanned documents; slower and consumes more quota
+- `auto`: classic pipeline. Faster; performs well on clean digital PDFs
 
-## 任务状态
+## Task states
 
-轮询 `GET /extract/task/{task_id}` → `data.state`：
+Poll `GET /extract/task/{task_id}` → `data.state`:
 
-- `pending` / `running`：进行中（`extract_progress` 给 `extracted_pages` / `total_pages`）
-- `done`：完成，取 `full_zip_url` 下载结果 zip
-- `failed`：失败，看 `err_msg`
+- `pending` / `running`: in progress (`extract_progress` reports `extracted_pages` / `total_pages`)
+- `done`: finished; take `full_zip_url` and download the result zip
+- `failed`: failed; inspect `err_msg`
 
-## 结果包结构
+## Result package structure
 
-zip 解压后典型含：
+An unpacked zip typically contains:
 
-- `*.md` — 主体 Markdown（版面还原，相对路径引用 `images/`）
-- `images/` — 抽取的图片（Figure / Table 等）
-- `layout_drawing.json` — 版面布局坐标
-- `content_list.json` — 内容块顺序列表
-- 可选 `*.html` / `*.docx` / `*.tex`
+- `*.md` — the main Markdown (layout restored, referencing `images/` by relative path)
+- `images/` — extracted images (Figure / Table and so on)
+- `layout_drawing.json` — layout coordinates
+- `content_list.json` — ordered list of content blocks
+- optionally `*.html` / `*.docx` / `*.tex`
 
-`parse_pdf.py` 的 `_find_files` 自动定位这些产物写入 `===RESULT===`。
+`_find_files` in `parse_pdf.py` locates these artifacts automatically and writes them into `===RESULT===`.
 
-## 限制与失败模式
+## Limits and failure modes
 
-- 单批本地文件 ≤ 50（`MAX_BATCH`）
-- 单任务默认轮询超时 600s（`--timeout` 可调）；大 PDF / 扫描件可能更久，按需调大
-- `get_batch_task_ids` 对字段路径做了容错（`task_ids` / `task_id_list` / `task_list[].task_id`）；若 MinerU 改了响应结构导致拿不到，会抛错并把原始响应片段写进消息——届时需更新此处与 `wait_task` 的字段路径
-- 常见失败：token 过期 / 额度耗尽（鉴权或配额错误）、PDF 加密、URL 不可达、版面极乱导致还原质量差
-- 上传用预签名 URL（`PUT`，不带 `Content-Type`）；含特殊字符的文件名上传前可重命名
+- At most 50 local files per batch (`MAX_BATCH`)
+- Default per-task polling timeout is 600s (adjustable with `--timeout`); large PDFs and scanned documents may take longer — raise it as needed
+- `get_batch_task_ids` tolerates several field paths (`task_ids` / `task_id_list` / `task_list[].task_id`); if MinerU changes its response shape so nothing is found, it raises an error with a snippet of the raw response in the message — at that point update this section and the field paths in `wait_task`
+- Common failures: expired token / exhausted quota (auth or quota errors), encrypted PDFs, unreachable URLs, and very messy layouts producing poor restoration quality
+- Uploads use pre-signed URLs (`PUT`, without `Content-Type`); file names containing special characters can be renamed before uploading

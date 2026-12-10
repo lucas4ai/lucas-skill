@@ -1,52 +1,52 @@
-# Markdown → LaTeX 结构映射
+# Markdown → LaTeX structure mapping
 
-做结构映射时查本表。原则：**忠于源稿结构**——源稿几级标题、几个并列项、几张表，LaTeX 就对应几级、几项、几表，不擅自合并 / 拆分 / 升降级。映射只换"语法容器"，不换内容。
+Consult this table when doing structure mapping. Principle: **stay faithful to the source structure** — as many heading levels, parallel items, and tables as the source has, that many levels, items, and tables the LaTeX gets; never merge / split / promote / demote on your own. Mapping swaps only the "syntax container", never the content.
 
-## 标题层级
+## Heading levels
 
-| Markdown | LaTeX | 说明 |
+| Markdown | LaTeX | Notes |
 |----------|-------|------|
-| `# Title`（文档顶层，全文仅一个） | `\title{...}` + `\maketitle` | H1 是文档标题，进 preamble；不要写成 `\section` |
-| `## 一级章节` | `\section{...}\label{sec:...}` | 章节大标题 |
-| `### 二级` | `\subsection{...}` | |
-| `#### 三级` | `\subsubsection{...}` | |
-| `##### 四级` | `\paragraph{...}` | 行内小标题，不带编号 |
-| `###### 五级` | `\subparagraph{...}` | 极少用 |
+| `# Title` (document top level, exactly one per document) | `\title{...}` + `\maketitle` | H1 is the document title and belongs in the preamble; do not write it as `\section` |
+| `## Level one section` | `\section{...}\label{sec:...}` | Major section heading |
+| `### Level two` | `\subsection{...}` | |
+| `#### Level three` | `\subsubsection{...}` | |
+| `##### Level four` | `\paragraph{...}` | Run-in heading, unnumbered |
+| `###### Level five` | `\subparagraph{...}` | Rarely used |
 
-注意：
-- `article` 类默认给 `\section` 编号；会议模板（IEEE/ACM/NeurIPS）的编号规则各异，按模板默认走，不要手动加 `1.` `2.`。
-- 每个 `\section` 配一个 `\label{sec:short-name}`，方便正文 `\ref{sec:short-name}` 交叉引用；label 用稳定的短名，不用数字。
-- 源稿标题里的 Markdown 强调（`**`）→ LaTeX 里 `\section{\textbf{...}}` 通常不必要，标题自身已加粗，去掉强调标记即可。
+Notes:
+- The `article` class numbers `\section` by default; conference templates (IEEE/ACM/NeurIPS) have their own numbering rules — follow the template default and never hand-write `1.` `2.`.
+- Give every `\section` a `\label{sec:short-name}` so body text can cross-reference it with `\ref{sec:short-name}`; labels use stable short names, never numbers.
+- Markdown emphasis inside source headings (`**`) → `\section{\textbf{...}}` is usually unnecessary in LaTeX since headings are already bold; just drop the emphasis markers.
 
-## 段落与强调
-
-| Markdown | LaTeX |
-|----------|-------|
-| 空行分段 | 空行分段（LaTeX 忽略单换行，与 Markdown 一致） |
-| `**粗体**` `__粗体__` | `\textbf{...}` |
-| `*斜体*` `_斜体_` | `\textit{...}`（强调语气用 `\emph{...}`） |
-| `***粗斜***` | `\textbf{\textit{...}}` |
-| `` `行内代码` `` | `\texttt{...}`；含特殊字符（`#` `_` `%` 等）用 `\verb|...|` |
-| `~~删除线~~` | `\sout{...}`（需 `\usepackage[normalem]{ulem}`） |
-| 行尾两个空格 = 强制换行 | `\\` 或 `\newline`（少用，学术正文一般靠分段） |
-
-## 列表
+## Paragraphs and emphasis
 
 | Markdown | LaTeX |
 |----------|-------|
-| `- ` / `* ` 无序列表 | `\begin{itemize}\item ...\end{itemize}` |
-| `1.` 有序列表 | `\begin{enumerate}\item ...\end{enumerate}` |
-| 嵌套列表 | 嵌套 `itemize`/`enumerate`，缩进即可 |
-| 任务列表 `- [ ]` | `\usepackage{hyperref}` 后用 `\item[\textcolor{...}{$\square$}]`，或 `easylist` 宏包 |
+| Blank line separates paragraphs | Blank line separates paragraphs (LaTeX ignores single newlines, same as Markdown) |
+| `**bold**` `__bold__` | `\textbf{...}` |
+| `*italic*` `_italic_` | `\textit{...}` (use `\emph{...}` for emphasis) |
+| `***bold italic***` | `\textbf{\textit{...}}` |
+| `` `inline code` `` | `\texttt{...}`; use `\verb|...|` when it contains special characters (`#` `_` `%` etc.) |
+| `~~strikethrough~~` | `\sout{...}` (requires `\usepackage[normalem]{ulem}`) |
+| Two trailing spaces = forced line break | `\\` or `\newline` (use sparingly; academic prose usually relies on paragraphing) |
 
-注意：
-- 每个 `\item` 写一行（遵"段落不硬换行"）。
-- 列表前后要有正常段落或标题承接，不要孤立。
-- 列表项之间不要空行（除非要分段）；`itemize` 项间间距用 `\itemsep` 调，学术稿一般保持默认。
+## Lists
 
-## 表格
+| Markdown | LaTeX |
+|----------|-------|
+| `- ` / `* ` unordered list | `\begin{itemize}\item ...\end{itemize}` |
+| `1.` ordered list | `\begin{enumerate}\item ...\end{enumerate}` |
+| Nested list | Nest `itemize`/`enumerate`; indentation is enough |
+| Task list `- [ ]` | With `\usepackage{hyperref}`, use `\item[\textcolor{...}{$\square$}]`, or the `easylist` package |
 
-Markdown 表格 → `tabular` + `booktabs` 三线表（`\toprule` `\midrule` `\bottomrule`），不用 `\hline`（`booktabs` 更专业、线条粗细合规）。
+Notes:
+- Write each `\item` on its own line (per "no hard line breaks inside paragraphs").
+- A list should be introduced by a normal paragraph or heading, never left orphaned.
+- Do not put blank lines between list items (unless you mean to start a new paragraph); tune spacing with `\itemsep`, though academic manuscripts usually keep the default.
+
+## Tables
+
+Markdown tables → `tabular` + `booktabs` three-line tables (`\toprule` `\midrule` `\bottomrule`), not `\hline` (`booktabs` is more professional and its rule weights are convention-compliant).
 
 ```markdown
 | Method | Acc | F1 |
@@ -71,18 +71,18 @@ Markdown 表格 → `tabular` + `booktabs` 三线表（`\toprule` `\midrule` `\b
 \end{table}
 ```
 
-要点：
-- 对齐符号 `l`/`c`/`r` 按列内容选；长文本列用 `p{宽度}` 或 `>{\raggedright\arraybackslash}p{宽度}`。
-- `\caption` 在 `\tabular` **之上**（`table` 浮动体的惯例：表标题在表上方、图标题在图下方）。
-- `\label` 紧跟 `\caption`，引用用 `Table~\ref{tab:results}`（`~` 防断行）。
-- 跨页长表用 `\usepackage{longtable}`。
-- 表格单元里的 `%` `_` `&` 要转义（` \% ` `\_ ` `\&`）；表格分隔符 `&` 与换行 `\\` 是语法，不转义。
+Key points:
+- Choose the alignment specifiers `l`/`c`/`r` by column content; long text columns use `p{width}` or `>{\raggedright\arraybackslash}p{width}`.
+- `\caption` goes **above** `\tabular` (the `table` float convention: table captions above the table, figure captions below the figure).
+- `\label` immediately follows `\caption`; reference with `Table~\ref{tab:results}` (the `~` prevents a line break).
+- Long tables spanning pages use `\usepackage{longtable}`.
+- Escape `%` `_` `&` inside table cells (` \% ` `\_ ` `\&`); the separator `&` and the row break `\\` are syntax and are not escaped.
 
-## 图片
+## Figures
 
 | Markdown | LaTeX |
 |----------|-------|
-| `![架构图](figures/arch.png)` | `\begin{figure}...\includegraphics...\caption...\label...\end{figure}` |
+| `![architecture diagram](figures/arch.png)` | `\begin{figure}...\includegraphics...\caption...\label...\end{figure}` |
 
 ```latex
 \begin{figure}[htbp]
@@ -93,23 +93,23 @@ Markdown 表格 → `tabular` + `booktabs` 三线表（`\toprule` `\midrule` `\b
 \end{figure}
 ```
 
-要点：
-- `\includegraphics` 的文件名**不写扩展名**（写 `figures/arch` 而非 `figures/arch.png`）——LaTeX 会自动选 `.pdf`/`.png`/`.jpg`；这样矢量 `.pdf` 与位图能互换。
-- `width=0.8\linewidth` 用相对宽度，不要写绝对尺寸。
-- `\caption` 在 `\includegraphics` **之下**（图标题在图下方）。
-- `\label` 紧跟 `\caption`，引用用 `Figure~\ref{fig:arch}`。
-- alt 文本（`![alt](...)`）→ caption 的基础，但要扩成完整陈述句（首字母大写、句末句号），不要照搬简短 alt。
-- 子图用 `\usepackage{subcaption}` 的 `\subfigure` 或 `\begin{subfigure}`。
-- 图片浮动位置 `[htbp]`（here/top/bottom/page）足够；`[H]`（强制）需 `\usepackage{float}`，只在绝对必要时用。
+Key points:
+- Do **not** write the file extension in `\includegraphics` (write `figures/arch`, not `figures/arch.png`) — LaTeX picks `.pdf`/`.png`/`.jpg` automatically, so vector `.pdf` and bitmaps stay interchangeable.
+- Use relative widths like `width=0.8\linewidth`; never hard-code absolute sizes.
+- `\caption` goes **below** `\includegraphics` (figure captions below the figure).
+- `\label` immediately follows `\caption`; reference with `Figure~\ref{fig:arch}`.
+- The alt text (`![alt](...)`) is a starting point for the caption, but expand it into a full declarative sentence (capitalized, ending in a period); do not copy the terse alt text.
+- Subfigures use `\usepackage{subcaption}` with `\subfigure` or `\begin{subfigure}`.
+- `[htbp]` (here/top/bottom/page) is enough for float placement; `[H]` (forced) needs `\usepackage{float}` and should be used only when absolutely necessary.
 
-## 代码块
+## Code blocks
 
 | Markdown | LaTeX |
 |----------|-------|
 | ` ```python ... ``` ` | `\begin{lstlisting}[language=Python]...\end{lstlisting}` |
-| ` ``` ... ``` `（无语言） | `\begin{verbatim}...\end{verbatim}` |
+| ` ``` ... ``` ` (no language) | `\begin{verbatim}...\end{verbatim}` |
 
-`lstlisting`（`listings` 宏包）支持语法高亮与行号，推荐：
+`lstlisting` (the `listings` package) supports syntax highlighting and line numbers, and is recommended:
 
 ```latex
 \usepackage{listings}
@@ -122,54 +122,54 @@ for epoch in range(E):
 \end{lstlisting}
 ```
 
-要点：
-- 代码块**整体保护**（在主流程"保护敏感片段"步抽占位），正文转义不碰代码内部——代码里的 `_` `#` `$` 是代码字符，不是 LaTeX 语法。
-- 显示数学公式（`$$...$$`）里的代码另当别论；普通代码块用 `lstlisting`/`verbatim` 原样保留。
-- 长代码考虑附录而非正文。
+Key points:
+- Code blocks are **protected as a whole** (pulled into placeholders in the workflow's "protect sensitive fragments" step); body escaping never touches code interiors — `_` `#` `$` inside code are code characters, not LaTeX syntax.
+- Code inside displayed math (`$$...$$`) is a different case; ordinary code blocks are preserved verbatim with `lstlisting`/`verbatim`.
+- Long listings belong in an appendix rather than the body.
 
-## 引用块与脚注
-
-| Markdown | LaTeX |
-|----------|-------|
-| `> 引用文字` | `\begin{quote}...\end{quote}`（短）或 `quotation`（多段） |
-| `[^1]` 脚注 | `\footnote{...}` |
-
-学术正文少用引用块（那是别人的话）；确需引用他人原话用 `quote` 并配 `\cite`。
-
-## 链接
+## Block quotes and footnotes
 
 | Markdown | LaTeX |
 |----------|-------|
-| `[text](url)` | `\href{url}{text}`（需 `hyperref`） |
-| 裸 URL `https://...` | `\url{https://...}`（需 `url` 或 `hyperref`） |
+| `> quoted text` | `\begin{quote}...\end{quote}` (short) or `quotation` (multiple paragraphs) |
+| `[^1]` footnote | `\footnote{...}` |
 
-要点：
-- `\href` 的 URL 不转义（`hyperref` 处理）；长 URL 加 `\usepackage{xurl}` 自动断行。
-- 邮箱 `\href{mailto:a@b.com}{a@b.com}`。
+Academic prose rarely uses block quotes (they are someone else's words); when quoting another author's exact words, use `quote` together with `\cite`.
 
-## 公式
+## Links
+
+| Markdown | LaTeX |
+|----------|-------|
+| `[text](url)` | `\href{url}{text}` (requires `hyperref`) |
+| Bare URL `https://...` | `\url{https://...}` (requires `url` or `hyperref`) |
+
+Key points:
+- Do not escape the URL inside `\href` (`hyperref` handles it); add `\usepackage{xurl}` so long URLs break automatically.
+- Email: `\href{mailto:a@b.com}{a@b.com}`.
+
+## Formulas
 
 | Markdown | LaTeX |
 |--------|-------|
-| `$inline$` | `$inline$`（原样保留，不转义） |
-| `$$display$$` | `\begin{equation}...\end{equation}`（带编号）或 `\[...\]`（无编号） |
-| 多行对齐 | `\begin{align}...\end{align}` |
+| `$inline$` | `$inline$` (preserved verbatim, not escaped) |
+| `$$display$$` | `\begin{equation}...\end{equation}` (numbered) or `\[...\]` (unnumbered) |
+| Multi-line alignment | `\begin{align}...\end{align}` |
 
-**公式整体保护**，主流程第 3 步抽占位、第 8 步还原。公式内部的 `_` `^` `\frac` `\sum` 等是数学语法，不转义、不翻译。
+**Formulas are protected as a whole** — pulled into placeholders in workflow step 3 and restored in step 8. Inside a formula, `_` `^` `\frac` `\sum` and so on are math syntax; they are neither escaped nor translated.
 
-引用公式用 `Equation~\eqref{eq:loss}`（`\eqref` 自动加括号）。每个独占公式配 `\label{eq:short-name}`。
+Reference formulas with `Equation~\eqref{eq:loss}` (`\eqref` adds the parentheses). Give every displayed formula its own `\label{eq:short-name}`.
 
-## 分隔线与特殊
+## Horizontal rules and oddities
 
 | Markdown | LaTeX |
 |----------|-------|
-| `---` 分隔线 | 学术正文一般不用；确需分段用 `\hrulefill` 或 `\par\noindent\rule{\linewidth}{0.4pt}` |
-| `#` 重复的"装饰性"标题 | 去掉装饰，用正常 `\section` |
+| `---` horizontal rule | Normally unused in academic prose; if a visual break is truly needed use `\hrulefill` or `\par\noindent\rule{\linewidth}{0.4pt}` |
+| Repeated "decorative" `#` headings | Drop the decoration and use a normal `\section` |
 
-## 源稿本身已是 LaTeX 时
+## When the source is already LaTeX
 
-源稿是 `.tex` 草稿时，结构映射基本是"原样保留 + 卫生修复"：
-- 保留所有 `\section`/`\begin{...}`/`\cite`/`\ref`/数学环境原样。
-- 补齐缺失的 preamble（文档类、宏包、`\title`/`\author`/`\begin{document}`）。
-- 修明显的卫生问题（正文未转义的 `&%_`、`hyperref` 未最后加载、缺 `\bibliographystyle`）。
-- **不重写已正确的 LaTeX**——草稿里的 `\textbf`、自定义宏、特定宏包用法照搬。
+When the source is a `.tex` draft, structure mapping is essentially "preserve as-is + hygiene repair":
+- Keep all `\section`/`\begin{...}`/`\cite`/`\ref`/math environments exactly as they are.
+- Fill in a missing preamble (document class, packages, `\title`/`\author`/`\begin{document}`).
+- Fix obvious hygiene issues (unescaped `&%_` in body text, `hyperref` not loaded last, missing `\bibliographystyle`).
+- **Do not rewrite LaTeX that is already correct** — copy the draft's `\textbf`, custom macros, and package-specific idioms as they are.

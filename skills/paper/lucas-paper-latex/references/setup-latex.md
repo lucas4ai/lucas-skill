@@ -1,28 +1,28 @@
-# LaTeX 环境安装（Windows / Linux / macOS）
+# Installing a LaTeX environment (Windows / Linux / macOS)
 
-本 skill 的产出是**要能编译**的 `.tex`——编译验证是必做环节，不是可选项。本文件给三平台的 LaTeX 工具链安装指引。先检测，缺什么装什么。
+This skill's output is a `.tex` that **must compile** — compile verification is a mandatory step, not an option. This file gives three-platform guidance for installing the LaTeX toolchain. Detect first, then install whatever is missing.
 
-## 0. 先检测现有环境
+## 0. Detect the existing environment first
 
 ```bash
 which latexmk pdflatex xelatex bibtex 2>/dev/null
-latexmk --version 2>/dev/null && echo "✓ latexmk 就绪"
+latexmk --version 2>/dev/null && echo "latexmk ready"
 pdflatex --version 2>/dev/null | head -1
 xelatex --version 2>/dev/null | head -1
 ```
 
-- `latexmk` 命中 → 工具链就绪，可直接 `latexmk -pdf main.tex`（英文）/ `latexmk -xelatex main.tex`（中文）。
-- 只有 `pdflatex`/`xelatex`、无 `latexmk` → 补装 `latexmk`（见各平台）。
-- 全无 → 按下方对应平台装一套发行版。
+- `latexmk` found → the toolchain is ready; go straight to `latexmk -pdf main.tex` (English) / `latexmk -xelatex main.tex` (Chinese).
+- Only `pdflatex`/`xelatex`, no `latexmk` → install `latexmk` (see each platform).
+- Nothing found → install a full distribution for your platform below.
 
-> Windows 用户注意：Claude Code 的 `Bash` 工具在 Windows 上通常走 Git Bash 或 WSL。下面 Windows 节给了两条路径（MiKTeX + Git Bash / WSL + TeX Live），**WSL 兼容性最好**（与 Linux 一致）。
+> Windows users: Claude Code's `Bash` tool on Windows usually routes through Git Bash or WSL. The Windows section below gives two paths (MiKTeX + Git Bash / WSL + TeX Live); **WSL has the best compatibility** (identical to Linux).
 
 ## 1. Linux
 
-### Debian / Ubuntu（最常见）
+### Debian / Ubuntu (most common)
 
 ```bash
-# 精简够用（本 skill 的 article 模板所需 + 常见期刊宏包）
+# Lean but sufficient (what this skill's article template needs + common journal packages)
 sudo apt update
 sudo apt install \
   texlive-latex-base texlive-latex-recommended texlive-latex-extra \
@@ -30,7 +30,7 @@ sudo apt install \
   texlive-science texlive-bibtex-extra \
   latexmk
 
-# 或一步到位（约 5 GB，省心，几乎不会再缺包）
+# Or install everything in one go (~5 GB, worry-free, almost never missing a package again)
 sudo apt install texlive-full latexmk
 ```
 
@@ -43,23 +43,23 @@ sudo dnf install texlive-scheme-full latexmk
 ### Arch / Manjaro
 
 ```bash
-# 包名随版本可能调整，以 Arch Wiki 为准
+# Package names may shift between releases; the Arch Wiki is authoritative
 sudo pacman -S texlive-meta biber latexmk
 ```
 
-### 通用 installer（任意发行版，装到 /usr/local/texlive）
+### Generic installer (any distribution, installs into /usr/local/texlive)
 
-当系统源里的 TeX Live 太旧时用官方 installer：
+Use the official installer when the distro's TeX Live is too old:
 
 ```bash
 cd /tmp
 wget https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
 tar -xzf install-tl-unx.tar.gz && cd install-tl-2*
-sudo ./install-tl            # 交互式；或加 --no-interaction 默认全装
-# 装后把 /usr/local/texlive/2024/bin/x86_64-linux 加进 PATH
+sudo ./install-tl            # interactive; add --no-interaction to install the default set
+# Afterwards add /usr/local/texlive/2024/bin/x86_64-linux to PATH
 ```
 
-验证：
+Verify:
 ```bash
 latexmk --version
 pdflatex --version
@@ -67,68 +67,68 @@ pdflatex --version
 
 ## 2. macOS
 
-需先有 Homebrew（无则见 https://brew.sh）。
+Homebrew is required first (see https://brew.sh if missing).
 
-### MacTeX（完整，推荐，约 4 GB，含 latexmk 与几乎所有宏包）
+### MacTeX (complete, recommended, ~4 GB, includes latexmk and nearly all packages)
 
 ```bash
 brew install --cask mactex
 ```
 
-安装后 MacTeX 在 `/Library/TeX/texbin`，brew cask 会通过 `/etc/paths.d/` 自动加 PATH；**新开一个终端**或 `eval "$(/usr/libexec/path_helper)"` 生效。
+After installation MacTeX lives in `/Library/TeX/texbin`, and the brew cask adds it to PATH via `/etc/paths.d/` automatically; **open a fresh terminal** or run `eval "$(/usr/libexec/path_helper)"` for it to take effect.
 
-### BasicTeX（精简，约 100 MB，按需补包）
+### BasicTeX (lean, ~100 MB, add packages as needed)
 
 ```bash
 brew install --cask basictex
 eval "$(/usr/libexec/path_helper)"
 sudo tlmgr update --self
-# 补本 skill 所需 + 常见宏包
+# Add what this skill needs + common packages
 sudo tlmgr install latexmk \
   collection-latexextra collection-fontsrecommended \
   collection-mathscience collection-langchinese
 ```
 
-验证：
+Verify:
 ```bash
 latexmk --version
 ```
 
 ## 3. Windows
 
-### 方案 A：WSL + TeX Live（推荐，与 Linux 一致、兼容性最好）
+### Option A: WSL + TeX Live (recommended — identical to Linux, best compatibility)
 
-在 WSL（Ubuntu）里按上面 Linux 节装。Claude Code 的 `Bash` 工具若走 WSL，能直接用 `latexmk`。
+Install per the Linux section above inside WSL (Ubuntu). If Claude Code's `Bash` tool runs through WSL, `latexmk` is directly available.
 
 ```powershell
-# PowerShell 里装 WSL（若未装）
+# Install WSL from PowerShell (if not already installed)
 wsl --install -d Ubuntu
 ```
-然后进入 WSL，按「Debian / Ubuntu」节执行 `apt install ...`。
+Then enter WSL and run `apt install ...` as in the "Debian / Ubuntu" section.
 
-### 方案 B：MiKTeX（原生 Windows，轻量、自动按需装包）
+### Option B: MiKTeX (native Windows, lightweight, installs packages on demand)
 
 ```powershell
-# winget（Windows 10+ 自带）
+# winget (bundled with Windows 10+)
 winget install MiKTeX.MiKTeX
-# 或 chocolatey
+# or chocolatey
 choco install miktex
 ```
 
-安装后：
-1. 打开 **MiKTeX Console** → Settings → "Install missing packages on-the-fly" 设为 **Yes**（编译时自动下载缺包，省去手动补包）。
-2. 装 `latexmk`：MiKTeX Console → Packages，搜 `latexmk` 并安装；或命令行 `mpm --install=latexmk`。
-3. 确认 PATH 含 MiKTeX bin（默认 `%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64`）——安装时勾选加 PATH 通常已就绪。
+After installation:
+1. Open **MiKTeX Console** → Settings → set "Install missing packages on-the-fly" to **Yes** (packages download automatically during compilation, saving you manual installation).
+2. Install `latexmk`: MiKTeX Console → Packages, search `latexmk` and install it; or on the command line, `mpm --install=latexmk`.
+3. Confirm PATH contains the MiKTeX bin directory (default `%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64`) — ticking the "add to PATH" option during installation usually takes care of this.
 
-### 方案 C：TeX Live（原生 Windows，完整、与 Linux/macOS 一致）
+### Option C: TeX Live (native Windows, complete, consistent with Linux/macOS)
 
 ```powershell
 winget install TeXLive.TeXLive
-# 或从 https://tug.org/texlive/acquire.html 下完整 installer / ISO
+# or download the full installer / ISO from https://tug.org/texlive/acquire.html
 ```
-PATH 默认 `C:\texlive\2024\bin\windows`。含 `latexmk`。
+Default PATH is `C:\texlive\2024\bin\windows`. Includes `latexmk`.
 
-### Windows 下验证（PowerShell 或 Git Bash）
+### Verify on Windows (PowerShell or Git Bash)
 
 ```powershell
 latexmk --version
@@ -136,40 +136,40 @@ pdflatex --version
 xelatex --version
 ```
 
-> Git Bash 用户：MiKTeX / TeX Live 的 bin 加进系统 PATH 后，Git Bash 里 `latexmk` 可直接用。
+> Git Bash users: once the MiKTeX / TeX Live bin directory is on the system PATH, `latexmk` works directly in Git Bash.
 
-## 4. 缺宏包处理
+## 4. Handling missing packages
 
-编译时报 `! LaTeX Error: File 'xxx.sty' not found`：
+When compilation reports `! LaTeX Error: File 'xxx.sty' not found`:
 
-| 发行版 | 补包命令 |
+| Distribution | Install command |
 |--------|----------|
-| TeX Live（Linux 通用 installer）/ MacTeX / BasicTeX | `sudo tlmgr install <包名>`（包名通常是 `.sty` 去后缀，如 `tlmgr install booktabs`） |
-| MiKTeX | 开启 on-the-fly 自动装；或 `mpm --install=<包名>`；或 MiKTeX Console → Packages 搜并安装 |
-| Debian/Ubuntu 的 texlive-* | 装对应的 collection：`sudo apt install texlive-latex-extra texlive-science texlive-fonts-extra` |
-| Fedora | `sudo dnf install 'tex(<包名>.sty)'` 或装 `texlive-scheme-full` |
+| TeX Live (Linux generic installer) / MacTeX / BasicTeX | `sudo tlmgr install <package>` (the package name is usually the `.sty` name without extension, e.g. `tlmgr install booktabs`) |
+| MiKTeX | Enable on-the-fly installation; or `mpm --install=<package>`; or search and install in MiKTeX Console → Packages |
+| Debian/Ubuntu texlive-* | Install the corresponding collection: `sudo apt install texlive-latex-extra texlive-science texlive-fonts-extra` |
+| Fedora | `sudo dnf install 'tex(<package>.sty)'` or install `texlive-scheme-full` |
 
-## 5. 本 skill 常用宏包
+## 5. Packages this skill commonly needs
 
-`article.tex` 默认骨架用到的宏包，装好下列即覆盖绝大多数英文稿：
+The packages used by the default `article.tex` skeleton — installing these covers the vast majority of English manuscripts:
 
 ```
-amsmath  amssymb  amsthm  mathtools     # 数学
-graphicx  booktabs  caption  subcaption  float   # 图表
-listings                                  # 代码
-natbib                                    # 文献（authoryear 样式）
-xurl  hyperref                            # 链接（hyperref 最后加载）
+amsmath  amssymb  amsthm  mathtools     # math
+graphicx  booktabs  caption  subcaption  float   # figures and tables
+listings                                  # code
+natbib                                    # bibliography (authoryear style)
+xurl  hyperref                            # links (hyperref loads last)
 ```
 
-**中文稿**另需 `xeCJK`：在 TeX Live / MacTeX 里属 `collection-langchinese`（`sudo tlmgr install collection-langchinese`）或 `texlive-lang-chinese`（apt）；MiKTeX 开 on-the-fly 会自动取。编译用 `xelatex`，并需系统装有中文字体（`Noto Serif/Sans CJK SC` 等，用 `fc-list :lang=zh` 查可用字体）。
+**Chinese manuscripts** additionally need `xeCJK`: in TeX Live / MacTeX it belongs to `collection-langchinese` (`sudo tlmgr install collection-langchinese`), or `texlive-lang-chinese` on apt; MiKTeX fetches it automatically with on-the-fly installation. Compile with `xelatex`, and a Chinese font must be installed on the system (`Noto Serif/Sans CJK SC` etc.; check available fonts with `fc-list :lang=zh`).
 
-## 6. 验证安装：跑通模板
+## 6. Verify the installation by building the template
 
 ```bash
 cd outputs/lucas-paper-latex/<slug>/
-latexmk -pdf main.tex        # 英文稿；能生成 main.pdf 即就绪
-latexmk -xelatex main.tex    # 中文稿（需 xeCJK + 中文字体）
-latexmk -c main.tex          # 清辅助文件（.aux .log .fls ...）
+latexmk -pdf main.tex        # English manuscript; a generated main.pdf means ready
+latexmk -xelatex main.tex    # Chinese manuscript (needs xeCJK + a Chinese font)
+latexmk -c main.tex          # clean auxiliary files (.aux .log .fls ...)
 ```
 
-若生成 `main.pdf` 且 `.log` 末尾无 `! ` 级错误，工具链就绪。常见 warning（如 `Overfull \hbox`）不阻塞编译，按需调。
+If `main.pdf` is produced and the end of the `.log` shows no `! `-level errors, the toolchain is ready. Common warnings (e.g. `Overfull \hbox`) do not block compilation; tune them as needed.

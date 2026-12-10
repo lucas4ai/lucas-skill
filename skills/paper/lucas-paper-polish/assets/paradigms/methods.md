@@ -1,43 +1,36 @@
-# 方法 / 框架范式
+# Method / Framework Paradigm
 
-## 本节专属审稿维度
+## Section-specific review dimensions
 
-**图自解释 + 分类正交完备 + 缩写首现全称 + 物理约束不漏**：总体架构图须能脱离正文独立看懂，
-区块名与正文小节标题一一对应；分类须正交（不重叠）且完备（全覆盖）；缩写首现给全称、RL 框架
-引形式化定义；不漏领域物理约束（如 UAV 气动、能量）。
+**Self-explanatory figure + orthogonal and complete taxonomy + abbreviations expanded at first use + physical constraints not missed**: the overall architecture figure must be understandable on its own without the body text, and block names must correspond one-to-one with the body's subsection titles; the taxonomy must be orthogonal (non-overlapping) and complete (fully covering); abbreviations get their full name at first use, and RL frameworks must cite a formal definition; no field-specific physical constraint is missed (e.g. UAV aerodynamics and energy).
 
-## 组织范式：全局架构 → 组件解构 → 机制讲透
+## Organization paradigm: global architecture → component decomposition → mechanism explained through
 
-### 变体 A：研究型（本文方法）
-1. **整体流程一段通讲**：模块组成 + 数据怎么流转（让读者先有全景）。
-2. **逐模块讲透原理**：每个模块的输入→处理→输出 + 为什么这么设计 + 关键参数——**讲透实现原理，不是列参数清单**。
-3. **伪代码/算法**：原文有则转述 + 逐步解读关键步骤；原文无则 n/a，不凭空生成。
+### Variant A: research (this paper's method)
+1. **Walk through the overall pipeline in one paragraph**: module composition + how data flows (give the reader the big picture first).
+2. **Explain each module's principle in depth**: each module's input → processing → output + why it is designed this way + key parameters — **explain the implementation principle, do not list a parameter inventory**.
+3. **Pseudocode / algorithm**: if the original has it, restate it and walk through the key steps; if not, n/a — do not conjure it.
 
-**常见毛病**：①只列模块名/参数表，不讲"为什么这么设计、怎么起作用"；②有架构图又重复画 mermaid、或另列同主题小表（图表互补不重复，见 `README.md` 通篇横向维度）；③伪代码凭空生成原文没有的。
+**Common faults**: ① listing only module names / parameter tables without saying "why it is designed this way and how it works"; ② drawing a mermaid diagram again when an architecture figure already exists, or adding a separate table on the same topic (figures and tables complement, never repeat — see the cross-cutting dimensions in `README.md`); ③ pseudocode conjured out of nothing when the original has none.
 
-### 变体 B：综述型（架构解构 + 使能技术分层）
-1. **框架全局提出**：命名 + 核心目标 + 组成（如"MEI4LLM 框架，支持边缘部署 LLM，由 AI 原生架构/参数共享缓存/分布式训练/分布式推理组成"）。
-2. **基础架构与分类**：底层模型类别（Transformer/Diffusion/Mamba；LLM/LVM/LMM；预训练/微调/对齐）。
-3. **关键使能技术分模块**：逐模块阐述实现路径（如"紧凑模型与压缩/能量感知计算/鲁棒连接/知识表示"）。
-4. **具体算法机制**：点名代表性机制（如"采用跨模态注意力图识别高语义图像区域"）。
+### Variant B: survey (architecture decomposition + layered enabling technologies)
+1. **Present the framework as a whole**: name + core goal + composition (e.g. "MEI4LLM 框架，支持边缘部署 LLM，由 AI 原生架构/参数共享缓存/分布式训练/分布式推理组成" ("the MEI4LLM framework, which supports edge-deployed LLMs and consists of an AI-native architecture / parameter-sharing cache / distributed training / distributed inference")).
+2. **Foundational architecture and taxonomy**: underlying model categories (Transformer/Diffusion/Mamba; LLM/LVM/LMM; pre-training/fine-tuning/alignment).
+3. **Key enabling technologies, module by module**: explain the implementation path for each module (e.g. "紧凑模型与压缩/能量感知计算/鲁棒连接/知识表示" ("compact models and compression / energy-aware computation / robust connectivity / knowledge representation")).
+4. **Concrete algorithm mechanisms**: name representative mechanisms (e.g. "采用跨模态注意力图识别高语义图像区域" ("uses a cross-modal attention map to identify high-semantic image regions")).
 
-## 审稿人避坑（隐性严谨性事故）
+## Reviewer pitfalls (hidden rigour accidents)
 
-- [通用] **架构图不能自解释**：总体架构图（Overall organization）须能脱离正文独立看懂；图中
-  每个区块命名须与正文小节标题**一一对应**，审稿人对照图表查框架有无遗漏模块（漏了即"空中楼阁"）。
-- [综述] **分类不正交不完备**：分类须**正交**（不重叠）且**完备**（全覆盖）——审稿人会刁难
-  "你这个分类下，XX 模型属于哪一类？不属于就是缺陷"。主动覆盖最新架构（如把大模型分为
-  LLM/LVM/LMM 时勿漏 world model，否则被批"limited model coverage"）。
-- [通用] **缩写首现无全称**：任何缩写（SSM/GAI/MEI/MARL/PPO…）首次出现须给全称。
-- [通用] **RL/形式化框架无定义**：涉及强化学习等框架（MARL/MADDPG/PPO），描述其状态/动作/
-  奖励时即使综述也应给形式化定义的引用，不能仅文字泛泛而谈。
-- [通用] **漏物理/领域约束**：框架须符合领域物理约束（如 UAV 须 comply with aerodynamics and
-  energy availability；漏掉气动/能量控制即空中楼阁）。
-- [通用] **有架构图又重复画 mermaid**：二选一，不重复。
+- [general] **Architecture figure not self-explanatory**: the overall architecture figure must be understandable on its own without the body text; each block's name must correspond **one-to-one** with the body's subsection titles, since the reviewer checks the figure against the framework for missing modules (a missing module makes it a castle in the air).
+- [survey] **Taxonomy not orthogonal or not complete**: the taxonomy must be **orthogonal** (non-overlapping) and **complete** (fully covering) — the reviewer will press "under your taxonomy, which class does model XX fall into? If none, that is a defect". Cover the newest architectures proactively (e.g. when splitting large models into LLM/LVM/LMM, do not omit world models, or you will be criticized for "limited model coverage").
+- [general] **Abbreviation at first use without its full name**: any abbreviation (SSM/GAI/MEI/MARL/PPO…) must be expanded at first occurrence.
+- [general] **RL / formal frameworks with no definition**: when describing the state / action / reward of a framework such as MARL/MADDPG/PPO, even a survey should cite a formal definition, not only talk in general terms.
+- [general] **Physical / field constraints missed**: the framework must satisfy the field's physical constraints (e.g. a UAV framework must comply with aerodynamics and energy availability; missing aerodynamic or energy control makes it a castle in the air).
+- [general] **Drawing a mermaid diagram again when an architecture figure exists**: choose one, do not repeat.
 
-## 方法自检
-- [ ] 有没有"整体流程一段通讲"先给全景？逐模块是否讲透原理（而非列清单）？
-- [ ] 架构图是否自解释、区块名与正文小节标题一一对应（无遗漏模块）？
-- [ ] 综述型：分类是否正交且完备（覆盖最新架构）？架构/分类/使能技术层次是否清晰？
-- [ ] 缩写首现是否给全称？RL/形式化框架是否引定义？
-- [ ] 有原图是否避免重复 mermaid？伪代码是否只转述原文已有的？
+## Method self-check
+- [ ] Is there a "walk through the overall pipeline in one paragraph" that gives the big picture first? Is each module's principle explained in depth (rather than listing an inventory)?
+- [ ] Is the architecture figure self-explanatory, with block names corresponding one-to-one to the body's subsection titles (no missing module)?
+- [ ] For a survey: is the taxonomy orthogonal and complete (covering the newest architectures)? Are the architecture / taxonomy / enabling-technology layers clear?
+- [ ] Are abbreviations expanded at first use? Do RL / formal frameworks cite a definition?
+- [ ] When an original figure exists, is a duplicate mermaid diagram avoided? Does the pseudocode restate only what the original already has?

@@ -1,75 +1,67 @@
-# research-workflow — 多源检索与逐篇消化
+# research-workflow — multi-source search and per-document digestion
 
-检索和消化是本 skill 的地基：**成文质量的上限由这一步决定**。目标不是"找到几篇文章"，而是
-对主题形成一张知识地图——知道哪些块已被讲清、哪些块是缺口、哪些说法过时。
+Search and digestion are the foundation of this skill: **the ceiling on the finished article's quality is set here**. The goal is not "find a few articles" but to form a knowledge map of the topic — knowing which blocks are already explained, which are gaps, and which claims are outdated.
 
-## 一、多角度检索
+## 1. Multi-angle search
 
-用 WebSearch，**3–5 个角度各查一轮**，中英文都查（英文一手资料通常更全、更新）：
+Use WebSearch, **3–5 angles one round each**, in both Chinese and English (English primary sources are usually fuller and fresher):
 
-| 角度 | query 范式（以主题 X 代入） |
+| Angle | Query pattern (substitute the topic for X) |
 |------|---------------------------|
-| 是什么 | `X 是什么` / `what is X explained` / `X overview` |
-| 怎么上手 | `X tutorial getting started` / `X 入门教程` / `X quickstart` |
-| 原理机制 | `X how it works under the hood` / `X architecture internals` |
-| 对比选型 | `X vs alternatives` / `X comparison 2025` |
-| 踩坑 | `X common pitfalls` / `X troubleshooting FAQ` / `X 踩坑` |
-| 进阶拓展 | `X best practices` / `X advanced tips` / `X performance tuning` / `X 生态 工具` |
+| What it is | `what is X explained` / `X overview` / the same query in Chinese |
+| How to get started | `X tutorial getting started` / `X quickstart` / the same query in Chinese |
+| Mechanism | `X how it works under the hood` / `X architecture internals` |
+| Comparison and selection | `X vs alternatives` / `X comparison 2025` |
+| Pitfalls | `X common pitfalls` / `X troubleshooting FAQ` / the same query in Chinese |
+| Advanced expansion | `X best practices` / `X advanced tips` / `X performance tuning` / `X ecosystem tools` |
 
-- 用户给了范围限定（版本 / 语言 / 平台）时，**每个 query 都带上**限定词
-- 快速迭代的技术（框架 / 模型 / 库）加年份限定，优先近 1–2 年的教程；稳定技术（协议 / 算法
-  基础）不强制
-- 每轮取前几条标题 + 摘要判断相关性，相关才进入精读
+- When the user gave a scope (version / language / platform), **put that qualifier in every query**
+- For fast-moving technologies (frameworks / models / libraries) add a year and prefer tutorials from the last 1–2 years; stable technologies (protocols / algorithmic basics) need no such limiter
+- Each round, judge relevance from the top few titles + snippets, and only read the relevant ones in full
 
-## 二、来源分级
+## 2. Source grading
 
-同一块知识出现分歧时，按此优先级采信：
+When sources disagree on the same block of knowledge, trust them in this order:
 
-1. **官方文档 / 官方博客 / 官方仓库 README**（最高，事实与 API 的基准）
-2. 官方发布说明 / changelog / 权威技术媒体的深度评测
-3. 资深从业者博客（有具体细节、代码、可验证的经验）
-4. 社区教程 / 问答（可用于补上手视角，事实须回官方源核对）
+1. **Official docs / official blog / official repository README** (highest — the baseline for facts and APIs)
+2. Official release notes / changelog / in-depth reviews from authoritative technical media
+3. Experienced practitioner blogs (concrete details, code, verifiable experience)
+4. Community tutorials / Q&A (useful for the getting-started perspective; facts must be checked against official sources)
 
-**弃用**：内容农场（洗稿、无细节、大量广告）、明显过时且无时效标注、与主题只是沾边的。
-被弃用的文档**不计入核心参考**。
+**Reject**: content farms (rewritten articles, no detail, ad-heavy), obviously outdated material with no freshness note, and material only tangentially related to the topic. Rejected documents **do not count as core sources**.
 
-## 三、核心参考 ≥3 篇的判定
+## 3. Deciding on "at least three core sources"
 
-- **核心参考** = 真正被消化进成文的文档（至少贡献了一个知识块或一张图），不是只在文末挂名的
-- 硬底线 **≥3 篇**；理想 3–6 篇，另有补充参考（只贡献个别事实）可再多
-- **两轮多角度补搜后仍 <3 篇**：停下，如实向用户报告——找到了哪些、主题是否太窄 / 太新 /
-  有歧义、是否换范围重搜，**与用户确认后再继续**。绝不硬凑不相关文档充数，绝不假装只有一篇
-  也"够用了"
+- A **core source** is a document genuinely digested into the article (it contributed at least one knowledge block or one image), not one merely listed at the end
+- The hard floor is **≥3**; the sweet spot is 3–6, plus any number of supplementary references (contributing only isolated facts)
+- **If still <3 after two rounds of multi-angle follow-up search**: stop and report honestly to the user — what was found, whether the topic is too narrow / too new / ambiguous, and whether to change the scope and search again — **continue only after the user confirms**. Never pad with irrelevant documents, and never pretend a single source is "good enough"
 
-## 四、逐篇消化
+## 4. Per-document digestion
 
-对每篇入选文档用 WebFetch / fetch_content 读全文，提取六样东西（在会话内记录，**不落盘**）：
+Read each shortlisted document in full with WebFetch / fetch_content and extract six things (recorded in-session, **not written to disk**):
 
-1. **它讲清了什么**：对应知识地图的哪些块，关键事实 / 数字 / 结论
-2. **它缺什么**：只覆盖碎片的部分，明确记下来（后面靠别的文档或补查填）
-3. **时效**：发布 / 更新时间、针对的版本；过时内容标注"不采"或"仅历史参考"
-4. **代码**：有没有代码示例？能直接用还是要按最新版本调整？
-5. **图片候选**：图 URL + 内容一句话 + 可能归位的知识块 + 水印初判（有 / 无 / 待查）
-6. **口径**：术语译法、版本号、命名——多篇口径不一致时记下来，写作期统一
+1. **What it explains clearly**: which blocks of the knowledge map, plus the key facts / numbers / conclusions
+2. **What it lacks**: the parts where it only covers a fragment — note them explicitly (they get filled later from other documents or extra lookups)
+3. **Freshness**: publish / update date, the version it targets; mark outdated content as "do not use" or "historical reference only"
+4. **Code**: does it include code samples? Usable as is, or needing adjustment for the current version?
+5. **Image candidates**: image URL + one-line description + the knowledge block it might serve + a first-pass watermark read (present / absent / to be checked)
+6. **Voice**: terminology translations, version numbers, naming — record any inconsistency across documents and unify it during writing
 
-### 知识地图
+### Knowledge map
 
-一张覆盖表（会话内完成），行是知识块，列是来源，最后标缺口：
+A coverage table (built in-session) with knowledge blocks as rows, sources as columns, and gaps marked at the end:
 
-| 知识块 | 官方文档 | 博客 A | 教程 B | 缺口? |
+| Knowledge block | Official docs | Blog A | Tutorial B | Gap? |
 |--------|---------|--------|--------|-------|
-| 概念与背景 | ✓ | ✓ | 部分 | — |
-| 原理机制 | 略 | ✓ | ✗ | 补查 |
-| 安装与环境 | ✓ | ✗ | ✓ | — |
-| 最小示例 | ✓ | ✓ | ✗ | — |
-| 模块用法 | 索引级 | 部分 | ✓ | 补查 |
-| 常见坑 | ✗ | ✓ | 部分 | 补查 |
+| Concept and background | ✓ | ✓ | partial | — |
+| Mechanism | brief | ✓ | ✗ | fill |
+| Install and environment | ✓ | ✗ | ✓ | — |
+| Minimal example | ✓ | ✓ | ✗ | — |
+| Module usage | index-level | partial | ✓ | fill |
+| Common pitfalls | ✗ | ✓ | partial | fill |
 
-固定知识块清单（按主题取舍，不是每个主题都有全部块）：
+Fixed knowledge-block list (choose per topic — not every topic has every block):
 
-**概念与背景 / 原理机制 / 安装与环境 / 最小示例 / 各模块用法 / 对比与选型 / 常见坑与 FAQ /
-进阶与拓展（调优 / 生态 / 边界 / 组合用法）**
+**Concept and background / mechanism / install and environment / minimal example / usage of each module / comparison and selection / common pitfalls and FAQ / advanced expansion (tuning / ecosystem / limits / combined usage)**
 
-标了"补查"的块进入下一阶段（见 `code-and-quickstart.md`）：查官方文档 / 仓库补齐。**缺口
-跟着源文档走是拼凑感的根源**——一篇缺原理、一篇缺实操，直接串写必然断档；填平缺口才能成
-一篇完整的文章。
+Blocks marked "fill" move to the next stage (see `code-and-quickstart.md`): look them up in the official docs / repository. **Letting gaps follow the sources is the root of the pasted-together feel** — one document lacks the mechanism, another lacks the practice, and writing them back to back leaves an obvious break; only by filling the gaps does it become one complete article.

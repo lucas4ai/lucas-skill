@@ -1,64 +1,64 @@
-# 专利转换与材料审核（convert）
+# Patent Conversion and Material Review (convert)
 
-## 执行前
+## Before executing
 
 1. **`Read`** `references/regulatory-standards.md` + `prompts/standards_lookup.md`
-2. 涉及算法/商业逻辑/医疗/生物时 **WebSearch** 对应审查指南章节
-3. **`Read`** `references/patent-law-basics.md`（忠实原文原则）
+2. When algorithms / business logic / medical / biological subject matter is involved, **WebSearch** the corresponding Examination Guidelines chapters
+3. **`Read`** `references/patent-law-basics.md` (the source-fidelity principle)
 
-## 目标
+## Goal
 
-将论文、技术报告、产品说明等转为**可撰写交底书/申请书的结构化专利素材**，并识别缺口。
+Convert papers, technical reports, product descriptions, and similar inputs into **structured patent material that supports drafting a disclosure or application**, and identify the gaps.
 
-## 步骤
+## Steps
 
-### 1. 读取输入
+### 1. Read the input
 
-- 支持：粘贴正文、Markdown/PDF/Word 路径
-- Word：先 `python3 ${SKILL_DIR}/tools/docx_to_md.py --input {path} --output {dir}/{name}.md`
+- Supported: pasted text, Markdown/PDF/Word paths
+- Word: first run `python3 ${SKILL_DIR}/scripts/docx_to_md.py --input {path}.docx --output {dir}/{name}.md`
 
-### 2. 提取专利要素
+### 2. Extract the patent elements
 
-整理为内部笔记（可展示给用户摘要版）：
+Organize into internal notes (a summary version may be shown to the user):
 
-- 技术领域、应用场景
-- 现有技术痛点（文中明示或合理归纳，标注来源段落）
-- 核心技术方案（步骤/模块/数据流）
-- 关键参数、公式、算法步骤
-- 技术效果（须有技术因果，非纯商业表述）
-- 可附图信息（框图、流程）
+- Technical field, application scenarios
+- Prior-art pain points (stated in the text or reasonably inferred, with the source paragraphs noted)
+- Core technical solution (steps/modules/data flow)
+- Key parameters, formulas, algorithm steps
+- Technical effects (must have a technical cause-effect chain, not purely commercial phrasing)
+- Attachable-figure information (block diagrams, flows)
 
-### 3. 三要素闭环检查
+### 3. Three-element loop check
 
-区别点 → 技术问题 → 技术效果 是否完整？不完整则进入 **4. 缺口追问**。
+Distinguishing point → technical problem → technical effect: complete? If incomplete, go to **4. Gap follow-up**.
 
-### 4. 缺口追问（循环直到可撰写）
+### 4. Gap follow-up (loop until writable)
 
-按优先级列出缺失项，**一次不超过 5 个问题**，例如：
+List the missing items by priority, **at most 5 questions at a time**, for example:
 
-- 现有技术具体指哪些方案？相对本方案的不足是什么？
-- 步骤 X 的输入/输出/触发条件是什么？
-- 关键参数取值范围或优选实施例？
-- 是否有对比实验数据支撑效果？
-- 是否有不宜公开的保密内容需脱敏？
+- Which schemes does the prior art specifically refer to? What are their shortcomings relative to this solution?
+- What are the inputs/outputs/trigger conditions of step X?
+- Value ranges or preferred embodiments for the key parameters?
+- Is there comparative experimental data supporting the effect?
+- Is there confidential content unsuitable for disclosure that needs desensitizing?
 
-**规则**：
+**Rules**:
 
-- 用户未回答前，不编造填补；可用 `【待补充：…】` 占位
-- 用户明确「按现有材料写」时，注明假设与风险后继续
-- 追问应具体、可回答，避免空泛「请补充更多细节」
+- Before the user answers, do not fill the gap by inventing; use a `【待补充：…】` (pending) placeholder
+- When the user explicitly says "write from the existing material", note the assumptions and risks, then continue
+- Follow-up questions must be concrete and answerable; avoid vague "please provide more details"
 
-### 5. 输出《专利素材摘要》
+### 5. Output the 《专利素材摘要》 (patent material summary)
 
-交付给用户确认，包含：
+Deliver it for the user to confirm, containing:
 
-- 案件工作标题（建议发明名称）
-- 三要素闭环表
-- 结构化技术方案提纲
-- 待补充项清单（若有）
-- 建议下一步：`search` → `draft`
+- Working case title (suggested invention title)
+- The three-element loop table
+- A structured outline of the technical solution
+- The list of pending items (if any)
+- Suggested next step: `search` → `draft`
 
-## 红线
+## Red lines
 
-- **深度挖掘 ≠ 创造性编造**：只能从源材料提取与合理归纳，不可脑补硬件、场景、算法变形
-- 论文中的数学证明、实验曲线可剥离；**可实施的方法/结构/流程**才是专利核心
+- **Deep excavation ≠ inventive fabrication**: extract from and reasonably organize the source material only; never imagine hardware, scenarios, or algorithm variants
+- Mathematical proofs and experimental curves in a paper can be stripped away; the **implementable method/structure/flow** is the core of the patent

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# link-project.sh — 重建项目级发现层
-#   .claude/skills/<name> → ../../skills/<category>/<name>   （相对路径，便于仓库搬家）
-# 递归扫描 skills/ 下所有含 SKILL.md 的目录（支持 paper/writing/research/meta 分类子目录）。
-# 幂等；支持 --dry-run；实体冲突报错不覆盖。
-# 退出码：0 正常；1 存在未处理的实体冲突。
-# 设计依据：docs/superpowers/specs/2026-07-14-lucas-skill-workspace-design.md §2
+# link-project.sh — rebuild the project-level discovery layer
+#   .claude/skills/<name> -> ../../skills/<category>/<name>   (relative paths, survive repo moves)
+# Recursively scans skills/ for directories containing SKILL.md (supports the paper/writing/research/dev/patent/meta category layout).
+# Idempotent; supports --dry-run; errors out without overwriting on real-directory conflicts.
+# Exit code: 0 ok; 1 unresolved real-directory conflicts.
+# Design basis: docs/superpowers/specs/2026-07-14-lucas-skill-workspace-design.md section 2
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -16,7 +16,7 @@ DRY_RUN=0
 say() { printf '%s\n' "$*"; }
 err() { printf '[ERROR] %s\n' "$*" >&2; }
 
-# 收集有效 skill（递归扫描，凡含 SKILL.md 的目录），记为 "name<TAB>相对路径"
+# Collect valid skills (recursive scan of directories containing SKILL.md) as "name<TAB>relative-path"
 valid=()
 while IFS= read -r skillmd; do
   dir="$(dirname "$skillmd")"
@@ -25,17 +25,17 @@ done < <(find "$SKILLS_DIR" -type f -name SKILL.md | sort)
 
 mkdir -p "$DISCOVER_DIR"
 
-# 1) 清理悬空链：发现层里指向已不存在源的 symlink
+# 1) Prune dangling links: symlinks in the discovery layer whose source no longer exists
 for link in "$DISCOVER_DIR"/*; do
   [[ -L "$link" ]] || continue
   if [[ ! -e "$link" ]]; then
     name="$(basename "$link")"
-    if (( DRY_RUN )); then say "[dry-run] prune  .claude/skills/$name（源已不存在）"
-    else rm -f "$link"; say "prune  $name（源已不存在）"; fi
+    if (( DRY_RUN )); then say "[dry-run] prune  .claude/skills/$name (source missing)"
+    else rm -f "$link"; say "prune  $name (source missing)"; fi
   fi
 done
 
-# 2) 为每个有效 skill 确保正确 symlink
+# 2) Ensure the correct symlink for every valid skill
 rc=0
 for entry in "${valid[@]+"${valid[@]}"}"; do
   name="${entry%%$'\t'*}"
@@ -47,12 +47,12 @@ for entry in "${valid[@]+"${valid[@]}"}"; do
     continue
   fi
   if [[ -L "$target" ]]; then
-    if (( DRY_RUN )); then say "[dry-run] fix    .claude/skills/$name（错误链 → $want）"
-    else rm -f "$target"; ln -s "$want" "$target"; say "fix    $name（错误链 → 重建）"; fi
+    if (( DRY_RUN )); then say "[dry-run] fix    .claude/skills/$name (wrong link -> $want)"
+    else rm -f "$target"; ln -s "$want" "$target"; say "fix    $name (wrong link -> rebuilt)"; fi
     continue
   fi
   if [[ -e "$target" ]]; then
-    err "skip   $name：$target 是实体（非 symlink），不覆盖；请手动处理"
+    err "skip   $name: $target is a real directory (not a symlink); not overwriting, resolve manually"
     rc=1
     continue
   fi
@@ -61,5 +61,5 @@ for entry in "${valid[@]+"${valid[@]}"}"; do
 done
 
 shopt -u nullglob
-(( rc != 0 )) && err "存在实体冲突未处理。"
+(( rc != 0 )) && err "unresolved real-directory conflicts remain."
 exit $rc

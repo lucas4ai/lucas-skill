@@ -1,72 +1,69 @@
-<!-- 本文件为 lucas-paper-polish 的 assets 编写参考模板（per-section 范式）索引单一源；各节范式改动请直接编辑对应节文件。 -->
+<!-- Single source for this file under lucas-paper-polish; edit it here directly. -->
 
-# 润色范式索引（per-section paradigms）
+# Polishing Paradigm Index (per-section paradigms)
 
-## 定位（与 references 的分工）
+## Positioning (division of labour with references)
 
-- `references/section-conventions.md` 讲**各节该说什么**（必答问题、顺序、常见毛病）；
-- `references/academic-phrasebank.md` 讲**怎么说**（动词阶梯、替代表达）；
-- `references/ai-tone-guardrails.md` 讲**怎么去 AI 腔 / 软化注水**；
-- 本目录（`assets/paradigms/`）讲**按什么范式与深度组织 + 审稿人会怎么挑刺**——每节一个文件，
-  按需 Read，不必全读。
-- **本 README 是全局层**（类型判断 + 各节维度速查 + **整篇一致性核查表** + 总信条）：整篇润色先读它、做**全局体检**（查跨节一致性）；**各节 `<节>.md` 是局部层**：精修某一节时按需 Read 对应文件，做**局部优化**。两层分工不重复——README 兜跨节硬伤，各节文件管单节深度。
+- `references/section-conventions.md` covers **what each section should say** (must-answer questions, order, common faults);
+- `references/academic-phrasebank.md` covers **how to say it** (verb ladder, alternative expressions);
+- `references/ai-tone-guardrails.md` covers **how to remove AI tone / soften inflation**;
+- this directory (`assets/paradigms/`) covers **which paradigm and depth to organize with, and how a reviewer will attack it** — one file per section, Read on demand, no need to read them all;
+- **this README is the global layer** (paper-type decision + per-section dimension quick reference + **whole-paper consistency checklist** + overall creed): for whole-paper polishing, read it first and run the **global check** (cross-section consistency); **each `<section>.md` is the local layer**: when polishing one section, Read the matching file on demand and do **local optimization**. The two layers do not duplicate each other — the README catches cross-section hard faults, the section files handle per-section depth.
 
-润色不是无差别改通顺，而是按章节职责把**该凸的凸出来、分散的收拢、缺位的补位**，同时守住
-**审稿人视角的严谨性底线**（哪些是会被挑刺的隐性硬伤）。
+Polishing is not indiscriminate smoothing: by section responsibility it throws **the right things into relief, gathers what is scattered, and fills what is missing**, while holding the **reviewer's rigour baseline** (which hidden accidents will be attacked).
 
-## 先认准论文类型（用错变体是常见硬伤）
+## Identify the paper type first (using the wrong variant is a common hard fault)
 
-每节都区分**研究型**（research：提出新方法 + 自己的实验）与**综述型**（survey/review：梳理领域 + 指出空白 + 指引方向）两种变体。先判类型再选骨架——给综述套"我们提出 X，提升 Y%"、或给研究型写"本文为读者提供完整知识框架"，都是错位。
+Every section distinguishes **research** (proposes a new method and runs its own experiments) from **survey/review** (maps the field, identifies gaps, and points the way). Decide the type first, then choose the skeleton — giving a survey "we propose X, improving Y%" or giving a research paper "this paper provides the reader with a complete knowledge framework" are both misfits.
 
-## 各节专属审稿维度速查
+## Per-section review-dimension quick reference
 
-润色某节时，除通用的 faithfulness / 校准 / 去 AI 腔外，按该节专属维度重点核查：
+When polishing a section, besides the general faithfulness / calibration / AI-tone checks, focus on that section's own dimensions:
 
-| 节 | Read 文件 | 专属审稿维度 |
+| Section | Read file | Section-specific review dimensions |
 |---|---|---|
-| 摘要 | `abstract.md` | 证据锚点 / 可证伪性（声称"全面/填补空白"须有正文矩阵撑） |
-| 引言 | `introduction.md` | 贡献可验证 + 差异化坐标 + 导航图-正文对应 |
-| 相关工作 | `related-work.md` | 符号-备注一致 + 建设性否定（缺陷定位+本文补位） |
-| 方法/框架 | `methods.md` | 图自解释 + 分类正交完备 + 缩写首现全称 + 物理约束不漏 |
-| 实验/评估 | `experiments.md` | 控制变量 + 数字带前提 + 局限真诚（Limitations 专列） |
-| 结论 | `conclusion.md` | 未来方向三要素（问题+使能技术+目标）+ 首尾闭环回链引言 Gap |
+| Abstract | `abstract.md` | evidence anchor / falsifiability (a claim of "comprehensive / fills the gap" must be backed by a matrix in the body) |
+| Introduction | `introduction.md` | verifiable contributions + differentiation coordinates + navigation-figure correspondence with the body |
+| Related work | `related-work.md` | symbol-note consistency + constructive negation (defect located + this paper fills it) |
+| Method / framework | `methods.md` | self-explanatory figure + orthogonal and complete taxonomy + abbreviation expanded at first use + physical constraints covered |
+| Experiments / evaluation | `experiments.md` | controlled variables + numbers with preconditions + honest limitations (a dedicated Limitations section) |
+| Conclusion | `conclusion.md` | three elements for future directions (problem + enabling technology + goal) + opening-closing loop back to the Introduction's gap |
 
-## 整篇体检：全局一致性核查表
+## Whole-paper check: global consistency checklist
 
-逐节润色易"只见树木"。**交付整篇前（或用户要求"排查 / 体检 / 审稿"时）必须 `Read` 全文一遍**，按下表横向核查，输出问题清单——**只标注、不擅自改**数据 / 公式 / 结构，数据与推导类一律标"待作者确认"。这是逐节润色的**兜底**，与各节文件的正向范式互补。
+Paragraph-by-paragraph polishing easily loses the forest for the trees. **Before delivering a whole paper (or when the user asks to "check / audit / review"), you must `Read` the full text once**, run the checks across the table below, and output a problem list — **flag only, do not change** data / formulas / structure, and mark data and derivation items "pending author confirmation". This is the **safety net** under paragraph-level polishing and complements the forward paradigms in each section file.
 
-| 核查项 | 查什么 | 典型违反（实例） |
+| Check | What to check | Typical violation (example) |
 |---|---|---|
-| 跨节数字/参数一致 | 同一参数（$B$、$N$、$T$、阈值）在正文 / 表 / 图注 / caption 前后一致 | 图 1 caption "$B{=}3$" vs 表 1 "$B{=}1$" vs 正文"本文实验取 $B{=}1$"（迭代遗留） |
-| 公式量纲一致 | 跨节公式同一物理量量纲一致；参数标注与定义吻合 | §5.1.2 $E_\mathrm{tot}$ 缺 $\tau$ vs §3.1 $\Delta E{=}P_f\tau$ vs 表 5-3b 含 $\tau$；"$P_f/E_\mathrm{cap}$"应为"$P_f\tau/E_\mathrm{cap}$" |
-| 符号/缩写首现定义 | 缩写、符号首次出现给全称/定义；跨节符号同义不冲突 | — |
-| 术语跨节统一 | 同一概念全篇一个叫法 | §1.4"骨干相关" vs §5/§6"骨干依赖" |
-| 表/图编号体系 | 编号连续、体系统一（不"表 1/3/5-X"混用、删表后跳号、两套图号并存） | 删表 2 后"表 1→表 3"跳号；"表 3"与"表 5-X"两套混用 |
-| 引用闭环 | 正文引用的图表/文献/附录都存在，无悬空引用 | 删表 2 后"见表 2"残留（引用未同步删） |
-| 图表互补不重复 | 图给可视化/架构/权衡、表给精确数值/多维对比；同主题不重复呈现 | §4.1 已有架构图（图 2）又列同主题 2 行小表（信息是图子集），删表由 caption 承载 |
-| 文字跨节不重复 | 同一论点/闭环不在多节整段重述；小结不等于结论的复刻 | §4.3.5"感知-行动闭环"整节 vs §4.1+图 2 已讲闭环；§5.7 小结 vs §6 结论三点近乎逐字重复 |
-| 章节衔接 | 节间有承接句（上节末引出下节、下节首回扣上节），不各管各的硬拼 | §2 相关工作 到 §3 系统建模 缺过渡句（突跳） |
-| 内容严谨（标注不修） | 推导可复现、claim 有据、无逻辑跳步；量纲与定义吻合 | §3.2 $\delta_u$ 推导跳跃（$\tilde{\delta}_u{=}R_\mathrm{span}/u$ 得 3.4–17，表却 7–32，"$\tilde{\delta}{\to}\delta$"不透明），标"建议作者补换算"，**不替写** |
+| Cross-section number / parameter consistency | the same parameter ($B$, $N$, $T$, a threshold) is consistent across body text / tables / figure captions | Figure 1 caption "$B{=}3$" vs Table 1 "$B{=}1$" vs body "本文实验取 $B{=}1$" ("the experiments in this paper use $B{=}1$") — iteration leftovers |
+| Formula dimension consistency | the same physical quantity keeps consistent dimensions across sections; parameter labels match their definitions | §5.1.2 $E_\mathrm{tot}$ missing $\tau$ vs §3.1 $\Delta E{=}P_f\tau$ vs Table 5-3b with $\tau$; "$P_f/E_\mathrm{cap}$" should be "$P_f\tau/E_\mathrm{cap}$" |
+| Symbols / abbreviations defined at first use | abbreviations and symbols get their full name or definition at first occurrence; cross-section homonyms do not conflict | — |
+| Terminology unified across sections | one concept has one name throughout | §1.4 "骨干相关" ("backbone-related") vs §5/§6 "骨干依赖" ("backbone-dependent") |
+| Table / figure numbering system | numbering is continuous and uses one system (no mixing "Table 1/3/5-X", no skipped numbers after deleting a table, no two parallel figure numbering schemes) | after deleting Table 2, "Table 1 → Table 3" skips; "Table 3" and "Table 5-X" mixed |
+| Citation closure | every figure / table / reference / appendix cited in the text exists; no dangling citations | after deleting Table 2, "see Table 2" remains (the citation was not removed with it) |
+| Figures and tables complement, never repeat | figures give visualization / architecture / trade-offs, tables give exact numbers / multidimensional comparison; the same topic is not presented twice | §4.1 already has an architecture figure (Figure 2) and also lists a 2-row table on the same topic (its information is a subset of the figure) — delete the table and let the caption carry it |
+| No cross-section text repetition | the same argument / closed loop is not restated at length in several sections; a summary is not a carbon copy of the conclusion | §4.3.5 "感知-行动闭环" ("perception-action closed loop") whole subsection vs §4.1 + Figure 2 already covering the loop; §5.7 summary vs §6 conclusion's three points nearly verbatim |
+| Section transitions | sections are connected (the previous section ends by leading into the next, the next opens by referring back), not hard-spliced independent blocks | §2 related work to §3 system modeling lacks a transition (abrupt jump) |
+| Content rigour (flag, do not fix) | derivations reproducible, claims supported, no logical leaps; dimensions match definitions | §3.2 $\delta_u$ derivation jumps ($\tilde{\delta}_u{=}R_\mathrm{span}/u$ gives 3.4–17, but the table says 7–32; "$\tilde{\delta}{\to}\delta$" is opaque) — mark "建议作者补换算" ("recommend the author add the conversion"), **do not write it for them** |
 
-> 这张表是整篇润色的**反向核查**（查错），与各节文件的**正向范式**（怎么写好）互补。长文润色易"逐节精修、跨节失联"——交付前务必过一遍。
+> This table is the **reverse check** of whole-paper polishing (finding errors) and complements the **forward paradigms** in the section files (how to write well). Long-paper polishing easily becomes "polish every section, lose the connections" — always run this before delivery.
 
 ---
 
-## 总信条（顶刊审稿人的连环追问）
+## Overall creed (the top-journal reviewer's chain of follow-up questions)
 
-> 用矩阵代替形容词，用符号代替模糊，用局限代替吹嘘，用闭环代替发散。
+> Use matrices instead of adjectives, symbols instead of vagueness, limitations instead of boasting, closure instead of diffusion.
 
-每一句话都要经得起三连追问：**为什么这么说 / 证据在哪 / 那又怎样**。表格、图表、符号不是装饰，
-而是构建自证逻辑链的承重墙。
+Every sentence must survive a three-step cross-examination: **why say this / where is the evidence / so what**. Tables, figures, and symbols are not decoration; they are the load-bearing walls of a self-evidencing logic chain.
 
-## 边界重申（范式不凌驾于诚信之上）
+## Boundary restatement (paradigms do not override integrity)
 
-范式与审稿维度都指导**方向与深度**，但下述准则优先级更高，冲突时以它们为准：
+Paradigms and review dimensions guide **direction and depth**, but the following principles take priority and win any conflict:
 
-- **忠实本意 / 绝不臆造**：补内容只用原稿已有要素；原文没有的数据、机制、引用一律不加。
-- **校准**：措辞强度匹配证据；"显著/大幅/全面"等词要有实质撑。
-- **公允**：不压低 prior work 来衬托本文（相关工作尤其）。
-- **去 AI 腔**：所有模板句/高频词**借鉴非套用**；不承载信息的套话一律删。
-- **论文类型别选错**：研究型/综述型变体不可混用。
+- **Faithful to intent / never fabricate**: added content uses only elements already in the draft; data, mechanisms, and citations absent from the original are never added.
+- **Calibration**: wording strength matches the evidence; words such as "significant / substantial / comprehensive" need substantive support.
+- **Fairness**: do not belittle prior work to make this paper shine (related work especially).
+- **De-AI-toning**: every template sentence and high-frequency word is **borrowed, never applied mechanically**; boilerplate that carries no information is deleted.
+- **Pick the paper type correctly**: the research and survey variants are not interchangeable.
 
-"突出亮点、避免短板"是**组织策略**（该凸的凸、limitations 不在摘要展开），**不是**授权注水或隐瞒。
+"Highlight the strengths and avoid the weaknesses" is an **organizing strategy** (throw the strong points into relief, do not expand limitations in the abstract) — **not** a licence to inflate or conceal.

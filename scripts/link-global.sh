@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# link-global.sh — 同步到全局发现层
-#   ~/.claude/skills/<name> → <repo>/skills/<category>/<name>   （绝对路径）
-# 递归扫描 skills/ 下所有含 SKILL.md 的目录（支持分类子目录）。
-# 幂等；支持 --dry-run；实体冲突与非本仓库链接报错不覆盖；
-# 不删除 ~/.claude/skills 里与本仓库无关的其他 skill。
-# 退出码：0 正常；1 存在未处理的冲突。
-# 设计依据：docs/superpowers/specs/2026-07-14-lucas-skill-workspace-design.md §2
+# link-global.sh — sync into the global discovery layer
+#   ~/.claude/skills/<name> -> <repo>/skills/<category>/<name>   (absolute paths)
+# Recursively scans skills/ for directories containing SKILL.md (supports category subdirectories).
+# Idempotent; supports --dry-run; errors out without overwriting on real-directory conflicts or links not owned by this repo;
+# never removes unrelated skills in ~/.claude/skills.
+# Exit code: 0 ok; 1 unresolved conflicts.
+# Design basis: docs/superpowers/specs/2026-07-14-lucas-skill-workspace-design.md section 2
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -17,7 +17,7 @@ DRY_RUN=0
 say() { printf '%s\n' "$*"; }
 err() { printf '[ERROR] %s\n' "$*" >&2; }
 
-# 收集有效 skill（递归扫描），记为 "name<TAB>相对路径"
+# Collect valid skills (recursive scan) as "name<TAB>relative-path"
 valid=()
 while IFS= read -r skillmd; do
   dir="$(dirname "$skillmd")"
@@ -26,13 +26,13 @@ done < <(find "$SKILLS_DIR" -type f -name SKILL.md | sort)
 
 mkdir -p "$GLOBAL_DIR"
 
-# 仅处理本仓库 valid 的 skill；不触碰与本仓库无关的全局 skill
+# Handle only this repo's valid skills; never touch unrelated global skills
 rc=0
 for entry in "${valid[@]+"${valid[@]}"}"; do
   name="${entry%%$'\t'*}"
   rel="${entry#*$'\t'}"
   target="$GLOBAL_DIR/$name"
-  want="$REPO_ROOT/$rel"            # 绝对路径
+  want="$REPO_ROOT/$rel"            # absolute path
   if [[ -L "$target" && "$(readlink "$target")" == "$want" ]]; then
     say "ok     $name"
     continue
@@ -40,17 +40,17 @@ for entry in "${valid[@]+"${valid[@]}"}"; do
   if [[ -L "$target" ]]; then
     cur="$(readlink "$target")"
     if [[ "$cur" == "$REPO_ROOT"/skills/* ]]; then
-      # 指向本仓库但路径有误（如仓库搬家后）→ 重建
-      if (( DRY_RUN )); then say "[dry-run] fix    $name（本仓库错误链 → $want）"
-      else rm -f "$target"; ln -s "$want" "$target"; say "fix    $name（本仓库错误链 → 重建）"; fi
+      # points into this repo but to the wrong path (e.g. after a repo move) -> rebuild
+      if (( DRY_RUN )); then say "[dry-run] fix    $name (wrong repo link -> $want)"
+      else rm -f "$target"; ln -s "$want" "$target"; say "fix    $name (wrong repo link -> rebuilt)"; fi
     else
-      err "skip   $name：全局已存在指向 $cur 的 symlink，疑似非本仓库；不覆盖"
+      err "skip   $name: a global symlink to $cur already exists, likely not from this repo; not overwriting"
       rc=1
     fi
     continue
   fi
   if [[ -e "$target" ]]; then
-    err "skip   $name：$target 是实体（非 symlink），不覆盖；请手动处理"
+    err "skip   $name: $target is a real directory (not a symlink); not overwriting, resolve manually"
     rc=1
     continue
   fi
@@ -58,13 +58,13 @@ for entry in "${valid[@]+"${valid[@]}"}"; do
   else ln -s "$want" "$target"; say "link   $name → $want"; fi
 done
 
-# 指向本仓库但源已删的悬空链 → 仅警告（不自动删，避免误伤用户其他全局 skill）
+# Dangling links pointing into this repo (source deleted) -> warn only (never auto-delete, to protect the user's other global skills)
 for link in "$GLOBAL_DIR"/*; do
   [[ -L "$link" ]] || continue
   cur="$(readlink "$link")"
   [[ "$cur" == "$REPO_ROOT"/skills/* ]] || continue
   [[ -e "$link" ]] && continue
-  err "warn   $(basename "$link")：指向本仓库的链接已悬空（源被删）；未自动删除，请手动处理"
+  err "warn   $(basename "$link"): link into this repo is dangling (source deleted); not auto-removed, resolve manually"
 done
 
 shopt -u nullglob

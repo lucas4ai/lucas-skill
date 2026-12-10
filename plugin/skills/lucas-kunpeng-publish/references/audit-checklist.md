@@ -1,54 +1,54 @@
-# audit-checklist — 审计清单
+# audit-checklist — Audit Checklist
 
-前五维对应鲲鹏发布要求五条（可判合规 / 不合规），第六维是生态红线（下线风险）。每个问题定位到**行号或小节**，标严重度（高 = 不合规 / 下线风险，中 = 质量风险，低 = 建议）。
+The first five dimensions map to the five Kunpeng publishing requirements (each judgeable as compliant / non-compliant); the sixth is the ecosystem red line (takedown risk). Locate every issue to a **line number or section**, and grade its severity (high = non-compliant / takedown risk, medium = quality risk, low = suggestion).
 
-## 一、正文外部链接（要求 1）
+## 1. External links in the body (requirement 1)
 
-- 扫描范围 = **正文**（frontmatter 之后全部内容，含文末参考来源节、图注）；frontmatter 不随发布，其中 `sources` 的 URL 不算违规、反而保留作查证底账
-- 扫 URL 与 markdown 链接：正文、参考来源节、图注——**发现即高严重度**
-- 改法：出处改文字标注（文档名 · 版本/章节）；正文参考来源节保留条目、去掉 URL（frontmatter 已有对应 url 则直接删）；正文中"参考某文档第 X 节"句式替代超链接
-- 注意变体：脚注链接、图片外链、`<https://...>` 裸 URL 同样算
+- Scan scope = **the body** (everything after the frontmatter, including the references section at the end and image captions); frontmatter is not published, so URLs in its `sources` field do not count as violations — they are kept as the verification ledger
+- Scan for URLs and markdown links across the body, the references section, and captions — **any hit is high severity**
+- Fix: convert citations to text attributions (document name · version/section); in the body's references section keep the entries but drop the URLs (if frontmatter already carries the corresponding url, delete outright); replace hyperlinks in the body with phrases like "see Chapter X of [document]"
+- Watch for variants: footnote links, image hotlinks, and bare `<https://...>` URLs all count
 
-## 二、图片（要求 2）
+## 2. Images (requirement 2)
 
-- 扫 `![...](...)` 与 HTML `<img>`：**发现即高严重度**，删除（frontmatter 的 cover 字段一并清）
-- 架构 / 流程内容的替代表达：文字层次描述 + 表格；**不建议** mermaid（平台编辑器不保证渲染）
-- 删图后检查上下文引用（"如下图所示"→ 改为指向文字描述或表格）
+- Scan for `![...](...)` and HTML `<img>`: **any hit is high severity**, delete it (also clear the frontmatter `cover` field)
+- Alternative expression for architecture / flow content: hierarchical text description + table; **mermaid is not recommended** (the platform editor does not guarantee rendering)
+- After deleting an image, check the surrounding references to it ("as shown in the figure below" → point to the text description or table instead)
 
-## 三、表述专业严谨（要求 3）
+## 3. Professionally rigorous wording (requirement 3)
 
-- 口语 / 比喻 / 打趣 / 反问（"咱们""秒表""是不是很简单？"）→ 中严重度，逐处改陈述句
-- 绝对化与营销化（"一定""彻底解决""革命性"）→ 中严重度
-- 结论无出处：改为文字标注来源或降格为"据某文档"；未验证断言标 `(uncertain)`
-- 术语：首现配简短白话解释（严谨性与可读性兼顾）；前后同一术语拼写一致
+- Colloquialisms / metaphors / jokes / rhetorical questions ("let's", "a piece of cake", "isn't that simple?") → medium severity, rewrite each occurrence as a declarative statement
+- Absolute and marketing-style claims ("guaranteed", "completely solves", "revolutionary") → medium severity
+- Conclusions without a source: convert to a text attribution or downgrade to "per [document]"; mark unverified claims `(uncertain)`
+- Terminology: on first occurrence add a brief plain-language gloss (balancing rigor and readability); keep one consistent spelling per term throughout
 
-## 四、实操完整性（要求 4）
+## 4. Hands-on completeness (requirement 4)
 
-- 每篇必须同时具备：**代码块 + 可执行命令 + 分步操作**；缺失即高严重度（纯概念文不合规）
-- 代码：可运行、依赖与版本明确、有预期输出说明；发现错误 → 技术性修正并逐条报告
-- 命令：可复制执行、标注运行环境（目录、权限、前置步骤）
-- 步骤：编号分步，每步有可核对的结果（命令输出、文件生成、状态确认）
-- 技术可信度并入本维：版本表述与官方口径一致、未验证内容列实机验证待办
+- Every article must have all three: **code block + executable command + step-by-step operations**; any missing piece is high severity (a purely conceptual article is non-compliant)
+- Code: runnable, dependencies and versions explicit, expected output stated; on finding errors → fix technically and report one by one
+- Commands: copy-paste executable, with the run environment noted (directory, permissions, prerequisites)
+- Steps: numbered, each step with a verifiable result (command output, file created, state confirmed)
+- Technical credibility folds into this dimension: version wording consistent with the official one; unverified content listed as a hands-on verification todo
 
-## 五、实际应用（要求 5）
+## 5. Real application (requirement 5)
 
-- 教程收尾有真实应用场景：生产配置、性能调优、故障排查、业务迁移等；只有玩具示例收尾 → 中严重度
-- 应用节要具体：什么场景、什么参数、什么效果（量化或有来源）；给出读者迁移到自己业务的入手点
-- 缺失时的补法：基于正文已有实操延伸一步（如把基准脚本用于真实负载参数调优）；延伸内容超出已验证范围时标 `(uncertain)` 并列实机待办
+- The tutorial's closing must present a real application scenario: production configuration, performance tuning, troubleshooting, business migration, etc.; ending with only a toy example → medium severity
+- The application section must be concrete: which scenario, which parameters, what effect (quantified or sourced); give readers an entry point for transferring it to their own business
+- When missing, how to add it: extend one step further from the article's existing hands-on content (e.g. use the benchmark script for real-workload parameter tuning); when the extension goes beyond what has been verified, mark `(uncertain)` and add a hands-on todo
 
-## 六、AI 痕迹与原创（生态红线，华为云明文）
+## 6. AI traces and originality (ecosystem red line, explicit Huawei Cloud text)
 
-按信号扫全文，命中记录位置与例句：
+Scan the whole article against the signals; record the location and an example sentence for each hit:
 
-| 信号 | 表现 |
-|------|------|
-| 模板腔句式 | "本节将介绍""让我们""值得注意的是""总而言之"高密度出现 |
-| 空洞收尾 | 每节结尾都是无信息总结段 |
-| 无实据数字 | 性能数字 / 对比结论无来源、无测试环境、无复现命令 |
-| 排比与堆叠 | 三段式排比、"不仅…而且…更…"递归堆叠 |
-| 均匀结构 | 每节长度一致、小标题句式雷同 |
-| 代码疑未跑 | 语法 / API 错误、输出与代码不匹配、版本含糊 |
-| 未经证实断言 | 绝对化表述 + 无基线优劣结论 |
-| 原创性问题 | 抄袭 / 未授权转载 / 翻译不标注、大段与单一来源重合 |
+| Signal | Presentation |
+|--------|--------------|
+| Template-style phrasing | "This section will introduce", "let's", "it is worth noting", "in summary" appearing at high density |
+| Empty closings | every section ending with an information-free summary paragraph |
+| Unsourced numbers | performance figures / comparison conclusions with no source, no test environment, no reproduction command |
+| Parallelism and stacking | three-part parallel structures, recursive stacking like "not only … but also … moreover …" |
+| Uniform structure | every section the same length, headings phrased identically |
+| Code apparently never run | syntax / API errors, output mismatched with the code, vague versions |
+| Unverified claims | absolute statements + baseline-free good/bad conclusions |
+| Originality problems | plagiarism / unauthorized reposting / unattributed translation, large blocks overlapping a single source |
 
-**痕迹密度分级**：低（1–2 类，AI 可改） / 中（3–5 类或代码疑未跑，AI 可改 + 关键段人工重写） / 高（6 类以上或整体 AI 生成，**必须**人工实机验证 + 亲口重写，AI 改稿不消除下线风险——此结论如实写进报告）。
+**Trace-density grading**: low (1–2 signal types, AI can fix) / medium (3–5 types, or code apparently never run: AI can fix + key passages rewritten by a human) / high (6+ types, or the article is wholly AI-generated: hands-on verification by a human + rewriting in the author's own words are **mandatory**; AI revision does not remove the takedown risk — state this honestly in the report).

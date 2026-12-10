@@ -1,136 +1,126 @@
-# blog-template — 成文骨架与落盘规范
+# blog-template — article skeleton and save format
 
-写大纲前与落盘前各读一遍。语气规范与 `lucas-paper-blog` 一致（自问自答、轻度打趣点缀、段落
-短小），此处只列要点；本模板重点是**新手向叙事线**与**多源成文的落盘格式**。
+Read this once before outlining and once before saving. Tone rules match `lucas-paper-blog` (self-questioning rhythm, a light touch of humour, short paragraphs); only the essentials are repeated here. This template focuses on the **beginner narrative line** and the **save format for a multi-source article**.
 
-## 一、标题范式
+All specimens below are written in English; when the article itself is written in another language, translate the specimen wording but keep the structure, counts, and rules exactly as specified here.
 
-主题关键词 + 新手钩子，任选其一，不堆：
+## 1. Title patterns
 
-1. **一文搞懂**：`一文搞懂 X：从概念到跑通第一个示例`
-2. **入门承诺**：`X 入门：从 0 到 5 分钟跑通`
-3. **戳痛点提问**：`X 到底是什么？为什么大家都在聊`
-4. **完整教程**：`X 上手指南：原理 + 快速上手 + 常见坑`
-5. **散料整合**：`关于 X 的零散资料，这篇帮你串起来`
+Topic keyword + a beginner hook, pick one, do not pile them up:
 
-小标题（H2）干净直白，可用问句（"X 到底解决了什么问题？"），**不带**指导性括注。
+1. **Explain it in one article**: `Understand X in one article: from the concept to your first working example`
+2. **Getting-started promise**: `X for beginners: from zero to running it in five minutes`
+3. **Poke the pain point**: `What exactly is X? Why is everyone talking about it`
+4. **Complete tutorial**: `A hands-on guide to X: principles + quick start + common pitfalls`
+5. **Scattered-material digest**: `All that scattered material about X, strung together in one article`
 
-## 二、章节骨架（新手向叙事线）
+Section headings (H2) are clean and direct and may be questions ("What problem does X actually solve?"), **without** instructional parentheticals.
 
-按主题取舍，H2 数量 5–8 个为宜；「模块快速上手」仅模块化主题需要（见
-`references/code-and-quickstart.md`）。
+## 2. Section skeleton (beginner narrative line)
 
-| 节 | 内容 | 字数（中文字符，不含代码） |
+Choose per topic; 5–8 H2 sections is the sweet spot; "module quick starts" is only for modular topics (see `references/code-and-quickstart.md`).
+
+| Section | Content | Length (characters, excluding code) |
 |----|------|------|
-| H1 + 封面图 | fetch_cover.py 取图，无 caption | — |
-| TL;DR | 引用块 1–2 句：这是什么、读完你能带走什么 | 60–120 |
-| 导语 | **两三句内切入痛点**（文档散 / 教程过时 / 不知从哪下手），立刻引出主题；不铺陈、不复述读者已知的事 | 100–180 |
-| 资源块 | 引用块，每条一行：官方文档 / 仓库 / demo，`[名称](URL)` 格式 | 3–6 条 |
-| X 是什么 | 概念 + 一个生活类比 + 术语首现配白话；不写教科书式定义堆叠 | 300–500 |
-| 能用来做什么 / 为什么值得学 | 真实场景，戳目标读者的具体痛点 | 250–400 |
-| 原理 / 核心机制 | 讲思路不讲推导，配架构 / 流程图；配一张图 | 400–800 |
-| 5 分钟跑起来 | 安装 → 最小示例 → 跑通标志 | 300–500 + 代码 |
-| 各模块快速上手 | 每模块：干什么 + 最小代码 + 验证跑通（+ 第一个坑） | 每模块 150–300 + 代码 |
-| 对比 / 选型（可选） | 与同类工具对照，给"什么场景选它"的判断 | 250–400 |
-| 常见坑与 FAQ | 列表化，每条：坑 + 一句解法 | 300–500 |
-| 进阶与拓展（推荐） | 调优参数 / 生态工具 / 组合用法 / 边界局限，写法见 §五 | 300–600 |
-| 结尾收束 | 不设"总结"标签，承接上文过渡 + 下一步深入方向 | 100–200 |
-| 参考来源 | 全部核心参考 + 补充，见 §四 | — |
+| H1 + cover image | Image from fetch_cover.py, no caption | — |
+| TL;DR | A 1–2 sentence blockquote: what this is, what the reader walks away with | 60–120 |
+| Lead-in | **Hit the pain point within two or three sentences** (docs are scattered / tutorials are stale / you do not know where to start) and introduce the topic immediately; no scene-setting, no repeating what the reader already knows | 100–180 |
+| Resource block | A blockquote, one line each: official docs / repository / demo, in `[name](URL)` form | 3–6 items |
+| What X is | Concept + one everyday analogy + plain-language explanation at a term's first appearance; no pile of textbook definitions | 300–500 |
+| What it is for / why it is worth learning | Real scenarios that hit the target reader's concrete pain points | 250–400 |
+| How it works / core mechanism | Explain the idea, not the derivation; pair it with an architecture or flow figure: one image | 400–800 |
+| Running it in five minutes | Install → minimal example → success marker | 300–500 + code |
+| Quick start per module | Each module: what it does + minimal code + how to verify it runs (+ first pitfall) | 150–300 per module + code |
+| Comparison / selection (optional) | Contrast with comparable tools and give the "pick it when..." judgement | 250–400 |
+| Common pitfalls and FAQ | As a list, each item: the pitfall + a one-line fix | 300–500 |
+| Advanced and expansion (recommended) | Tuning parameters / ecosystem tools / combined usage / limits and boundaries; writing pattern in §5 | 300–600 |
+| Closing | No "Summary" label; hand off from the preceding text + point to where to go deeper | 100–200 |
+| References | Every core source plus supplementary ones, see §4 | — |
 
-总量 3500–6500 字（8–12 分钟阅读）；每段 ≤4–5 行；并列 3 项以上用列表不塞段。**冗余挤出去
-的空间让给干货与拓展，而不是让给更多铺垫。**
+Total 3500–6500 characters (8–12 minutes of reading); each paragraph ≤4–5 lines; use a list rather than a paragraph for three or more parallel items. **Space squeezed out of redundancy goes to substance and expansion, not to more warm-up.**
 
-## 三、frontmatter
+## 3. frontmatter
 
 ```yaml
 ---
-title: 博客标题（活泼版）
-subtitle: 可选副题
-topic: 用户输入的主题原文
+title: blog title (the lively version)
+subtitle: optional secondary title
+topic: the user's topic, verbatim
 slug: kebab-case-slug
-category: 单一主分类（技术大类，如 人工智能 / 后端 / 前端 / 数据库 / DevTools）
-tags: [2-4 个泛化技术标签]
-abstract: ≤200 字摘要，供平台列表预览
+category: a single primary category (broad technical area, e.g. AI / backend / frontend / databases / DevTools)
+tags: [2-4 general technical tags]
+abstract: ≤200-character summary for list previews on the platform
 read_minutes: 9
 blog_date: YYYY-MM-DD
-cover: https://...        # fetch_cover.py 返回的 url，必须 http 开头
+cover: https://...        # the url returned by fetch_cover.py; must start with http
 cover_backup: imgs/cover.jpg
-cover_source: Bing 每日一图 · ...   # 文字来源描述放这里
-sources:                  # 全部核心参考，与文末参考来源一致
-  - title: 官方文档标题
+cover_source: Bing daily image · ...   # a textual description of the source goes here
+sources:                  # all core sources, identical to the references section
+  - title: official docs title
     url: https://...
 generator: lucas-tech-writing v1.0.0
 generated_at: YYYY-MM-DD HH:mm
 ---
 ```
 
-自检：`cover` 以 `http` 开头；`sources` 数量 ≥3；`abstract` ≤200 字。
+Self-check: `cover` starts with `http`; `sources` has ≥3 entries; `abstract` is ≤200 characters.
 
-## 四、图注与参考来源格式
+## 4. Caption and references format
 
-图注（每图必有，严禁只写路径）：
-
-```markdown
-![XX 架构示意](imgs/01-arch.png)
-
-> 图：XX 的整体架构，数据自上而下流经三个模块（图源：[官方文档 · Architecture](URL)）
-```
-
-参考来源（文末，正文零来源噪音的正当出口）：
+Captions (mandatory for every image; writing only a path is strictly forbidden):
 
 ```markdown
-## 参考来源
+![XX architecture overview](imgs/01-arch.png)
 
-- [官方文档 · Getting Started](https://...) — 概念定义与安装步骤的主要参考
-- [博客 · X 实战笔记](https://...) — 模块用法示例与踩坑清单参考
+> Figure: the overall architecture of XX; data flows top-down through three modules (source: [official docs · Architecture](URL))
 ```
 
-每条附一句**贡献了什么**，帮读者按需深入；补充参考（只贡献个别事实的）列在核心参考之后。
+References (at the end — the legitimate outlet for a body that carries zero source noise):
 
-## 五、干货密度与拓展（写完每节都过一遍）
+```markdown
+## References
 
-新手向 ≠ 话多。恰恰相反——新手最缺的是**能带走的具体东西**，不是环绕音效式的讲解。冗余
-挤掉的篇幅让给干货与拓展。
+- [Official docs · Getting Started](https://...) — the main source for the concept definition and install steps
+- [Blog · Field notes on X](https://...) — source for module usage examples and the pitfall list
+```
 
-### 反冗余、反课程腔
+Give each entry one line on **what it contributed**, so the reader can go deeper where needed; supplementary references (contributing only isolated facts) come after the core ones.
 
-- **禁教学套话**："在本节中，我们将学习……""接下来让我们了解一下……""首先恭喜你完成
-  安装"——一律不写，直接进入内容
-- **禁大纲复述**：开头不要"本文将分 X 个部分介绍……"——TL;DR + 小标题已经承担了导航
-- **禁空过渡**："说到这里，我们再来看看……"这类不承载信息的句子删掉；段间承接用半句
-  （"那实操呢？"）不用整句客套
-- **一句一信息**：写完每节回读一遍，凡是不删就影响理解的句子都删；删完不影响理解的，当时
-  就不该写
-- **空评价换事实**："非常强大 / 十分方便 / 性能优异"→ 具体到"官方基准 X 场景比 Y 快 30%
-  （版本 v2.1，见参考[2]）"；没有数字支撑的评价不写
+## 5. Substance density and expansion (run this over every section when done)
 
-### 干货化改写对照
+Beginner-oriented is not the same as wordy. It is the opposite: what a newcomer lacks is **concrete things to take away**, not surround-sound narration. Space squeezed out of redundancy goes to substance and expansion.
 
-**反例（空话）**：Docker 的网络功能非常强大，支持多种网络模式，可以满足各种场景的需求。
+### Anti-redundancy, anti-course-tone
 
-**正例（干货）**：Docker 默认用 bridge 模式：容器走 docker0 网桥 NAT 出网，外部访问要 `-p
-8080:80` 映射端口。容器间互相访问用容器名（需自定义网络，默认 bridge 不带 DNS）。跨主机
-才考虑 overlay——单机场景不要上。
+- **No course filler**: "in this section we will learn...", "next, let us take a look at...", "first, congratulations on finishing the install" — never write these, go straight into the content. The ban applies in whatever language the article is written, to that language's equivalents of these phrases
+- **No outline recitation**: do not open with "this article is divided into X parts" — the TL;DR and the headings already do the navigating
+- **No empty transitions**: sentences like "speaking of which, let us also look at..." carry no information, so delete them; bridge between paragraphs with half a sentence ("So what about the hands-on part?"), not a full courtesy line
+- **One piece of information per sentence**: reread each section when done; any sentence whose removal would not hurt comprehension should be deleted — and if removal does not hurt, it should not have been written
+- **Replace empty evaluations with facts**: "very powerful / extremely convenient / excellent performance" → "the official benchmark puts it 30% ahead of Y in scenario X (version v2.1, see reference [2])"; no evaluation without a number behind it
 
-### 拓展维度（至少覆盖 2–3 个）
+### Substance rewrite, side by side
 
-基础讲清后，在「进阶与拓展」节或相关小节末尾给进阶一层，维度任选：
+**Bad example (empty words)**: Docker's networking is very powerful; it supports many network modes and can meet the needs of all kinds of scenarios.
 
-- **调优**：关键参数与默认值取舍（"生产环境把 X 调到多少、为什么"）
-- **生态**：周边工具 / 插件 / 替代实现，各一句话定位
-- **组合用法**：与读者已有技术栈怎么接（"已用 K8s 的团队配 operator"）
-- **边界与局限**：它不擅长什么、什么时候该换方案——比优点更省读者时间
-- **深入路径**：想再往深走该读什么（源码模块 / RFC / 官方 advanced 文档）
+**Good example (substance)**: Docker uses bridge mode by default: containers NAT out through the docker0 bridge, and external access needs a `-p 8080:80` port mapping. Containers reach each other by container name (this needs a user-defined network; the default bridge has no DNS). Only cross-host traffic calls for overlay — do not reach for it on a single machine.
 
-拓展素材来自调研阶段的知识地图「进阶拓展」块（检索角度加 `X best practices` /
-`X advanced tips` / `X performance tuning`）；同样反拼凑、同样要消化成一条叙事。拓展不等于
-注水：每条拓展也要具体可带走（一个参数名、一个工具名、一条边界判断），罗列关键词不算拓展。
+### Expansion dimensions (cover at least 2–3)
 
-## 六、语气与格式要点（对照 lucas-paper-blog，只列清单）
+Once the basics are explained, add one advanced layer in the "advanced and expansion" section or at the end of a related section; pick any dimensions:
 
-- 自问自答推进（"为什么会这样？因为……"）；轻度打趣点缀不过密
-- 术语首现「术语（白话解释）」；机制配一个生活类比
-- 段间承接："那……""落到实操""但这还不够"
-- emoji：H2 配一个语义 emoji，列表关键词可配；数字 / caveat 严肃处不加
-- **一段一行**：段落与列表项在源码里写在一行，段间空行，绝不句中折行
-- 不带文末出处块（作者 / 版本 / 生成信息只进 frontmatter `generator`）
+- **Tuning**: the key trade-offs around parameters and their defaults ("what production sets X to, and why")
+- **Ecosystem**: surrounding tools / plugins / alternative implementations, one line of positioning each
+- **Combined usage**: how it connects to the stack the reader already runs ("teams already on K8s add the operator")
+- **Boundaries and limits**: what it is bad at and when to switch approach — this saves the reader more time than the list of strengths
+- **Paths deeper**: what to read next (source modules / RFCs / the official advanced docs)
+
+Expansion material comes from the "advanced expansion" block of the knowledge map built during research (add the search angles `X best practices` / `X advanced tips` / `X performance tuning`); it is subject to the same anti-pastiche rule and must also be digested into one narrative. Expansion is not padding: every item must be concrete and take-away-able (a parameter name, a tool name, a boundary judgement); a list of keywords is not expansion.
+
+## 6. Tone and format checklist (against lucas-paper-blog; list only)
+
+- Advance by asking and answering ("Why does that happen? Because..."); a light joke here and there, not densely
+- At a term's first appearance: "term (plain-language explanation)"; back each mechanism with one everyday analogy
+- Bridges between paragraphs: "So...", "Down to practice", "But that is not enough yet"
+- Emoji: one semantic emoji per H2, optional on list keywords; none next to numbers or serious caveats
+- **One paragraph per line**: paragraphs and list items are written on a single source line, with a blank line between paragraphs, never hard-wrapped mid-sentence
+- No closing provenance block (author / version / generation info goes only into the frontmatter `generator`)

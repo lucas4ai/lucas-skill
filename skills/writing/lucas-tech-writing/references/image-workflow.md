@@ -1,83 +1,76 @@
-# image-workflow — 图片抓取、水印分级与署名
+# image-workflow — image fetching, watermark grading, and credits
 
-博客必须配图。图片来源以**源文档的图为主**（架构图 / 流程图 / 效果图 / 界面截图），封面用
-兄弟 skill 的 fetch_cover.py（库存图池，无水印问题）。图片处理三道关：**下载 → 逐张目检 →
-水印分级**。
+A blog must have images. Take most images from **the source documents** (architecture diagrams / flowcharts / result screenshots / UI captures); for the cover, use the sibling skill's fetch_cover.py (a stock image pool, so no watermark problem). Image handling has three gates: **download → inspect each one → watermark grading**.
 
-## 一、候选图清单
+## 1. Image candidate list
 
-消化阶段（见 `research-workflow.md`）顺手记录，每张候选图标明：
+Record candidates while digesting (see `research-workflow.md`), noting for each:
 
-- 图 URL 与所在源文档
-- 内容一句话（"整体架构图""某个模块的时序图""基准对比柱状图"）
-- 可能归位的知识块
-- 水印初判（有 / 无 / 待查）
+- The image URL and the source document it sits in
+- One line on the content ("overall architecture diagram", "sequence diagram for one module", "benchmark comparison bar chart")
+- The knowledge block it might serve
+- A first-pass watermark read (present / absent / to be checked)
 
-## 二、选择原则
+## 2. Selection principles
 
-- **按叙事需要嵌**：这张图放在这里能少写三行字 / 让新手一眼看懂，才嵌；不是每个来源摊一张，
-  更不是凑数
-- 数量：正文 2–6 张为宜 + 封面 1 张；全篇零图通常说明选图不力（架构 / 流程类主题总该有图）
-- 源文档没合适的图、叙事又确实需要（如流程）→ 用 mermaid 自绘替代，**不要**为此去嵌带水印的图
+- **Embed according to narrative need**: only embed when the image saves three lines of prose or lets a newcomer see it at a glance — not one image per source, and never padding
+- Count: 2–6 in the body plus 1 cover; a body with zero images usually means the selection was lazy (architecture / flow topics always deserve a figure)
+- If the source docs have no suitable image and the narrative genuinely needs one (a flow, say) → draw it yourself with mermaid; **do not** embed a watermarked image just to fill the hole
 
-## 三、下载（必跑脚本）
+## 3. Download (the script is mandatory)
 
-把候选清单写成 manifest JSON：
+Write the candidate list as a manifest JSON:
 
 ```json
 [
-  {"url": "https://example.com/arch.png", "name": "01-arch", "source": "https://example.com/docs/architecture", "note": "整体架构图"}
+  {"url": "https://example.com/arch.png", "name": "01-arch", "source": "https://example.com/docs/architecture", "note": "overall architecture diagram"}
 ]
 ```
 
-跑：
+Run:
 
 ```bash
 python3 "$IMGFETCH" --manifest imgs-manifest.json --output-dir outputs/lucas-tech-writing/<slug>/imgs
 ```
 
-（`$IMGFETCH` = 本 skill 的 `scripts/fetch_images.py`，见 SKILL.md 路径约定。）
+(`$IMGFETCH` = this skill's `scripts/fetch_images.py`, see the path conventions in SKILL.md.)
 
-脚本自动做：格式嗅探（png/jpg/gif/webp/bmp/svg）、大小校验、内容 hash 去重、文件名防撞。
-读 `===RESULT===` 拿每张的落盘路径；失败的张目如实上报，不静默跳过。
+The script handles format sniffing (png/jpg/gif/webp/bmp/svg), size validation, content-hash de-duplication, and filename collision avoidance. Read `===RESULT===` for each image's saved path; report failed items honestly instead of skipping them silently.
 
-## 四、逐张目检
+## 4. Inspect each image
 
-`Read` 每张下载好的图，确认三件事：
+`Read` every downloaded image and confirm three things:
 
-1. **内容匹配**：图的内容与要归位的知识块一致（下载错图、图文不符的弃用）
-2. **清晰可读**：缩略图、模糊图、字小到看不清的弃用
-3. **水印检查**：仔细看四角、底部、中央半透明区域
+1. **Content match**: the image matches the knowledge block it will serve (wrong downloads and mismatched images are dropped)
+2. **Legible**: drop thumbnails, blurry images, and images whose text is too small to read
+3. **Watermark check**: look carefully at the four corners, the bottom, and any semi-transparent area in the centre
 
-> SVG 无法用 Read 目检——无法查水印，默认弃用；确要用（如官方文档的 svg 示意图且确认无
-> 水印层）须在交付要点里说明。
+> SVG cannot be inspected with Read — its watermark cannot be checked, so drop it by default; if one is truly needed (say an official docs SVG diagram confirmed to have no watermark layer), say so in the delivery notes.
 
-## 五、水印分级（核心规则）
+## 5. Watermark grading (the core rule)
 
-| 情形 | 处理 |
+| Case | Handling |
 |------|------|
-| 无明显水印 | 直接用，图注署名来源（见 §六） |
-| 有水印，且能找到无水印替代 | **弃用换图**：同主题他源无水印图，或 mermaid 自绘 |
-| 有水印，但该图稀缺且确有必要 | 保留原样使用 + 图注**显著**标注来源与水印说明 |
-| 图库大水印（shutterstock / 视觉中国类） | 一律不用——版权风险，替代也找不到就宁可无图 |
-| 公众号底部二维码 / 推广条截图 | 裁掉推广条不可取（等同改图），整张不用或换图 |
+| No visible watermark | Use it as is, credit the source in the caption (see §6) |
+| Watermarked, and a clean replacement exists | **Drop it and swap**: a clean image on the same subject from another source, or a mermaid drawing |
+| Watermarked, but the image is scarce and genuinely necessary | Keep it as is + mark the source and watermark **prominently** in the caption |
+| Stock-library watermarks (Shutterstock / Visual China Group style) | Never use — copyright risk; if no replacement exists, prefer no image |
+| Screenshot with a QR code or promo strip at the bottom of a WeChat public-account post | Cropping the promo strip out is not acceptable (that is editing the image); drop the whole image or swap it |
 
-**红线：绝不裁剪、涂抹、遮挡水印。** 水印是来源与权利信息，去掉 = 篡改出处；需要图就正大
-光明带水印 + 署名，或者不用。
+**Red line: never crop, scrub, or cover a watermark.** A watermark is provenance and rights information; removing it falsifies the source. If you need the image, use it openly with the watermark and a credit — or do not use it.
 
-水印高发区提醒：公众号文章图（右下角"微信扫一扫"角标 / 公众号名水印）、CSDN / 掘金截图
-（角落用户名水印）、AI 生图（角落生成器水印）。
+Where watermarks concentrate: images from WeChat public-account articles (a "scan with WeChat" badge in the bottom-right corner, or the account name watermarked), CSDN / Juejin screenshots (a username watermark in a corner), and AI-generated images (a generator watermark in a corner).
 
-## 六、署名格式
+## 6. Credit format
 
-每张嵌入的图必须有 alt + caption（**严禁只写文字路径**）：
+Every embedded image needs both alt text and a caption (**writing only a text path is strictly forbidden**):
 
 ```markdown
-![XX 整体架构](imgs/01-arch.png)
+![XX overall architecture](imgs/01-arch.png)
 
-> 图：XX 的整体架构，数据自上而下流经三个模块（图源：[官方文档 · Architecture](URL)）
+> Figure: the overall architecture of XX; data flows top-down through three modules (source: [official docs · Architecture](URL))
 ```
 
-- 带水印保留的图，caption 额外加一句：`（原图含来源站点水印，特此标注出处）`
-- mermaid 自绘的图 caption 写 `（作者自绘）`，不冒充来源图
-- 封面图（fetch_cover.py 的库存图）无 caption，frontmatter 记 `cover_source`
+- For a watermarked image kept as is, add one sentence to the caption: `(the original carries the source site's watermark; the source is noted here)`
+- For a mermaid drawing, write `(drawn by the author)` in the caption; do not pass it off as a source image
+- The cover (a stock image from fetch_cover.py) gets no caption; record `cover_source` in the frontmatter

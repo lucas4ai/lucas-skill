@@ -1,9 +1,9 @@
 /* ============================================================
-   首页升级层 — 只覆写/追加，不改动上方既有规则
-   颜色一律引用 tokens 语义层（color-mix 派生透明度），无新色值
+   landing upgrade layer — override/append only, never touch the rules above
+   colors always reference the tokens semantic layer (color-mix derived opacity), no new color values
    ============================================================ */
 
-/* ---------- 全局底纹：暖瓷放射光 + 顶部细网格 ---------- */
+/* ---------- global backdrop: warm-ceramic radial glow + top fine grid ---------- */
 body { position: relative; }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -23,7 +23,7 @@ body::before {
 }
 .hero { position: relative; }
 
-/* ---------- Hero：左文案 + 右徽章展示 ---------- */
+/* ---------- hero: copy left + badges right ---------- */
 .hero-grid {
   position: relative; display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
@@ -83,7 +83,7 @@ body::before {
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .hero-emblem::before { animation: none; } }
 
-/* ---------- 数据磁贴 ---------- */
+/* ---------- data tiles ---------- */
 .stats {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: var(--space-3); margin: var(--space-7) 0 var(--space-2);
@@ -97,7 +97,7 @@ body::before {
 .stat:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .stat b { font-size: var(--text-xl); letter-spacing: -0.5px; }
 
-/* ---------- 小节标题 kicker ---------- */
+/* ---------- section kicker ---------- */
 .section-title { display: flex; align-items: baseline; gap: var(--space-3); }
 .kicker {
   font-size: 0.625rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
@@ -105,7 +105,7 @@ body::before {
 }
 .kicker::after { content: "//"; color: var(--color-text-faint); margin-left: 6px; letter-spacing: 0; }
 
-/* ---------- 论文主链：管线卡 ---------- */
+/* ---------- paper pipeline: pipeline cards ---------- */
 .chain-card {
   position: relative; overflow: hidden; padding: var(--space-5) var(--space-6);
   border-left: 3px solid var(--color-primary); justify-content: flex-start;
@@ -122,10 +122,10 @@ body::before {
 }
 .chain-arrow { font-weight: 700; }
 
-/* ---------- 分类卡：emoji 徽章 + 悬停提示 ---------- */
+/* ---------- category card: emoji badge + hover hint ---------- */
 .cat-card { position: relative; overflow: hidden; }
 .cat-card::after {
-  content: "查看 →"; position: absolute; right: var(--space-5); bottom: var(--space-5);
+  content: "view →"; position: absolute; right: var(--space-5); bottom: var(--space-5);
   font-size: var(--text-xs); font-weight: 700; color: var(--color-primary);
   opacity: 0; transform: translateX(-6px); transition: all var(--transition-fast);
 }
@@ -136,7 +136,7 @@ body::before {
   border: 1px solid var(--color-border-soft); margin-bottom: var(--space-2);
 }
 
-/* ---------- 安装方式：双列卡 + 墨色代码块 ---------- */
+/* ---------- install methods: two-column cards + ink code blocks ---------- */
 .howto { padding: var(--space-7) var(--space-7); }
 .howto-title { margin-top: 0; }
 .howto .method {
@@ -166,7 +166,7 @@ body::before {
   color: color-mix(in srgb, var(--sand-50) 45%, transparent);
 }
 
-/* ---------- 页脚 ---------- */
+/* ---------- footer ---------- */
 .site-foot { padding: var(--space-6) 0; }
 .foot-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
 .foot-brand { display: flex; align-items: center; gap: 9px; font-weight: 700; color: var(--color-text-muted); }
@@ -174,7 +174,7 @@ body::before {
 .foot-links { display: flex; gap: var(--space-5); }
 .foot-links a { font-weight: 600; }
 
-/* ---------- 响应式 ---------- */
+/* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; gap: var(--space-6); }
   .hero-emblem { max-width: 250px; }

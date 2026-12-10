@@ -1,6 +1,12 @@
 # CHANGELOG — lucas-style-distill
 
-所有版本变更记录。版本号规则：MAJOR（流程/输出规范 breaking）/ MINOR（新维度、新 reference、新模板侧重）/ PATCH（措辞、typo）。
+All version changes. Version scheme: MAJOR (breaking change to workflow / output spec) / MINOR (new dimension, new reference, new template emphasis) / PATCH (wording, typo).
+
+## [1.0.2] - 2026-12-09
+
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md and bundled references to English.
 
 ## [1.0.1] - 2026-09-08
 

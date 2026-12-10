@@ -1,72 +1,72 @@
-# 六维分析框架
+# Six-Dimension Analysis Framework
 
-每个通过关联判定的问题，依序从六维拆解。目标是把"这里不对"变成"改哪个 skill 的哪个文件的哪一节、怎么改、怎么验"。
+Every problem that passes the linkage judgement is broken down along six dimensions in order. The goal is to turn "this is wrong" into "which section of which file in which skill to change, how to change it, and how to verify it".
 
-## 维度速查
+## Dimension quick reference
 
-| 维度 | 一句话 | 必产出 |
-|------|--------|--------|
-| 场景 Scenario | 何时复现 | 触发条件 + 频率 |
-| 根因 Root Cause | 出在哪一层 | 层级归类 |
-| 影响 Impact | 后果多重 | 类型 + 范围 |
-| 归属 Ownership | 改谁 | skill + 文件 + 小节 |
-| 改进 Fix | 怎么改 | 改法 + 类型（最小） |
-| 验证 Verify | 怎么验 | 手测 / 回归 / 补 eval |
-
----
-
-## 1. 场景 Scenario
-
-- **触发条件**：什么用户输入、什么文件类型、什么模式下复现？给出可复现的最小情形。
-- **频率**：偶发 / 常见 / 必现；依据（本会话出现几次、是否每次都触发）。
-- 作用：判断是否值得优先改。
-
-## 2. 根因 Root Cause
-
-归到**一层**（只选主因）：
-
-| 层级 | 典型症状 |
-|------|---------|
-| 路由 Routing | 该触发没触发 / 不该触发却触发；触发词缺失或过宽 |
-| 流程 Process | 某步漏做、顺序错、步骤断裂；prompt 指令不清或冲突 |
-| 规范 Reference | 缺某条规范、规范有误、规范未被执行 |
-| 脚本 Script | `scripts/` 参数/输出/数据源/降级逻辑有问题 |
-| 边界 Guardrail | 越界（改了不该改的）、该拒绝没拒绝、边界未定义 |
-| 协作 Inter-skill | 与其他 skill 分工不清、交接丢失、输出对不上下游 |
-
-## 3. 影响 Impact
-
-- **类型**（选最重的一项）：
-  - 阻塞：任务无法继续
-  - 降质：能完成但产出质量下降
-  - 误导：给出错误结论/方向
-  - 体验：多余追问、啰嗦、不一致
-- **范围**：影响单个用户任务 / 影响该 skill 所有调用 / 影响下游 skill
-
-## 4. 归属 Ownership
-
-- **主责 skill** + **文件** + **小节**，精确到可定位。
-  - 示例：`lucas-paper-polish` → `prompts/diagnose.md` → §实验章小节诊断
-  - 示例：`lucas-paper-search` → `scripts/search_papers_by_arxiv.py` → 分页解析
-- 横跨多 skill 时另列**协作 skill**，标注交接点。
-
-## 5. 改进 Fix
-
-- **改法**：具体到"加一段 / 改一句 / 补一个 reference / 调一个触发词 / 修脚本某段"。
-- **类型**：补充（Add）/ 修正（Fix）/ 重构（Refactor）/ 新增（New file or mode）。
-- **最小改动原则**：优先最小、可逆的改动；大改需在建议里标注风险。
-- **不执行**：只写建议，状态「待确认」。改动落在 `skills/<name>/` 源，经 link 脚本同步。
-
-## 6. 验证 Verify
-
-- **手测**：最小复现用例（输入 → 期望输出）。
-- **回归**：触发词 / 路由回归（改了路由层时必做）。
-- **补 eval**：建议新增/调整 eval 用例（本工作区 eval 框架待建，作为后续建议登记）。
+| Dimension | One line | Required output |
+|-----------|----------|-----------------|
+| Scenario | When it reproduces | Trigger conditions + frequency |
+| Root Cause | Which layer it comes from | Layer classification |
+| Impact | How severe the consequence is | Type + scope |
+| Ownership | Whom to change | Skill + file + section |
+| Fix | How to change it | Change + type (minimal) |
+| Verify | How to verify it | Manual test / regression / added eval |
 
 ---
 
-## 质量门槛
+## 1. Scenario
 
-- 六维**缺一不可**；空泛的维度（如根因 = "设计不好"、改进 = "优化一下"）不合格，重写。
-- 改进 Fix 必须能直接交给维护者执行，无需再猜。
-- 若某问题无法填满六维，降级为「观察项」，不进改进建议清单。
+- **Trigger conditions**: which user input, which file type, which mode reproduces it? Give the minimal reproducible case.
+- **Frequency**: occasional / common / always; plus the basis (how many times it appeared in this session, whether it fires every time).
+- Purpose: decide whether it is worth fixing first.
+
+## 2. Root Cause
+
+Assign it to **one layer** (pick the primary cause only):
+
+| Layer | Typical symptom |
+|-------|-----------------|
+| Routing | Should have triggered but did not / triggered when it should not; trigger words missing or too broad |
+| Process | A step skipped, out of order, or broken; prompt instructions unclear or conflicting |
+| Reference | A convention missing, wrong, or not actually followed |
+| Script | `scripts/` parameters / output / data sources / degradation logic are wrong |
+| Guardrail | Overreach (changed something it should not have), failed to refuse, boundary undefined |
+| Inter-skill | Division of labor with another skill unclear, handoff lost, output does not fit downstream |
+
+## 3. Impact
+
+- **Type** (pick the most severe one):
+  - Blocking: the task cannot continue
+  - Degraded: it completes but output quality drops
+  - Misleading: it gives a wrong conclusion or direction
+  - Experience: redundant follow-up questions, verbosity, inconsistency
+- **Scope**: affects one user task / affects every invocation of the skill / affects downstream skills
+
+## 4. Ownership
+
+- **Owning skill** + **file** + **section**, precise enough to locate.
+  - Example: `lucas-paper-polish` → `prompts/diagnose.md` → §experiments-section diagnosis
+  - Example: `lucas-paper-search` → `scripts/search_papers_by_arxiv.py` → pagination parsing
+- When the problem spans multiple skills, list the **collaborating skill** separately and mark the handoff point.
+
+## 5. Fix
+
+- **Change**: concrete down to "add a paragraph / change one sentence / add a reference / adjust a trigger word / fix a section of a script".
+- **Type**: Add / Fix / Refactor / New (new file or mode).
+- **Minimal-change principle**: prefer the smallest, reversible change; when the change is large, flag the risk in the suggestion.
+- **Do not execute**: write the suggestion only, status "pending confirmation". The change lands in the `skills/<name>/` source and is synced through the link scripts.
+
+## 6. Verify
+
+- **Manual test**: the minimal reproduction case (input → expected output).
+- **Regression**: trigger-word / routing regression (mandatory when the routing layer changed).
+- **Added eval**: suggest new or adjusted eval cases (this workspace's eval framework is not built yet; register it as a follow-up suggestion).
+
+---
+
+## Quality gate
+
+- All six dimensions are **mandatory**; vague dimensions (e.g. root cause = "bad design", fix = "optimize it") do not pass and must be rewritten.
+- The Fix must be executable by the maintainer directly, with no further guessing.
+- If a problem cannot fill all six dimensions, downgrade it to an "observation item" and keep it out of the improvement suggestion list.

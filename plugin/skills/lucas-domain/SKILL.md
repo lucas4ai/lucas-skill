@@ -1,77 +1,80 @@
 ---
 name: lucas-domain
 description: >-
-  域名可用性检查与选购建议：给定核心名（人名/品牌/产品），批量查域名是否已被注册（注册局 RDAP + DNS 双重验证），
-  已注册自动换其他后缀再查，全被注册则推荐更合适的候选，输出 markdown 表格并给主推与购买渠道；
-  还能查已注册域名的到期时间、给备案资格指引。用户提到查域名、域名被注册了吗、域名可用性、这个域名能买吗、
-  挑域名、选域名、买个域名、域名后缀怎么选、个人域名、品牌域名、推荐个域名、domain check、
-  域名到期时间、域名多少钱 时使用本技能——选域名、买域名前后都走本技能。
-version: "1.0.0"
-author: lucas
-user-invocable: true
-argument-hint: "[核心名或域名列表，如 lucas，或 lucas.page lucas.com]"
-allowed-tools: Read, Write, Bash, WebSearch, WebFetch
+  Checks domain availability and advises on purchase: given a core name (person, brand, or
+  product), batch-checks whether domains are already registered (registry RDAP plus DNS double
+  verification), automatically retries other TLDs when a name is taken, recommends better
+  candidates when all are taken, and outputs a markdown table with a top pick and purchase
+  channels; it also checks the expiry of registered domains and gives ICP-filing qualification
+  guidance. Use when the user mentions domain check, is this domain taken, domain availability,
+  pick a domain, buy a domain, which TLD, or domain expiry.
+metadata:
+  version: "1.0.1"
+  author: lucas
+  user-invocable: true
+  command_hint: "[core name or domain list, e.g. lucas, or lucas.page lucas.com]"
+allowed-tools: Read Write Bash WebSearch WebFetch
 ---
 
-# lucas-domain — 域名可用性检查与选购建议
+# lucas-domain — domain availability checks and purchase advice
 
-**核心理念：「能不能注册」以注册局权威记录（RDAP）为准，不以注册商查询页印象为准；「要花多少钱」以结算页为准，不以首年促销价为准。所有不确定的结论带状态标签交付，绝不给假的"肯定能买"。**
+**Core idea: "can I register it" follows the registry's authoritative record (RDAP), not the impression a registrar's lookup page gives; "how much will it cost" follows the checkout page, not the first-year promo price. Every uncertain conclusion ships with a status label — never hand over a fake "definitely buyable".**
 
-## 主流程
+## Main flow
 
 ```
-确认需求 → 生成候选 → 脚本查状态 → 补全表格 → （全被占 → 推荐新一轮）→ 交付
+Confirm requirements → Generate candidates → Run the script → Complete the table → (all taken → recommend a new round) → Deliver
 ```
 
-### 1. 确认需求
+### 1. Confirm requirements
 
-一句话复述：核心名 `<名字>`、定位 `<个人 IP / 产品 / 工作室>`、预算 `<量级>`、路线 `<国内备案 / 海外>`。
+Restate in one sentence: core name `<name>`, positioning `<personal IP / product / studio>`, budget `<order of magnitude>`, route `<China ICP filing / overseas>`.
 
-- 只问影响方向的问题：走国内路线 → 后缀必须在工信部批复清单内；海外路线 → 不限。查询本身能回答的不问。
+- Ask only what changes the direction: China route → the TLD must be on the MIIT approved list; overseas route → no restriction. Anything the check itself can answer, do not ask.
 
-### 2. 生成候选
+### 2. Generate candidates
 
-一轮生成 10–20 个：核心名 × 后缀清单（`references/domain-notes.md` 的后缀选型表）+ 变体规则（同文档「推荐规则」一节）。
+10–20 per round: core name × TLD list (the TLD selection table in `references/domain-notes.md`) + variant rules (the "Recommendation rules" section of the same file).
 
-### 3. 脚本查状态
+### 3. Run the script
 
 ```bash
-powershell -ExecutionPolicy Bypass -File <本技能目录>/scripts/check-domain.ps1 lucas.page lucas.com lucasai.dev
+powershell -ExecutionPolicy Bypass -File <this skill directory>/scripts/check-domain.ps1 lucas.page lucas.com lucasai.dev
 ```
 
-- 结论四态：`AVAILABLE`（RDAP 404 + DNS NXDOMAIN 双证）/ `REGISTERED` / `REVIEW`（待复核）/ `UNKNOWN`（无法判断），脚本输出 markdown 表。
-- ⚠️ REVIEW 处理：限流 → 稍后重跑；RDAP 无记录但 DNS 有 NS → 保留/溢价域名的典型信号，按 domain-notes.md 处理；.cn 系走 CNNIC 权威 whois（受限类判 REVIEW）；其余 ccTLD（无 RDAP）只有 DNS 佐证 → 表述为“结算页复核”。
+- Four verdicts: `AVAILABLE` (RDAP 404 + DNS NXDOMAIN, both proofs) / `REGISTERED` / `REVIEW` (pending recheck) / `UNKNOWN` (cannot decide); the script prints a markdown table.
+- ⚠️ Handling REVIEW: rate limited → rerun later; no RDAP record but DNS has NS → the typical signal of a reserved or premium name, handle it per domain-notes.md; the .cn family goes through authoritative CNNIC whois (restricted classes are judged REVIEW); the remaining ccTLDs (no RDAP) have only DNS corroboration → phrase the result as requiring checkout verification.
 
-### 4. 补全表格
+### 4. Complete the table
 
-给 ✅ 行补：首年估价、续费估价、可备案、一句话点评（估价与可备案按 `references/domain-notes.md`，查不到的标 `(uncertain)`）；给 ❌ 行附到期时间（脚本已自动解析），到期时间对"域名监控/收购评估"有用。
+For ✅ rows add: first-year estimate, renewal estimate, ICP-filing eligibility, one-line comment (estimates and filing eligibility per `references/domain-notes.md`; mark `(uncertain)` when not listed); for ❌ rows append the expiry date (the script already parses it) — expiry matters for domain monitoring and acquisition evaluation.
 
-### 5. 全被占 → 推荐新一轮
+### 5. All taken → recommend a new round
 
-按 domain-notes.md「推荐规则」生成新一轮候选再查；2–3 轮都没有可用的 → 明说，建议放宽核心名，不硬推。
+Generate a new round of candidates per "Recommendation rules" in domain-notes.md and check again; if 2–3 rounds leave nothing usable → say so plainly and suggest relaxing the core name, never force a pick.
 
-### 6. 交付
+### 6. Deliver
 
-- 表格交付：`| 域名 | 结论 | 首年估价 | 续费估价 | 可备案 | 点评 |`；
-- 明确点出 1–2 个主推，附选择逻辑（务实线 / 品牌线 / 备案线，见 domain-notes.md）；
-- 购买提醒三句：结算页价格才是最终价（premium 名只在结算时暴露）；续费价才是真实成本；国内注册商需实名（适合可备案后缀），国际 Cloudflare/Porkbun 买 .ai/.page 等更优（需外币卡）。
+- Table delivery: `| Domain | Verdict | First-year est. | Renewal est. | ICP filing | Comment |`;
+- Name 1–2 top picks with the selection logic (pragmatic line / brand line / filing line, see domain-notes.md);
+- Three purchase reminders: the checkout price is the final price (premium names only reveal themselves at checkout); the renewal price is the real cost; domestic registrars require real-name verification (suited to filing-eligible TLDs), while Cloudflare/Porkbun abroad are the better buy for .ai/.page and similar (foreign-currency card required).
 
-## 硬性约定
+## Hard rules
 
-- 结论只出自脚本输出，不得凭印象改判；RDAP 无记录 ≠ 肯定能买，表述一律带"结算页复核"。
-- 估价、可备案不得编造：以 domain-notes.md 为准，未收录的后缀标 `(uncertain)` 并指向 `domain.miit.gov.cn` 查证。
-- 一轮一查：不要并发重复跑脚本；遇 429 限流等待后重跑。
-- 表格优先：最终交付必须是表格；点评列一行一条，短句。
+- Verdicts come only from the script output; never overrule them by impression. No RDAP record ≠ definitely buyable — always phrase it as requiring checkout verification.
+- Never invent estimates or filing eligibility: take them from domain-notes.md, mark unlisted TLDs `(uncertain)`, and point to `domain.miit.gov.cn` for verification.
+- One check per round: do not run the script concurrently or repeatedly; on a 429 rate limit, wait and rerun.
+- Table first: the final delivery must be a table; the comment column carries one short sentence per row.
 
-## Reference 文件索引
+## Reference file index
 
-| 文件 | 何时 Read |
+| File | When to Read |
 |------|-----------|
-| `references/domain-notes.md` | 生成候选前（后缀选型 + 变体词表）必读；补估价/可备案列、推荐新一轮时再读 |
-| `scripts/check-domain.ps1` | 每轮检查都跑；域名参数空格或逗号分隔均可，`-SkipDns` 跳过 DNS 交叉验证 |
+| `references/domain-notes.md` | Mandatory before generating candidates (TLD selection + variant word list); read it again when filling the estimate and filing columns and when recommending a new round |
+| `scripts/check-domain.ps1` | Run it every round; domain arguments may be space- or comma-separated, and `-SkipDns` skips the DNS cross-check |
 
-## 后续衔接
+## Follow-up handoffs
 
-- 选定并注册域名后：搭新项目走 `/lucas-project-scaffold`，可把 GitHub Pages CI/CD 与该域名一起配好；
-- 上产品官网：`/lucas-product-site` 部署时绑定该域名；
-- 域名承载的定位信息可喂给 `/lucas-command-query` 作需求调研的背景输入。
+- Once the domain is chosen and registered: start a new project with `/lucas-project-scaffold`, which can set up GitHub Pages CI/CD together with this domain;
+- For a product site: `/lucas-product-site` binds this domain when deploying;
+- The positioning the domain carries can feed `/lucas-command-query` as background input for requirement research.

@@ -3,34 +3,34 @@ product: "{{PRODUCT_NAME}}"
 updated: "{{UPDATED_DATE}}"
 ---
 
-# UI 组件决策
+# UI component decisions
 
-## 数据形态与组件需求
+## Data shapes and component needs
 
-- 指标卡：{{METRIC_CARDS}}
-- 完整数据表格：{{DATA_TABLE}}
-- 产品预览：{{PREVIEW_GALLERY}}
-- FAQ：{{FAQ}}
+- Metric cards: {{METRIC_CARDS}}
+- Full data table: {{DATA_TABLE}}
+- Product preview: {{PREVIEW_GALLERY}}
+- FAQ: {{FAQ}}
 
-## 候选对比
+## Candidate comparison
 
-| 候选 | 维护 | 无障碍 | 包体 | 主题/i18n | 许可 | Astro 集成 | 来源 |
-|------|------|--------|------|-----------|------|------------|------|
+| Candidate | Maintenance | Accessibility | Bundle size | Theme/i18n | License | Astro integration | Source |
+|-----------|-------------|---------------|-------------|------------|---------|-------------------|--------|
 | A | | | | | | | |
 | B | | | | | | | |
 | C | | | | | | | |
 
-## 结论
+## Conclusion
 
-选择：{{CHOICE}}
+Choice: {{CHOICE}}
 
-理由：{{WHY}}
+Rationale: {{WHY}}
 
-代价：{{TRADEOFF}}
+Cost: {{TRADEOFF}}
 
-落地方式：{{IMPLEMENTATION_NOTES}}
+Implementation notes: {{IMPLEMENTATION_NOTES}}
 
-## 来源
+## Sources
 
 - {{SOURCE_1}}
 - {{SOURCE_2}}

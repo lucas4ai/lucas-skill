@@ -1,53 +1,53 @@
-# 边界与输入确认
+# Boundaries and Input Confirmation
 
-## 用途
+## Purpose
 
-在不确定用户意图或缺少关键边界时，用**少量问题**收敛任务。信息不全时可跳过，由 Agent 推断并**注明假设**。
+When the user's intent is unclear or key boundaries are missing, converge on the task with **a few questions**. When information is incomplete you may skip asking, infer from the available material, and **state the assumptions**.
 
-## 开场
-
-```
-为便于专利审核/转换/交底书撰写，先确认几项边界；可跳过，将按已有材料推断。
-```
-
-## 问题序列
-
-### Q1：任务类型
+## Opening
 
 ```
-您希望我做什么？
-A. 评估创意/方案是否适合申请发明专利
-B. 把论文或技术说明转成专利交底书
-C. 修改/补充已有交底书
-D. 查新与现有技术对比
-E. 输出 Word/A4 或完整申请书
-（可多选或用自己的话描述）
+To support the patent review / conversion / disclosure drafting, let me confirm a few boundaries first; you may skip any of them and I will infer from the material you have already given.
 ```
 
-### Q2：技术主题
+## Question sequence
+
+### Q1: task type
 
 ```
-请用一句话描述技术主题，例如「多模态检索排序」「工业缺陷分级检测」。
+What would you like me to do?
+A. Assess whether an idea/scheme is suitable for filing an invention patent
+B. Convert a paper or technical description into a patent disclosure
+C. Modify/supplement an existing disclosure
+D. Novelty search and prior-art comparison
+E. Output Word/A4 or the full application
+(multiple choices allowed, or describe it in your own words)
 ```
 
-### Q3：输入材料
+### Q2: technical topic
 
 ```
-请提供：论文/技术说明/交底书路径或粘贴正文；若仅有创意描述也可。
+Please describe the technical topic in one sentence, e.g. "multimodal retrieval ranking" or "industrial defect grading detection".
 ```
 
-### Q4：模板
+### Q3: input material
 
 ```
-是否有机构交底书模板或参考格式？有则提供；无则是否同意使用内置通用模板？
+Please provide: the path to the paper / technical description / disclosure, or paste the text; a bare idea description also works.
 ```
 
-### Q5：专利类型倾向
+### Q4: template
 
 ```
-权利要求倾向：方法 / 系统 / 装置 / 暂不确定
+Do you have an institutional disclosure template or a reference format? Provide it if so; if not, do you agree to use the built-in generic template?
 ```
 
-## 汇总
+### Q5: patent type preference
 
-将已确认项用 3–6 行 bullet 复述，再路由到对应 `prompts/*.md` 模式。
+```
+Claim preference: method / system / apparatus / undecided
+```
+
+## Summary
+
+Restate the confirmed items as 3–6 bullet lines, then route to the corresponding `prompts/*.md` mode.

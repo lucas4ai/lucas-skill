@@ -1,240 +1,224 @@
 ---
 name: lucas-paper-read
 description: >-
-  精读一篇学术论文：输入 PDF / 链接 / arXiv ID / 文本，产出结构化阅读笔记（核心贡献、
-  方法概要、批判性评估、可复用要点）。融合六维精读框架与多视角批判（含反方最强论证），
-  立足读者视角——不是给作者的 referee report。用户提到读论文、精读这篇、帮我看看这篇论文、
-  这篇讲了啥、值不值得读、paper read、read this paper 时使用本技能。
-version: "1.10.4"
-author: lucas
-user-invocable: true
-argument-hint: "[论文路径 / arXiv ID / URL / 粘贴文本]"
-allowed-tools: Read, Write, Bash, WebFetch
+  Deep-reads one academic paper (PDF / link / arXiv ID / pasted text) and produces a structured
+  reading note covering core contributions, method overview, critical assessment and reusable
+  takeaways, combining a six-dimension close-reading framework with multi-perspective critique
+  (including the strongest counterargument), from the reader's viewpoint — not a referee report
+  for the authors. Use when the user mentions read this paper, paper read, deep-read this paper,
+  walk me through this paper, what is this paper about, is this paper worth reading, reading
+  notes for a paper, or a critical assessment of a paper.
+metadata:
+  version: "1.10.5"
+  author: lucas
+  user-invocable: true
+  command_hint: "[paper path / arXiv ID / URL / pasted text]"
+allowed-tools: Read Write Bash WebFetch
 ---
 
-# lucas-paper-read — 论文精读与批判性评估
+# lucas-paper-read — Close Reading and Critical Assessment of a Paper
 
-**核心理念：读懂一篇论文，不是复述它说了什么，而是判断它为什么重要、哪里可信、哪里可疑、对我有什么用。**
+**Core idea: understanding a paper is not restating what it says — it is judging why it matters, where it is trustworthy, where it is doubtful, and what it is worth to me.**
 
-输入一篇论文（PDF / `.tex` / `.md` / arXiv ID / URL / 粘贴文本），按**六维精读框架**逐层
-拆解，再用**五个批判性视角**（含反方最强论证）压力测试，最终落盘一份结构化阅读笔记。
-立足**读者视角**：目标是让自己（读者）真正吃透这篇论文并留下可复用的笔记，而非给作者写
-referee report 或 accept/reject 决定。
+Take one paper as input (PDF / `.tex` / `.md` / arXiv ID / URL / pasted text), take it apart layer by layer with the **six-dimension close-reading framework**, pressure-test it with **five critical lenses** (including the strongest counterargument), and finally land a structured reading note on disk. Everything is framed from the **reader's viewpoint**: the goal is to genuinely absorb the paper yourself and leave a reusable note behind, not to write a referee report or an accept/reject decision for the authors.
 
-## 与体系内其它 skill 的分工
+## Division of labour inside this workspace
 
-| 场景 | 使用技能 |
+| Situation | Skill to use |
 |------|----------|
-| 文献检索 / 找论文 / related work | `lucas-paper-search` |
-| **精读一篇论文 / 批判性评估 / 阅读笔记** | **本技能（lucas-paper-read）** |
-| 论文润色（已有初稿） | `lucas-paper-polish` |
-| 中国发明专利全流程 | `patent-skills` |
-| 复盘本会话中 skill 暴露的问题 | `lucas` |
+| Literature search / finding papers / related work | `lucas-paper-search` |
+| **Close-reading one paper / critical assessment / reading note** | **this skill (lucas-paper-read)** |
+| Polishing an existing draft | `lucas-paper-polish` |
+| End-to-end workflow for a Chinese invention patent | `patent-skills` |
+| Retrospecting problems a skill exposed in this session | `lucas` |
 
-**与 `lucas-paper-search` 的衔接**：检索产出候选论文清单后，挑出值得深读的那篇，交给本技能
-精读。检索负责"找全"，本技能负责"读透"。
-
----
-
-## 触发条件
-
-- 明确提及：读论文、精读、帮我看看这篇论文、这篇讲了啥、解读一下这篇、值不值得读、阅读笔记
-- 英文：read this paper, paper read, deep read, walk me through this paper, is this paper worth reading
-- 斜杠指令：`/lucas-paper-read`、`/读论文`
-- 提供了 arXiv ID / 论文 URL / PDF 路径并希望理解其内容
-
-**不触发**：
-- 只想检索相关论文（→ `lucas-paper-search`）
-- 已有初稿要润色（→ `lucas-paper-polish`）
-- 只想知道一个已知事实 / DOI 的详情（直接 WebFetch 即可，无需精读流程）
-- 要给作者写 referee report 用于投稿决策（本技能是读者视角；可参考产出自行改写）
+**Handoff from `lucas-paper-search`**: once search has produced a candidate list, pick out the paper worth a deep read and hand it to this skill. Search owns "find them all"; this skill owns "read one through".
 
 ---
 
-## 输入
+## Trigger conditions
 
-论文来源**从 `$ARGUMENTS` 与上下文自动解析**；仅当完全找不到论文时，**追问一次**论文位置
-（读论文没有输入则无法进行，这是唯一允许的追问）：
+- Explicit mentions: read this paper, close-read it, walk me through this paper, what is this paper about, explain this paper, is this paper worth reading, reading note
+- Slash command: `/lucas-paper-read`
+- An arXiv ID / paper URL / PDF path is given and the user wants to understand its content
 
-- **文件路径**：`/path/to/paper.pdf`、`./papers/foo.tex`、`bar.md` —— 用 `Read`（PDF 支持分页）
-- **arXiv ID**：`2310.12345` 或 `arXiv:2310.12345` —— 优先 `WebFetch` 抓 `arxiv.org/html/<id>`
-  （全文 HTML，最适合精读，且便于提取图表 URL 嵌入笔记）；无 HTML 版则下载 PDF 用 `Read`
-  分块读；`abs` 页面仅补元信息
-- **URL**：任意论文页面 —— `WebFetch` 抓取
-- **粘贴文本**：用户直接把标题 + 摘要 / 正文贴进对话 —— 直接读
-
-**读多深**（自动推断，不追问）：
-- 短文（abstract + 4 页以内正文）：全文通读
-- 长文（>10 页 PDF）：分块读（`Read` 的 `pages` 参数，每次 5 页），必读 abstract / intro /
-  method / results / conclusion，related work 与 appendix 按需扫读
-- 用户指明"只看方法"/"只看实验"时，聚焦对应章节但仍输出完整笔记骨架
+**Does not trigger**:
+- The user only wants to search for related papers (→ `lucas-paper-search`)
+- An existing draft needs polishing (→ `lucas-paper-polish`)
+- The user only wants one known fact / the details of a DOI (a plain WebFetch is enough, no close-reading flow needed)
+- A referee report is needed for a submission decision (this skill takes the reader's viewpoint; its output can be rewritten for that purpose)
 
 ---
 
-## 主流程
+## Input
+
+The paper source is **resolved automatically from `$ARGUMENTS` and the conversation context**; only when no paper can be found at all do you **ask once** where it is (a reading task cannot proceed without input — this is the only question you are allowed to ask):
+
+- **File path**: `/path/to/paper.pdf`, `./papers/foo.tex`, `bar.md` — use `Read` (PDF paging is supported)
+- **arXiv ID**: `2310.12345` or `arXiv:2310.12345` — prefer `WebFetch` on `arxiv.org/html/<id>` (full-text HTML, best suited to close reading and convenient for extracting figure URLs to embed in the note); if no HTML version exists, download the PDF and read it with `Read` in chunks; the `abs` page only fills in metadata
+- **URL**: any paper page — fetch it with `WebFetch`
+- **Pasted text**: the user drops the title + abstract / body straight into the conversation — read it directly
+
+**How deep to read** (inferred automatically, never asked):
+- Short paper (abstract + body of 4 pages or less): read the whole text
+- Long paper (PDF of more than 10 pages): read in chunks (the `pages` argument of `Read`, 5 pages at a time); abstract / intro / method / results / conclusion are mandatory, related work and appendix are skimmed as needed
+- When the user says "just the method" or "just the experiments", focus on those sections but still deliver the full note skeleton
+
+---
+
+## Main flow
 
 ```
 locate → read-full → six-dim-read → critique-lenses → note → save
 ```
 
-1. **定位论文**：解析 `$ARGUMENTS`；找不到 → **追问一次**论文位置后继续
-2. **读全文**：按"读多深"策略读完；长 PDF 分块（`Read` 的 `pages` 参数，每次 5 页）；
-   留意图表并**建立图清单**——每张值得留下的图标明「Figure 号 → 内容 → 归位节（2.1 架构 / 2.2 模块 / 3.1 结果）」，据此下载到 `{slug}/imgs/`（命名 `figX_<内容>.jpg`）。**下载即承诺嵌入**：进了 `imgs/` 的图正文必须 `![]()` 引用，否则 Step 5 自检会报孤儿图
-3. **六维精读（指导）**：`Read` `references/reading-dimensions.md`，按六维入口**审视**论文——
-   这是解读时的内化指导，**不是笔记的输出结构**；不必逐维对号入座填表
-4. **批判性视角（指导）**：`Read` `references/critique-lenses.md`，用五视角**找问题**——同样
-   是指导而非输出结构；把真正有价值的发现**融入自然的批判性叙述**，不贴视角标签
-5. **落盘笔记**：`Read` `assets/reading-note-template.md`，**严格对照模板逐节填写**（含 YAML
-   frontmatter）；某节无内容写 `n/a` 并说明原因，**不删节**；写到
-   `./outputs/lucas-paper-read/{slug}/{YYYYMMDDHHmmss}_{slug}.md`，原文图转存到同目录 `{slug}/imgs/`（用户指定路径时从其指定）。
-   **落盘后跑图片完整性自检**：`python3 skills/lucas-paper-read/scripts/check_imgs.py outputs/lucas-paper-read/{slug}/`，
-   校验 `imgs/` 每张图都被正文 `![]()` 引用；报孤儿图 → 补嵌到对应节（2.2 模块 / 3.1 结果），或确认无独立信息量后从 `imgs/` 删除——**不留下"下了不用"的孤儿图**
-6. **交付**：笔记路径 + 一两句简要说明（论文一句话定位 + verdict）；**不内联重复展示完整笔记**——完整内容已落盘，再贴一遍是冗余噪声；附一句后续衔接建议（见 §后续衔接）
+1. **Locate the paper**: resolve `$ARGUMENTS`; if not found → **ask once** where the paper is, then continue
+2. **Read the full text**: read it following the "how deep to read" policy; chunk long PDFs (the `pages` argument of `Read`, 5 pages at a time); keep an eye out for figures and **build a figure list** — for each figure worth keeping record "Figure number → content → home section (2.1 architecture / 2.2 modules / 3.1 results)", then download it into `{slug}/imgs/` (named `figX_<content>.jpg`). **Downloading is a commitment to embed**: every figure that enters `imgs/` must be referenced by `![]()` in the body, otherwise the Step 5 self-check reports it as an orphan figure
+3. **Six-dimension close read (guidance)**: `Read` `references/reading-dimensions.md` and **examine** the paper through the six entry points — this is internalized guidance while interpreting the paper, **not the output structure of the note**; there is no need to fill in a row per dimension
+4. **Critical lenses (guidance)**: `Read` `references/critique-lenses.md` and **hunt for problems** with the five lenses — likewise guidance rather than output structure; weave the genuinely valuable findings into **natural critical prose**, without pasting lens labels on them
+5. **Land the note**: `Read` `assets/reading-note-template.md` and **fill it in section by section, strictly following the template** (YAML frontmatter included); if a section has no content write `n/a` plus the reason — **never delete a section**; write to `./outputs/lucas-paper-read/{slug}/{YYYYMMDDHHmmss}_{slug}.md`, copying the source figures into the sibling `{slug}/imgs/` directory (follow the user's path when one is specified).
+   **Run the figure-integrity self-check after writing**: `python3 skills/lucas-paper-read/scripts/check_imgs.py outputs/lucas-paper-read/{slug}/`, which verifies that every figure in `imgs/` is referenced by `![]()` in the body; if it reports orphan figures → embed them into the right section (2.2 modules / 3.1 results), or, once they clearly carry no independent information, delete them from `imgs/` — **never leave a "downloaded but unused" orphan figure**
+6. **Deliver**: the note path plus one or two sentences of explanation (one-line positioning of the paper + verdict); **do not inline the full note again** — the complete content is already on disk and reprinting it is redundant noise; add one line of follow-up suggestion (see §Follow-up handoffs)
 
 ---
 
-## 六维精读框架（摘要）
+## Six-dimension close-reading framework (summary)
 
-**定位**：六维是解读时的**审视入口**（指导你全面看论文），不是笔记的输出结构——笔记的批判性评估写自然叙述，不逐维对号入座。详见 `references/reading-dimensions.md`。
+**Role**: the six dimensions are **examination entry points** while interpreting (they help you look at the paper from every side), not the output structure of the note — the note's critical assessment is written as natural prose, not matched dimension by dimension. Details in `references/reading-dimensions.md`.
 
-| 维度 | 回答的问题 | 读者收益 |
+| Dimension | Question it answers | What the reader gains |
 |------|-----------|----------|
-| 1. 定位与贡献 | 研究问题是什么？核心 claim？与已有工作差在哪？ | 知道这篇在领域里的位置 |
-| 2. 方法与设计 | 怎么做的？关键假设？数据/实验设置？ | 能判断方法是否靠谱、能否复用 |
-| 3. 结果与证据 | 主要发现？证据强度？结论是否被数据支撑？ | 区分"证明了"与"暗示了" |
-| 4. 逻辑与论证 | 论证链完整吗？有跳跃/过度泛化吗？反方最强反驳？ | 不被流畅写作带偏 |
-| 5. 写作与呈现 | 清晰吗？图表自洽？notation 一致？ | 评估可信度的一个侧面信号 |
-| 6. 可复用性与影响 | 对我有什么用？可借鉴的方法/数据/idea？值得引用吗？ | 把论文变成自己的资产 |
+| 1. Positioning and contributions | What is the research question? What is the core claim? How does it differ from existing work? | Knowing where this paper sits in the field |
+| 2. Method and design | How was it done? What are the key assumptions? What data / experimental setup? | Being able to judge whether the method is sound and reusable |
+| 3. Results and evidence | What are the main findings? How strong is the evidence? Do the data support the conclusions? | Telling "proved" apart from "hinted at" |
+| 4. Logic and argumentation | Is the argument chain complete? Any leaps / overgeneralization? What is the strongest counterargument? | Not being swayed by fluent writing |
+| 5. Writing and presentation | Is it clear? Are figures and tables self-consistent? Is notation consistent? | One side signal on credibility |
+| 6. Reusability and impact | What use is it to me? Methods / data / ideas worth borrowing? Worth citing? | Turning the paper into your own asset |
 
 ---
 
-## 批判性视角（摘要）
+## Critical lenses (summary)
 
-**定位**：五视角是解读时的**挑刺方法**（指导你找问题），不是笔记的输出结构——发现融入批判性叙述，不贴视角标签、不对号入座。详见 `references/critique-lenses.md`。五个视角作为审视思路：
+**Role**: the five lenses are **ways to poke holes** while interpreting (they help you find problems), not the output structure of the note — findings are woven into the critical prose without lens labels and without row-by-row mapping. Details in `references/critique-lenses.md`. The five lenses as examination angles:
 
-| 视角 | 做什么 |
+| Lens | What to do |
 |------|--------|
-| 假设压力测试 | 找出论文成立所依赖的关键假设，逐个问"若不成立会怎样" |
-| 反方最强论证 | 站在对立面，构造对论文核心 claim 最有力的反驳（吸收自 academic-paper-reviewer 的 Devil's Advocate） |
-| cherry-picking / 确认偏误检测 | 检查是否只挑有利结果、隐藏不利实验、措辞引导 |
-| "so what" 测试 | 若论文结论完全成立，对领域/实践到底改变了什么 |
-| 替代解释 | 同样的结果有没有别的解释（混杂、选择偏倚、baseline 偏弱） |
+| Assumption stress test | Find the key assumptions the paper's validity rests on and ask of each "what if it does not hold" |
+| Strongest counterargument | Stand on the opposite side and construct the strongest rebuttal of the paper's core claim (adopted from the Devil's Advocate of academic-paper-reviewer) |
+| cherry-picking / confirmation-bias detection | Check whether only favourable results are picked out, unfavourable experiments hidden, or wording leading |
+| The "so what" test | Even if the conclusion fully holds, what does it actually change for the field / for practice |
+| Alternative explanations | Are there other explanations for the same results (confounding, selection bias, weak baselines) |
 
 ---
 
-## 输出与存放
+## Output and storage
 
-- **目录结构**（每篇论文一个文件夹，图片放其下 `imgs/` 以保证在笔记中正常显示）：
+- **Directory structure** (one folder per paper, figures under its `imgs/` so that they render in the note):
   ```
   outputs/lucas-paper-read/{slug}/
-    ├── {YYYYMMDDHHmmss}_{slug}.md   # 阅读笔记
-    └── imgs/                         # 转存的原文图片（Figure/Table 图）
+    ├── {YYYYMMDDHHmmss}_{slug}.md   # reading note
+    └── imgs/                         # copied source figures (Figure / Table images)
   ```
-  - slug 取自论文标题或 arXiv ID（kebab-case），同时作为文件夹名；用户指定路径时从其指定
-  - 示例：`outputs/lucas-paper-read/diffusion-policy-robotics/20260714143022_diffusion-policy-robotics.md` + `imgs/fig1_arch.jpg`
-- **图片转存**：笔记引用的原文图一律**复制到 `{slug}/imgs/`**，正文用相对路径 `![](imgs/figX_xxx.jpg)` **直接展示**；严禁只写"原图见 …"文字路径（跨目录会断链且不可视）
-- **模板**：`assets/reading-note-template.md`（复制即用）；笔记带 YAML frontmatter
-  （`title`/`authors`/`year`/`venue`/`arxiv`/`doi`/`read_date`/`verdict`/`slug`/`tags`），
-  便于后续按 verdict / tag 检索
-- **交付精简**：落盘后只返回路径 + 一两句要点（论文定位 + verdict），**不内联重复展示完整笔记**——完整内容已写入文件，再贴一遍是冗余噪声
+  - The slug comes from the paper title or the arXiv ID (kebab-case) and doubles as the folder name; follow the user's own path when one is specified
+  - Example: `outputs/lucas-paper-read/diffusion-policy-robotics/20260714143022_diffusion-policy-robotics.md` + `imgs/fig1_arch.jpg`
+- **Figure copying**: every source figure cited in the note is **copied into `{slug}/imgs/`** and displayed directly in the body through the relative path `![](imgs/figX_xxx.jpg)`; writing only "see the original figure at …" as a text path is forbidden (it breaks across directories and cannot be viewed)
+- **Template**: `assets/reading-note-template.md` (copy and fill); the note carries YAML frontmatter (`title`/`authors`/`year`/`venue`/`arxiv`/`doi`/`read_date`/`verdict`/`slug`/`tags`) so that it can later be retrieved by verdict / tag
+- **Lean delivery**: after writing, return only the path plus one or two key points (paper positioning + verdict), **do not inline the full note again** — the full content is already written to file and reprinting it is redundant noise
 
 ---
 
-## 后续衔接
+## Follow-up handoffs
 
-精读笔记落盘后——本技能是「检索→解析→精读」主链的**终点**，笔记即最终产出。后续均为主链之外（按常用度排序）：
+Once the reading note is on disk — this skill is the **end** of the "search → parse → read" main chain, and the note is the final deliverable. Everything that follows lies outside the main chain (ordered by how often it is used):
 
-- **`/lucas-paper-poster`**：把本笔记 + `imgs/` 提炼成会议尺寸（60×36in）**可编辑海报 pptx**（含 QR；不做 PDF 重抽图）
-- **`/lucas-paper-search`**：基于这篇的 related work 线索 / 关键方法名**回头扩找**同类论文，把"读透一篇"扩成"看清一片"（回到主链起点重走一轮）
-- **`/lucas`**：复盘本次精读中 skill 暴露的问题（六维 / 五视角运用、模板填写、读多深的判断）
+- **`/lucas-paper-poster`**: distil this note + `imgs/` into a conference-sized (60×36 in) **editable poster pptx** (QR included; no re-extraction of figures from the PDF)
+- **`/lucas-paper-search`**: use the related-work leads / key method names in this paper to **search back out** for similar papers, expanding "read one through" into "see the whole area" (back to the start of the main chain for another round)
+- **`/lucas`**: retrospect the problems this skill exposed during this deep read (use of the six dimensions / five lenses, template filling, the depth-of-read judgement)
 
-> 话术示例：笔记路径 + verdict 后补一句「若要会议海报，可用 `/lucas-paper-poster` 基于这份笔记生成可编辑 pptx；想顺着这篇扩展开，可用 `/lucas-paper-search` 回头找同类论文」。
-
----
-
-## 阅读笔记结构
-
-笔记结构与字段**以 `assets/reading-note-template.md` 为准**——生成时严格对照模板逐节填写。
-元信息**只写在 YAML frontmatter**，正文不重复。**一级标题（H1）下紧接一个多行引用块**完整保留
-论文本身及其关联资源链接（论文页 / 代码 / 数据集 / 项目主页 / demo 等，每条一行、无则 n/a），见「模板使用约定」。主体节：
-
-- **TL;DR**：2–3 句可独立传播的总结（核心 claim + 关键证据 + 主要 caveat）
-- **1. 研究内容**：1.1 研究问题、痛点与动机（**研究问题 / 痛点 / 动机·重要性 / 领域定位** 四点） / 1.2 核心贡献 / 1.3 相关工作脉络（mermaid 流程图）
-- **2. 方法概要**：方法路线、关键假设、数据/实验设置；**先一段话通讲整体处理流程**（模块组成 + 数据流转）；再逐模块**讲透实现原理**（2.2）；原文有伪代码/算法则**转述+逐步解读**（2.3）
-  - 2.1 架构图（原文有架构图则嵌原图、**不再补 mermaid 重绘**；仅原文无图时才 mermaid 重绘简化）
-  - 2.2 模块详解（逐模块**讲透实现原理**：输入→处理→输出 + 为什么这么设计 + 关键参数；**不是列参数清单**）
-  - 2.3 算法 / 伪代码（**原文有则转述并对关键步骤逐步解读**；不要凭空生成原文没有的伪代码；原文无则 n/a）
-- **3. 关键结果**：主要发现、证据强度、最支撑结论的证据；**每个重要实验都配原文图/表并对重点结果逐项解读**
-  - 3.1 关键结果图 / 表（原文图转存到 `imgs/` 用 `![]()` 展示；表格一律 markdown 重现，原文表格是图片也转写）
-- **4. 批判性评估与价值**（合并细分）：4.1 批判性评估（自然叙述，六维+五视角作内化指导）+ 4.2 Limitations 与复现性 + 4.3 可复用与后续
-- **Verdict**：推荐深读 / 选读 / 跳过 + 理由
-
-第 1–3 节是论文内容解读，事实层、**饱满不可简化**；第 4 节是读者评估。
+> Phrasing example: after the note path + verdict, add one line — "For a conference poster, `/lucas-paper-poster` can turn this note into an editable pptx; to expand along this paper, `/lucas-paper-search` can search back out for similar papers."
 
 ---
 
-## 模板使用约定
+## Reading note structure
 
-- **元信息只在 frontmatter**：title/authors/year/venue/arxiv/doi/source/read_date/verdict/slug/tags 写进 YAML；正文不再单列元信息节
-- **资源链接块（H1 下、TL;DR 前）**：一级标题 `# 阅读笔记：<标题>` 下紧接一个**多行引用块**，完整保留论文本身及其关联外链——**论文页（arXiv abs / PDF / DOI，取自 frontmatter `arxiv`/`doi`/`source`）**、代码仓库 / 数据集 / 项目主页 / demo / Leaderboard 等（关联外链从论文 abstract / intro / footnote / 附录搜集）；**每条一行**（`> - 论文：<url>` 形式），有几条列几条，全无则写 `> n/a`。**严禁丢弃或截断 URL**——这是读者复现 / 跟进的第一入口。例：
+The note's structure and fields **follow `assets/reading-note-template.md`** — when generating, fill it in section by section strictly following the template. Metadata goes **only in the YAML frontmatter** and is not repeated in the body. **Directly under the H1 title sits a multi-line blockquote** that preserves the paper itself and its associated resource links in full (paper page / code / dataset / project page / demo, one per line, `n/a` if none) — see "Template conventions". Main sections:
+
+- **TL;DR**: a 2–3 sentence summary that can travel on its own (core claim + key evidence + main caveat)
+- **1. Paper Overview**: 1.1 research question, pain point and motivation (**research question / pain point / motivation · why it matters / field positioning** — all four points) / 1.2 core contributions / 1.3 related-work lineage (a mermaid flowchart)
+- **2. Method Overview**: method route, key assumptions, data / experimental setup; **first one paragraph walking through the overall processing pipeline** (module composition + data flow); then explain each module's **implementation principle** in depth (2.2); when the paper has pseudocode / an algorithm, **retell it and read it step by step** (2.3)
+  - 2.1 Architecture diagram (if the paper has an architecture figure, embed the original and **do not add a redundant mermaid redraw**; redraw a simplified mermaid diagram only when the paper has no figure at all)
+  - 2.2 Module details (for each module **explain the implementation principle in depth**: input → processing → output, plus why it is designed this way and the key parameters; **not a parameter checklist**)
+  - 2.3 Algorithm / pseudocode (**when the paper provides one, retell it and read the key steps step by step**; never invent pseudocode the paper does not have; `n/a` when absent)
+- **3. Key Results**: main findings, strength of evidence, the evidence that most supports the conclusion; **every important experiment comes with its source figure / table and a point-by-point reading of the key results**
+  - 3.1 Key result figures / tables (copy source figures into `imgs/` and display them with `![]()`; tables are always reproduced as markdown, so transcribe them even when the source table is an image)
+- **4. Critical Assessment and Value** (merged detail): 4.1 critical assessment (natural prose, with the six dimensions + five lenses as internalized guidance) + 4.2 limitations and reproducibility + 4.3 reusable takeaways and next steps
+- **Verdict**: deep read recommended / skim / skip + the reason
+
+Sections 1–3 interpret the paper's content — the factual layer, **rich and not to be simplified**; section 4 is the reader's assessment.
+
+---
+
+## Template conventions
+
+- **Metadata only in the frontmatter**: title/authors/year/venue/arxiv/doi/source/read_date/verdict/slug/tags go into YAML; the body does not list a separate metadata section
+- **Resource link block (under the H1, before the TL;DR)**: directly under the H1 `# Reading Note: <title>` sits a **multi-line blockquote** that preserves the paper itself and its external links in full — **the paper page (arXiv abs / PDF / DOI, taken from the frontmatter `arxiv`/`doi`/`source`)** plus code repository / dataset / project page / demo / leaderboard and so on (gather the external links from the abstract / intro / footnotes / appendix); **one link per line** (in the form `> - Paper: <url>`), listing as many as there are, and `> n/a` when there are none. **Never drop or truncate a URL** — this is the reader's first entry point for reproduction / follow-up. Example:
   ```
-  > **资源**
-  > - 论文：https://arxiv.org/abs/xxxx.xxxxx
-  > - 代码：https://github.com/org/repo
-  > - 数据集：https://huggingface.co/datasets/xxx
-  > - 项目主页：https://project-url
+  > **Resources**
+  > - Paper: https://arxiv.org/abs/xxxx.xxxxx
+  > - Code: https://github.com/org/repo
+  > - Dataset: https://huggingface.co/datasets/xxx
+  > - Project page: https://project-url
   ```
-- **逐节填写，不删节**：模板每一节（含小点）都要在笔记里出现；无内容写 `n/a` 并说明原因
-- **frontmatter 必填**：`title`/`read_date`/`verdict`/`slug` 必填；其它字段无则留空字符串/空数组
-- **批判性评估是自然叙述**：六维与五视角是**内化指导**，不作为固定输出结构对号入座、不贴框架标签；发现融入叙述；若反方论证有力可单独引出（非强制）；综合可信度必出
-- **事实 vs 评估**：第 1–3 节（研究内容 / 方法概要 / 关键结果）是客观陈述；第 4 节（批判性评估与价值）是读者评估，用"评估："前缀或明确语气区分
-- **论文解读饱满、评估节细分**：研究内容 / 方法概要 / 关键结果要写足；第 4 节合并批判性评估 + Limitations/复现性 + 可复用/后续三个小点，其中 4.2/4.3 每条一行不展开
-- **相关工作用流程图**：1.3 节用 mermaid 流程图展示相关工作发展到本文的脉络，节点标"工作 + 作者年份"，箭头表示发展/启发关系，本文方法作为终点突出
-- **mermaid 图：节点 ID 语义化、解读用内容不引用字母 ID**：mermaid 节点 ID 用**语义化 slug**（工作名/模块名的 kebab 或 snake-case，如 `doclayout_yolo`、`mask_head`），**不用 A/B/C 这类无意义字母**——字母只是语法占位符；图下的传承/分歧等解读文字一律用**节点内容（工作名+年份 / 模块名）**指代，**严禁出现 "A→B→C"、"DLAFormer（I）" 这类对节点字母 ID 的引用**，不应让读者回头对照图查字母。对 1.3 相关工作流程图与 2.1 架构图均适用
-- **列表符号规范：并列用无序、分步用有序逐行、不堆 ①②③ / (1)(2)(3)**：并列要点一律用无序列表（`-`）逐行展开，**不要把 ①②③ 或 (1)(2)(3) 塞在同一段里**——要分点就分行写成列表项；**真正的步骤 / 阶段 / 递进（"分 N 步处理"、训练 / 推理流程、编码器多阶段聚合、特征金字塔路径等）一律用有序列表 `1.` `2.` 逐行写，不要用 (1)(2)(3) 内联塞在一段**；无递进的并列（多条贡献、多个假设、多个发现、多个警惕点）用无序 `-` 不用有序
-- **段落可拆就拆，别压长段**：一段里若塞了多个语义上可独立并列的要点（多个机制 / 多个理由 / 多个条件 / 多个子能力），**拆成无序列表或分段**以提高扫读性；仅当语义连贯、确实构成一段完整论述时才保留整段。目标是源码可读、渲染清晰，而非把相关信息都压进一段
-- **段落内不硬换行（一段一行）**：正文段落与每个列表项在源码里**写在一行**，不在句中按列宽折行（例：不要写到"…线性注意力经"就断行、下一行接"Kimi Linear 发展为…"）；段落之间用空行分隔，列表项每个 item 一行。硬换行会让源码与部分渲染器把同一段看成多段（视觉换段）；与上一条配合——**语义上该拆的拆成列表 / 分段，语义连贯的一段就写在一行**，二者都不靠句中折行。遵 CLAUDE.md「文档输出规范」
-- **方法要讲透**：整体流程一段话通讲 + **逐模块讲透实现原理**（输入→处理→输出 + 设计理由 + 关键参数，不是列要点清单）+ 原文伪代码转述并逐步解读 + 抽象处配具体示例（数值/场景/对比）；要让没读过原文的人跟上
-- **图表转存并嵌入（方法+结果都要配图）**：原文图一律**复制到 `{slug}/imgs/`**，正文用 `![](imgs/figX_xxx.jpg)` **直接展示**；arXiv HTML 等在线来源可用绝对 URL。**严禁只写"原图见 …"文字路径**——必须可视嵌入，否则断链不可视
-- **有原图就不补 mermaid（避免重叠冲突）**：某节若已嵌入原文图（架构图 / 结果图等），**不再额外画 mermaid 重绘图**——两份重叠内容会冲突、徒增噪声；mermaid 仅用于原文无对应图、需自行归纳可视化的场景（典型如 1.3 相关工作脉络）。原文图与 mermaid 二选一，不并存
-- **伪代码只转述原文已有的**：原文给出 Algorithm/伪代码时，完整转述并对关键步骤做解读（这步算什么、为什么）；**不要凭空生成原文没有的伪代码**；原文无显式算法写 n/a
-- **表格尽量展示**：关键结果表格一律用 markdown 重现（原文表格是图片也转写并标"见原文 Table X"）；不止给结论，把支撑结论的关键数字摆出来
-- **不确定必标**：没读懂的、臆测的，标 `(uncertain)`
-- **数学公式用规范 LaTeX（行内 `$`、行间 `$$`，主动修复损坏公式）**：行内公式用单美元符 `$...$`（如 `$x_t$`、`$\alpha+\beta$`），独立成行的行间公式用 `$$...$$`（前后各空一行）。**主动修复原文转写中损坏的 LaTeX**——下标/上标用 `_`/`^`、希腊字母用 `\alpha \beta \gamma` 等标准宏、运算符用 `\times \cdot \sum \prod \frac{}{}` 而非裸字符、补全缺失的 `{}` 与定界符；OCR / HTML 转写产生的乱码（如 `x2`→`$x_2$`、`θ`→`$\theta$`、`a^b c`→`$a^{bc}$`）尽量还原为可正确渲染的 LaTeX，不要把损坏或半成品的公式原样塞进笔记。变量符号在叙述中首次出现也用行内 `$...$`，与论文 notation 保持一致
-- **mermaid / 代码块等不渲染 LaTeX 的区域里不写公式表达**：mermaid 图（节点标签、边标注）与 ``` 代码块 / 伪代码块**不渲染 `$...$` / `$$...$$`**——LaTeX 定界符会被当字面字符显示、甚至会触发 mermaid 语法错误。这些区域里要表达数学 / 逻辑时**改用文字与简短符号**（mermaid 节点写"沿弦法向偏移"而非 `$d_i$`；伪代码写 `sigmoid(...)` 或"sigmoid"而非 `$\sigma$`）；正式公式放到正文用 `$$` / `$`（见上一条）。若 mermaid 节点或伪代码步骤必须含某公式，则**把公式拆到块外的正文 `$$`**，块内只留文字 / 纯符号步骤
+- **Fill in every section, delete none**: every section of the template (including sub-bullets) must appear in the note; where there is no content write `n/a` plus the reason
+- **Frontmatter required fields**: `title`/`read_date`/`verdict`/`slug` are required; other fields are left as empty strings / empty arrays when absent
+- **The critical assessment is natural prose**: the six dimensions and five lenses are **internalized guidance**, never a fixed output structure matched item by item, and no framework labels are attached; findings are woven into the prose; a strong counterargument may be set out separately (not mandatory); an overall credibility judgement must always be present
+- **Fact vs. assessment**: sections 1–3 (Paper Overview / Method Overview / Key Results) are objective description; section 4 (Critical Assessment and Value) is the reader's assessment and is marked with an "Assessment:" prefix or an unmistakably evaluative tone
+- **Rich interpretation, fine-grained assessment**: write Paper Overview / Method Overview / Key Results in full; section 4 merges critical assessment + limitations/reproducibility + reusable/next steps into three sub-points, where 4.2/4.3 keep one line per item without expansion
+- **Related work as a flowchart**: section 1.3 uses a mermaid flowchart to show how related work developed toward this paper; nodes are labelled "work + authors year", arrows denote development / inspiration relations, and this paper's method is highlighted as the endpoint
+- **mermaid diagrams: semantic node IDs, and commentary refers to content, not letter IDs**: use **semantic slugs** for mermaid node IDs (kebab- or snake-case work/module names such as `doclayout_yolo`, `mask_head`), **never meaningless letters like A/B/C** — letters are only syntax placeholders; the lineage / divergence commentary under a diagram always refers to **node content (work name + year / module name)** and **never uses references such as "A→B→C" or "DLAFormer (I)" to node letter IDs**, which would send readers back to the diagram to look up letters. This applies to both the 1.3 related-work flowchart and the 2.1 architecture diagram
+- **List marker rules: unordered for parallel items, ordered line-by-line for steps, no cramming `1.` `2.` `3.` or (1)(2)(3) into a paragraph**: parallel points always use an unordered list (`-`), one per line — **do not cram numbered markers into one paragraph**; if you want points, put them on separate lines as list items. **Genuine steps / stages / progressions ("processing in N steps", training / inference pipelines, multi-stage encoder aggregation, feature-pyramid paths) always use an ordered list `1.` `2.` one per line, never (1)(2)(3) inline in a paragraph**; parallels without progression (multiple contributions, multiple assumptions, multiple findings, multiple cautions) use unordered `-`, not ordered
+- **Split paragraphs where you can; do not compress into long blocks**: when one paragraph packs several semantically independent points (multiple mechanisms / reasons / conditions / sub-capabilities), **split it into an unordered list or separate paragraphs** to make it scannable; keep a single paragraph only when the ideas are genuinely coherent and form one complete argument. The goal is readable source and clean rendering, not cramming related information into one block
+- **No hard line breaks inside a paragraph (one paragraph, one line)**: body paragraphs and every list item are **written on one line** in the source; never fold mid-sentence at column width (e.g. do not break after "…linear attention via" and continue "Kimi Linear develops into…" on the next line); separate paragraphs with blank lines, one list item per line. Hard breaks make the source and some renderers treat one paragraph as several (a visual paragraph split); together with the previous rule — **split into lists / paragraphs where semantics call for it, keep semantically coherent paragraphs on one line** — neither relies on mid-sentence folding. Follows the "Document output conventions" in CLAUDE.md
+- **Explain the method thoroughly**: one paragraph on the overall pipeline + **each module's implementation principle explained in depth** (input → processing → output, plus design rationale and key parameters — not a pile of bullet points) + the paper's pseudocode retold with a step-by-step reading + a concrete example wherever the exposition is abstract (numbers / scenario / comparison); a reader who has not read the paper must be able to follow
+- **Copy and embed figures (both method and results need figures)**: every source figure is **copied into `{slug}/imgs/`** and displayed directly in the body with `![](imgs/figX_xxx.jpg)`; absolute URLs are fine for online sources such as arXiv HTML. **Never write only "see the original figure at …" as a text path** — it must be embedded visibly, otherwise the link breaks and nothing shows
+- **When a source figure exists, do not add a mermaid redraw (overlap conflict)**: if a section already embeds a source figure (architecture figure / results figure and so on), **do not draw an extra mermaid redraw alongside it** — two overlapping versions conflict and only add noise; mermaid is for the cases where the paper has no corresponding figure and you must summarize a visualization yourself (typically the 1.3 related-work lineage). Source figure and mermaid are mutually exclusive, never both
+- **Only retell pseudocode the paper already has**: when the paper provides an Algorithm / pseudocode, retell it in full and explain the key steps (what this step computes, and why); **never invent pseudocode the paper does not have**; when the paper has no explicit algorithm, write `n/a`
+- **Show tables wherever possible**: key result tables are always reproduced as markdown (transcribe tables that are images in the source and note "see Table X in the original"); do not stop at the conclusion — put the key numbers that support it on the page
+- **Mark uncertainty**: anything you did not understand or are guessing at is marked `(uncertain)`
+- **Math in proper LaTeX (inline `$`, display `$$`, and actively repair broken formulas)**: inline formulas use a single dollar sign `$...$` (e.g. `$x_t$`, `$\alpha+\beta$`), and a formula on its own line uses `$$...$$` (with a blank line before and after). **Actively repair LaTeX that was broken during transcription** — subscripts and superscripts with `_`/`^`, Greek letters as standard macros such as `\alpha \beta \gamma`, operators as `\times \cdot \sum \prod \frac{}{}` instead of bare characters, missing `{}` and delimiters restored; turn OCR / HTML transcription garbage back into renderable LaTeX wherever possible (e.g. `x2`→`$x_2$`, `θ`→`$\theta$`, `a^b c`→`$a^{bc}$`) — do not paste broken or half-finished formulas into the note. When a variable symbol first appears in prose, also use inline `$...$`, consistent with the paper's notation
+- **Do not write formula expressions in areas that do not render LaTeX, such as mermaid / code blocks**: mermaid diagrams (node labels, edge labels) and ``` code blocks / pseudocode blocks **do not render `$...$` / `$$...$$`** — the LaTeX delimiters show up as literal characters and can even trigger mermaid syntax errors. To express math / logic inside those areas **use words and short symbols instead** (in a mermaid node write "offset along the chord normal" instead of `$d_i$`; in pseudocode write `sigmoid(...)` or "sigmoid" instead of `$\sigma$`); formal formulas belong in the body with `$$` / `$` (see the previous rule). If a mermaid node or a pseudocode step must carry a formula, **move the formula out into a `$$` block in the body** and keep only words / plain symbols inside the block
 
-## 质量底线
+## Quality floor
 
-- **基于原文，不臆造**：每条评估尽量指到具体章节/图表/公式；读不清的地方明说"此处未读清"，绝不编造细节
-- **核心内容精讲，复杂处举例**：方法 / 算法 / 核心机制要讲透——**整体流程先用一段话通讲**（模块组成 + 数据怎么流转），再说清每个模块"是什么、为什么这么设计、怎么做、起什么作用"，**讲透实现原理（输入→处理→输出）而非堆砌参数清单**；**原文已有的伪代码要转述+逐步解读，不要凭空臆造原文没有的算法**；表示过于抽象时配一个具体例子（数值、场景或对比），让没读过原文的人也能跟上
-- **区分事实与判断**：论文陈述的内容用客观语气，读者评估用"评估："前缀，不混为一谈
-- **批判要构造性地给**：指出问题的同时给出"若要复用/借鉴此工作，需先验证 X"
-- **读者视角**：不产出 accept/reject 决定，不写 referee report 语气；笔记是给自己未来回看用的
-- **诚实标注不确定**：对论文某部分理解不充分时，在笔记里标 `(uncertain)`，不假装读懂
-- **图片零闲置**：`imgs/` 里每张图都必须在正文 `![]()` 出现至少一次；落盘后跑 `scripts/check_imgs.py` 自检，报孤儿图必须补嵌或删除——不允许"下载了却没嵌"
-- **不替代检索**：精读中发现需要查 related work / 找更多同类论文时，引导用户用
-  `lucas-paper-search`，而非自行 WebFetch 检索——本技能只读给定的一篇
+- **Grounded in the paper, never invented**: point every assessment at a concrete section / figure / formula wherever possible; say plainly "this part was not read clearly" where you could not read it — never fabricate details
+- **Explain the core content in depth, give examples where it is complex**: methods / algorithms / core mechanisms must be explained thoroughly — **one paragraph on the overall pipeline first** (module composition + how data flows), then for each module "what it is, why it is designed this way, how it works, what role it plays", **explaining the implementation principle (input → processing → output) rather than piling up a parameter list**; **retell the pseudocode the paper already has and read it step by step — never invent an algorithm the paper does not have**; when the exposition is too abstract, add one concrete example (a number, a scenario or a comparison) so that a reader who has not read the paper can follow
+- **Separate fact from judgement**: what the paper states uses objective tone, the reader's assessment uses an "Assessment:" prefix — never blur the two
+- **Critique constructively**: when pointing out a problem, also state "to reuse / borrow from this work, X must first be verified"
+- **Reader's viewpoint**: no accept/reject decision, no referee-report tone; the note is for your own future re-reading
+- **Mark uncertainty honestly**: when your understanding of some part of the paper is incomplete, mark it `(uncertain)` in the note instead of pretending to have understood it
+- **No idle figures**: every figure in `imgs/` must appear at least once in the body through `![]()`; run `scripts/check_imgs.py` after writing and embed or delete any orphan figure it reports — "downloaded but never embedded" is not allowed
+- **Does not replace search**: when the deep read reveals a need to look up related work / find more similar papers, point the user to `lucas-paper-search` rather than running WebFetch searches yourself — this skill only reads the one paper it was given
 
 ---
 
-## Reference 文件索引
+## Reference file index
 
-| 文件 | 何时 Read |
+| File | When to Read |
 |------|-----------|
-| `references/reading-dimensions.md` | 六维精读时，各维度判据、红旗、示例 |
-| `references/critique-lenses.md` | 批判性视角执行时，五视角的方法与示例 |
-| `assets/reading-note-template.md` | 落盘时，复制为本次阅读笔记 |
+| `references/reading-dimensions.md` | During the six-dimension close read: criteria, red flags and examples per dimension |
+| `references/critique-lenses.md` | While executing the critical lenses: methods and examples for the five lenses |
+| `assets/reading-note-template.md` | When writing: copy it as this reading note |
 
 ---
 
-## 版本管理
+## Version management
 
-**当前版本**：见 frontmatter `version` 与 `CHANGELOG.md` 最新条目。
+**Current version**: see the frontmatter `metadata.version` and the latest entry in `CHANGELOG.md`.
 
-每次修改本技能**必须**：
-1. 递增 `SKILL.md` frontmatter `version`
-2. 写入 `CHANGELOG.md`（Added / Changed / Fixed / Removed）
-3. 向用户说明版本号与变更要点
-4. 本 skill 源目录或 frontmatter 有增删/重命名时，按工作区规范跑 `link-project.sh` 同步发现层
+Every change to this skill **must**:
+1. bump `metadata.version` in the `SKILL.md` frontmatter
+2. write to `CHANGELOG.md` (Added / Changed / Fixed / Removed)
+3. tell the user the version number and the key changes
+4. when this skill's source directory or frontmatter gained / lost / renamed anything, run `link-project.sh` as the workspace convention requires to sync the discovery layer
 
-版本号规则：MAJOR（流程/输出规范 breaking）/ MINOR（新维度、新视角、新 reference）/ PATCH（措辞、typo）。
+Version numbering: MAJOR (breaking process / output conventions) / MINOR (new dimension, new lens, new reference) / PATCH (wording, typo).

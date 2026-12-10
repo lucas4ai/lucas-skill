@@ -2,6 +2,12 @@
 
 本文件记录 lucas-paper-latex 的变更。版本号规则：MAJOR（流程 / 输出规范 breaking）/ MINOR（新 reference、新指导、新模板）/ PATCH（措辞、typo）。
 
+## [1.1.2] - 2026-12-09
+
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md and bundled references to English.
+
 ## v1.1.1 — 2026-09-08
 
 ### Removed

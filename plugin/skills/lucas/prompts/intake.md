@@ -1,37 +1,37 @@
-# Step 1: Intake — 界定会话范围与候选问题
+# Step 1: Intake — Delimit the Session Scope and Candidate Problems
 
-执行本步前无需其他 prompt。
+No other prompt is needed before running this step.
 
-## 目标
+## Goal
 
-圈定本次反省的**会话范围**，收集**候选问题**，识别**涉及的 skill**，避免漫无目的地记录。
+Delimit the **session scope** of this reflex, collect **candidate problems**, and identify the **skills involved**, so recording never wanders aimlessly.
 
-## 必确认项
+## Items to confirm
 
-从当前会话上下文与用户消息中提取；缺失项用默认值，**不打断**：
+Extract these from the current session context and the user's message; when an item is missing, use its default — **never interrupt**:
 
-| 项 | 说明 | 默认 |
-|----|------|------|
-| 会话范围 | 要反省整段会话 / 某几轮 / 某次具体失败 | 最近出现的问题 |
-| 涉及 skill | 出问题的 skill 名（可多个） | 从会话中推断 |
-| 候选问题 | 用户已指出的问题 + 你观察到的异常 | 逐条列出 |
-| session 主题 | 用于文件命名的 slug | 取主问题关键词 |
+| Item | Meaning | Default |
+|------|---------|---------|
+| Session scope | reflect on the whole session / certain turns / one specific failure | the most recent problems |
+| Skills involved | the name(s) of the skill(s) that misbehaved | inferred from the session |
+| Candidate problems | problems the user pointed out + anomalies you observed | list them one by one |
+| Session topic | the slug used for the filename | keywords from the main problem |
 
-仅在**关键信息缺失且无法从会话推断**时，合并成一条消息追问（最多 1 次）；能推断则用默认值，不打断。
+Only when **key information is missing and cannot be inferred from the session**, ask in a single combined message (at most once); when it can be inferred, use the default and do not interrupt.
 
-## 候选问题收集
+## Collecting candidate problems
 
-扫描本会话，列出**疑似与 skill 相关的问题**，每条记：
+Scan this session and list every **suspected skill-related problem**, recording for each:
 
-- **现象**：发生了什么（一句话）
-- **涉及 skill**：哪个 skill
-- **触发点**：哪条用户消息 / 哪个操作引发的
-- **会话轮次**：便于后续追溯
+- **Symptom**: what happened (one sentence)
+- **Skill involved**: which skill
+- **Trigger point**: which user message / which operation caused it
+- **Session turn**: for later traceability
 
-**暂不做关联过滤**——过滤在下一步（`skill-linkage.md`）。此处宁可多列。
+**Do not filter for linkage yet** — filtering happens in the next step (`skill-linkage.md`). Err on the side of listing more here.
 
-## 输出
+## Output
 
-**不在对话中输出确认**——intake 在内部完成（界定范围、收集候选、识别 skill、定 slug），直接进入 Step 2 关联判定。结果写进 reflex 文档，不单独输出。
+**Do not output a confirmation in the conversation** — intake runs internally (delimit scope, collect candidates, identify skills, set the slug) and proceeds directly to Step 2, the linkage judgement. Its results go into the reflex document and are never output separately.
 
-进入 Step 2：**`Read`** `references/skill-linkage.md` 做关联判定。
+Proceed to Step 2: **`Read`** `references/skill-linkage.md` to run the linkage judgement.

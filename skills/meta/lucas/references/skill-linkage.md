@@ -1,60 +1,60 @@
-# 关联判定：问题 ↔ Skill
+# Linkage Judgement: Problem ↔ Skill
 
-lucas 只记录**与 skill 强相关**的问题。本文件给出判定方法与正反例。这是 lucas 的**核心护栏**——决定一个问题有没有资格进 reflex 文档。
+lucas records only problems **strongly related to a skill**. This file gives the judgement method and positive/negative examples. It is lucas's **core guardrail** — it decides whether a problem qualifies for the reflex document.
 
-## 判定三步
+## Three-step judgement
 
-对每个候选问题依次问，**任一步不通过即剔除**：
+Ask these in order for every candidate problem; **failing any one step means the problem is dropped**:
 
-### 1. 可定位（Locatable）
+### 1. Locatable
 
-问题能否指到**一个具体 skill**？
+Can the problem be pinned to **one concrete skill**?
 
-- ✅ 能说出 skill 名（如 `lucas-paper-search`、`lucas-paper-polish`、`project-uav-skill`、`patent-skills`、`lucas` 自身）
-- ❌ 问题是"模型本身能力不行""网络断了""我不熟悉这个领域""Markdown 渲染错位" → **剔除**（无 skill 归属）
+- ✅ You can name the skill (e.g. `lucas-paper-search`, `lucas-paper-polish`, `project-uav-skill`, `patent-skills`, `lucas` itself)
+- ❌ The problem is "the model itself isn't capable enough", "the network was down", "I'm not familiar with this field", "Markdown renders out of alignment" → **drop** (no skill attribution)
 
-### 2. 在职责内（In Scope）
+### 2. In Scope
 
-问题是否落在该 skill 的**功能 / 触发 / 流程 / 输出 / 规范**范围内？
+Does the problem fall inside that skill's **function / triggering / process / output / conventions**?
 
-判定锚点——读该 skill 的 `SKILL.md` 的 description 与触发条件，问：**"修这个 skill 能解决/缓解这个问题吗？"**
+Anchor: read the skill's `SKILL.md` description and trigger conditions, and ask: **"Would fixing this skill solve or relieve this problem?"**
 
-- ✅ 能 → 通过
-- ❌ 不能（问题在 skill 职责之外）→ **剔除**
+- ✅ Yes → pass
+- ❌ No (the problem lies outside the skill's remit) → **drop**
 
-**关键约束**：问题必须与该 skill 的本职强相关。
+**Key constraint**: the problem must be strongly related to that skill's own job.
 
-> **检索 skill 正反例（`lucas-paper-search`）**：
-> - ✅ 相关：检索没被触发 / 触发词太窄；检索词构造不当导致结果偏；数据源选择策略错（该走 arXiv 却走了万方）；某个 `scripts/search_papers_by_*.py` 结果解析/去重/分页有问题；检索范围内 skill 内容（如 references/programmatic_api.md）有错。
-> - ❌ 无关："检索完帮我写周报""把检索结果翻译成日语""检索结果帮我投稿"——这些是**检索之外的下游任务**，修检索 skill 解决不了，**剔除**。
+> **Positive/negative examples for the search skill (`lucas-paper-search`)**:
+> - ✅ Related: search was not triggered / trigger words too narrow; poorly constructed queries skew the results; wrong data-source selection (should have gone to arXiv but went to Wanfang); a `scripts/search_papers_by_*.py` has a problem with result parsing, deduplication, or pagination; skill content inside the search scope (e.g. references/programmatic_api.md) is wrong.
+> - ❌ Unrelated: "write my weekly report after the search", "translate the search results into Japanese", "help me submit the search results for publication" — these are **downstream tasks outside search**, and fixing the search skill cannot solve them, so **drop**.
 
-### 3. 可归因（Attributable）
+### 3. Attributable
 
-问题能否映射到 skill 的**某个组件**？
+Can the problem map to **one component** of the skill?
 
-| 组件 | 典型对应 |
-|------|---------|
-| `frontmatter` | name / description / 触发词 / 路由 / allowed-tools |
-| `prompts/` | 某步流程的指令、顺序、缺失 |
-| `references/` | 某条规范缺失、有误、未被执行 |
-| `scripts/` | 脚本参数、输出格式、数据源对接、降级逻辑 |
-| 护栏 | 边界、禁止项、不越界规则 |
-| 协作 | 跨 skill 分工、交接点、输出对接 |
+| Component | Typically corresponds to |
+|-----------|--------------------------|
+| `frontmatter` | name / description / trigger words / routing / allowed-tools |
+| `prompts/` | instructions for a process step, their order, their absence |
+| `references/` | a convention that is missing, wrong, or not actually followed |
+| `scripts/` | script parameters, output format, data-source integration, degradation logic |
+| Guardrails | boundaries, prohibitions, no-overreach rules |
+| Collaboration | cross-skill division of labor, handoff points, output integration |
 
-- ✅ 能指到组件 → 通过，进入六维分析
-- ❌ 只能泛泛说"这个 skill 不好用"、指不到组件 → 降级为**观察项**，不进改进建议（或先补全到组件级再记）
+- ✅ You can point to a component → pass, continue to the six-dimension analysis
+- ❌ You can only say vaguely "this skill isn't good to use" without pointing to a component → downgrade to an **observation item**, keep it out of the improvement suggestions (or narrow it to a component first, then record it)
 
-## 剔除后的处理
+## Handling dropped problems
 
-剔除的问题**不写入** reflex 文档，但在对话中告知用户：
+Dropped problems are **not written** into the reflex document, but the user is told in the conversation:
 
-> 「以下问题超出 lucas 记录范围，未归档：[问题] —— 理由：[未通过第 N 步：说明]」
+> "The following problems are outside lucas's recording scope and were not archived: [problem] — reason: [failed step N: explanation]"
 
-## 边界情况
+## Edge cases
 
-| 情况 | 处理 |
-|------|------|
-| 问题横跨多个 skill | 都保留，归属维度标注主责 skill + 协作 skill |
-| 问题是"用户误用"而非 skill 缺陷 | 标注「非 skill 缺陷」，记录现象与澄清建议，不进改进建议 |
-| 问题证据不足（只出现一次、无复现） | 可记录，但影响标「待证实」，改进建议标「待复现确认」 |
-| 用户坚持记录被剔除的问题 | 记录到 reflex 文档的「观察项」区（不进改进建议），注明超出常规判定 |
+| Case | Handling |
+|------|----------|
+| The problem spans multiple skills | Keep them all; in the Ownership dimension mark the owning skill plus the collaborating skill |
+| The problem is user misuse rather than a skill defect | Label it "not a skill defect", record the symptom and a clarification suggestion, keep it out of the improvement suggestions |
+| The evidence is thin (happened once, no reproduction) | It may be recorded, but mark Impact "to be confirmed" and the improvement suggestion "pending reproduction confirmation" |
+| The user insists on recording a dropped problem | Record it in the reflex document's "observation items" section (not in the improvement suggestions), noting that it falls outside the normal judgement |

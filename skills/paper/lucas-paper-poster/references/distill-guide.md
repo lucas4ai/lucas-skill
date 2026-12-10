@@ -1,24 +1,24 @@
-# 从 lucas-paper-read 笔记提炼 poster_copy.json
+# Distilling poster_copy.json from a lucas-paper-read note
 
-读完整笔记后 **Write 一次** `poster_copy.json`，对照 `assets/poster_copy.schema.json` 与 `copy-budget.md`。
+After reading the whole note, **Write** `poster_copy.json` once, checking it against `assets/poster_copy.schema.json` and `copy-budget.md`.
 
-## 字段映射
+## Field mapping
 
-| JSON | 笔记来源 |
+| JSON | Note source |
 |------|----------|
-| `meta.*` | YAML frontmatter（title / authors / venue+year / slug） |
-| `problem` | §1.1 研究问题、痛点（浓缩，不抄长段） |
-| `contribution` | §1.2 核心贡献 |
-| `method` | §2 整体流程 + 2.2 要点（不写伪代码全文） |
-| `results` | §3 主要发现 + 关键数字 |
-| `takeaway` | TL;DR 结论句 |
-| `caveat` | TL;DR caveat 或 §4.1 最关键一句 |
-| `figures.method` / `.result` | 见 `figure-pick.md`（相对笔记目录的 `imgs/...`） |
-| `qr.paper_url` / `code_url` | 资源链接块或 frontmatter `source`/`arxiv`/`doi`；无则 `null` |
+| `meta.*` | YAML frontmatter (title / authors / venue + year / slug) |
+| `problem` | §1.1 research problem and pain points (condensed; do not copy long passages) |
+| `contribution` | §1.2 core contributions |
+| `method` | §2 overall pipeline + 2.2 key points (no full pseudocode) |
+| `results` | §3 main findings + key numbers |
+| `takeaway` | TL;DR conclusion sentence |
+| `caveat` | TL;DR caveat, or the single most important sentence in §4.1 |
+| `figures.method` / `.result` | see `figure-pick.md` (paths relative to the note directory: `imgs/...`) |
+| `qr.paper_url` / `code_url` | resource-links block, or frontmatter `source`/`arxiv`/`doi`; `null` when absent |
 
-## 禁止
+## Prohibited
 
-- 编造数字、引用、结论
-- 从 PDF / 笔记外补图
-- 把 §4 长批判整段上墙
-- 直贴笔记原文超预算段落（必须提炼）
+- Fabricating numbers, citations, or conclusions
+- Adding figures from outside the PDF or the note
+- Putting a whole paragraph of the long §4 critique on the wall
+- Pasting note passages that exceed the budget verbatim (distilling is mandatory)

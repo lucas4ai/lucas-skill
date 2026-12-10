@@ -2,6 +2,12 @@
 
 本文件记录 lucas-news-report 的版本演进。版本号规则见 `SKILL.md`「版本管理」。
 
+## [1.2.1] - 2026-12-09
+
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md and bundled references to English.
+
 ## [1.2.0] — 2026-11-26
 
 ### Changed

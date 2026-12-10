@@ -1,0 +1,44 @@
+# License
+
+The lucas-skill workspace is a collection of Agent Skills (https://agentskills.io).
+
+## Per-skill licenses
+
+Each skill declares its own license in its `SKILL.md` frontmatter (`license:` field):
+
+| Skill | License |
+|-------|---------|
+| `lucas-paper-latex` | CC-BY-NC-SA-4.0 |
+| `lucas-paper-polish` | CC-BY-NC-SA-4.0 |
+| `lucas-style-distill` | CC-BY-NC-SA-4.0 |
+| `lucas-prior-art` | MIT |
+
+Skills without a `license:` field in their frontmatter are covered by the repository
+license below.
+
+## Repository-level content
+
+Unless a file states otherwise, the repository content (README, scripts, site source,
+and skills that do not declare their own license) is licensed under the MIT License:
+
+MIT License
+
+Copyright (c) 2026 Lucas (yjmm10)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

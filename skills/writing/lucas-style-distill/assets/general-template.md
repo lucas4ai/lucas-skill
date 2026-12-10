@@ -1,106 +1,106 @@
-# 通用文章风格 DNA 模板 — lucas-style-distill
+# General-Article Style DNA Template — lucas-style-distill
 
-<!-- 文体判定为「通用」（专栏 / 科普 / 散文 / 评论 / 叙事）时，按本模板落盘。 -->
-<!-- 原则：每条判断必带原文佐证（不脑补）、可迁移清单写具体动作（不写空话）、给反例、风格≠内容。 -->
-<!-- 6 维度统一，通用文侧重 A 语态人格 / D 修辞意象 / E 节奏结构——这三维要展开讲透，其余三维有判断+佐证即可。 -->
-<!-- 段落不硬换行：正文与列表项写在一行，段间空行分隔（遵 CLAUDE.md）。 -->
+<!-- Use this template when the genre decision is "general" (column / popular science / essay / commentary / narrative). -->
+<!-- Principles: every judgment carries source-text evidence (nothing invented); the transferable list contains concrete actions (no platitudes); give counter-examples; style ≠ content. -->
+<!-- The 6 dimensions are shared; general writing emphasizes A voice & persona / D rhetoric & imagery / E rhythm & structure — develop those three in depth; the other three need judgment + evidence only. -->
+<!-- No hard line breaks inside paragraphs: body paragraphs and list items each on one line, paragraphs separated by blank lines (follow CLAUDE.md). -->
 
 ---
-target: "<作者 / 出处>"
+target: "<author / source>"
 genre: general
 source_articles: 1
-sample_scope: "<取样范围：通读 / 头中尾 + 哪几段>"
+sample_scope: "<sampling scope: full read / beginning-middle-end + which passages>"
 created_at: "<YYYY-MM-DD>"
 last_updated: "<YYYY-MM-DD>"
-generator: "lucas-style-distill v1.0.0"
+generator: "lucas-style-distill v1.0.2"
 ---
 
-# 风格 DNA — {作者 / 出处}
+# Style DNA — {author / source}
 
-<!-- 一句话定性：一段素描，不评价好坏，只说"听起来像谁在说话"。2-4 句。 -->
+<!-- One-line characterization: a sketch — who the text sounds like. No good/bad judgment, just the voice. 2-4 sentences. -->
 
-## 一句话定性
+## One-line characterization
 
-<这段文字听起来像谁——一位怎样的说话者，在什么场合，用什么语气，对谁说。素描式描述，不下好坏判断。>
+<Who this text sounds like — what kind of speaker, in what setting, in what tone, speaking to whom. A sketch; no quality judgment.>
 
-## 维度拆解
+## Dimension breakdown
 
-<!-- 每维：先一句话点特征，再引原文佐证。通用文 A/D/E 三维展开讲（多条特征），B/C/F 至少一条特征 + 佐证。 -->
-<!-- 佐证格式：> 「原文句」（出处：第 X 段 / 开头 / 结尾）。多条例子并列用列表。 -->
+<!-- Per dimension: one sentence naming the feature, then the source evidence. In general writing, develop A/D/E (multiple features); B/C/F need at least one feature + evidence. -->
+<!-- Evidence format: > "<source sentence>" (location: paragraph X / opening / ending). Multiple examples listed as bullets. -->
 
-### A. 语态与人格
+### A. Voice & Persona
 
-- <特征一句话>。佐证：「<原文句>」（<位置>）
-- <特征一句话>。佐证：「<原文句>」（<位置>）
+- <One-sentence feature>. Evidence: "<source sentence>" (<location>)
+- <One-sentence feature>. Evidence: "<source sentence>" (<location>)
 
-### B. 句法指纹
+### B. Syntax
 
-- <特征一句话>。佐证：「<连续原句>」（<位置>）
+- <One-sentence feature>. Evidence: "<consecutive source sentences>" (<location>)
 
-### C. 用词癖好
+### C. Diction
 
-- <特征一句话>。佐证：「<原文句>」（<位置>，出现 N 次）
+- <One-sentence feature>. Evidence: "<source sentence>" (<location>, occurs N times)
 
-### D. 修辞与意象
+### D. Rhetoric & Imagery
 
-- <特征一句话>。佐证：「<原文句>」（<位置>）
+- <One-sentence feature>. Evidence: "<source sentence>" (<location>)
 
-### E. 节奏与结构
+### E. Rhythm & Structure
 
-- <开篇套路>。佐证：「<首段原文>」
-- <收尾习惯>。佐证：「<末段原文>」
-- <过渡 / 段落节奏>。佐证：「<原文句>」（<位置>）
+- <Opening formula>. Evidence: "<first paragraph verbatim>"
+- <Ending habit>. Evidence: "<last paragraph verbatim>"
+- <Transition / paragraph rhythm>. Evidence: "<source sentence>" (<location>)
 
-### F. 立场与论证姿态
+### F. Stance & Argumentation
 
-- <特征一句话>。佐证：「<原文句>」（<位置>）
+- <One-sentence feature>. Evidence: "<source sentence>" (<location>)
 
-## 签名清单
+## Signature list
 
-<!-- 反复出现才算签名。口头禅 / 句式 / 取材域 / 格式癖好，各列具代表性的。 -->
+<!-- Only recurring items count as signatures. Pet phrases / sentence patterns / analogy source domains / formatting tics — list the most representative of each. -->
 
-- **口头禅 / 签名句式**：<列举 + 各引 1 处佐证>
-- **类比取材域**：<如"做菜与体育"，引 2 处证反复>
-- **格式癖好**：<破折号 / 括号 / 全大写 / emoji / 列表偏好 等>
+- **Pet phrases / signature sentence patterns**: <list them, each with 1 piece of evidence>
+- **Analogy source domain**: <e.g. "cooking and sports", cite 2 occurrences to prove recurrence>
+- **Formatting tics**: <em dashes / parentheses / all caps / emoji / list preference, etc.>
 
-## 可迁移清单（想写成这种风格就照做）
+## Transferable checklist (follow this to write in the style)
 
-<!-- 写具体动作，不写"语言生动"这种空话。每条拿到就能照做。 -->
+<!-- Write concrete actions, not platitudes like "vivid language". Every item must be followable as given. -->
 
-**Do**：
-- <具体动作，如"每段收一句 ≤10 字的短促判断作结">
-- <具体动作，如"用'换句话说''也就是说'做段间承接">
-- <具体动作，如"类比只取材于做菜与体育，别用军事或机械">
+**Do**:
+- <Concrete action, e.g. "end every paragraph with a short verdict of ten words or fewer">
+- <Concrete action, e.g. "use 'in other words' / 'that is to say' as the paragraph-to-paragraph connective">
+- <Concrete action, e.g. "draw analogies only from cooking and sports — never warfare or machinery">
 
-**Don't**：
-- <具体动作，如"别写超过 3 行的长段——这位作者靠短段换气">
-- <具体动作，如"别用'本质''范式'这类抽象大词">
+**Don't**:
+- <Concrete action, e.g. "never write paragraphs longer than three lines — this author breathes in short paragraphs">
+- <Concrete action, e.g. "never use big abstract words like 'essence' or 'paradigm'">
 
-## 反例（什么样不属于这个风格）
+## Counter-examples (what does not belong to this style)
 
-<!-- 防滥用：写出跑偏的样子。 -->
+<!-- Prevent misuse: write what drifting looks like. -->
 
-- <"如果看到 X，那就跑偏了"——具体描述，附一句反例对照>
-- <另一个易混的风格，点明差异>
+- <"If you see X, it has drifted" — describe concretely, with one counter-example for contrast>
+- <A neighboring style that is easily confused; state the difference>
 
-## 风格样本（可选）
+## Style sample (optional)
 
-<!-- 用上述 DNA 重写一小段（≤150 字），验证画像抓得准——仅作提取质量自检，不是交付主体。 -->
-<!-- 标明这是基于提取信号的重写验证，不是原文。可不写。 -->
+<!-- Rewrite a short passage (≤150 words) using the DNA above, to verify the profile captures the style — a self-check on extraction quality only, not the main deliverable. -->
+<!-- Mark it as a rewrite-for-verification based on extracted signals, not the original. May be omitted. -->
 
-<基于上述 DNA 重写的一小段验证样本>
+<A short verification passage rewritten from the DNA above>
 
 
 <!-- ============================================================ -->
-<!-- 自查清单（落盘前过一遍）-->
+<!-- Self-check list (run before saving) -->
 <!-- ============================================================ -->
-<!-- [ ] 一句话定性是素描（像谁在说话），不是好坏评价 -->
-<!-- [ ] 6 维度都有判断 + 原文佐证；A/D/E 三维展开多条 -->
-<!-- [ ] 每条判断都能指回原文某句——指不出的删掉或补证据 -->
-<!-- [ ] 佐证引的是真实原文，没编 -->
-<!-- [ ] 签名清单只列反复出现的（口头禅 / 取材域 / 格式癖好），不把一次性用词当签名 -->
-<!-- [ ] Do/Don't 是具体动作，不是形容词（"语言生动"不合格） -->
-<!-- [ ] 有反例，写出跑偏的样子 -->
-<!-- [ ] 没越界评价内容好坏（风格≠内容） -->
-<!-- [ ] 风格样本（若有）标明是重写验证，不是原文 -->
-<!-- [ ] frontmatter 齐全 + 段落不硬换行 -->
+<!-- [ ] The one-line characterization is a sketch (who it sounds like), not a quality judgment -->
+<!-- [ ] All 6 dimensions have judgment + source evidence; A/D/E have multiple features each -->
+<!-- [ ] Every judgment points back to a specific source sentence — delete or supply evidence for any that does not -->
+<!-- [ ] The quoted evidence is real source text, not invented -->
+<!-- [ ] The signature list contains only recurring items (pet phrases / source domains / formatting tics) — one-off words are not signatures -->
+<!-- [ ] Do/Don'ts are concrete actions, not adjectives ("vivid language" fails) -->
+<!-- [ ] Counter-examples present, describing what drift looks like -->
+<!-- [ ] No overreach into judging the content (style ≠ content) -->
+<!-- [ ] The style sample (if any) is marked as rewrite-for-verification, not original text -->
+<!-- [ ] Frontmatter complete + no hard line breaks inside paragraphs -->

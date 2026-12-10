@@ -1,25 +1,25 @@
-# 权利要求与说明书规则
+# Claims and Description Rules
 
-> **法定硬约束**见 `references/regulatory-standards.md` 第三节。  
-> **upgrade 前**须 Read 该文件并按 `prompts/standards_lookup.md` WebSearch 核验。
+> **Statutory hard constraints** are in `references/regulatory-standards.md` Section 3.  
+> **Before upgrade** you must Read that file and verify via **WebSearch** per `prompts/standards_lookup.md`.
 
-## 权利要求规则
+## Claim rules
 
-- 发明名称与摘要名称**绝对一致**
-- 编号用阿拉伯数字；编号前**不得**冠以「权利要求」「权项」
-- 独立权利要求用「**其特征在于**」引出技术特征
-- **每一项权利要求仅末尾一个句号**；中间用分号或逗号
-- **不得有插图**；可有化学式、数学式；必要时表格
-- **禁词**（审查指南 + T/CIPSA 0007-2024 摘要）：等、约、大约、可能、也许、例如、比如、优选、可以、不限于、部分、某些、若干、某种程度上、基本、接近、左右、必要时、尤其是、或类似物
-- **禁止**：商品名称、商标、公司名称、产品型号、商业宣传用语
-- **不宜绝对化**：仅、所有、全部、必须、一定不（除非技术确需）
-- 从属权利要求引用的特征必须在被引权利要求中已有
-- 多项从属权利要求不得引用另一多项从属权利要求
-- 不得直接粘贴论文章节；改写为步骤化/模块化专利语言
+- The invention title and the title in the abstract must be **absolutely identical**
+- Number claims with Arabic numerals; **never** prefix the number with "claim" (权利要求 / 权项)
+- An independent claim introduces its technical features with "**其特征在于**" ("characterized in that")
+- **Each claim ends with exactly one period**; use semicolons or commas in between
+- **No drawings allowed**; chemical and mathematical formulas are permitted; tables when necessary
+- **Banned words** (per the Examination Guidelines + the T/CIPSA 0007-2024 summary): 等 (and the like), 约大约 (about/approximately), 可能也许 (may/perhaps), 例如比如 (for example/for instance), 优选 (preferred), 可以 (may), 不限于 (not limited to), 部分某些若干 (part/some/several), 某种程度上 (to some extent), 基本接近 (basically/near), 左右 (or so), 必要时 (when necessary), 尤其是尤其 (especially), 或类似物 (or the like)
+- **Forbidden**: trade names, trademarks, company names, product model numbers, commercial promotional language
+- **Avoid absolutes**: 仅 (only), 所有全部 (all), 必须 (must), 一定不 (definitely not) — unless technically required
+- A feature recited in a dependent claim must already appear in the claim it references
+- A multiple dependent claim may not reference another multiple dependent claim
+- Never paste paper sections directly; rewrite into step-wise/modular patent language
 
-## 独立权利要求示例
+## Independent claim examples
 
-**方法**：
+**Method**:
 
 ```text
 1.一种[发明名称]方法，其特征在于，包括：
@@ -28,7 +28,9 @@
 [步骤C]。
 ```
 
-**系统**（源材料支持架构/模块时）：
+(1. A method of [invention title], characterized in that it comprises: [step A]; [step B]; [step C].)
+
+**System** (when the source material supports an architecture/modules):
 
 ```text
 2.一种[发明名称]系统，其特征在于，包括：
@@ -36,29 +38,31 @@
 [模块B]，配置为……。
 ```
 
-## 说明书结构（审查指南 2.2）
+(2. A system of [invention title], characterized in that it comprises: [module A], configured to …; [module B], configured to ….)
 
-- **技术领域**：一句，与摘要领域一致
-- **技术背景**：对理解、检索、审查有用的背景；可引证文件；**围绕技术问题**，避免无关政治经济内容
-- **发明内容**：技术问题 + 技术方案 + 有益效果
-- **附图说明**：每图一句
-- **具体实施方式**：优选实施方式；关键步骤答四问：是什么、解决什么、如何操作、达到什么效果
+## Description structure (Examination Guidelines 2.2)
 
-**说明书禁令**：不得使用「如权利要求……所述的……」；不得商业性宣传用语
+- **Technical field**: one sentence, consistent with the abstract's field
+- **Background**: background useful for understanding, searching, and examination; documents may be cited; **center on the technical problem**; avoid unrelated political or economic content
+- **Summary of the invention**: technical problem + technical solution + beneficial effects
+- **Brief description of drawings**: one sentence per figure
+- **Detailed embodiments**: preferred embodiments; for every key step answer the four questions: what it is, what it solves, how it operates, what effect it achieves
 
-## 说明书摘要
+**Description prohibitions**: do not use "如权利要求……所述的……" ("the … described in claim …"); no commercial promotional language
 
-- ≤300 字
-- 格式倾向：【名称】，【领域】，【方案】，【效果】
+## Abstract of the description
 
-## 附图规范
+- ≤300 characters
+- Format tendency: 【名称】(title), 【领域】(field), 【方案】(solution), 【效果】(effect)
 
-- 黑白线条框图或流程图
-- 禁止彩色、实物照片
+## Drawing rules
 
-## 常见错误
+- Black-and-white line block diagrams or flowcharts
+- Color and photographs are forbidden
 
-- 权利要求范围超出源材料支持
-- 背景技术问题源材料未识别
-- 实施例读像论文翻译
-- 附图模块与权利要求不一致
+## Common errors
+
+- Claim scope exceeds what the source material supports
+- The background's technical problem is not identified in the source material
+- The embodiments read like a translation of the paper
+- The drawing modules are inconsistent with the claims

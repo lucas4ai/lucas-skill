@@ -1,31 +1,31 @@
-# publish-requirements — 鲲鹏社区发布要求汇总
+# publish-requirements — Kunpeng Community Publishing Requirements Summary
 
-## 一、鲲鹏发布要求（权威口径，用户提供，2026-09）
+## 1. Kunpeng publishing requirements (authoritative wording, provided by the user, 2026-09)
 
-审计以此五条为首要依据，逐条可判合规 / 不合规：
+The audit treats these five requirements as the primary basis, each individually judgeable as compliant / non-compliant:
 
-1. **正文不要使用外部链接**：范围 = 发布时贴进编辑器的正文（含文末参考来源节）；frontmatter 属本地元数据、不随发布，其 `sources` 的 URL **保留**，作为正文文字出处的查证底账；正文出处改为**文字标注**（文档名 · 版本/章节，如"《鲲鹏 Hardenous Boot 调优指南》第 2 章"）
-2. **不要图片**：零图，含封面图、示意图；mermaid 代码块在平台编辑器不保证渲染（显示源码），架构 / 流程用**文字层次 + 表格**表达
-3. **表述专业严谨**：陈述句为主，不用口语、比喻、打趣、反问、绝对化表述；结论可溯源（以文字出处形式）、未验证标 `(uncertain)`；术语准确、首现可配简短白话解释
-4. **包含实际操作**：每篇有可执行内容——代码块、命令行、分步操作缺一不可；纯概念文不合规，需补实操环节或重新定位体裁
-5. **教程要有实际应用**：教程不止最小示例，收尾须落到真实应用场景（生产配置、性能调优、故障排查等），让读者能迁移到自己业务
+1. **No external links in the body**: scope = the body text pasted into the editor at publish time (including the references section at the end); frontmatter is local metadata that is not published with the article, so URLs in its `sources` field are **kept** as the verification ledger behind the in-text citations; in-text citations become **text attributions** (document name · version/section, e.g. "Kunpeng Hardenous Boot Tuning Guide, Chapter 2")
+2. **No images**: zero images, including cover images and diagrams; mermaid code blocks are not guaranteed to render in the platform editor (they may show as raw source) — express architecture and flows with **text hierarchy + tables**
+3. **Professionally rigorous wording**: predominantly declarative sentences; no colloquialisms, metaphors, jokes, rhetorical questions, or absolute claims; conclusions must be traceable (as text attributions), unverified ones marked `(uncertain)`; terminology accurate, with a brief plain-language gloss on first occurrence
+4. **Include hands-on operations**: every article must contain executable content — code blocks, command lines, and step-by-step operations are all required; a purely conceptual article is non-compliant and needs a hands-on section added or a genre re-positioning
+5. **Tutorials must show real application**: a tutorial goes beyond a minimal example — the closing must land on a real application scenario (production configuration, performance tuning, troubleshooting, etc.) so readers can transfer it to their own business
 
-## 二、华为计算内容生态基线（明文，华为云社区规范 2022-09）
+## 2. Huawei computing content ecosystem baseline (explicit text, Huawei Cloud community guidelines 2022-09)
 
-作为第二层依据，重点是下线红线：
+Serves as the second layer of basis, with the focus on the takedown red lines:
 
-- **AI 痕迹内容下线**：明显 AI 痕迹、语句不通顺、代码错误 → 下线
-- **GEO 内容下线**：明显 AI 机器编写、为大模型提供语料；内容未经证实、无意义对比 → 下线
-- 不欢迎：抄袭 / 未授权转载 / 翻译不标注、水文（无主题无开头结尾）、排版混乱、广告营销、对友商产品不实抨击、政治政策内容
-- 参考性建议（与 §一 冲突时以 §一 为准）：摘要 ≤200 字、小标题分层加序号、列举对比用表格
+- **AI-trace content gets taken down**: obvious AI traces, incoherent sentences, wrong code → takedown
+- **GEO content gets taken down**: obviously machine-written for feeding large models, content written as corpus for LLMs; unverified claims, meaningless comparisons → takedown
+- Not welcome: plagiarism / unauthorized reposting / unattributed translations, filler posts (no topic, no opening or closing), messy layout, advertising and marketing, unfair attacks on competitors' products, political and policy content
+- Advisory recommendations (when they conflict with §1, §1 prevails): abstract ≤200 chars, numbered heading hierarchy, tables for comparisons and enumerations
 
-## 三、官方页面核验提示
+## 3. Official-page verification reminder
 
-- 鲲鹏社区《内容发布规范》页面 JS 渲染、AI 抓不到正文，审计前提醒用户人工核对最新口径：`hikunpeng.com` 开发者博客栏目内置该规范文
-- 「AI 生成内容占比 ≤30%」为早前调研口径，未能复核官方原文，按 `(uncertain)` 处理；执行上按"明显 AI 痕迹即有下线风险"的保守标准
+- The Kunpeng community Content Publishing Guidelines page is JS-rendered and AI cannot fetch its body text; before each audit, remind the user to manually verify the latest wording: the `hikunpeng.com` developer blog column carries that guidelines document
+- "AI-generated content ratio ≤30%" is an earlier research claim that could not be re-verified against the official text, so treat it as `(uncertain)`; in practice apply the conservative standard "obvious AI traces already carry takedown risk"
 
-## 四、案例投稿通道（案例专区，非博客）
+## 4. Case-submission channel (case zone, not the blog)
 
-- 流程：按模板编写（Word / Markdown）→ 发 `usecase@huawei.com` → 运营 / 营销 / 品牌 / 法务审 → 多渠道发布
-- 模板六段：案例名称、客户简介、项目背景、具体方案介绍、项目价值、其他参考资料
-- 特征：价值全部量化（如开发时间 30→20 人天、写带宽 +17%）；同样遵守 §一 五条（案例文字稿无外链无图，数据来自真实项目）
+- Process: write per the template (Word / Markdown) → send to `usecase@huawei.com` → operations / marketing / brand / legal review → multi-channel publication
+- Six-part template: case name, customer profile, project background, solution description, project value, other reference material
+- Characteristics: all value claims quantified (e.g. development time 30→20 person-days, write bandwidth +17%); the five requirements in §1 apply equally (the case write-up has no external links and no images, and all data comes from the real project)

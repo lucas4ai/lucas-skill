@@ -1,10 +1,12 @@
 # CHANGELOG
 
-## 0.2.1
+## [0.2.1] - 2026-12-09
 
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md and bundled references to English.
 - logo 升级为「星图罗盘」分层设计：渐变徽章 + 古罗奇同心细环肌理 + 48 格表盘刻度环 + 实线/虚线双轨道与三节点 + 星芒（光晕层 + 高光核心点）+ 星图连线小星；favicon 保持简化版，OG 图徽章外圈加刻度环。
 - `naming-brand.md` 新增「设计感词汇库」（刻度环/古罗奇纹理/双轨道/星图连线/光晕高光/多层描边）与克制原则（32px 可认、渐变两段以内）；纯理论层，不引入代码模板。
-
 
 ## 0.2.0
 

@@ -1,157 +1,209 @@
-# lucas-skill — Claude Code 多 Skill 工作区
+# lucas-skill — Multi-Skill Workspace for Claude Code & Pi
 
 <div align="center">
-  <img src="assets/logo.svg" width="120" alt="lucas-skill logo：中心实心块为 skills/ 唯一源，四条链路连接空心块为 symlink 发现层" />
-  <p><a href="https://yjmm10.github.io/lusca-skill/">在线站点</a> · <a href="https://github.com/yjmm10/lusca-skill">GitHub</a></p>
+  <img src="assets/logo.svg" width="120" alt="lucas-skill logo: solid center block is the single skills/ source, four links connect hollow blocks for the symlink discovery layer" />
+  <p><a href="https://yjmm10.github.io/lusca-skill/">Live site</a> · <a href="https://github.com/yjmm10/lusca-skill">GitHub</a></p>
 </div>
 
-本仓库用**单一源 + symlink 发现层**维护多个 cc skill，保证「改一处，处处最新」。skill 按类型分五类目录管理。
+This repository maintains multiple Claude Code (cc) / pi skills with a **single source + symlink discovery layer**: edit once, every consumer stays current. Skill sources live only in `skills/<category>/<name>/`; discovery layers (`.claude/skills/`, `~/.claude/skills/`) are always symlinks.
+
+All skills follow the [Agent Skills](https://agentskills.io) open standard (the format Claude Code, Claude.ai, Codex-style agents, and pi all consume): each skill is a directory whose `SKILL.md` carries a YAML frontmatter with `name` + `description` (plus optional `license`, `compatibility`, `metadata`, `allowed-tools`), followed by Markdown instructions. All skill content is written in English for cross-agent compatibility; skill deliverables stay language-agnostic (they write in whatever language the task calls for).
 
 ```
 lucas-skill/
-├── skills/            # 唯一源：只在这里改 SKILL.md 与资源（按类别分目录）
-│   ├── paper/         # 论文科研线
-│   ├── writing/       # 写作与发布线
-│   ├── research/      # 调研线
-│   ├── dev/           # 工程脚手架线
-│   ├── patent/        # 专利与知识产权线
-│   └── meta/          # 元技能
-├── .claude/skills/    # 项目级发现层（仅 symlink）→ ../../skills/<category>/<name>
+├── skills/            # The ONLY writable source (category subdirectories)
+│   ├── paper/         # Paper & research line
+│   ├── writing/       # Writing & publishing line
+│   ├── research/      # Research line
+│   ├── dev/           # Engineering & scaffolding line
+│   ├── patent/        # Patent & IP line
+│   └── meta/          # Meta skills
+├── .claude/skills/    # Project-level discovery layer (symlinks only)
 ├── scripts/
-│   ├── link-project.sh   # 重建项目级链接（递归扫描 skills/）
-│   ├── link-global.sh    # 重建全局 ~/.claude/skills 链接
-│   ├── link-pi.sh        # 注册到 pi（递归自动发现，新增 skill 免维护）
-│   └── build-site-data.py # 生成官网数据 site/data/skills.json + 同步 logo
-├── site/              # 官网（纯静态：落地页 / Skills / 关于三标签，GitHub Pages 自动部署）
-├── assets/            # 品牌：logo.svg / logo-*.png（站点由构建脚本同步拷贝）
-├── outputs/           # 各 skill 产出（gitignored：lucas reflex / 检索报告）
-└── docs/superpowers/specs/ # 工作区设计规范
+│   ├── link-project.sh     # Rebuild project-level links (recursive scan of skills/)
+│   ├── link-global.sh      # Rebuild global ~/.claude/skills links
+│   ├── link-pi.sh          # Register into pi (recursive auto-discovery)
+│   ├── install.sh          # One-line install from GitHub (real copies into ~/.claude/skills)
+│   ├── check-skill.py      # Validate every SKILL.md against the Agent Skills spec
+│   └── build-site-data.py  # Generate site/data/skills.json + sync logo + plugin/ copy
+├── plugin/           # Claude Code plugin marketplace distribution (generated from skills/)
+├── site/              # Live site (pure static, GitHub Pages auto-deploy)
+├── assets/            # Brand: logo.svg / logo-*.png
+├── docs/superpowers/specs/ # Workspace design specs
+└── outputs/           # Skill outputs (gitignored: lucas reflex / search reports)
 ```
 
-## 安装与使用
+### Skill directory layout
 
-按场景四选一（详见[官网首页](https://yjmm10.github.io/lusca-skill/)）：
+Every skill follows the [Agent Skills](https://agentskills.io) convention:
+
+```
+skills/<category>/<skill-name>/
+├── SKILL.md          # Required: YAML frontmatter + Markdown instructions
+├── scripts/          # Optional: executable code
+├── references/       # Optional: documentation loaded on demand
+├── assets/           # Optional: templates, images, data files
+├── prompts/          # Optional: reusable prompt fragments
+└── CHANGELOG.md      # Optional: version history
+```
+
+`name` in the frontmatter always equals the directory name.
+
+## Install & use
+
+Pick one per scenario (details on the [live site](https://yjmm10.github.io/lusca-skill/)):
 
 ```bash
-# ① 推荐一键安装（cc，实体拷贝，重跑即更新）
+# 1. Recommended one-liner (cc, real copy; rerun to update)
 curl -fsSL https://raw.githubusercontent.com/yjmm10/lusca-skill/main/scripts/install.sh | bash
 ```
 
 ```text
-# ② Plugin marketplace（cc 官方渠道，指令带前缀 /lucas-skills:<skill-name>）
+# 2. Plugin marketplace (cc official channel; commands carry the /lucas-skills: prefix)
 /plugin marketplace add yjmm10/lusca-skill
 /plugin install lucas-skills@lucas-skill
 ```
 
 ```bash
-# ③ pi（一条命令；启动时自动对齐远端 main，更新无感）
+# 3. pi (one command; auto-tracks remote main, updates silently)
 pi install git:github.com/yjmm10/lusca-skill
-#   本地开发试用：pi -e /path/to/lusca-skill
-#   已用 link-pi.sh 注册过的机器不要再装，同名 skill 会双重加载
+#   Local dev tryout: pi -e /path/to/lusca-skill
+#   Machines already registered via link-pi.sh should NOT install again — same-name skills would double-load
 ```
 
 ```bash
-# ④ 维护者：克隆 + 软链（单一源开发，Windows 需开发者模式或 WSL）
+# 4. Maintainer: clone + symlink (single-source development; Windows needs Developer Mode or WSL)
 git clone https://github.com/yjmm10/lusca-skill && cd lusca-skill
-./scripts/link-project.sh   # 或 link-global.sh 全局可用
+./scripts/link-project.sh   # or link-global.sh for machine-wide availability
 ```
 
-改 skill 后同步分发产物：`python scripts/build-site-data.py`（刷新官网数据 + `plugin/` 分发拷贝；CI 部署前校验 plugin 拷贝过期即失败）。
+After editing a skill, sync the distribution artifacts: `python scripts/build-site-data.py` (refreshes site data + the `plugin/` copy) and `python scripts/build-well-known.py` (refreshes the discovery index). CI fails deployment if either artifact is stale.
 
-## 官网（GitHub Pages）
-
-- **访问地址**：<https://yjmm10.github.io/lusca-skill/>，三个固定标签：落地页 / Skills / 关于（hash 切换，刷新不 404）
-- **技术形态**：纯静态免构建（原生 HTML/CSS/JS + tokens 设计令牌，无 node 依赖）；CI 在部署前自动重跑 `scripts/build-site-data.py`，站点数据永远与 `skills/` 单一源同步
-- **本地预览**：`python scripts/build-site-data.py && python -m http.server -d site 8080` → 打开 `http://localhost:8080`
-- **部署触发**：push 到 `main` 即自动部署（`.github/workflows/deploy.yml`）；首次需在仓库 Settings → Pages 把 Source 设为 GitHub Actions
-
-## 技能分类总览
-
-### 📄 paper — 论文科研线
-
-主依赖链：**`lucas-paper-search`（检索）→ `lucas-pdf-parse`（解析）→ `lucas-paper-read`（精读）**
-
-| Skill | 用途 |
-|-------|------|
-| `lucas-paper-search` | 多源并行文献检索（arXiv / DBLP / OpenAlex / OpenReview / Semantic Scholar / Crossref / DeepXiv / Sciverse + 模型知识） |
-| `lucas-pdf-parse` | PDF / 图片 / DOCX 版面还原为结构化 Markdown（MinerU API，图片自动抽取，支持本地与 URL） |
-| `lucas-paper-read` | 论文精读与批判性评估（六维精读 + 五视角批判，落盘阅读笔记） |
-| `lucas-paper-polish` | 润色学术初稿：语法流畅度、措辞校准、去 AI 腔、中译英改写 |
-| `lucas-paper-latex` | 润色稿转可编译 LaTeX（中译英 + 排版，保护公式/引用/宏） |
-| `lucas-paper-poster` | 基于精读笔记生成会议尺寸可编辑海报（60×36in，导出 pptx） |
-
-### ✍️ writing — 写作与发布线
-
-| Skill | 用途 |
-|-------|------|
-| `lucas-paper-blog` | 论文 → 面向开发者的通俗科普博客 |
-| `lucas-report-blog` | 报告（事件/调研/行业分析）→ 通俗博文 |
-| `lucas-tech-writing` | 技术主题 → 新手可读、带图带代码的完整技术博客 |
-| `lucas-style-distill` | 提取写作风格 DNA（六维风格画像，供 agent 复用） |
-| `lucas-kunpeng-publish` | 鲲鹏社区发布合规审计与改进（真实化而非伪装） |
-
-### 🔍 research — 调研线
-
-| Skill | 用途 |
-|-------|------|
-| `lucas-news-report` | 新闻/热点事件多平台深度调研，产出带时间线的完整报告 |
-| `lucas-command-query` | 需求/想法立项前调研：竞品、开源、论文 + 可行性方案 |
-
-### 🛠️ dev — 工程脚手架线
-
-| Skill | 用途 |
-|-------|------|
-| `lucas-project-scaffold` | 新项目脚手架：命名、目录结构、README/agent 文件/logo、GitHub Pages CI/CD、前后端选型、环境参数管理、可选关于页 |
-
-### 🧾 patent — 专利与知识产权线
-
-| Skill | 用途 |
-|-------|------|
-| `lucas-patent` | 中国发明专利全流程：可专利性审核、论文转专利、交底书撰写与迭代、国知局查新、A4 DOCX 导出、完整申请书（review / convert / search / standards / draft / iterate / export / upgrade 八模式） |
-
-### 🧠 meta — 元技能
-
-| Skill | 用途 |
-|-------|------|
-| `lucas` | 反省元技能：会话问题多维分析，按 session 归档到 `./outputs/lucas/` |
-
-## 快速开始
+Validate every skill against the Agent Skills spec:
 
 ```bash
-# 1. 挂到本项目（.claude/skills/）
+python scripts/check-skill.py                # all skills
+python scripts/check-skill.py skills/paper/lucas-paper-search   # one skill
+```
+
+## Discovery & distribution
+
+The repo exposes the same 19 skills through four channels, all reading from the
+single `skills/` source:
+
+| Channel | How | Notes |
+|---------|-----|-------|
+| **skills.sh / `npx skills`** | `npx skills add yjmm10/lusca-skill` | The CLI scans `skills/` up to three levels deep, so `skills/<category>/<name>/SKILL.md` is discovered directly. `skills.sh.json` groups the repo page by category. |
+| **Well-known discovery** | `https://yjmm10.github.io/lusca-skill/.well-known/agent-skills/index.json` | The [Agent Skills discovery spec](https://github.com/cloudflare/agent-skills-discovery-rfc) v0.2.0: one `index.json` plus a `.tar.gz` per skill with a SHA-256 digest. `npx skills add https://yjmm10.github.io/lusca-skill` discovers them this way. |
+| **Claude Code plugin** | `/plugin marketplace add yjmm10/lusca-skill` then `/plugin install lucas-skills@lucas-skill` | Commands carry the `/lucas-skills:` prefix; description-based auto-triggering is unaffected. |
+| **Direct install** | `curl -fsSL https://raw.githubusercontent.com/yjmm10/lusca-skill/main/scripts/install.sh \| bash` | Copies skills into `~/.claude/skills/` (no symlinks, so no Developer Mode needed). |
+
+## License
+
+Each skill declares its own license in its `SKILL.md` frontmatter. Skills without a
+`license:` field, plus the repository-level content (README, scripts, site source),
+are covered by the repository [LICENSE](LICENSE) (MIT). See that file for the
+per-skill table.
+
+## Site (GitHub Pages)
+
+- **URL**: <https://yjmm10.github.io/lusca-skill/> — three fixed tabs: landing / Skills / about (hash routing, no 404 on refresh)
+- **Form**: pure static, build-free (vanilla HTML/CSS/JS + design tokens, no node dependency); CI reruns `scripts/build-site-data.py` before deploy so site data always matches the single `skills/` source
+- **Local preview**: `python scripts/build-site-data.py && python -m http.server -d site 8080` → open `http://localhost:8080`
+- **Deploy**: push to `main` triggers `.github/workflows/deploy.yml`; first setup requires Settings → Pages → Source = GitHub Actions
+
+## Skill catalog
+
+### 📄 paper — Paper & research line
+
+Main dependency chain: **`lucas-paper-search` (search) → `lucas-pdf-parse` (parse) → `lucas-paper-read` (deep read)**
+
+| Skill | Purpose |
+|-------|---------|
+| `lucas-paper-search` | Parallel multi-source literature search (arXiv / DBLP / OpenAlex / OpenReview / Semantic Scholar / Crossref / DeepXiv / Sciverse + model knowledge) |
+| `lucas-pdf-parse` | PDF / image / DOCX layout restoration into structured Markdown (MinerU API, images auto-extracted, local files & URLs) |
+| `lucas-paper-read` | Deep reading & critical assessment (six-dimension framework + five critical perspectives, structured reading notes) |
+| `lucas-paper-polish` | Polish academic drafts: grammar & fluency, claim calibration, de-AI-tone, CN→EN rewriting |
+| `lucas-paper-latex` | Polished manuscript → compilable LaTeX (translate + typeset; protects formulas/citations/macros) |
+| `lucas-paper-poster` | Reading note → conference-size editable poster (60×36in, pptx export) |
+
+### ✍️ writing — Writing & publishing line
+
+| Skill | Purpose |
+|-------|---------|
+| `lucas-paper-blog` | Paper → lay developer-oriented explainer blog |
+| `lucas-report-blog` | Report (event/survey/industry analysis) → readable blog post |
+| `lucas-tech-writing` | Technical topic → beginner-friendly, complete tech blog with images & code |
+| `lucas-style-distill` | Extract writing-style DNA (six-dimension style profile, reusable by agents) |
+| `lucas-kunpeng-publish` | Kunpeng community submission compliance audit & improvement (realization, not disguise) |
+
+### 🔍 research — Research line
+
+| Skill | Purpose |
+|-------|---------|
+| `lucas-news-report` | News/hot-event multi-platform deep research, timeline + full report |
+| `lucas-command-query` | Pre-project requirement research: competitors, open source, papers + feasibility plan |
+| `lucas-prior-art` | Research-before-build: prior-art / ecosystem / competitor survey with an explicit reuse decision |
+
+### 🛠️ dev — Engineering & scaffolding line
+
+| Skill | Purpose |
+|-------|---------|
+| `lucas-project-scaffold` | New project scaffolding: naming, structure, README/agent files/logo, GitHub Pages CI/CD, stack picks, env-param management, optional About page |
+| `lucas-domain` | Domain availability check & purchase advice (RDAP + DNS double verification, TLD fallback, ICP-filing guidance) |
+| `lucas-product-site` | Static product site: landing + data + about pages, data page as single source of truth |
+
+### 🧾 patent — Patent & IP line
+
+| Skill | Purpose |
+|-------|---------|
+| `lucas-patent` | Chinese invention patent full workflow: patentability screening, paper→patent, disclosure drafting & iteration, CNIPA novelty search, A4 DOCX, full application (review / convert / search / standards / draft / iterate / export / upgrade modes) |
+
+### 🧠 meta — Meta skills
+
+| Skill | Purpose |
+|-------|---------|
+| `lucas` | Reflex meta skill: multi-dimensional analysis of session skill problems, archived per session to `./outputs/lucas/` |
+
+## Quick start
+
+```bash
+# 1. Link into this project (.claude/skills/)
 ./scripts/link-project.sh
 
-# 2.（可选）挂到全局，使任意目录开 cc 都能用
+# 2. (Optional) Link globally so cc works from any directory
 ./scripts/link-global.sh
 
-# 3.（可选）注册到 pi（之后新增 skill 自动发现）
+# 3. (Optional) Register into pi (new skills auto-discovered afterwards)
 ./scripts/link-pi.sh
 
-# 4. 预览将要做的事，不实际执行
+# 4. Preview what would happen without executing
 ./scripts/link-project.sh --dry-run
 ```
 
-然后在本仓库根目录启动 `cc`，用各 skill description 里的触发话术验证。
+Then start `cc` at the repository root and verify with the trigger phrasing in each skill's description.
 
-## 日常流程
+## Daily workflow
 
 ```
-编辑 skills/<category>/<name>/SKILL.md
+Edit skills/<category>/<name>/SKILL.md
         │
-目录有增删/重命名？ ──是──→ ./scripts/link-project.sh（全局再 ./scripts/link-global.sh）
-        │ 否
+Added / renamed / removed a directory? ──yes──→ ./scripts/link-project.sh (then ./scripts/link-global.sh if global)
+        │ no
         ↓
-新开 cc 会话（改了 description 尤其要新开）
+Start a fresh cc session (mandatory when a description changed)
         ↓
-用触发话术试一轮 → 据行为继续改（回到顶部）
+python scripts/check-skill.py <skill-dir>   # keep frontmatter spec-clean
+        ↓
+Test one round with trigger phrasing → iterate based on behavior (back to top)
 ```
 
-## 为什么改完要「新开 cc」
+## Why a fresh cc session after edits
 
-cc 在会话启动时加载 skill 的 description 与路由。会话中途改了源文件，当前会话不会重读；**改了 description 或增删 skill 后，新开一轮 cc** 才能生效。link 脚本只管 symlink，不触发重载。
+cc loads skill descriptions and routing at session start. Editing source files mid-session does not reload them; **after changing a description or adding/removing a skill, start a new cc session** for changes to take effect. Link scripts manage symlinks only — they never trigger reloads.
 
-## 设计依据
+## Design basis
 
-`docs/superpowers/specs/2026-07-14-lucas-skill-workspace-design.md`（方案 A）
+`docs/superpowers/specs/2026-07-14-lucas-skill-workspace-design.md` (Plan A)
 
-> 旧形态说明：`patent-skills/`、`ResearchStudio/`、`paper_search/`、`project-uav-skill/` 等是待按方案 A 收拢的历史目录（部分含独立 `.git`）。
+> Legacy note: `patent-skills/`, `ResearchStudio/`, `paper_search/`, `project-uav-skill/` etc. are historical directories pending consolidation under Plan A (some contain their own `.git`).

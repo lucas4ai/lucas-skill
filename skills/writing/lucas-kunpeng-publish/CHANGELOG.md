@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1] - 2026-12-09
+
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md and bundled references to English.
+- Version now tracked in frontmatter (`metadata.version`).
+
 ## 1.1.0 — 2026-09-15
 
 - **Changed**: 审计依据重构——用户提供鲲鹏发布要求五条为权威口径：①无外部链接（出处改文字标注）②无图片（架构用文字+表格）③表述专业严谨④包含实际操作（代码+命令+步骤）⑤教程有实际应用；六维审计改为前五维对应五条要求 + 第六维 AI 痕迹与原创（华为云明文红线）

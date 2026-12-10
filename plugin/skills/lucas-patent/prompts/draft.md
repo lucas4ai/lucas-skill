@@ -1,59 +1,59 @@
-# 技术交底书撰写（draft）
+# Technical Disclosure Drafting (draft)
 
-## 执行前
+## Before executing
 
-1. **`Read`** `references/regulatory-standards.md` 第二节（交底书约束）
-2. **`Read`** `prompts/standards_lookup.md` 并 **WebSearch**「技术交底书 撰写规范」「国知局 专利申请文件 撰写要求」
+1. **`Read`** `references/regulatory-standards.md` Section 2 (disclosure constraints)
+2. **`Read`** `prompts/standards_lookup.md` and **WebSearch** "技术交底书 撰写规范" (technical disclosure drafting standards) and "国知局 专利申请文件 撰写要求" (CNIPA patent application document drafting requirements)
 3. **`Read`** `references/disclosure-structure.md`
-4. **`Read`** `references/desensitization.md`（成稿须脱敏）
-5. **`Read`** `references/delivery-naming.md`（落盘命名）
-6. **`Read`** `references/disclosure-checklist.md`（完稿前内部自检）
-7. 确认模板：
-   - 用户提供模板 → 按其结构
-   - 未提供且用户同意 → **Read** `assets/default-disclosure-template.md`
+4. **`Read`** `references/desensitization.md` (the final text must be desensitized)
+5. **`Read`** `references/delivery-naming.md` (on-disk naming)
+6. **`Read`** `references/disclosure-checklist.md` (internal self-check before finalizing)
+7. Confirm the template:
+   - User provides a template → follow its structure
+   - Not provided and the user agrees → **Read** `assets/default-disclosure-template.md`
 
-## 输入
+## Input
 
-- 《专利素材摘要》（来自 convert）或用户直接提供的材料
-- 《查新与区别分析》（来自 search，若已执行）
+- 《专利素材摘要》 (patent material summary, from convert) or material supplied directly by the user
+- 《查新与区别分析》 (novelty and distinction analysis, from search, if already run)
 
-## 撰写原则
+## Drafting principles
 
-- **须符合** `references/regulatory-standards.md` 第二节及联网检索得到的最新撰写要求
-- 围绕 **技术问题 → 技术方案 → 技术效果** 组织，非论文翻译
-- 三要素闭环贯穿第一至五章
-- **脱敏成稿**：按 `references/desensitization.md` 处理行业名、产品名、具体分类与敏感数值
-- 1.1 每条现有技术含 **可核验 URL**
-- 3.2 / 3.4 优先 **mermaid**（勿 ASCII 文字图）
-- 含公式时设 **3.4.1 符号表**，3.5 与 3.4.1 **同形**
-- 术语全文统一
+- **Must comply with** Section 2 of `references/regulatory-standards.md` and the latest drafting requirements found via the online search
+- Organize around **technical problem → technical solution → technical effect**; this is not a translation of the paper
+- The three-element loop runs through Chapters 1 to 5
+- **Desensitize the final text**: handle industry names, product names, specific classifications, and sensitive values per `references/desensitization.md`
+- Every prior-art entry in 1.1 carries a **verifiable URL**
+- Prefer **mermaid** for 3.2 / 3.4 (no ASCII text diagrams)
+- When formulas are involved, include **3.4.1 symbol table**; 3.5 must use the **same symbol forms** as 3.4.1
+- Keep terminology consistent throughout
 
-## 落盘与双格式交付（必做）
+## Writing to disk and dual-format delivery (mandatory)
 
-**Read** `references/delivery-naming.md` 并严格执行：
+**Read** `references/delivery-naming.md` and follow it strictly:
 
-1. 从 `**案件名称**：` 提取并规范化案件名
-2. 文件名：`{案件名}_{YYYYMMDDHHmmss}.md` 与同名 `.docx`
-3. 写入 `./outputs/{案件标识}/` 或用户指定目录
-4. 调用 `scripts/render_disclosure_docx.py` 生成 Word
+1. Extract and normalize the case name from the `**案件名称**：` (case name) line
+2. File names: `{case-name}_{YYYYMMDDHHmmss}.md` and the same-name `.docx`
+3. Write into `./outputs/{case-slug}/` or the user-specified directory
+4. Call `scripts/render_disclosure_docx.py` to generate the Word file
 
-## 交付交互（必做）
+## Delivery interaction (mandatory)
 
-每次向用户**交付定稿**（已写明 `.md`/`.docx` 路径）时，在同一条回复中追加（**不入正文**）：
+Every time you **deliver a finalized draft** to the user (having stated the `.md`/`.docx` paths), append in the same reply (**not into the body**):
 
-1. 若希望对**第五章「技术关键点和欲保护点」**做更贴近权利要求书习惯的强化，可用一句话说明侧重点
-2. 承接方式：**Read** `iteration_context.md` → `merger.md`，另存新时间戳文件，并维护 `交底书修订对话记录.md`
-3. **禁止捏造偏向**：对举选项须来自当前定稿已有论述，不得编造稿外场景或模块
+1. If Chapter 5 「技术关键点和欲保护点」 (technical key points and points to be protected) should be strengthened toward claim-drafting style, one sentence describing the emphasis is enough
+2. How to continue: **Read** `iteration_context.md` → `merger.md`, save as a new timestamped file, and maintain `交底书修订对话记录.md` (the disclosure revision dialog log)
+3. **No fabricated preferences**: the options offered must come from reasoning already present in the current final draft; do not invent scenarios or modules outside the draft
 
-## 交付后
+## After delivery
 
-- 向用户附 **固定免责声明**（见 SKILL.md）
-- 简要说明待补充项（若有）
-- 询问是否需要 **iterate** / **export** / **upgrade**
+- Attach the **fixed disclaimer** to the user (see SKILL.md)
+- Briefly state the pending items (if any)
+- Ask whether **iterate** / **export** / **upgrade** is needed
 
-## 禁止
+## Prohibited
 
-- 正文不含「自检清单」章节
-- 正文末尾不含技能/仓库脚注
-- 不写入固定免责声明到交底书正文（除非用户要求）
-- 交付时省略时间戳或仅给 MD 不给 DOCX（除非 DOCX 工具失败并已说明）
+- The body contains no "self-check list" section
+- The end of the body carries no skill/repository footnotes
+- Do not write the fixed disclaimer into the disclosure body (unless the user asks)
+- On delivery, never omit the timestamp or hand over only the MD without the DOCX (unless the DOCX tool failed and that was stated)

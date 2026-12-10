@@ -30,9 +30,21 @@ jobs:
       - name: Check plugin dist freshness
         run: python scripts/build-site-data.py --check
 
+      # 门禁：所有 SKILL.md 必须符合 Agent Skills 规范（frontmatter 字段白名单、name==目录名、description 长度、纯英文）
+      - name: Validate skills against the Agent Skills spec
+        run: python scripts/check-skill.py
+
+      # 门禁：.well-known 发现索引必须与 skills/ 单一源一致（过期则部署失败）
+      - name: Check well-known discovery index freshness
+        run: python scripts/build-well-known.py --check
+
       # 重新生成 site/data/skills.json（扫描 skills/ frontmatter），站点永远与单一源同步
       - name: Generate site data
         run: python scripts/build-site-data.py
+
+      # 重新生成 .well-known/agent-skills 发现索引（收录方按此协议发现本仓 skill）
+      - name: Generate well-known discovery index
+        run: python scripts/build-well-known.py
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -1,69 +1,82 @@
-# 各检索来源：依赖、Token 与失败模式
+# Search sources: dependencies, tokens and failure modes
 
-本文件汇总 `lucas-paper-search` 八大 API 来源的运行依赖、凭证要求与失败行为。
-模型知识源（`model_knowledge`）无 API 调用，其用法见 `SKILL.md`「model_knowledge 源」。
+This file collects the runtime dependencies, credential requirements and failure behavior of
+`lucas-paper-search`'s eight API sources. The model-knowledge source (`model_knowledge`) makes no API
+calls; its usage is described in `SKILL.md` § "The model_knowledge source".
 
-## 依赖总览
+## Dependency overview
 
-| 来源 | 依赖 | 凭证 |
+| Source | Dependency | Credentials |
 |:---|:---|:---|
-| arXiv | 仅标准库（arXiv API） | 无 |
-| DBLP | DBLP API | 无 |
-| OpenAlex | OpenAlex API | 无 |
-| OpenReview | `pip install openreview-py` | 可选（`_env.py` 读 `.env`） |
-| Semantic Scholar | Semantic Scholar API | 无 |
-| Crossref | Crossref API | 无 |
-| DeepXiv | 仅标准库（Agentic Data Interface @ `data.rag.ac.cn`） | Token 可选（`DEEPXIV_TOKEN`） |
-| Sciverse | 仅标准库（`api.sciverse.space/meta-search`） | 必需（`SCIVERSE_API_TOKEN`，`sv-...`） |
+| arXiv | standard library only (arXiv API) | none |
+| DBLP | DBLP API | none |
+| OpenAlex | OpenAlex API | none |
+| OpenReview | `pip install openreview-py` | optional (`.env` read by `_env.py`) |
+| Semantic Scholar | Semantic Scholar API | none |
+| Crossref | Crossref API | none |
+| DeepXiv | standard library only (Agentic Data Interface @ `data.rag.ac.cn`) | token optional (`DEEPXIV_TOKEN`) |
+| Sciverse | standard library only (`api.sciverse.space/meta-search`) | required (`SCIVERSE_API_TOKEN`, `sv-...`) |
 
-## 检索字段（标题 / 摘要）
+## Searched fields (title / abstract)
 
-各来源检索请求实际匹配的字段（`query` 命中范围）。除 DBLP 外均覆盖标题+摘要（部分含全文）；DBLP 因数据源不存摘要、检索阶段只匹配标题/作者/会议。
+The fields each source's search request actually matches against (where `query` hits). Every source
+except DBLP covers title + abstract (some include full text); DBLP's data source stores no abstracts,
+so the search stage matches title/author/venue only.
 
-| 来源 | 检索机制 | 匹配字段 | 含摘要? |
+| Source | Search mechanism | Matched fields | Includes abstract? |
 |:---|:---|:---|:---|
-| arXiv | `all:<query>` 全字段 | 标题+摘要+comments+作者+… | ✅ |
-| Semantic Scholar | `paper/search?query=` | 标题+摘要 | ✅ |
-| OpenAlex | `search=` | 标题+摘要+全文 | ✅ |
-| Crossref | `query=`（bibliographic） | 标题+作者+container+摘要（若索引） | ✅ |
-| OpenReview | 拉 venue 全量后客户端 token AND 匹配 | 标题+摘要 | ✅ |
-| DeepXiv | 语义检索（embedding） | 标题+摘要（语义） | ✅ |
-| Sciverse | `/meta-search` BM25 | 标题+摘要（元数据） | ✅ |
-| DBLP | `q=`（书目检索） | **标题+作者+会议**（DBLP 不存摘要） | ❌ |
+| arXiv | `all:<query>` across all fields | title + abstract + comments + authors + … | ✅ |
+| Semantic Scholar | `paper/search?query=` | title + abstract | ✅ |
+| OpenAlex | `search=` | title + abstract + full text | ✅ |
+| Crossref | `query=` (bibliographic) | title + authors + container + abstract (if indexed) | ✅ |
+| OpenReview | pull the whole venue, then client-side token AND matching | title + abstract | ✅ |
+| DeepXiv | semantic search (embedding) | title + abstract (semantic) | ✅ |
+| Sciverse | `/meta-search` BM25 | title + abstract (metadata) | ✅ |
+| DBLP | `q=` (bibliographic search) | **title + authors + venue** (DBLP stores no abstracts) | ❌ |
 
-> DBLP 无摘要可检索，是跨源去重时**优先级最低**的原因（见 `SKILL.md`「去重与链接提取」）：重复时优先保留有摘要的其它源版本。DBLP 命中后另有 `_fetch_abstract_from_doi` 用 DOI 事后补抓摘要，但仅用于补全字段，不参与检索匹配。
+> DBLP has no abstract to search, which is why it has the **lowest priority** in cross-source dedup
+> (see `SKILL.md` § "Dedup and link extraction"): on a duplicate, the version from another source that
+> has an abstract is kept. After a DBLP hit, `_fetch_abstract_from_doi` back-fills the abstract via DOI,
+> but that only completes fields and plays no part in search matching.
 
-## 失败模式与降级
+## Failure modes and degradation
 
-- **聚合器行为**：`search_papers.py` 用 `ThreadPoolExecutor` 并发查询各来源。
-  某来源失败时，聚合器捕获异常、把错误打到 stderr、**继续**其余来源——不会因单一来源崩溃而整检索中止。
-  脚本还**惰性导入**各来源模块：某来源的可选依赖缺失（如未装 `openreview-py`）只跳过该来源，不影响其它。
-- **绝不明重试**：某来源出错时，把 stderr 消息原样上报用户，而非盲目重试。
-- **OpenReview**：未装 `openreview-py` 时该来源被跳过并打印 import 失败提示；装好后通过 `_env.py`
-  读取 `.env`（`OPENREVIEW_USERNAME` / `OPENREVIEW_PASSWORD` 等）。
-- **DeepXiv**：Token 可选。`DEEPXIV_TOKEN` 解锁全部查询；无 Token 时仅三个免费查询
-  （`transformer`、`attention mechanism`、`large language model`）可用，其余返回 401。
-- **Sciverse**：必需 `SCIVERSE_API_TOKEN`（`sv-...` 前缀）；缺失会抛出明确错误。Sciverse 纯 API 检索，
-  每条结果的 `doc_id` 被保留，`url` 回退为 Google Scholar 标题检索以保持可点击。
+- **Aggregator behavior**: `search_papers.py` queries the sources concurrently with a
+  `ThreadPoolExecutor`. When one source fails, the aggregator catches the exception, prints the error to
+  stderr and **continues** with the remaining sources — a single source never aborts the whole search.
+  The script also **imports each source module lazily**: a missing optional dependency (e.g.
+  `openreview-py` not installed) only skips that source and leaves the others untouched.
+- **Never retry blindly**: when a source errors, report the stderr message to the user as-is instead of
+  retrying blindly.
+- **OpenReview**: without `openreview-py` the source is skipped and an import-failure notice is printed;
+  once installed, `_env.py` reads `.env` (`OPENREVIEW_USERNAME` / `OPENREVIEW_PASSWORD`, etc.).
+- **DeepXiv**: the token is optional. `DEEPXIV_TOKEN` unlocks all queries; without it only three free
+  queries are available (`transformer`, `attention mechanism`, `large language model`) and the rest
+  return 401.
+- **Sciverse**: requires `SCIVERSE_API_TOKEN` (prefix `sv-...`); when missing it raises an explicit
+  error. Sciverse is a pure API search — each result's `doc_id` is kept, and `url` falls back to a
+  Google Scholar title search so the entry stays clickable.
 
-## 凭证配置
+## Credential configuration
 
-凭证统一由 `scripts/_env.py` 的 `load_env_once()` 在聚合器启动前加载（读 `scripts/.env` 或 skill 根 `.env`，
-找不到则 no-op）。这样即便经 bash 直接调用、未 source `.env`，聚合器仍能取到凭证。
+Credentials are loaded uniformly by `load_env_once()` in `scripts/_env.py` before the aggregator starts
+(reading `scripts/.env` or the skill-root `.env`; a no-op when neither exists). This way the aggregator
+still finds credentials when invoked directly through bash without sourcing `.env` first.
 
-涉及的环境变量：
+Environment variables involved:
 
-| 变量 | 用途 | 必需性 |
+| Variable | Purpose | Required? |
 |:---|:---|:---|
-| `DEEPXIV_TOKEN` | DeepXiv 全量查询 | 可选（无则限三个免费查询） |
-| `SCIVERSE_API_TOKEN` | Sciverse 检索 | 必需 |
-| `OPENREVIEW_USERNAME` / `OPENREVIEW_PASSWORD` | OpenReview 登录态 | 可选（影响命中率） |
+| `DEEPXIV_TOKEN` | DeepXiv full query access | optional (without it, three free queries) |
+| `SCIVERSE_API_TOKEN` | Sciverse search | required |
+| `OPENREVIEW_USERNAME` / `OPENREVIEW_PASSWORD` | OpenReview login session | optional (affects hit rate) |
 
-## 已存在但聚合器未默认启用的脚本
+## Scripts that exist but are not enabled in the aggregator by default
 
-`scripts/` 下还保留了两个来源脚本，但 `search_papers.py` 的 `_SOURCE_MODULE` **未**默认启用：
+Two more source scripts remain under `scripts/`, but `search_papers.py`'s `_SOURCE_MODULE` does **not**
+enable them by default:
 
-- `search_papers_by_google_scholar.py`：需 `scholarly`，默认禁用（聚合器中注释掉）。
-- `search_papers_by_exa.py`：保留备用，未接入聚合器。
+- `search_papers_by_google_scholar.py`: needs `scholarly`, disabled by default (commented out in the aggregator).
+- `search_papers_by_exa.py`: kept as a spare, not wired into the aggregator.
 
-需要时可手动调用这两个脚本，或在 `_SOURCE_MODULE` 中取消注释接入。
+Call either script by hand when needed, or uncomment it in `_SOURCE_MODULE` to wire it in.

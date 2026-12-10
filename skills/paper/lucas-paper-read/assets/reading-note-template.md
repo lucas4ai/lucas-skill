@@ -1,170 +1,169 @@
 ---
-title: "<论文标题>"
+title: "<Paper title>"
 authors: ["..."]
 year:
 venue: ""
-arxiv: ""        # arXiv ID，如 2310.12345；无则留空
+arxiv: ""        # arXiv ID, e.g. 2310.12345; leave empty if none
 doi: ""
-source: ""       # 论文来源：URL / 文件路径 / arXiv ID
+source: ""       # paper source: URL / file path / arXiv ID
 read_date: ""    # YYYY-MM-DD
 verdict: ""      # recommend / skim / skip
-slug: ""         # 文件名 slug，如 diffusion-policy-robotics；同时作为输出文件夹名
-tags: []         # 主题标签，如 [diffusion-policy, robotics, rl]
+slug: ""         # file-name slug, e.g. diffusion-policy-robotics; also the output folder name
+tags: []         # topic tags, e.g. [diffusion-policy, robotics, rl]
 ---
 
-<!-- 阅读笔记模板 — lucas-paper-read 生成时参照本模板逐节填写 -->
-<!-- 元信息只在 frontmatter；正文从 TL;DR 开始 -->
-<!-- 填写规范：[...] 替换为实际内容；无内容写 n/a 并说明；不确定标 (uncertain) -->
-<!-- 论文解读（TL;DR 至关键结果）饱满不可简化：方法要讲透实现原理（不只列参数）、原文伪代码要转述+逐步解读、图片转存到 imgs/ 并用 ![](imgs/xxx) 展示 -->
-<!-- 数学公式用规范 LaTeX：行内 `$...$`、行间 `$$...$$`（前后空行），主动修复转写损坏的公式（见 SKILL.md「模板使用约定」） -->
-<!-- 段落内不硬换行：正文段落与每个列表项写在一行，不在句中按列宽折行（一段被拆成多行=视觉换段）；段落间空行分隔（见 SKILL.md「模板使用约定」+ CLAUDE.md「文档输出规范」） -->
-<!-- 批判性评估为自然叙述（六维+五视角仅作内化指导） -->
+<!-- Reading-note template — lucas-paper-read fills this in section by section -->
+<!-- Metadata lives only in the frontmatter; the body starts at TL;DR -->
+<!-- Filling rules: replace [...] with real content; write n/a plus a reason when there is nothing; mark uncertainty with (uncertain) -->
+<!-- The interpretation (TL;DR through Key Results) is rich and not to be simplified: explain every module's implementation principle (not just a parameter list), retell the paper's pseudocode step by step, copy figures into imgs/ and display them with ![](imgs/xxx) -->
+<!-- Math in proper LaTeX: inline `$...$`, display `$$...$$` (blank lines around), and actively repair formulas broken in transcription (see "Template conventions" in SKILL.md) -->
+<!-- No hard line breaks inside a paragraph: body paragraphs and each list item are written on one line, never folded mid-sentence at column width (a paragraph split across lines = a visual paragraph break); separate paragraphs with blank lines (see "Template conventions" in SKILL.md + "Document output conventions" in CLAUDE.md) -->
+<!-- The critical assessment is natural prose (the six dimensions + five lenses are only internalized guidance) -->
 
-# 阅读笔记：<论文标题>
+# Reading Note: <Paper title>
 
-<!-- 资源链接块：H1 下紧接多行引用块，完整保留论文本身（arXiv/PDF/DOI）及关联的 GitHub / 数据集 / 项目主页 / demo 等外链，每条一行；全无则 n/a。严禁丢弃或截断 URL -->
-> **资源**
-> - 论文：[url 或 n/a]
-> - 代码：[url 或 n/a]
-> - 数据集：[url 或 n/a]
-> - 项目主页：[url 或 n/a]
+<!-- Resource link block: directly under the H1, a multi-line blockquote preserving the paper itself (arXiv/PDF/DOI) and its associated GitHub / dataset / project page / demo links, one per line; n/a if there are none. Never drop or truncate a URL -->
+> **Resources**
+> - Paper: [url or n/a]
+> - Code: [url or n/a]
+> - Dataset: [url or n/a]
+> - Project page: [url or n/a]
 
 ## TL;DR
 
-<!-- 2–3 句，可独立传播：用什么方法解决了什么问题，核心结论是什么，主要 caveat 是什么 -->
-这篇论文用 **[方法]** 解决了 **[问题]**。核心结论是 **[claim]**，关键证据是 **[最支撑结论的一条证据]**。主要 caveat：**[最重要的保留意见]**。
+<!-- 2–3 sentences that can travel on their own: which method solves which problem, what the core conclusion is, and what the main caveat is -->
+This paper uses **[method]** to solve **[problem]**. The core conclusion is **[claim]**, supported by **[the single piece of evidence that most supports it]**. Main caveat: **[the most important reservation]**.
 
-## 1. 研究内容
+## 1. Paper Overview
 
-<!-- 论文在研究什么、痛点是什么、贡献是什么、处于相关工作发展的什么位置 -->
+<!-- What the paper studies, what the pain point is, what it contributes, and where it sits in the development of related work -->
 
-### 1.1 研究问题、痛点与动机
+### 1.1 Research Question, Pain Point & Motivation
 
-- **研究问题**：用一句话写"这篇想回答 X"——[...]
-- **痛点**：[现有方法/现状的具体问题：哪里不行、为什么不行、造成什么后果；具体到现象，而非泛泛]
-- **动机 / 为什么重要**：[解决这个痛点的价值；对谁重要；不解决的代价]
-- **领域定位**：[理论方向 / 应用方向；上下游工作]
+- **Research question**: state in one sentence "this paper wants to answer X" — [...]
+- **Pain point**: [the concrete problem with existing methods / the status quo: what fails, why it fails, what the consequence is; be specific about the phenomenon, not generic]
+- **Motivation / why it matters**: [the value of solving this pain point; for whom it matters; the cost of not solving it]
+- **Field positioning**: [theoretical direction / applied direction; upstream and downstream work]
 
-### 1.2 核心贡献
+### 1.2 Core Contributions
 
-<!-- 并列要点用无序 `-` 逐行展开（核心贡献多条之间通常无递进，不用 1. 2. 3.）；每点一句话；区分"增量改进"与"新范式" -->
+<!-- Parallel points use unordered `-`, one per line (multiple contributions usually have no progression, so do not use 1. 2. 3.); one sentence per point; distinguish "incremental improvement" from "new paradigm" -->
 - [...]
 - [...]
 - [...]
 
-### 1.3 相关工作脉络
+### 1.3 Related-Work Lineage
 
-<!-- 用流程图展示相关工作如何发展到本文。节点标"工作 + 作者年份"，箭头表示发展/启发关系；
-     本文方法作为终点突出。图下补一两句关键传承与分歧——用工作名+年份指代，严禁引用节点字母 ID
-     （A/B/C 只是 mermaid 语法占位符，对读者无意义）。节点 ID 用语义化 slug，不用 A/B/C。
-     若相关工作中断/无明确前身，改为文字说明。 -->
+<!-- Use a flowchart to show how related work developed toward this paper. Nodes are labelled "work + authors year", arrows denote development / inspiration relations;
+     this paper's method is highlighted as the endpoint. Below the diagram add one or two sentences on the key inheritance and divergence — referring to work names + years, never to node letter IDs
+     (A/B/C are only mermaid syntax placeholders and mean nothing to readers). Use semantic slugs for node IDs, never A/B/C.
+     If the related work has a break / no clear predecessor, replace the diagram with a prose description. -->
 
 ```mermaid
 flowchart LR
-    A["基础工作 A<br/>Author, 2018"] --> B["改进 B<br/>Author, 2020"]
-    B --> C["本文方法<br/>2024"]
-    A --> C
-    D["平行路线 D<br/>Author, 2021"] --> C
+    foundational_work["Foundational work<br/>Author, 2018"] --> improvement["Improvement<br/>Author, 2020"]
+    improvement --> this_paper["This paper<br/>2024"]
+    foundational_work --> this_paper
+    parallel_line["Parallel line<br/>Author, 2021"] --> this_paper
 ```
 
-- **关键传承**：[A→B→C 主线传承了什么]
-- **分歧**：[本文与 D 等平行路线的差异]
+- **Key inheritance**: [what the foundational work → improvement → this paper chain inherits]
+- **Divergence**: [how this paper differs from the parallel line]
 
-## 2. 方法概要
+## 2. Method Overview
 
-<!-- 饱满不可简化：方法路线、关键假设、数据/实验设置 + 整体流程一段话 + 逐模块讲透原理 + 原文伪代码转述解读 + 配图 -->
-- **方法路线**：[理论 / 实验 / 系统 / 调研]
-- **关键假设**：
-  - 显式：[...]
-  - 隐式（读者识别）：[...]
-- **数据 / 实验设置**：[数据来源、规模、baseline、指标、训练/测试划分]
-- **训练目标**：[若有独立损失/目标简述；ROAP 类"加性偏置随端到端反传"也在此说明；无则并入不单列]
+<!-- Rich and not to be simplified: method route, key assumptions, data / experimental setup + one paragraph on the overall pipeline + each module's principle explained in depth + the paper's pseudocode retold and read + figures -->
+- **Method route**: [theory / experiment / system / survey]
+- **Key assumptions**:
+  - Explicit: [...]
+  - Implicit (identified by the reader): [...]
+- **Data / experimental setup**: [data sources, scale, baselines, metrics, train/test splits]
+- **Training objective**: [briefly describe a separate loss / objective if there is one; for work like ROAP where "the additive bias is backpropagated end to end", explain it here too; merge into the items above if there is none]
 
-**整体处理流程**（鸟瞰：方法由哪些模块组成、数据/信号在模块间怎么流转、最终怎么得到输出。**一段连贯叙述**给全局图景，细节留给 2.2 模块详解分步展开，这里不重复；若流程天然分若干明确阶段，可改用有序列表逐阶段概述，不要把多阶段压一段）：
+**Overall pipeline** (bird's-eye view: which modules make up the method, how data / signals flow between them, how the output is finally produced. One **coherent paragraph** for the global picture; details belong to the step-by-step module breakdown in 2.2 and are not repeated here. If the pipeline naturally has several distinct stages, switch to an ordered list of stages, one per line — do not compress multiple stages into one paragraph):
 
-[一段话……]
+[A paragraph…]
 
-### 2.1 架构图
+### 2.1 Architecture Diagram
 
-<!-- 原文有架构图 → 直接嵌原图（转存到 imgs/，用 ![](imgs/figX_xxx.jpg)），**不再补 mermaid 重绘**——避免原图与 mermaid 两份重叠冲突。
-     仅当原文无架构图时，才用 mermaid 重绘简化架构（求快速回忆、不求精确还原）。
-     原文图与 mermaid 二选一，不并存。严禁只写"原图见 …"文字路径而不嵌入（断链、不可视）。 -->
+<!-- If the paper has an architecture figure → embed the original directly (copied into imgs/, shown as ![](imgs/figX_xxx.jpg)) and do **not add a mermaid redraw** — that would duplicate the figure in two overlapping versions.
+     Only when the paper has no architecture figure may you redraw a simplified architecture in mermaid (for quick recall, not for exact reproduction).
+     The original figure and mermaid are mutually exclusive, never both. Never write only "see the original figure at …" as a text path without embedding (it breaks and does not render). -->
 
-![架构图](imgs/fig1_xxx.jpg)
+![Architecture](imgs/fig1_xxx.jpg)
 
-### 2.2 模块详解
+### 2.2 Module Details
 
-<!-- 逐模块讲透实现原理，不是列参数清单。每个模块说清：
-- 输入是什么、输出是什么
-- 内部怎么一步步从输入算到输出（处理流程 / 数据流）——**多步骤 / 多阶段一律用有序子列表分步写，不要 (1)(2)(3) 内联塞一段**
-- 为什么这么设计（设计理由）
-- 关键参数 / 机制的作用
-  复杂机制配一句具体示例。不要用"作用·设计理由·关键参数"的要点堆砌代替原理讲解。
-  模块若有专属结构图/示意图（如某个 head 的内部结构、数据增强流水线、注意力可视化），在该模块条目下用 `![](imgs/figX_xxx.jpg)` 嵌入——这类子结构图最易被漏嵌，不要只靠文字。 -->
+<!-- Explain each module's implementation principle in depth, not a parameter checklist. For each module cover:
+- what the input is, what the output is
+- how it computes from input to output, step by step (processing flow / data flow) — **multi-step / multi-stage processing always uses an ordered sub-list, never (1)(2)(3) inline in one paragraph**
+- why it is designed this way (design rationale)
+- the role of the key parameters / mechanisms
+  Add one concrete example for a complex mechanism. Do not replace the explanation of the principle with a pile of bullets under "role · design rationale · key parameters".
+  If a module has its own structure diagram / schematic (e.g. the internal structure of a head, a data-augmentation pipeline, an attention visualization), embed it under that module's entry with `![](imgs/figX_xxx.jpg)` — these sub-structure figures are the easiest to forget, do not rely on prose alone. -->
 
-- **模块 A（…）**：输入 → 输出
-  - 处理流程：1. ... 2. ... 3. ...（多步骤用有序子列表逐行）
-  - 设计理由：...
-  - 关键参数：...
-- **模块 B（…）**：……
+- **Module A (…)**: input → output
+  - Processing flow: 1. ... 2. ... 3. ... (multiple steps as an ordered sub-list, one per line)
+  - Design rationale: ...
+  - Key parameters: ...
+- **Module B (…)**: ...
 
-### 2.3 算法 / 伪代码
+### 2.3 Algorithm / Pseudocode
 
-<!-- 若原文已给出伪代码/算法（如 Algorithm X），完整转述，并对关键步骤做解读（这步算什么、为什么）；
-     不要凭空生成原文没有的伪代码。若原文无显式算法，写 n/a 并说明。 -->
+<!-- If the paper already gives pseudocode / an algorithm (e.g. Algorithm X), retell it in full and explain the key steps (what this step computes, and why);
+     never invent pseudocode the paper does not have. If the paper has no explicit algorithm, write n/a plus the reason. -->
 
-（转述原文 Algorithm X，附逐步解读）
+(Retell Algorithm X from the paper, with a step-by-step reading)
 
-## 3. 关键结果
+## 3. Key Results
 
-<!-- 饱满：主要发现、证据强度、最支撑结论的证据；每个重要实验都配图/表并逐项解读 -->
-- **主要发现**：[...]
-- **证据强度**：[效应量 / 置信区间 / 重复次数；区分统计显著与实际显著]
-- **最支撑结论的一条证据**：[...]
+<!-- Rich: main findings, strength of evidence, the evidence that most supports the conclusion; every important experiment gets its figure / table and a point-by-point reading -->
+- **Main findings**: [...]
+- **Strength of evidence**: [effect size / confidence intervals / number of repetitions; distinguish statistical from practical significance]
+- **The single piece of evidence that most supports the conclusion**: [...]
 
-### 3.1 关键结果图 / 表
+### 3.1 Key Result Figures / Tables
 
-<!-- 引用最支撑结论的实验图/表。图须转存到 imgs/ 用 ![](imgs/figX_xxx.jpg) 展示（严禁只写文字路径）；
-     多张结果图都要嵌——主结果图 + 消融对比图 + 定性示例图各自归位，不止给一张主图（这类图最易漏嵌）；
-     表格一律 markdown 重现（原文是图片表格也转写）。不止给结论，把关键数字摆出来；对重点实验逐项解读。 -->
+<!-- Cite the experimental figure / table that most supports the conclusion. Figures must be copied into imgs/ and displayed with ![](imgs/figX_xxx.jpg) (never only a text path);
+     embed every result figure that matters — the main result figure + the ablation comparison figure + the qualitative example figure each in its own place, not just one main figure (these are the easiest to miss);
+     reproduce every table as markdown (transcribe tables that are images in the source). Do not stop at the conclusion — put the key numbers on the page, and read each key experiment point by point. -->
 
-![关键结果图](imgs/figX_xxx.jpg)
+![Key result figure](imgs/figX_xxx.jpg)
 
-| 方法 | 指标 A | 指标 B | 备注 |
+| Method | Metric A | Metric B | Note |
 |------|--------|--------|------|
 | ... | ... | ... | ... |
 
-- **重点解读**：[对每张图/表——什么实验/对比/指标，最该注意的趋势/拐点/对比，说明了什么]
+- **Key reading**: [for each figure / table — which experiment / comparison / metric, the trend / turning point / contrast that matters most, and what it shows]
 
-## 4. 批判性评估与价值
+## 4. Critical Assessment and Value
 
-<!-- 合并批判性评估 + Limitations/复现性 + 可复用/后续，分三个小点。
-     4.1 是自然叙述（六维+五视角作内化指导，不对号入座）；4.2/4.3 每条一行精简。 -->
+<!-- Merges critical assessment + limitations/reproducibility + reusable/next steps into three sub-points.
+     4.1 is natural prose (the six dimensions + five lenses serve as internalized guidance, not a structure to match); 4.2/4.3 keep one lean line per item. -->
 
-### 4.1 批判性评估
+### 4.1 Critical Assessment
 
-<!-- 围绕核心 claim 是否站得住、证据是否够强、方法是否有利偏差、论证链是否完整、
-     贡献定位是否如实，把最值得说的几点讲透。不贴框架标签；若反方论证有力可单独引出。 -->
+<!-- Focus on whether the core claim holds, whether the evidence is strong enough, whether the method carries a favourable bias, whether the argument chain is complete,
+     and whether the contribution is positioned honestly; develop the few points most worth making. No framework labels; set out a strong counterargument separately if there is one. -->
 
-[批判性叙述]
+[Critical narrative]
 
-**综合可信度**：[高/中/低] —— [一句话理由]
+**Overall credibility**: [high / medium / low] — [one-line reason]
 
-### 4.2 Limitations 与复现性
+### 4.2 Limitations and Reproducibility
 
-<!-- 每条一行，不展开 -->
-- **论文自承**：[...]
-- **读者发现**：[...]
-- **复现性**：代码 [是/否] · 数据 [是/否] · 超参 [是/否] · (uncertain) [未读清处]
+<!-- One line per item, no expansion -->
+- **Admitted by the paper**: [...]
+- **Found by the reader**: [...]
+- **Reproducibility**: code [yes/no] · data [yes/no] · hyperparameters [yes/no] · (uncertain) [what was not read clearly]
 
-### 4.3 可复用与后续
+### 4.3 Reusable Takeaways and Next Steps
 
-<!-- 每条一行 -->
-- **可借鉴**：[方法/组件/数据/idea]
-- **引用场景**：[何时引用此文]；BibTeX key 候选 [作者年份关键词]
-- **下一步**：[ ] [action]
+<!-- One line per item -->
+- **Worth borrowing**: [method / component / data / idea]
+- **When to cite**: [when this paper would be cited]; candidate BibTeX key [author-year-keyword]
+- **Next step**: [ ] [action]
 
 ## Verdict
 
-**[推荐深读 / 选读 / 跳过]** — [一句理由]
-
+**[deep read recommended / skim / skip]** — [one-line reason]

@@ -1,56 +1,56 @@
 ---
-title: "文献检索：<QUERY 简述>"
-query: "<实际下发的检索词>"
+title: "Literature search: <short QUERY description>"
+query: "<the actual search phrase sent>"
 sources: [semantic_scholar, open_alex, arxiv, openreview, crossref, dblp, deepxiv, sciverse]
 year_range: [<START>, <END>]
 max_papers_per_source: <N>
-total_hits: <H，去重前，取 CLI 末行>
-unique_papers: <M，去重后，取 CLI 末行>
+total_hits: <H, before dedup, from the CLI last line>
+unique_papers: <M, after dedup, from the CLI last line>
 generated_at: "<YYYY-MM-DD HH:MM:SS>"
-generator: "lucas-paper-search@2.1.0"
+generator: "lucas-paper-search@2.1.5"
 ---
 
-# 文献检索报告：<QUERY 简述>
+# Literature search report: <short QUERY description>
 
-> 年份 `<START>`–`<END>`，命中 `<K>` 个来源；跨源去重后 **<M>** 篇，全部列于下方索引表，请扫览确认无遗漏。
+> Years `<START>`–`<END>`, hits from `<K>` sources; **<M>** papers after cross-source dedup, all listed in the index table below — skim it to confirm nothing is missing.
 
 ---
 
-## 一、研究导览
+## 1. Research guide
 
-> 依据脚本 `===DATA===` 段（含完整 abstract / citation_count）分析；论文引用用索引表 `[序号]`。
+> Analysed from the script's `===DATA===` section (full abstract / citation_count); cite papers by their index-table `[n]`.
 
-### 1. 技术发展脉络
+### 1.1 Technical development lineage
 
 ```mermaid
 flowchart TD
-    A["奠基工作 [n]"] --> B["关键转折 [n]"]
-    B --> C["当前主流 [n]"]
-    B --> D["新兴方向 [n]"]
+    A["Foundational work [n]"] --> B["Key turning point [n]"]
+    B --> C["Current mainstream [n]"]
+    B --> D["Emerging direction [n]"]
 ```
 
-起点（奠基 [n]）→ 关键转折 → 当前主流 → 新兴方向；主导会议、引用量级随时间的变化。三五句，克制不展开单篇。
+Starting point (foundational [n]) → key turning point → current mainstream → emerging direction; how dominant venues and citation magnitudes shift over time. Three to five sentences, restrained, no single-paper expansion.
 
-### 2. 研究热点
+### 1.2 Research hotspots
 
-| Theme | 描述 | 代表论文 | 趋势 | counts |
-|-------|------|---------|------|--------|
-| 热点 A | 一行描述 | [1][3] | ↑ | 6 |
-| 热点 B | 一行描述 | [5][8] | → | 4 |
-| 热点 C | 一行描述 | [2] | ↓ | 2 |
+| Theme | Description | Representative papers | Trend | counts |
+|-------|-------------|----------------------|-------|--------|
+| Hotspot A | one-line description | [1][3] | ↑ | 6 |
+| Hotspot B | one-line description | [5][8] | → | 4 |
+| Hotspot C | one-line description | [2] | ↓ | 2 |
 
-### 3. 推荐阅读
+### 1.3 Recommended reading
 
-按奠基 → 最新排序的 3–5 篇，每篇一行理由（结合相关度 / `citation_count` / 会议声望）：
+3–5 papers ordered foundational → newest, one line of reasoning each (combining relevance / `citation_count` / venue prestige):
 
-- **[n]** Title —— 一行理由
-- **[n]** Title —— 一行理由
+- **[n]** Title — one-line reason
+- **[n]** Title — one-line reason
 
 ---
 
-## 二、完整索引
+## 2. Complete index
 
-> 脚本 `===TABLE===` 段原样粘贴；7 列，序号与导览引用一一对应。
+> The script's `===TABLE===` section pasted verbatim; 7 columns, numbering matching the guide's citations one to one.
 
 | # | Title | Author | Date | Venue | Code/Resource | Source |
 |---|-------|--------|------|-------|---------------|--------|
@@ -59,11 +59,10 @@ flowchart TD
 
 ---
 
-## 附录：model_knowledge 补充候选
+## Appendix: model_knowledge supplementary candidates
 
-> CLI 无此数据；AI 从训练数据回忆，与 API 结果去重，可疑条目标 `(uncertain — verify)`。不足可少给或不给。
+> Not available from the CLI; the AI recalls them from training data, dedups against the API results, and marks doubtful entries `(uncertain — verify)`. Fewer or none is fine.
 
-| Title | 主要作者 | Year | Venue | 一行相关性理由 |
-|-------|---------|------|-------|---------------|
-| [Title](https://scholar.google.com/scholar?q=Title) | Jane Doe | 2018 | NeurIPS | 奠基性；常被近期 X 工作引用 |
-
+| Title | Main authors | Year | Venue | One-line relevance reason |
+|-------|--------------|------|-------|---------------------------|
+| [Title](https://scholar.google.com/scholar?q=Title) | Jane Doe | 2018 | NeurIPS | foundational; frequently cited by recent X work |

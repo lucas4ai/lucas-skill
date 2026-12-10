@@ -1,43 +1,43 @@
-# 交底书章节结构
+# Disclosure Section Structure
 
-与 `assets/default-disclosure-template.md` 对齐；用户模板优先。
+Aligned with `assets/default-disclosure-template.md`; the user's template takes precedence.
 
 ```
-1. 注意事项
-2. 一、背景与现有技术
-   - 1.1 现有技术（分类 + URL + 消化概括）
-   - 1.2 现有技术缺点
-3. 二、本发明要解决的技术问题
-4. 三、技术方案详细阐述
-   - 3.1 背景
-   - 3.2 系统框图（mermaid）
-   - 3.3 模块功能说明
-   - 3.4 系统流程（mermaid）
-   - 3.4.1 符号与公式（按需）
-   - 3.5 关键技术参数表
-5. 四、相对现有技术的优点
-6. 五、技术关键点与欲保护点
-7. 六、其它（实施例、效果、相关申请）
+1. Notes
+2. I. Background and Prior Art
+   - 1.1 Prior art (classification + URL + digested summary)
+   - 1.2 Shortcomings of the prior art
+3. II. Technical Problem to Be Solved by This Invention
+4. III. Detailed Description of the Technical Solution
+   - 3.1 Background
+   - 3.2 System block diagram (mermaid)
+   - 3.3 Module function description
+   - 3.4 System flow (mermaid)
+   - 3.4.1 Symbols and formulas (as needed)
+   - 3.5 Key technical parameter table
+5. IV. Advantages over the Prior Art
+6. V. Technical Key Points and Points to Be Protected
+7. VI. Others (embodiments, effects, related applications)
 ```
 
-## 1.1 硬性要求
+## 1.1 hard requirements
 
-- 按**技术方向**分类，非文献堆砌
-- 每条：标识、要点、场景、局限、**可核验 URL**
-- 国知局 `abstract` 非空时，概括须与摘要一致（消化后重写）
+- Classify by **technical direction**, not a pile of citations
+- Each entry: identifier, key points, scenario, limitations, a **verifiable URL**
+- When the CNIPA `abstract` is non-empty, the digested summary must be consistent with it (rewritten after digestion)
 
-## 语言
+## Language
 
-- 客观陈述：「为……，本方案……」「其中，……表示……」
-- 避免：「并不只是……而是……」、论文腔、答辩腔
-- 术语全文统一；英文首次出现：`中文（English Name, Abbr）`
+- Objective statements: "为……，本方案……" ("to achieve …, this solution …"), "其中，……表示……" ("where … denotes …")
+- Avoid: "并不只是……而是……" ("not merely … but rather …"), paper style, thesis-defense style
+- Keep terminology consistent throughout; on first occurrence of an English term, write `中文（English Name, Abbr）` (Chinese term followed by the English name and abbreviation in parentheses)
 
-## 公式
+## Formulas
 
-- 先引入句 → 公式 → 「其中，……表示……」
-- 3.5 参数表「符号」列与 3.4.1 同形
+- Introducing sentence → formula → "其中，……表示……" ("where … denotes …")
+- The "symbol" column of the 3.5 parameter table uses the same forms as 3.4.1
 
-## 文档头
+## Document header
 
 ```markdown
 # 技术交底书
@@ -46,6 +46,8 @@
 **专利类型**：发明
 ```
 
-## 命名与交付
+(# Technical Disclosure; Case name; Technical contact; Patent type: invention)
 
-完整规则见 **`references/delivery-naming.md`**：`{案件名}_{YYYYMMDDHHmmss}.md` / `.docx`，凡交付必双格式、必时间戳、禁止默认覆盖。
+## Naming and delivery
+
+Full rules are in **`references/delivery-naming.md`**: `{case-name}_{YYYYMMDDHHmmss}.md` / `.docx`; every delivery is dual-format and timestamped, and default overwriting is forbidden.

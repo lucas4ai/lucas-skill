@@ -1,45 +1,39 @@
-# 摘要范式
+# Abstract Paradigm
 
-## 本节专属审稿维度
+## Section-specific review dimensions
 
-**证据锚点 / 可证伪性**：摘要是论文的"微缩法庭判决书"，每一项论断（"现有缺 X""本文填补空白"）
-都必须在正文有对应"案卷"（对比矩阵 / 分类树 / 实验表）支撑。声称"全面"却在正文未建维度矩阵，
-即虚假声明、学术营销。
+**Evidence anchor / falsifiability**: the abstract is the paper's "miniature court verdict", and every claim ("现有缺 X" ("X is currently missing"), "本文填补空白" ("this paper fills the gap")) must have a matching "case file" in the body (comparison matrix / taxonomy tree / experiment table) to back it. Claiming "全面" ("comprehensive") while the body builds no dimension matrix is a false claim and academic marketing.
 
-## 组织范式
+## Organization paradigm
 
-### 元骨架（共性）：定位 → 主体 → 发现 → 指向
+### Meta-skeleton (common core): positioning → body → findings → direction
 
-| 段 | 功能 | 研究型填什么 | 综述型填什么 |
+| Segment | Function | What a research paper fills in | What a survey fills in |
 |----|------|--------------|--------------|
-| 1 定位 | 是什么、在哪个问题/领域 | 痛点/gap + 要解决什么 | 文章类型 + 主题 + 为何此时需要 |
-| 2 主体 | 做了什么 | 环境建模 + 方法（创新模块+角色） | 覆盖范围（场景/分类/模块+组织逻辑） |
-| 3 发现 | 得到了什么 | 实验结论（主指标绝对值+相对增益） | 揭示空白/风险 + 填补价值 |
-| 4 指向 | 向前看 | （可选）核心 take-away/意义 | 未来方向与建议 |
+| 1 Positioning | what it is, in which problem / field | pain point / gap + what is to be solved | article type + topic + why it is needed now |
+| 2 Body | what was done | environment modeling + method (innovative modules + their roles) | scope of coverage (scenarios / classification / modules + organizing logic) |
+| 3 Findings | what was obtained | experimental conclusions (absolute value of the main metric + relative gain) | gaps / risks revealed + the value of filling them |
+| 4 Direction | looking forward | (optional) core take-away / significance | future directions and recommendations |
 
-> 研究型灵魂 = **新方法 + 硬证据**；综述型灵魂 = **覆盖广度 + 空白定位 + 方向指引**。
+> The soul of a research paper = **new method + hard evidence**; the soul of a survey = **breadth of coverage + gap positioning + direction guidance**.
 
-### 变体 A：研究型（problem → setup → method → results）
-四要素：**现有问题 / 环境建模 / 方法 / 实验结论**。最常见毛病是 setup 缺位、主指标悬空。取向：setup 立参照系、凸创新点、量化增益、领域术语提专业度、聚焦亮点不展开 limitations。
+### Variant A: research (problem → setup → method → results)
+Four elements: **existing problem / environment modeling / method / experimental conclusions**. The most common faults are a missing setup and a main metric left hanging. Orientation: the setup establishes the reference frame, highlight the innovation, quantify the gain, use field terminology for professionalism, focus on the highlight and do not expand limitations.
 
-### 变体 B：综述型（定位 → 内容覆盖 → 发现空白 → 未来建议）
-四要素：**研究定位 / 内容覆盖 / 发现空白 / 未来建议**。取向：凸覆盖广度与组织条理、空白定位准、建议具体可落地（不空喊"未来值得关注"）。范例（IIoT 综述）：定位"IIoT 综述"→内容"系统探讨智慧医疗/城市/交通/工业应用 + 安全隐私威胁 + 对策"→发现"现有研究缺少 ML/DL/FL/DRL 应对 IoT 安全隐私的全面梳理，本文填补"→建议"聚焦资源管理/模型设计/公平性/经济性等方向"。
+### Variant B: survey (positioning → content coverage → gaps found → future recommendations)
+Four elements: **research positioning / content coverage / gaps found / future recommendations**. Orientation: highlight breadth of coverage and organizational clarity, position the gaps precisely, make the recommendations concrete and actionable (no empty "future work deserves attention"). Example (IIoT survey): positioning "IIoT 综述" ("a survey of IIoT") → content "系统探讨智慧医疗/城市/交通/工业应用 + 安全隐私威胁 + 对策" ("systematically discusses smart healthcare / city / transport / industrial applications + security and privacy threats + countermeasures") → findings "现有研究缺少 ML/DL/FL/DRL 应对 IoT 安全隐私的全面梳理，本文填补" ("existing research lacks a comprehensive review of ML/DL/FL/DRL for IoT security and privacy, and this paper fills that gap") → recommendations "聚焦资源管理/模型设计/公平性/经济性等方向" ("focus on resource management / model design / fairness / cost-effectiveness and similar directions").
 
-### 表达参考库（借鉴非套用，空套即 AI 腔）
-综述：定位词（综合综述、全面分析、系统梳理）、内容动词（探讨/分析/梳理/涵盖/归纳）、发现引出（结果显示/研究发现/揭示…填补该空白）、建议引出（建议未来聚焦/鼓励研究者借助…推动…落地）。研究型：方法引出（本文提出/设计/构造）、结果引出（在…上达到/较基线提升）；动词强度匹配证据见 `../../references/academic-phrasebank.md`。
+### Expression reference bank (borrow, do not apply mechanically — mechanical application is itself AI tone)
+Survey: positioning words ("综合综述" ("comprehensive survey"), "全面分析" ("comprehensive analysis"), "系统梳理" ("systematic review")), content verbs ("探讨" (discuss) / "分析" (analyse) / "梳理" (organize) / "涵盖" (cover) / "归纳" (generalize)), finding lead-ins ("结果显示" ("results show") / "研究发现" ("the research finds") / "揭示…填补该空白" ("reveals … and fills that gap")), recommendation lead-ins ("建议未来聚焦" ("recommend focusing future work on") / "鼓励研究者借助…推动…落地" ("encourage researchers to use … to drive the deployment of …")). Research: method lead-ins ("本文提出" ("this paper proposes") / "设计" (design) / "构造" (construct)), result lead-ins ("在…上达到" ("achieves … on") / "较基线提升" ("improves over the baseline")); for verb strength matching the evidence see `../../references/academic-phrasebank.md`.
 
-## 审稿人避坑（隐性严谨性事故）
+## Reviewer pitfalls (hidden rigour accidents)
 
-- [通用] **声称无正文支撑**：写"本文全面分析/填补空白"却未在正文建维度矩阵或分类树 → 审稿人
-  要求证据，找不到即判虚假声明。摘要的每个"全面/填补/首次"都要能在正文定位到对应矩阵/表/树。
-- [综述] **空白表述模糊**：只说"现有研究不足"，不说**哪个维度**缺 → 须精确到维度（"现有综述
-  主要聚焦 LLM，对 world model 关注不足"），与正文对比矩阵的 C1-Ck 对齐。
-- [研究型] **主指标悬空**：只说"效果很好"、不给绝对值或相对增益 → setup 缺位时尤其要补参照系；
-  无数据则标"（建议补主指标）"，不编。
-- [通用] **摘要展开 limitations**：把局限写进摘要冲淡亮点 → limitations 移到 Discussion/结论，
-  摘要聚焦 take-away。
+- [general] **Claims unsupported by the body**: writing "本文全面分析/填补空白" ("this paper comprehensively analyses / fills the gap") without building a dimension matrix or taxonomy tree in the body → the reviewer asks for the evidence and, failing to find it, rules it a false claim. Every "全面/填补/首次" ("comprehensive / fills / first") in the abstract must be locatable to a corresponding matrix / table / tree in the body.
+- [survey] **Vague gap statement**: saying only "现有研究不足" ("existing research is insufficient") without saying **which dimension** is missing → be precise down to the dimension ("现有综述主要聚焦 LLM，对 world model 关注不足" ("existing surveys mainly focus on LLMs and pay insufficient attention to world models")), aligned with C1-Ck of the body's comparison matrix.
+- [research] **Main metric left hanging**: saying only "效果很好" ("the results are very good") without an absolute value or relative gain → with a missing setup this matters even more; add the reference frame, and if there is no data, mark "(建议补主指标)" ("recommend adding the main metric") instead of inventing it.
+- [general] **Abstract expands on limitations**: putting limitations into the abstract dilutes the highlight → move limitations to the Discussion / conclusion and keep the abstract focused on the take-away.
 
-## 摘要自检
-- [ ] 按论文类型选对变体？研究型 setup 是否让主指标有参照系？方法是否说清创新点、实验是否量化？综述型覆盖是否体现广度、空白与建议是否具体？
-- [ ] 每个"全面/填补/首次"都能在正文定位到对应矩阵/表/树（证据锚点）？
-- [ ] 领域术语一致？未在摘要展开 limitations？无注水（无据强词/凭空机制/空套模板句）？
+## Abstract self-check
+- [ ] Is the right variant chosen for the paper type? For research, does the setup give the main metric a reference frame, does the method state the innovation, and do the experiments quantify it? For a survey, does the coverage show breadth, and are the gaps and recommendations concrete?
+- [ ] Can every "全面/填补/首次" ("comprehensive / fills / first") be located to a corresponding matrix / table / tree in the body (evidence anchor)?
+- [ ] Is field terminology consistent? Are limitations kept out of the abstract? Is there no inflation (unfounded strong words / invented mechanisms / mechanically applied template sentences)?

@@ -1,78 +1,78 @@
-# domain-notes — 后缀数据、推荐规则与购买要点
+# domain-notes — TLD data, recommendation rules and purchase notes
 
-> 数据整理自 2026 年下半年公开信源与本仓库实测；价格为常见区间（结算页为准），备案与信誉政策会随时间变化，交付前对关键结论重新核验。
+> Compiled from public sources in the second half of 2026 plus hands-on testing in this repository. Prices are common ranges (the checkout page is authoritative); filing and reputation policies change over time, so re-verify key conclusions before delivery.
 
-## 1. 常见后缀选型表
+## 1. Common TLD selection table
 
-| 后缀 | 首年区间 | 续费区间 | 可备案 | 信誉/定位 | 备注 |
+| TLD | First-year range | Renewal range | ICP filing | Reputation / positioning | Notes |
 |------|---------|---------|--------|-----------|------|
-| .com | ¥55-85 | ¥60-90 | ✓ | 信任度最好，默认后缀 | 全球常用名大多已被注册，个人 IP 首选 |
-| .ai | ¥450-750 | 同级 | ✗ | AI 身份最强 | 常要求 2 年起注；常用名大多被占；溢价风险高 |
-| .dev | ¥80-110 | 同级 | ✗ | 开发者身份 | 强制 HTTPS（HSTS preload），GitHub Pages 免费签证书 |
-| .me | ¥60-100 | 同级 | 待查证 | 个人感强 | 备案资格以工信部清单为准 |
-| .io | ¥200-300+ | 同级 | ✗ | 创业/开发者惯例 | 偏贵 |
-| .page | ¥80-110 | 同级 | ✗ | 「XX 的个人页」，干净 | 强制 HTTPS；不能备案 |
-| .blog | ¥140-220 | 同级 | 待查证 | 博客定位直白 | 内容路线自描述 |
-| .build | ¥150-300 | 同级 | ✗ | 「XX builds」 | 有叙事感 |
-| .ing | ¥100-150 | 同级 | ✗ | 潮、进行时感 | 大众认知度低 |
-| .site | ¥10-30 | ¥80-100 | ✓ | 含义中性 | 首年便宜续费高；垃圾站泛滥，信誉中等 |
-| .xyz | ¥6-70 | ¥70-100 | ✓ | 便宜但廉价感 | 滥用较多，品牌慎用 |
-| .top | ¥9-30 | ¥30-90 | ✓ | **信誉最差** | ICANN 2024 整改函 + Spamhaus 2025 滥用暴涨；个人品牌不用 |
-| .vip | ¥20-60 | ¥80+ | ✓ | 便宜、国内认知好 | 国际观感一般 |
-| .ltd | ¥9-30 | ¥80-100 | ✓ | 语义=有限公司 | 用在个人身上语义错位 |
-| .moe | ¥60-120 | 同级 | 待查证 | 极客/二次元 | 国内开发者圈有认知 |
-| .sh | ¥200+ | 同级 | ✗ | 黑客感 | ccTLD，无 RDAP，仅 DNS 佐证 |
-| .so | ¥200+ | 同级 | ✗ | 简洁 | ccTLD，无 RDAP |
-| .app/.codes/.works/.tools/.zone/.expert/.run | ¥80-300 | 同级 | 多为 ✗ | 语义化后缀 | 用前查信誉与备案 |
+| .com | ¥55-85 | ¥60-90 | ✓ | Best trust, the default TLD | Most common global names are already taken; first choice for a personal IP |
+| .ai | ¥450-750 | same tier | ✗ | Strongest AI identity | Often requires a 2-year minimum registration; most common names are taken; high premium risk |
+| .dev | ¥80-110 | same tier | ✗ | Developer identity | HTTPS enforced (HSTS preload); GitHub Pages issues certificates for free |
+| .me | ¥60-100 | same tier | to be verified | Strong personal feel | Filing eligibility follows the MIIT list |
+| .io | ¥200-300+ | same tier | ✗ | Startup / developer convention | On the expensive side |
+| .page | ¥80-110 | same tier | ✗ | "XX's personal page", clean | HTTPS enforced; cannot be filed |
+| .blog | ¥140-220 | same tier | to be verified | Straightforward blog positioning | Self-describing for a content route |
+| .build | ¥150-300 | same tier | ✗ | "XX builds" | Carries a narrative feel |
+| .ing | ¥100-150 | same tier | ✗ | Trendy, in-progress feel | Low general awareness |
+| .site | ¥10-30 | ¥80-100 | ✓ | Neutral meaning | Cheap first year, high renewal; junk sites are rampant, mid-tier reputation |
+| .xyz | ¥6-70 | ¥70-100 | ✓ | Cheap but looks cheap | Heavy abuse; brands should be careful |
+| .top | ¥9-30 | ¥30-90 | ✓ | **Worst reputation** | ICANN 2024 compliance letter + Spamhaus 2025 abuse surge; do not use for a personal brand |
+| .vip | ¥20-60 | ¥80+ | ✓ | Cheap, well recognized in China | Mediocre international impression |
+| .ltd | ¥9-30 | ¥80-100 | ✓ | Semantics = limited company | Semantically wrong on a person |
+| .moe | ¥60-120 | same tier | to be verified | Geek / anime culture | Recognized in Chinese developer circles |
+| .sh | ¥200+ | same tier | ✗ | Hacker feel | ccTLD, no RDAP, DNS corroboration only |
+| .so | ¥200+ | same tier | ✗ | Concise | ccTLD, no RDAP |
+| .app/.codes/.works/.tools/.zone/.expert/.run | ¥80-300 | same tier | mostly ✗ | Semantic TLDs | Check reputation and filing eligibility before use |
 
-## 2. 信誉红黑榜与首选逻辑
+## 2. Reputation red/green list and first-choice logic
 
-- **.com 首选**：信任度、口头传播安全（听众会顺手输 .com）、可长期持有的资产属性。
-- **.top 红牌**：ICANN 2024-07 致函注册局要求整改钓鱼滥用（否则吊销销售资格）；Spamhaus 2025-05 报告滥用半年涨 50%、检测 21 万+。个人/品牌不选。
-- **.site / .xyz 黄牌**：低价引流导致垃圾站集中，做品牌掉档，做便宜备用可。
-- **口头传播测试**：把候选读出来——听的人会下意识输 .com，则该后缀有漏损。
-- .dev/.page 强制 HTTPS 不是障碍：GitHub Pages 自动签发证书。
+- **.com first**: trust, safety in word of mouth (listeners will type .com out of habit), and the asset quality of something you can hold long term.
+- **.top red card**: ICANN wrote to the registry in 2024-07 demanding remediation of phishing abuse (or loss of sales accreditation); a Spamhaus 2025-05 report found abuse up 50% in half a year across 210k+ detections. Not for personal or brand use.
+- **.site / .xyz yellow card**: low-price acquisition concentrated junk sites there; it lowers the grade of a brand, but works as a cheap spare.
+- **Word-of-mouth test**: read the candidate aloud — if listeners would type .com by reflex, that TLD leaks traffic.
+- Enforced HTTPS on .dev/.page is not an obstacle: GitHub Pages issues certificates automatically.
 
-## 3. 推荐规则（核心名全被占时）
+## 3. Recommendation rules (when the core name is fully taken)
 
-1. 变体顺序：核心名 × 含义词（-lab / -labs / -mind / -bot / -ai / hey- / get- / i- / try-）> 语义后缀（build / page / blog / expert）> 连字符与音译变体。
-2. 每轮给齐三条线：务实线（便宜干净，如 .page/.site）、品牌线（语义共振，如 .ai/.build）、备案线（.com/.xyz/.site，国内路线）。
-3. 新一轮候选照跑脚本，主推给一句话「为什么是它」。
-4. 2–3 轮无果就明说，建议放宽核心名或改组合词，不硬推。
+1. Variant order: core name × meaning word (-lab / -labs / -mind / -bot / -ai / hey- / get- / i- / try-) > semantic TLD (build / page / blog / expert) > hyphenated and transliterated variants.
+2. Every round must cover all three lines: the pragmatic line (cheap and clean, e.g. .page/.site), the brand line (semantic resonance, e.g. .ai/.build), and the filing line (.com/.xyz/.site, for the China route).
+3. Run the script on the new round of candidates and give the top pick a one-sentence "why this one".
+4. After 2–3 fruitless rounds say so plainly and suggest relaxing the core name or switching to a compound word; do not force a pick.
 
-## 4. 备案（工信部）要点
+## 4. ICP filing (MIIT) essentials
 
-- 官方查询入口：`https://domain.miit.gov.cn/`（域名注册管理审批情况；备案前可在阿里云/腾讯云备案页再核验一遍）。
-- 常见已获批后缀（整理时点）：.com / .net / .cn / .xyz / .top / .vip / .site / .ltd / .icu / .club 等；Google 系（.dev/.page/.ing/.app）与 .ai 未获批。
-- 标「待查证」的后缀（.me/.blog/.moe 等）买前查，不断言。
-- 备案的硬性前提：域名要接入**国内接入商的服务器**（阿里云/腾讯云等），GitHub Pages 等海外托管**无法备案**；备案受理期间接入商会拦截该域名的 80/443 流量（未备案域名不得在国内提供 Web 服务）。
-- 想要百度 SEO：备案 + 国内服务器是硬前提；海外路线（GitHub Pages + Google 收录）不需要备案，SEO 打法见 `lucas-product-site`。
+- Official lookup: `https://domain.miit.gov.cn/` (domain registration administration approval status; before filing, re-verify once more on the Alibaba Cloud / Tencent Cloud filing pages).
+- Commonly approved TLDs (as of compilation): .com / .net / .cn / .xyz / .top / .vip / .site / .ltd / .icu / .club and others; the Google family (.dev/.page/.ing/.app) and .ai are not approved.
+- TLDs marked "to be verified" (.me/.blog/.moe and similar): check before buying, never assert.
+- Hard prerequisites for filing: the domain must be served by **servers of a domestic hosting provider** (Alibaba Cloud / Tencent Cloud and similar); overseas hosting such as GitHub Pages **cannot be filed**; while a filing is being processed the provider blocks port 80/443 traffic to that domain (an unfiled domain may not serve web traffic inside China).
+- For Baidu SEO: filing plus a domestic server is a hard prerequisite; the overseas route (GitHub Pages + Google indexing) needs no filing — see `lucas-product-site` for the SEO playbook.
 
-## 5. 购买渠道
+## 5. Purchase channels
 
-| 路线 | 注册商 | 说明 |
+| Route | Registrars | Notes |
 |------|--------|------|
-| 国际 | Cloudflare（成本价）、Porkbun、Namecheap | .ai/.dev/.page/.blog 等国际后缀首选；需外币卡；自带 whois 隐私 |
-| 国内 | 阿里云、腾讯云 | 需实名认证；适合可备案后缀与后续备案；.ai 等未获批后缀买不了 |
+| International | Cloudflare (at cost), Porkbun, Namecheap | First choice for international TLDs such as .ai/.dev/.page/.blog; foreign-currency card required; whois privacy included |
+| Domestic | Alibaba Cloud, Tencent Cloud | Real-name verification required; suited to filing-eligible TLDs and the filing that follows; non-approved TLDs such as .ai cannot be bought |
 
-- **溢价（premium）名**：注册局保留/溢价域名 RDAP 查询一切正常，只有结算页暴露真实价格——交付话术永远带「结算页复核」。
-- **续费价陷阱**：首年 ¥9 的后缀续费常 ¥80-100，与 .com 相差无几——用烂后缀付差不多的钱不划算。
-- **转出自由**：选允许自由转出的注册商，域名要能完全掌控。
+- **Premium names**: for registry-reserved or premium domains an RDAP query looks perfectly normal; only the checkout page reveals the real price — always phrase the delivery as requiring checkout verification.
+- **Renewal price trap**: a TLD at ¥9 for the first year often renews at ¥80-100, roughly what .com costs — paying about the same money for a poor TLD is not worth it.
+- **Transfer freedom**: choose a registrar that allows free transfers out; you must keep full control of the domain.
 
-## 6. 方法论备忘（为什么这样查）
+## 6. Methodology notes (why we check this way)
 
-- 聚合入口 rdap.org 在部分网络会被重置（不稳定）；正确做法：从 IANA 引导表 `https://data.iana.org/rdap/dns.json` 取各注册局官方 RDAP 根地址直连查询：200=已注册，404=无记录，429=限流。
-- .me/.io/.sh/.so/.gg 等 ccTLD 无 RDAP 条目，用 DNS NS 探测交叉验证（NS 存在=已注册；NXDOMAIN=未注册迹象）。
-- .cn 系（.cn/.com.cn/.net.cn/.org.cn 等）不在 IANA RDAP 引导表，走 CNNIC 权威 whois：TCP 43 连 whois.cnnic.cn 发 `域名\r\n`；`No matching record.`=未注册，含 `Domain Name:`/`Sponsoring Registrar`=已注册，`can not be registered online`=受限保留判 REVIEW；serverHold（已注册但无 DNS）不会再被 DNS 佐证误判为可注册。
-- RDAP 404 + DNS NXDOMAIN 双证才标 AVAILABLE；RDAP 404 但 NS 存在=保留/溢价/注册局持有，标 REVIEW。
-- RDAP 200 响应含 events（注册/到期时间），可用于到期监控与收购评估。
-- PowerShell 解析 IANA 引导表注意单元素数组解包坑：`$svc[0]` 可能是标量字符串，索引 `[0]` 会取到首字符，需 `-is [string]` 判断后包数组。
-- Windows PowerShell 5.1 的 `Resolve-DnsName` 不支持 `-TimeoutSec` 参数；脚本已做兼容。
-- PowerShell 管道结果先 `@()` 包成数组再取 `.Count`：部分 Windows PowerShell 5.1 对单个非集合对象 `.Count` 不返回值（数组/`$null` 正常）。
-- 脚本源文件必须带 UTF-8 BOM（PS 5.1 无 BOM 按 ANSI 读，中文注释会破坏解析）；开头设 `[Console]::OutputEncoding = UTF8`，否则中文 Windows 默认按 GBK 写 stdout，被 cc/管道捕获即乱码。
+- The aggregator rdap.org gets reset on some networks (unstable). The correct approach: take each registry's official RDAP root from the IANA bootstrap file `https://data.iana.org/rdap/dns.json` and query it directly: 200 = registered, 404 = no record, 429 = rate limited.
+- ccTLDs such as .me/.io/.sh/.so/.gg have no RDAP entry; cross-verify by probing DNS NS (NS present = registered; NXDOMAIN = a sign of being unregistered).
+- The .cn family (.cn/.com.cn/.net.cn/.org.cn and similar) is not in the IANA RDAP bootstrap file and goes through authoritative CNNIC whois: open TCP 43 to whois.cnnic.cn and send `<domain>\r\n`; `No matching record.` = unregistered, containing `Domain Name:` / `Sponsoring Registrar` = registered, `can not be registered online` = restricted/reserved, judged REVIEW; serverHold (registered but no DNS) will no longer be misjudged as registrable by DNS corroboration.
+- Mark AVAILABLE only on the double proof of RDAP 404 + DNS NXDOMAIN; RDAP 404 with NS present = reserved / premium / registry-held, marked REVIEW.
+- An RDAP 200 response carries events (registration / expiration dates), usable for expiry monitoring and acquisition evaluation.
+- When parsing the IANA bootstrap file in PowerShell, mind the single-element array unpacking trap: `$svc[0]` may be a scalar string, in which case indexing `[0]` returns its first character — test with `-is [string]` and wrap it in an array.
+- Windows PowerShell 5.1 `Resolve-DnsName` does not support the `-TimeoutSec` parameter; the script already handles this.
+- Wrap pipelined PowerShell results in `@()` before reading `.Count`: on some Windows PowerShell 5.1 builds `.Count` returns nothing for a single non-collection object (arrays and `$null` behave normally).
+- The script source file must carry a UTF-8 BOM (PS 5.1 reads a BOM-less file as ANSI and the Chinese comments then break parsing); set `[Console]::OutputEncoding = UTF8` at the top, otherwise a Chinese Windows writes stdout as GBK by default and cc or a pipe captures mojibake.
 
-## 7. 扩展功能
+## 7. Extended features
 
-- **到期监控**：脚本对已注册域名解析到期时间；可批量定期查竞品/心仪域名，列出「即将到期」清单评估收购。
-- **DNS / GitHub Pages 绑定**：注册域名 → 注册商 DNS 添加 CNAME（子域指向 `<user>.github.io`）或 A 记录（apex：185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153）→ Pages 设置里填 custom domain → 开启 HTTPS。
-- **批量节奏**：单轮约 20 个为宜（脚本内置 300ms 间隔），再多易触发限流。
+- **Expiry monitoring**: the script resolves the expiry date of registered domains; check competitors' or wanted domains in batches on a schedule and list an "expiring soon" set to evaluate acquisition.
+- **DNS / GitHub Pages binding**: register the domain → add a CNAME at the registrar's DNS (subdomain pointing to `<user>.github.io`) or A records (apex: 185.199.108.153 / 185.199.109.153 / 185.199.110.153 / 185.199.111.153) → enter the custom domain in the Pages settings → enable HTTPS.
+- **Batch pacing**: about 20 domains per round is sensible (the script sleeps 300 ms between requests); more than that easily triggers rate limiting.

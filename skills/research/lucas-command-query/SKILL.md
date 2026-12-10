@@ -1,95 +1,98 @@
 ---
 name: lucas-command-query
 description: >-
-  给定一个主题 / 想法 / 需求，先确认理解对不对，再调研市面上的商业产品、开源项目和相关论文，
-  然后把需求整理成带调研依据的清单，最后给出下一步意见与可行性方案（含推荐路线与风险）。
-  用户提到帮我调研这个需求、这个想法可行吗、市面上有没有人做过、竞品调研、同类产品、
-  开源有没有现成的、论文里有没有相关做法、需求整理、可行性分析、要不要做、怎么做、值不值得做、
-  立项前调研、research this idea、feasibility 时使用本技能——只要意图是「我想做一个东西，
-  先搞清楚别人做到哪、我们该怎么做」，就走本技能。
-version: "1.0.0"
-author: lucas
-user-invocable: true
-argument-hint: "[主题 / 想法 / 需求描述]"
-allowed-tools: Read, Write, Bash, WebSearch, WebFetch
+  Given a topic, idea, or requirement, first confirm the understanding is right,
+  then research commercial products, open-source projects, and related papers,
+  organize the requirement into an evidence-backed list, and finish with a
+  next-step opinion and feasibility plan (recommended route plus risks). Use when
+  the user mentions research this idea, is this idea feasible, has anyone built
+  this, competitive research, is there an open-source version, requirement
+  organization, feasibility analysis, should I build it, how should I build it,
+  is it worth building, or pre-project research.
+metadata:
+  version: "1.0.1"
+  author: lucas
+  user-invocable: "true"
+  command_hint: "[topic / idea / requirement description]"
+allowed-tools: Read Write Bash WebSearch WebFetch
 ---
 
-# lucas-command-query — 需求调研与可行性
+# lucas-command-query — Requirement Research and Feasibility
 
-**核心理念：调研的价值不在信息量，而在把「想做什么」翻译成「别人做到哪了、我们该怎么做」。理解错了，后面查得越全越亏。**
+**Core idea: the value of research is not the volume of information, but translating "what we want to build" into "how far others have already got, and what we should do". Get the understanding wrong and the more thoroughly you search, the more you lose.**
 
-## 主流程
-
-```
-理解确认 → 调研（产品 / 开源 / 论文）→ 需求整理（带依据）→ 意见与可行性方案 → 落盘
-```
-
-### 1. 理解确认
-
-先用两三句复述你理解的需求：
+## Main flow
 
 ```
-我认为你要做的是：<做什么>，给 <谁>，解决 <什么问题>。
-关键假设：<可能影响调研方向的 1-3 条>。
+Confirm understanding → Research (products / open source / papers) → Requirement write-up (with evidence) → Opinion and feasibility plan → Save to disk
 ```
 
-- 有**影响方向**的歧义（目标是什么、面向谁、必须私有化吗、有无硬约束）→ 一次问完，每题给候选答案
-- 没歧义或用户说“别问了先查” → 直接调研，把假设写进报告
-- 不要问调研本身能回答的问题（“市面上有竞品吗”就是任务本身）
+### 1. Confirm understanding
 
-### 2. 调研三条线
-
-| 线 | 查什么 | 关键判据 |
-|----|--------|---------|
-| 市面产品 | 谁在做、功能、定价/模式、用户评价与抱怨、演进方向 | 定位差异、价格带、**用户不满在哪**（差异化的入口） |
-| 开源项目 | GitHub / PyPI / HuggingFace 上的现成轮子 | 最近提交、release 节奏、issue 响应、维护者、许可证、改造成本 |
-| 论文（按需） | 技术类需求才查 arXiv / Google Scholar；只看方法与工程可达性 | 数据/算力门槛、SOTA 与真实链路的差距、有无代码 |
-
-要点：
-
-- **中英各查一轮**，加时间限定（近 1-2 年）
-- **star 数是弱信号**：18 个月没提交要明确写「疑似停更」；许可证影响能否商用，必须写
-- **数字必须可溯源**（star、价格、性能都标采集日期），查不到写 `(uncertain)`，不凭印象填
-- 技术类需求可复用 `skills/lucas-paper-search/scripts/search_papers.py` 做论文检索；不可用时用 WebSearch
-- **查不全就说查不全**，写进信息缺口
-
-### 3. 需求整理
-
-按层拆，条目要能验收：
-
-- **目标**：为什么做、什么算做成
-- **用户与场景**：谁用、什么时候用、现在怎么凑合
-- **功能需求**：逐条 `R1..Rn`，动词开头、可验收（不写“效果好”）
-- **约束**：预算、人力、时间、技术栈、部署形态、合规
-- **不做什么**：本版边界
-
-每条需求后面挂调研依据，并区分证据强度：
+Start by restating the requirement you understood in two or three sentences:
 
 ```
-R1 批量导入 —— 竞品 A/B 都有，用户抱怨集中在手动逐条（产品 A 差评、issue #12）  [有依据]
-R2 本地化部署 —— 客户合规要求；开源项目 C 可改造                                [推测]
-R3 延迟 <200ms —— 论文 D 报告 180ms，未含预处理，需实测                          [待验证]
+What I understand you want to build: <what>, for <whom>, solving <which problem>.
+Key assumptions: <1-3 items that may shift the research direction>.
 ```
 
-### 4. 意见与可行性方案
+- If there is ambiguity that **affects direction** (what the goal is, who it is for, must it be self-hosted, are there hard constraints) → ask everything in one round, giving candidate answers for each question
+- If there is no ambiguity, or the user says "stop asking, search first" → go straight to research and record the assumptions in the report
+- Do not ask questions the research itself can answer ("is there any competitor on the market" is the task itself)
 
-- **结论先行**：做 / 有条件做 / 不做或换角度，一句话理由
-- **方案对比**（至少两个，必须包含“不自己造”）：直接采购、基于开源改造、自研最小核心、换角度缩小范围；按能力覆盖、成本、上线时间、维护、锁定风险、合规来比
-- **推荐路线**：分步走，第一步是**能验证可行性的最小动作**（访谈、原型、拿开源跑通），不是先建大工程
-- **主要风险**：每条风险配一个一两周内能做完、判据可证伪的验证动作
-- **不做什么**：防止范围膨胀
+### 2. Three research tracks
 
-### 5. 落盘
+| Track | What to look for | Key criteria |
+|-------|------------------|--------------|
+| Commercial products | Who is building it, features, pricing/business model, user reviews and complaints, direction of evolution | Positioning differences, price bands, **where users are dissatisfied** (the entry point for differentiation) |
+| Open-source projects | Ready-made wheels on GitHub / PyPI / HuggingFace | Latest commit, release cadence, issue responsiveness, maintainers, license, cost of adaptation |
+| Papers (as needed) | Only for technical requirements: search arXiv / Google Scholar; look only at methods and engineering reachability | Data/compute barriers, gap between SOTA and the real pipeline, availability of code |
 
-写到 `./outputs/lucas-command-query/{slug}/{YYYYMMDDHHmmss}_{slug}.md`，frontmatter 含 `title` / `topic` / `generated_at` / `generator` / `uncertain_count`。
+Key points:
 
-报告结构固定为：需求理解 → 调研发现（产品 / 开源 / 论文）→ 需求整理（带依据）→ 意见与可行性方案 → 信息缺口 → 来源。
+- **Search once in Chinese and once in English**, with a time filter (last 1-2 years)
+- **Star counts are a weak signal**: with no commit for 18 months, state explicitly "likely abandoned"; the license decides whether commercial use is possible and must be reported
+- **Numbers must be traceable** (star counts, prices, performance all carry a collection date); if you cannot find it, write `(uncertain)` — never fill it in from impression
+- For technical requirements you may reuse `skills/lucas-paper-search/scripts/search_papers.py` for paper search; use WebSearch when it is unavailable
+- **If coverage is incomplete, say so** and record it under information gaps
 
-交付时只给路径 + 结论要点 + 最需要先验证的一点，不内联重复全文。
+### 3. Requirement write-up
 
-## 交付要求
+Break it down by layer; every item must be verifiable:
 
-- 结论先行，别只给一张竞品功能表
-- 区分事实与判断，未核实的标 `uncertain`
-- 段落和列表项在源码里一行写完，不按列宽折行
-- 交付末尾附一句后续衔接：需要深读论文用 `/lucas-pdf-parse` + `/lucas-paper-read`；要对外发布用 `/lucas-report-blog`
+- **Goal**: why build it, what counts as done
+- **Users and scenarios**: who uses it, when, how they cope today
+- **Functional requirements**: one by one `R1..Rn`, each starting with a verb, each verifiable (do not write "works well")
+- **Constraints**: budget, staffing, time, tech stack, deployment shape, compliance
+- **Out of scope**: the boundary of this version
+
+Attach research evidence to each requirement and distinguish the strength of the evidence:
+
+```
+R1 Bulk import — both competitors A/B have it; user complaints concentrate on manual one-by-one entry (negative review of product A, issue #12)  [evidenced]
+R2 Self-hosted deployment — customer compliance requirement; open-source project C can be adapted                                        [inferred]
+R3 Latency <200ms — paper D reports 180ms, excluding preprocessing, needs measurement                                                  [to verify]
+```
+
+### 4. Opinion and feasibility plan
+
+- **Conclusion first**: do it / do it conditionally / do not do it or reframe, with a one-sentence reason
+- **Option comparison** (at least two, and "do not build it yourself" must be one of them): buy directly, adapt an open-source project, build a minimal core in-house, reframe to shrink scope; compare on capability coverage, cost, time to launch, maintenance, lock-in risk, compliance
+- **Recommended route**: step by step, where the first step is **the smallest action that can validate feasibility** (interviews, a prototype, getting the open-source project running) — not building a large system first
+- **Main risks**: every risk gets a validation action that can be completed within one or two weeks and whose criterion is falsifiable
+- **Out of scope**: prevent scope creep
+
+### 5. Save to disk
+
+Write to `./outputs/lucas-command-query/{slug}/{YYYYMMDDHHmmss}_{slug}.md`, with frontmatter containing `title` / `topic` / `generated_at` / `generator` / `uncertain_count`.
+
+The report structure is fixed: requirement understanding → research findings (products / open source / papers) → requirement write-up (with evidence) → opinion and feasibility plan → information gaps → sources.
+
+On delivery give only the path + the key points of the conclusion + the one thing that most needs validating first; do not inline the full text again.
+
+## Delivery requirements
+
+- Conclusion first; do not deliver nothing but a competitor feature table
+- Separate facts from judgements; mark anything unverified as `uncertain`
+- Write paragraphs and list items on a single source line; do not wrap at column width
+- End the deliverable with one follow-up handoff line: to deep-read papers use `/lucas-pdf-parse` + `/lucas-paper-read`; to publish externally use `/lucas-report-blog`

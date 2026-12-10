@@ -1,68 +1,68 @@
-# 查新与现有技术对比（search）
+# Novelty Search and Prior-Art Comparison (search)
 
-## 必做时机
+## When it must run
 
-在交底书 **1.1 现有技术** 定稿前执行；创意审核后若用户关心重复风险也应执行。
+Before the disclosure's **1.1 prior art** is finalized; also run it after the idea review when the user is concerned about duplication risk.
 
-## 检索渠道（优先国知局，再降级）
+## Search channels (CNIPA first, then fall back)
 
-### A. 中国专利公布公告（优先）
+### A. China Patent Publication and Announcement Gazette (preferred)
 
-1. **站点**：http://epub.cnipa.gov.cn/（仅 `epub.cnipa.gov.cn`）
-2. **工具**：`python3 ${SKILL_DIR}/tools/cnipa_epub_search.py {词块}`
-3. **检索词（生成命令前必做）**
+1. **Site**: http://epub.cnipa.gov.cn/ (only `epub.cnipa.gov.cn`)
+2. **Tool**: `python3 ${SKILL_DIR}/scripts/cnipa_epub_search.py {term-block}`
+3. **Search terms (mandatory before generating the command)**
 
-   - 从本案方案归纳 **2～8 个相关语义块**（术语、名词短语、名动组合）
-   - **禁止**整句长中文作唯一参数
-   - **每次 Bash 只传一个词块**；2～8 块对应 2～8 次独立调用
-   - Agent 自行按 `pub_number` 合并 `EPUB_HITS_JSON`
+   - Distill **2–8 relevant semantic blocks** from this case's solution (terms, noun phrases, noun-verb combinations)
+   - **Never** pass a long Chinese sentence as the only argument
+   - **One term block per Bash call**; 2–8 blocks correspond to 2–8 independent calls
+   - The Agent merges `EPUB_HITS_JSON` by `pub_number` on its own
 
-   示例：
+   Example:
 
    ```bash
-   python3 ${SKILL_DIR}/tools/cnipa_epub_search.py 知识库
-   python3 ${SKILL_DIR}/tools/cnipa_epub_search.py 检索增强
-   python3 ${SKILL_DIR}/tools/cnipa_epub_search.py 大语言模型
+   python3 ${SKILL_DIR}/scripts/cnipa_epub_search.py 知识库
+   python3 ${SKILL_DIR}/scripts/cnipa_epub_search.py 检索增强
+   python3 ${SKILL_DIR}/scripts/cnipa_epub_search.py 大语言模型
    ```
 
-4. **依赖**（可选）：
+4. **Dependencies** (optional):
 
    ```bash
-   pip install -r ${SKILL_DIR}/tools/requirements-cnipa.txt
+   pip install -r ${SKILL_DIR}/scripts/requirements-cnipa.txt
    python -m playwright install chromium
    ```
 
-5. **解析**：stdout 唯一一行 `EPUB_HITS_JSON:` + JSON 数组；按 `pub_number` 去重合并
+5. **Parsing**: stdout carries exactly one line `EPUB_HITS_JSON:` + a JSON array; deduplicate and merge by `pub_number`
 
-6. **`abstract` 必用**：对每条非空 `abstract`，须先理解再概括写入查新笔记与 1.1；禁止仅凭标题臆造；禁止大段粘贴官方摘要
+6. **`abstract` must be used**: for every non-empty `abstract`, first understand it, then write a digested summary into the novelty notes and 1.1; never guess from the title alone; never paste long excerpts of the official abstract verbatim
 
-7. **降级**：命令失败、超时、无 Playwright、空数组 → 进入 B
+7. **Fallback**: command failure, timeout, no Playwright, or an empty array → go to B
 
-### B. WebSearch / Google Patents（降级）
+### B. WebSearch / Google Patents (fallback)
 
-- Google Patents：`https://patents.google.com/patent/CN…/en`
-- Google Scholar：中文学术补充
-- 每条记录须 **可核验 URL**，禁止编造
+- Google Patents: `https://patents.google.com/patent/CN…/en`
+- Google Scholar: supplementary academic sources
+- Every record must carry a **verifiable URL**; fabrication is forbidden
 
-## 分析要求
+## Analysis requirements
 
-对高度相关现有技术逐项记录：
+For each highly relevant prior-art item, record:
 
-- 专利号 / 文献标识
-- 技术方案要点（与国知局 abstract 一致）
-- 应用场景
-- 局限性
-- 公开源 URL
+- Patent number / literature identifier
+- Key points of the technical solution (consistent with the CNIPA abstract)
+- Application scenario
+- Limitations
+- Public source URL
 
-## 与本案对比
+## Comparison with this case
 
-输出 **《查新与区别分析》**：
+Output a **《查新与区别分析》** (novelty and distinction analysis):
 
-- 最接近现有技术 1–3 件
-- 本案区别特征
-- 重复/新颖性 **初步** 风险（高/中/低 + 理由）
-- 建议写入交底书 1.1 / 1.2 / 第四章的要点
+- The 1–3 closest prior-art items
+- The distinguishing features of this case
+- **Preliminary** duplication/novelty risk (high / medium / low + reasoning)
+- The points recommended for writing into disclosure 1.1 / 1.2 / Chapter 4
 
-## 写入交底书
+## Writing into the disclosure
 
-查新结论须写入 **第一章 1.1**（分类 + URL + 消化后概括）及 **区别论述**（第四、五章回扣）。
+Novelty conclusions must be written into **Chapter 1, 1.1** (classification + URL + digested summary) and the **distinction discussion** (echoed in Chapters 4 and 5).

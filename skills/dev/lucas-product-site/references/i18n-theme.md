@@ -1,31 +1,31 @@
-# 多语言与主题
+# Internationalization and theme
 
-## 语言
+## Language
 
-- 默认中文在 `/`，英文在 `/en/`；两个语言的页面结构一致，字段来自同一份 `product.json`。
-- `src/i18n/ui.ts` 只放界面词条（导航、按钮、标题等），产品事实放数据文件。
-- 数据里的 `{ zh, en }` 字段成对维护；缺译文时显示 fallback 并在 `docs/data-sources.md` 记录，不把未确认译文当成正式事实。
-- 日期与数字格式按语言输出；中文用 `YYYY年M月D日`，英文用 `MMM D, YYYY`，避免两套语言共用一种格式。
-- head 里为每页输出 hreflang 与 x-default。
+- Chinese is the default at `/`, English at `/en/`; both languages share the same page structure and read fields from the same `product.json`.
+- `src/i18n/ui.ts` holds interface strings only (navigation, buttons, headings); product facts live in the data files.
+- Maintain the `{ zh, en }` fields in the data as pairs; when a translation is missing, show a fallback and record it in `docs/data-sources.md` — never treat an unconfirmed translation as official fact.
+- Format dates and numbers per language: Chinese follows the year-month-day order with a CJK unit character after each part, English uses `MMM D, YYYY`; never let the two languages share a single format.
+- Emit hreflang and x-default in the head of every page.
 
-## 主题
+## Theme
 
-- 颜色、字体、间距、圆角、阴影集中在 `src/styles/tokens.css`。
-- `:root` 为浅色，`:root[data-theme='dark']` 覆盖深色；系统偏好只在用户未手动选择时生效。
-- 用户选择存 `localStorage`，同时设置 `data-theme`；手动选择优先于系统。
-- 在 `<head>` 内联一小段脚本先设置 `data-theme`，避免页面先亮后暗的 FOUC。
-- 截图场景用 `?theme=light|dark` 覆盖本地存储，保证截图可复现。
+- Colors, fonts, spacing, radius, and shadows live together in `src/styles/tokens.css`.
+- `:root` is light and `:root[data-theme='dark']` overrides for dark; the system preference applies only while the user has not chosen manually.
+- Store the user's choice in `localStorage` and set `data-theme` at the same time; a manual choice outranks the system.
+- Inline a small script inside `<head>` that sets `data-theme` first, to avoid the light-then-dark FOUC.
+- For screenshots, `?theme=light|dark` overrides local storage so captures are reproducible.
 
-## 可访问性
+## Accessibility
 
-- 主题按钮标注当前状态与切换后的状态，不只是图标。
-- 语言切换保留当前页面路径，`/` 与 `/en/` 互换，避免把用户丢回首页。
-- 主题对比度检查正文与弱文本；深色不是把颜色简单反转。
-- 尊重 `prefers-reduced-motion`，减少动画而不是完全依赖动效表达信息。
+- The theme button states the current state and the state it switches to, not just an icon.
+- The language switch keeps the current page path, swapping `/` and `/en/`, so users are not dropped back to the homepage.
+- Check theme contrast for body text and muted text; dark mode is not a simple color inversion.
+- Respect `prefers-reduced-motion`; reduce animation rather than relying entirely on motion to convey information.
 
-## 常见坑
+## Common pitfalls
 
-- 在组件里写死颜色，导致主题切换无效。
-- 只在 body 上切主题，head 里的 meta/OG 不同步。
-- 英文页面沿用中文标点与日期格式。
-- 用客户端渲染包住整页内容，导致爬虫首屏拿不到文本。
+- Hard-coding colors inside components, which breaks theme switching.
+- Switching the theme only on `body` while head meta/OG tags fall out of sync.
+- English pages keeping Chinese punctuation and date formats.
+- Wrapping the whole page in client-side rendering, so crawlers get no above-the-fold text.

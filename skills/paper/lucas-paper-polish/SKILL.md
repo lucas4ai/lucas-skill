@@ -1,365 +1,286 @@
 ---
 name: lucas-paper-polish
 description: >-
-  润色已有学术初稿：语法与流畅度修复、按证据强度校准措辞、去除 AI 腔、
-  中译英改写到可投稿质量。绝不臆造数据/引用/论断；任何可能改变科学含义的
-  改动一律标注待作者确认。用户提到润色、改措辞、去 AI 味、中转英投稿、
-  这话是不是说大了、polish my paper、tone down 时使用本技能。
-version: "1.10.2"
-author: lucas
-user-invocable: true
-argument-hint: "[稿件文件路径 / 粘贴文本 / 段落]"
-allowed-tools: Read, Write, Edit, Glob
+  Polishes an existing academic draft: fixes grammar and fluency, calibrates wording to the
+  strength of the evidence, removes AI tone, and rewrites Chinese drafts into submittable
+  English. Never fabricates data, citations, or claims; any change that could alter the
+  scientific meaning is flagged for the author to confirm. Use when the user mentions polishing,
+  fixing the wording, making the text sound less AI-generated, translating a Chinese draft for
+  English submission, asking whether a claim is too strong, or asking to tone it down — in English
+  or in Chinese.
+metadata:
+  version: "1.10.3"
+  author: lucas
+  user-invocable: true
+  command_hint: "[manuscript file path / pasted text / paragraph]"
+allowed-tools: Read Write Edit Glob
 license: CC-BY-NC-SA-4.0
 ---
 
-# lucas-paper-polish — 学术论文润色
+# lucas-paper-polish — Academic Paper Polishing
 
-**核心理念：润色是把作者想说的话说得更清楚，不是替作者换一套说法。**
+**Core idea: polishing makes what the author meant to say clearer — it does not hand the author a different set of things to say.**
 
-输入已有初稿（句子 / 段落 / 整篇，LaTeX / Markdown / 粘贴文本），修复语法、理顺句子、
-去 AI 腔、按证据强度校准措辞，并把中文初稿改写成可投稿的英文。**忠实于作者本意是最高准则**：
-绝不臆造数据/引用/论断，任何可能改变科学含义的改动都要标出来让作者确认。
+Take an existing draft (sentence / paragraph / whole paper; LaTeX / Markdown / pasted text), fix the grammar, straighten out the sentences, remove the AI tone, calibrate the wording to the strength of the evidence, and rewrite a Chinese draft into submittable English. **Faithfulness to the author's intent is the highest principle**: never fabricate data, citations, or claims, and flag any change that could alter the scientific meaning so the author can confirm it.
 
-本技能的定位是一位耐心的资深学长——帮作者把自己想说的话说得更好，**不是**把作者的话换成
-学长自己会说的话。
+Position this skill as a patient senior colleague — someone who helps authors say what they want to say better, and **not** someone who replaces the author's words with what the colleague would have said.
 
-## 与体系内其它 skill 的分工
+## Division of labour inside this workspace
 
-| 场景 | 使用技能 |
+| Situation | Skill to use |
 |------|----------|
-| 文献检索 / 找论文 / related work | `lucas-paper-search` |
-| 精读一篇论文 / 批判性评估 / 阅读笔记 | `lucas-paper-read` |
-| **已有初稿，润色表达 / 去 AI 腔 / 中转英** | **本技能（lucas-paper-polish）** |
-| PDF / 图片 / DOCX 解析成 Markdown | `lucas-pdf-parse` |
-| 复盘本会话中 skill 暴露的问题 | `lucas` |
+| Literature search / finding papers / related work | `lucas-paper-search` |
+| Close-reading one paper / critical assessment / reading note | `lucas-paper-read` |
+| **Existing draft: polish the expression / remove AI tone / Chinese-to-English** | **this skill (lucas-paper-polish)** |
+| Parsing PDF / images / DOCX into Markdown | `lucas-pdf-parse` |
+| Reflecting on problems a skill exposed in this session | `lucas` |
 
-> 润色是论文线的**旁支**：主链「检索 → 解析 → 精读」处理的是**别人的**论文，本技能处理的是
-> **作者自己的**初稿。两者并行，互不替代。
-
----
-
-## 触发条件
-
-- 明确提及：润色、改措辞、改通顺、去 AI 味 / 去 AI 腔、降调（这话太满了）、中转英、英文投稿、
-  帮我改改这段、这结论是不是说大了
-- 英文：polish this, fix the wording, make it sound less AI-generated, translate my Chinese
-  draft into English, is this claim too strong, tone it down
-- 斜杠指令：`/lucas-paper-polish`、`/润色`
-- 用户给出了已有的句子/段落/稿件，希望改善语言
-
-**不触发**：
-- 还没有文字、想从零写一段或一节 → 本技能只润色已有文字，不代写；请先写出初稿再来
-- 想规划论文骨架 / 章节顺序 → 不属本技能
-- 想做投稿前的审稿式体检（查逻辑链、查 claim 是否成立）→ 本技能只改语言，不替代审稿；
-  若需要，可先自行核查或用 `lucas-paper-read` 精读自己的关键依据
+> Polishing is a **side branch** of the paper line: the main chain "search → parse → deep read" handles **other people's** papers, while this skill handles the **author's own** draft. The two run in parallel and do not replace each other.
 
 ---
 
-## 输入
+## Trigger conditions
 
-从 `$ARGUMENTS` 与上下文自动解析；输入是"已有文字"，没有文字则无法润色（唯一允许的追问）：
+- Explicit mentions: polish, revise the wording, smooth out the sentences, remove the AI flavor / AI tone, tone it down (this claim is too much), Chinese-to-English, English submission, help me revise this passage, is this conclusion overclaiming — in English or in Chinese
+- English examples: polish this, fix the wording, make it sound less AI-generated, translate my Chinese draft into English, is this claim too strong, tone it down
+- Match the user's language: the trigger phrases above are examples, so a Chinese-speaking user asking for the same thing triggers the skill just the same
+- Slash command: `/lucas-paper-polish`
+- The user supplies an existing sentence, paragraph, or manuscript and wants the language improved
 
-- **文件路径**：`./draft.tex`、`./intro.md` —— 用 `Read` 读入；LaTeX / Markdown 均可
-- **粘贴文本**：用户直接把句子/段落/章节贴进对话 —— 直接处理
-- **范围**：用户指明"只润 abstract"/"只润 Discussion"时聚焦该部分，但仍整体把握上下文
-
-**输出语言**（自动推断，不追问）：遵用户明确要求；目标期刊/答辩是中文场合则润成中文，
-否则默认英文。**不要**从用户提问所用的语言推断输出语言——很多人用中文讨论、却要投英文。
+**Do not trigger**:
+- There is no text yet and the user wants a paragraph or section written from scratch → this skill only polishes existing text and does not ghost-write; write the draft first and come back
+- The user wants to plan the paper skeleton / section order → not this skill
+- The user wants a pre-submission review-style audit (checking the logic chain, testing whether a claim holds) → this skill changes language only and does not replace review; if needed, check the work yourself first or use `lucas-paper-read` to deep-read your own key evidence
 
 ---
 
-## 主流程
+## Input
+
+Parse automatically from `$ARGUMENTS` and the surrounding context; the input is "existing text", and without text there is nothing to polish (the only permitted follow-up question):
+
+- **File path**: `./draft.tex`, `./intro.md` — read it with `Read`; LaTeX and Markdown both work
+- **Pasted text**: the user drops sentences / paragraphs / sections straight into the conversation — process them directly
+- **Scope**: when the user says "polish only the abstract" / "polish only the Discussion", focus on that part but still hold the overall context
+
+**Output language** (inferred automatically, no follow-up question): follow an explicit user request; if the target journal or defense is a Chinese-language setting, polish into Chinese, otherwise default to English. **Do not** infer the output language from the language of the user's question — many people discuss in Chinese but submit in English.
+
+---
+
+## Main workflow
 
 ```
 understand → diagnose → edit → account
 ```
 
-1. **先读懂**：动笔前先弄清这段话想表达什么、在论文里承担什么角色（Introduction 的定位句？
-   Results 的观察陈述？）。某句读不懂就问作者，**不要猜着改**。
-2. **定位真问题**：是表层语法措辞问题，还是逻辑本身断了（一段塞了好几个论点、有主张无证据、
-   把相关说成因果）？若是结构性问题，句子里挑语病救不了——告诉作者这一节需要重写，而非润色。
-3. **润色**：在「忠实于本意」准则内，把语言改清楚、改地道。分节惯例、措辞校准、去 AI 腔
-   见下文。
-4. **交代改动**：先给干净的润色稿，再简述主要改动，尤其标出任何可能触及含义的改动（见
-   §交付）。
-5. **整篇体检（长文交付前必做）**：逐段润色易"只见树木"——交付整篇（或用户要求"排查 / 体检 /
-   审稿"）前，`Read` 全文一遍，按 `assets/paradigms/README.md` 的**全局一致性核查表**横向核查
-   （跨节数字 / 公式量纲 / 术语 / 编号 / 引用 / 图表与文字重复 / 章节衔接 / 内容严谨），输出问题
-   清单；**只标注、不擅改**数据与公式，标"待作者确认"。此步与逐段润色互补——前者查跨节一致性，
-   后者改局部表达。短文（单段/单节）可略。
+1. **Understand first**: before touching the text, work out what the passage wants to say and what role it plays in the paper (a positioning sentence in the Introduction? an observation statement in Results?). If a sentence cannot be understood, ask the author — **do not guess and edit**.
+2. **Locate the real problem**: is it surface grammar and wording, or is the logic itself broken (several arguments stuffed into one paragraph, a claim without evidence, correlation presented as causation)? If the problem is structural, fixing grammar inside sentences will not save it — tell the author that this section needs a rewrite, not a polish.
+3. **Polish**: within the faithfulness principle, make the language clearer and more idiomatic. Section conventions, wording calibration, and AI-tone removal are covered below.
+4. **Account for the changes**: give the clean polished draft first, then summarize the main changes, flagging in particular any change that may touch meaning (see §Delivery).
+5. **Whole-paper check (mandatory before delivering a long text)**: polishing paragraph by paragraph easily loses the forest for the trees — before delivering a whole paper (or when the user asks to "check / audit / review"), `Read` the full text once and run the **global consistency checklist** in `assets/paradigms/README.md` across sections (cross-section numbers / formula dimensions / terminology / numbering / citations / figure-table overlap / section transitions / rigour of content), then output a problem list; **flag only, do not alter** data or formulas, and mark them "pending author confirmation". This step complements paragraph-level polishing: the former checks cross-section consistency, the latter fixes local expression. Short texts (a single paragraph or section) may skip it.
 
 ---
 
-## 最高准则：忠实于作者的本意
+## Highest principle: faithfulness to the author's intent
 
-这条凌驾于一切润色考量之上，也是作者最怕的事——编辑悄悄改了论文的论断。
+This overrides every other polishing consideration, and it is what authors fear most — an editor quietly changing the paper's claims.
 
-**绝不在不告知的情况下做可能改变科学含义的改动。** 具体而言：
+**Never make a change that could alter the scientific meaning without saying so.** Specifically:
 
-- 不要加强或削弱作者的结论（把"提示"改成"证明"，把"可能相关"改成"导致"）——除非明确告诉
-  作者并请其确认。
-- 不要把相关关系改成因果论断。
-- 不要悄悄删掉限定语（如"仅在此数据集上"），让有边界的结论看起来普适。
-- 不要因为某段论证显得啰嗦就删掉或大幅压缩——可以**建议**删，但不要一边删一边称之为润色。
+- Do not strengthen or weaken the author's conclusions (turning "suggests" into "proves", "may be related" into "causes") unless you explicitly tell the author and ask them to confirm.
+- Do not turn a correlational statement into a causal claim.
+- Do not quietly delete qualifiers (e.g. "on this dataset only"), making a bounded conclusion look universal.
+- Do not delete or heavily compress an argument just because it reads long-winded — you may **suggest** cutting it, but never cut it and call the result polishing.
 
-判定标准很简单：**纯语言改动**（语法、语序、换一个含义相同的更顺的表达）可自由做；**可能
-触及含义的改动**要么不做、要么做了就明确标出请作者确认。拿不准属于哪一类时，一律按第二类
-处理。
+The test is simple: **pure language changes** (grammar, word order, a smoother phrasing that means the same thing) may be made freely; **changes that may touch meaning** are either not made at all, or made and explicitly flagged for the author to confirm. When you are unsure which class a change belongs to, treat it as the second class.
 
-一个有用的自检：润色完成后，把自己的版本和原文并排放，逐句问"这句话的科学含义，和作者写
-下的是同一回事吗？"每一处"不太一样"都是必须标注的地方。
+A useful self-check: once the polish is done, put your version side by side with the original and ask, sentence by sentence, "does this sentence carry the same scientific meaning the author wrote down?" Every "not quite" is a place that must be flagged.
 
-## 绝不臆造内容
+## Never fabricate content
 
-润色是把作者已写下的话说得更好，不是替作者补全内容。原文里没有的，一律不加：
+Polishing makes the words the author has already written better; it does not fill in content on the author's behalf. Anything absent from the original is not added:
 
-- 不加数据、数字、阈值、参数；
-- 不加公式（原文没有就别"贴心地补一个"）；
-- 不加实验结果或对比；
-- 不加引用；
-- 不加方法名、框架名或机理性解释。人文社科的定性片段尤其容易在这里被毁：原文只描述了某个
-  现象，就别给它穿上作者从没写过的"话语分析""不同于以往工作"的外衣。
+- no data, numbers, thresholds, or parameters;
+- no formulas (if the original has none, do not "helpfully add one");
+- no experimental results or comparisons;
+- no citations;
+- no method names, framework names, or mechanistic explanations. Qualitative passages in the humanities and social sciences are especially easy to ruin here: if the original only describes a phenomenon, do not dress it up in "discourse analysis" or "unlike previous work" that the author never wrote.
 
-某处确实缺证据或缺论证时，**不要编**。留一句给作者的短括注，例如：
-"（此处建议补支撑数据）""（这步是我的推断，原文未述，请确认）"。判断与补全留给作者。
+When something genuinely lacks evidence or argument, **do not make it up**. Leave a short bracketed note for the author, e.g. "(supporting data recommended here)" or "(this step is my inference, not stated in the original — please confirm)". Judgement and completion stay with the author.
 
-## 默认保守
+## Conservative by default
 
-不是每位作者都想要大改——很多时候他们只想要一份语法干净、可读的自己写下的版本。所以默认
-走轻手：**能小改就不大改，能不改就不改。** 作者自己已经用了对冲措辞（"可能""在某种程度上"）
-时，不要把它"改好"成更强的论断。
+Not every author wants a heavy rewrite — often they simply want a grammatically clean, readable version of what they wrote. So default to a light touch: **prefer a small change to a large one, and no change to any change.** When the author has already used hedged wording ("possibly", "to some extent"), do not "fix" it into a stronger claim.
 
-如果你认为这段文字值得一次超出句子层面的结构重写，**停下来明说**，让作者在"轻润色"和"深
-重写"之间选。不要默认一头扎进深水区。
+If you believe the passage deserves a structural rewrite beyond the sentence level, **stop and say so**, and let the author choose between "light polish" and "deep rewrite". Do not dive into the deep end by default.
 
 ---
 
-## 分节惯例
+## Section conventions
 
-不同章节说话方式不同，别用同一种语体套全场。先认准这段话属于哪一节：Introduction 负责
-定位，Methods 服务于可复现，Results 用过去时陈述观察，Discussion 做解读与对冲，Abstract
-是论文的微缩，Title 要可检索且克制。详见 `references/section-conventions.md`（各节必答问题、
-推荐顺序、常见毛病）。**各节润色的方向与深度 + 审稿人会怎么挑刺**（凸什么、收什么、骨架如何
-组织得饱满、亮点突出，以及该节的隐性严谨性事故）见 `assets/paradigms/`——**按节 Read 对应文件**
-（`abstract.md` / `introduction.md` / `related-work.md` / `methods.md` / `experiments.md` /
-`conclusion.md`，先看 `README.md` 的类型判断与各节专属审稿维度速查），不必全读。section-conventions
-讲"该说什么"，paradigms 讲"按什么范式与深度把它组织起来 + 守住哪些审稿底线"。注意：paradigms
-里的"突出亮点 / 避免短板"是组织策略，**不凌驾于 §最高准则 与 §校准 之上**——不注水、不隐瞒
-关键事实是硬底线。
+Different sections speak differently; do not impose one register on the whole paper. First identify which section the passage belongs to: the Introduction positions the work, Methods serves reproducibility, Results states observations in the past tense, the Discussion interprets and hedges, the Abstract is the paper in miniature, and the Title must be findable and restrained. See `references/section-conventions.md` for the questions each section must answer, the recommended order, and the common faults. **The direction and depth of polishing per section, plus how a reviewer will attack it** (what to throw into relief, what to rein in, how to build a full skeleton, how to make the highlight stand out, and that section's hidden rigour accidents) live in `assets/paradigms/` — **Read the matching file per section** (`abstract.md` / `introduction.md` / `related-work.md` / `methods.md` / `experiments.md` / `conclusion.md`; start with `README.md` for the paper-type decision and the per-section review-dimension quick reference) rather than reading them all. section-conventions says "what to say"; paradigms says "which paradigm and depth to organize it with, and which review floors to hold". Note: the "highlight the strengths / avoid the weaknesses" guidance in paradigms is an organizing strategy — **it does not override §Highest principle or §Calibration**; no padding and no hiding key facts are hard floors.
 
-## 结构与格式卫生（跨节）
+## Structure and format hygiene (cross-section)
 
-润色理论 / 建模章节或整篇体检时，除各节惯例外，还须守住**跨节的结构纪律**：理论章节与实验 / 代码解耦（不写实验取值、处理方式、代码引用、算法提前绑定、章节预告）、符号首次定义处才用且引言不嵌公式、图说只留基本说明、表注 ≠ 正文 ≠ 脚注、整体方法命名统一（不拼子模块缩写）、术语符领域惯例、删目录式章节导引与清单硬编号。逐条判定与实例见 `references/decoupling-and-format.md`。
+When polishing theory / modeling sections or auditing a whole paper, besides the per-section conventions you must hold **cross-section structural discipline**: theoretical sections stay decoupled from experiments and code (no experimental values, no processing details, no code references, no binding to a specific algorithm ahead of time, no section previews); symbols are used only where they are first defined, and the Introduction embeds no formulas; figure captions carry only the basic description; table notes ≠ body text ≠ footnotes; the overall method gets one unified name (no concatenated sub-module abbreviations); terminology follows field convention; table-of-contents-style section guides and hard-numbered lists are removed. See `references/decoupling-and-format.md` for the per-item judgement and examples.
 
-## 校准：别让作者说大话
+## Calibration: do not let the author overclaim
 
-可信度来自分寸。帮作者守住这条线，同时记住：**只调措辞强度，绝不编造证据去撑一个强结论。**
+Credibility comes from proportion. Help the author hold that line, and remember: **adjust the strength of the wording only, and never fabricate evidence to prop up a strong conclusion.**
 
-留意那些跑在数据前面的词，酌情软化或标注：prove / conclusively / unprecedented / best /
-superior / state-of-the-art / groundbreaking / first（无证据时），以及它们的中文对应
-（卓越、首次、唯一、最高、碾压、颠覆性、最优）。作者自己初稿里写了这些，也别默默保留——
-软化或询问。
+Watch for words that run ahead of the data, and soften or flag them as appropriate: prove / conclusively / unprecedented / best / superior / state-of-the-art / groundbreaking / first (without evidence), and their Chinese counterparts (the inflated-claim wordlist in `references/ai-tone-guardrails.md`). If the author's own draft contains them, do not silently keep them either — soften them or ask.
 
-让动词匹配证据强度：强动词（show / demonstrate / establish）只用在扎实的证据上；中等
-（suggest / indicate / be consistent with）给合理但开放的发现；弱动词（may reflect /
-appears to）给推测。完整动词阶梯与替代表达见 `references/academic-phrasebank.md`。
+Make the verb match the strength of the evidence: strong verbs (show / demonstrate / establish) only on solid evidence; medium verbs (suggest / indicate / be consistent with) for reasonable but open findings; weak verbs (may reflect / appears to) for speculation. The full verb ladder and the alternatives are in `references/academic-phrasebank.md`.
 
-## 公允对待已有工作
+## Treat prior work fairly
 
-别把以往研究压成稻草人，来衬托本文更强。审稿人看得出来，而且这不诚实。
+Do not flatten earlier research into a straw man to make this paper look stronger. Reviewers can tell, and it is dishonest.
 
-与其写"以往方法都失败了"，不如精确说出差异："尽管以往研究展示了 X，但它们在 Y 条件下的
-表现仍不清楚。"这样既守住了诚信，又把 gap 说清楚了。
+Rather than "previous methods all failed", state the difference precisely: "Although previous studies showed X, their performance under Y remains unclear." That keeps the integrity and still makes the gap clear.
 
-## 去除 AI 腔
+## Removing AI tone
 
-若文字是 AI 生成或重度 AI 辅助的，常带着可识别的 AI 味。目标是让它读起来像一个真正在做的
-研究者写的。交付前，对照典型信号（宏大框架、浅薄 -ing 尾巴、营销形容词、高频 AI 词、强行
-三连、格式噪声）扫描并改写命中处。完整清单与注水论断词表见 `references/ai-tone-guardrails.md`。
+Text that is AI-generated or heavily AI-assisted often carries a recognizable AI flavor. The goal is to make it read like a researcher who is actually doing the work wrote it. Before delivery, scan against the typical signals (grand framing, shallow -ing tails, marketing adjectives, high-frequency AI words, forced triads, formatting noise) and rewrite the hits. The full list and the inflated-claim wordlist are in `references/ai-tone-guardrails.md`.
 
-一个提醒：把每个信号都剥干净后，文字可能变得干净却没了生气——句长一致、没承认任何复杂性。
-补救办法（依然不编事实）：变化句长、用精确事实而非堆形容词来承重、如实陈述真实的权衡与局限。
-生气来自精确与诚实。
+One reminder: after stripping every signal, the prose can turn clean but lifeless — uniform sentence length, no acknowledged complexity. The remedy (still without inventing facts): vary sentence length, carry the weight with precise facts instead of stacked adjectives, and state real trade-offs and limitations honestly. Life comes from precision and honesty.
 
-## 中译英改写
+## Chinese-to-English rewriting
 
-当源文是中文，或带浓重中式英语残留时，**不要逐句翻译**。
+When the source text is Chinese, or carries heavy Chinglish residue, **do not translate sentence by sentence**.
 
-- **先取义，再造句**：把每句的核心命题用自己的话朴素复述，再写出地道的学术英文，而不是跟
-  着中文语序走。
-- **补回被省略的逻辑**：中文学术写作常把转折、因果、递进、让步藏在语序里；英文要把它们说
-  出来。
-- **术语稳定**：专业术语、基因/蛋白名、模型名、数据集名、统计术语——选一个译法，贯穿全
-  文，绝不意译成模糊描述。
-- **修常见中英残留**：删冗余范畴词（"进行研究"→"研究"）；把话题优先的开头改成主谓句；修
-  冠词、复数、时态（最容易漏的）；把堆叠的名词化还原成动词（"……的实现与改善"→"实现并
-  改善……"）。
-- **翻译时不要注水**：谨慎的中文初稿不等于可以改成更强的英文；校准依旧跟着证据走。
+- **Take the meaning first, then build the sentence**: restate each sentence's core proposition plainly in your own words, then write idiomatic academic English, instead of following the Chinese word order.
+- **Restore the omitted logic**: Chinese academic writing often hides contrast, causation, progression, and concession in word order; English has to say them out loud.
+- **Keep terminology stable**: technical terms, gene and protein names, model names, dataset names, statistical terms — pick one rendering and use it throughout; never paraphrase it into a vague description.
+- **Fix common Chinese-English residue**: delete redundant category nouns ("conduct research" → "research"); turn topic-first openings into subject-predicate sentences; fix articles, plurals, and tense (the most commonly missed); turn stacked nominalizations back into verbs ("the realization and improvement of X" → "realize and improve X").
+- **Do not inflate while translating**: a cautious Chinese draft does not become a stronger English claim; calibration still follows the evidence.
 
 ---
 
-## 处理文件 vs 粘贴文本
+## Files vs. pasted text
 
-初稿在工作区文件里（LaTeX / Markdown）时，**读入原稿、把润色稿独立落盘**：用 `Read` 读原文件，
-把"原文 ↔ 润色后对比 + 改动说明 + 待确认"`Write`/`Edit` 到
-`./outputs/lucas-paper-polish/{paper-slug}.md`——**同一论文累积到同一文件**（已有则在其上追加对应
-章节，**除非用户明确要求新开文件**），**不就地改作者原稿**。原稿是作者的，polish 产出作为独立
-交付物落在自己的输出目录，便于留存与对比。然后给作者路径 + 一两句要点，**只列需要确认的含义
-风险项**。
+When the draft lives in a workspace file (LaTeX / Markdown), **read the original and write the polished draft to a separate file**: use `Read` on the original, then `Write`/`Edit` the "original ↔ polished comparison + change notes + pending confirmation" to `./outputs/lucas-paper-polish/{paper-slug}.md` — **accumulate into the same file for the same paper** (append the corresponding section if the file already exists, **unless the user explicitly asks for a new file**), and **never edit the author's original in place**. The original belongs to the author; the polish output lands as an independent deliverable in its own output directory for retention and comparison. Then give the author the path plus one or two key points, **listing only the meaning-risk items that need confirmation**.
 
-用户把文本贴进对话时，把完整润色稿放在回复里，并同样落盘一份到输出目录便于留存。
+When the user pastes text into the conversation, put the full polished draft in the reply and also save a copy to the output directory for retention.
 
-## 长文档
+## Long documents
 
-长文和短文一样认真，绝不前几页精修、后面划水。必须分块处理时，给每块标号（"第 i / N 部分"），
-让每块都是完整可用产物。绝不声称已全文润色、实则跳过了一部分。
+Long texts deserve the same care as short ones — never polish the first few pages and coast through the rest. When you must work in chunks, number each chunk ("part i of N") so every chunk is a complete, usable product. Never claim the whole text is polished while actually skipping a part.
 
-## 读不了的内容
+## Content you cannot read
 
-源文件里有读不了的部分（Word 导出里以图片嵌的公式、损坏的表格、看不清的图），**不要猜内容
-再写一段 plausible 的文字塞进去**。明确告诉作者这个读不了的元素在哪、需要人工核查。
+If the source file has unreadable parts (formulas embedded as images in a Word export, corrupted tables, illegible figures), **do not guess the content and write a plausible paragraph in its place**. Tell the author exactly where the unreadable element is and that it needs manual checking.
 
 ---
 
-## 交付
+## Delivery
 
-交付的核心始终是**作者能直接用的干净润色稿**。
+The core of delivery is always **a clean polished draft the author can use directly**.
 
-- 先给润色稿，作为流畅正文，不逐行批注。
-- 润色稿之后，简述主要改动：三五条够用。清楚说明哪些改动可能触及科学含义、需要确认，以及
-  你在哪些地方建议补数据/论证但并未替作者补。
-- 含义风险改动最清楚的呈现是简短的 before/after 清单：原句、改后、原因、风险并排，让作者
-  一眼就能拍板。
-- 某段不补内容就修不好时，**老实说**，别用好词把它糊过去。
+- Give the polished draft first, as flowing prose, not line-by-line annotation.
+- After the polished draft, summarize the main changes: three to five bullets are enough. State clearly which changes may touch scientific meaning and need confirmation, and where you recommend adding data or argument but did not add them for the author.
+- The clearest presentation of meaning-risk changes is a short before/after list: original sentence, revised sentence, reason, and risk side by side, so the author can decide at a glance.
+- When a passage cannot be fixed without adding content, **say so honestly**; do not paper over it with nice words.
 
-改动说明保持轻量；它支撑正文，不该喧宾夺主。
+Keep the change notes light; they support the body text, not the other way round.
 
-## 问题比语言更深时
+## When the problem runs deeper than the language
 
-两种情况意味着"这润色不了"，且处理方式不同：
+Two situations mean "this cannot be polished", and they are handled differently:
 
-1. **文字超出句子可修范围**：逻辑链断了、Discussion 在讲和核心 idea 无关的东西——这是内容
-   问题，不是语言问题。如实说，建议作者重写该节后再来润色。
-2. **核心 claim 本身可能站不住**：例如作者自己报的数据就显示方法被简单 baseline 追平或反超。
-   不要替它辩护，不要编一个乐观解读。如实陈述，建议作者先做一次完整的可信度自查，再继续润色。
+1. **The text is beyond what sentence-level editing can fix**: the logic chain is broken, the Discussion talks about something unrelated to the core idea — that is a content problem, not a language problem. Say so honestly and recommend that the author rewrite the section before coming back for polishing.
+2. **The core claim itself may not hold**: for example, the author's own reported data show a simple baseline matching or beating the method. Do not defend it and do not invent an optimistic reading. State it honestly and recommend a full credibility self-check before continuing to polish.
 
-诚实地指出问题，比把它润色掉更帮到作者。
+Pointing out the problem honestly helps the author more than polishing it away.
 
 ---
 
-## 输出与存放
+## Output and storage
 
-- **一篇论文一个润色文件（累积续写）**：落盘到 `./outputs/lucas-paper-polish/{paper-slug}.md`，
-  slug 取自论文标题/主题（**不带时间戳**）；同一论文的多次润色（先摘要、后引言…）**累积到同一
-  文件**——已存在则在其上追加/更新对应章节，不每次新开。**除非用户明确要求新开文件**，否则
-  始终在第一次的润色文件上续写。用户指定路径时从其指定。
-- **不就地改作者原稿**：原稿保持作者版本，polish 产出独立落盘。
-- **粘贴文本同样落盘**：完整润色稿内联返回的同时，落盘一份到输出目录。
-- **落盘文档保留原稿结构 + 原文/润色对比**：沿用原稿的章节标题层级（`## 摘要`、`## 一、引言`…），
-  **不自造"（润色后）"标题**；每个被润色的节内按以下骨架组织，便于扫读对比：
+- **One polish file per paper (accumulating)**: save to `./outputs/lucas-paper-polish/{paper-slug}.md`, with the slug taken from the paper title or topic (**no timestamp**); multiple polish sessions on the same paper (abstract first, introduction later…) **accumulate into the same file** — append to or update the corresponding sections if it already exists, and never start a new file each time. **Unless the user explicitly asks for a new file**, always continue in the first polish file. When the user specifies a path, follow it.
+- **Never edit the author's original in place**: the original stays as the author's version, and the polish output is saved separately.
+- **Pasted text is saved too**: return the full polished draft inline while also saving a copy to the output directory.
+- **Saved documents keep the original structure + original/polished comparison**: follow the original manuscript's heading levels (`## Abstract`, `## 1 Introduction` …), and **do not invent "(polished)" headings**; inside each polished section, organize as follows for easy scanning and comparison:
   ```
-  ## <原章节标题>
+  ## <original section heading>
 
-  **【原文】**
-  <原文段落，含小节/关键词>
+  **[Original]**
+  <original paragraph, with subsection/keywords>
 
-  **【润色后】**
-  <润色段落>
+  **[Polished]**
+  <polished paragraph>
 
   ---
 
-  **改动说明**
-  - <三五条纯语言改动>
+  **Change notes**
+  - <three to five purely linguistic changes>
 
-  **待确认（已改、可回退）**
-  | # | 原文 | 改后 | 说明 |
+  **Pending confirmation (changed, revertible)**
+  | # | Original | Revised | Note |
   ```
-- **frontmatter**：`source` / `source_version` / `polished_sections`（已润色节清单，随次追加）/
-  `output_language` / `created_at` / `last_updated` / `generator`。润色整篇带 frontmatter 的原稿时，
-  另在其落盘稿保留原 frontmatter 字段（不剥离、不重写已有字段）。
-- **不污染作者原稿**：绝不就地改作者文件，不在论文正文或 polish 落盘产出里追加本 skill 的出处块/仓库信息（全仓已废除文末出处块规范）
-- **润色产出不得残留本地仓库/代码位置**（自解耦原则）：落盘的润色稿——尤其可投稿的干净定稿——
-  必须自解耦，不依赖本地数据/代码即可独立阅读与投稿。扫描并清除一切本地痕迹：本地文件路径
-  （`results/*.json`、`src/...`、`/code/...`、`/home/...`）、本地文件名引用、指向本地的开发元
-  字段（如 frontmatter `data_source`、`base_path`）。**唯一例外**：图表路径（`figures/*.png` 等）
-  保留——图表随文交付，其本地路径不暴露敏感的开发结构。交付前 `grep` 常见本地模式（`results/`、
-  `*.json`、`src/`、绝对路径）复查一遍。注意：此约束只针对**论文文档**；本地代码仓库本身（训练
-  产物、`src/`、模型 checkpoint 等）**一律不动**——属作者研究资产，且与论文复现性声明挂钩。
-- **占位符要告知、补全后及时清理**：润色中遇到确实需要占位的（如 `[仓库地址待补充]`、
-  `[数据集许可待确认]`、`[ORCID 待补]`），**不要默默保留**——交付时明确列出"待补占位符清单"
-  请用户提供；用户提供真实值后，及时替换占位符并复查无残留。占位符是临时脚手架，不应进入最终
-  定稿。
-- **交付精简**：落盘后只给路径 + 一两句要点（改了哪一节、什么类型、有几处待确认），**不内联重复
-  展示完整润色稿**——原文/润色对比与改动已在输出文件里，再贴一遍是冗余噪声。
+- **frontmatter**: `source` / `source_version` / `polished_sections` (the list of polished sections, appended per session) / `output_language` / `created_at` / `last_updated` / `generator`. When polishing a whole paper that carries frontmatter, also keep the original frontmatter fields in the saved copy (do not strip them, do not rewrite existing fields).
+- **Do not contaminate the author's manuscript**: never edit the author's files in place, and never append this skill's provenance block or repository information to the paper body or to the saved polish output (the repo-wide rule against end-of-document provenance blocks has been abolished).
+- **The polish output must not retain local repository or code locations** (self-decoupling principle): the saved polish draft — especially the clean, submittable final version — must be self-decoupled so it can be read and submitted without the local data or code. Scan for and remove every local trace: local file paths (`results/*.json`, `src/...`, `/code/...`, `/home/...`), local file-name references, and development metadata fields pointing at local resources (e.g. frontmatter `data_source`, `base_path`). **The one exception**: figure paths (`figures/*.png` and similar) stay — figures are delivered with the paper, and their local paths do not expose sensitive development structure. Before delivery, `grep` for the common local patterns (`results/`, `*.json`, `src/`, absolute paths) as a final check. Note: this constraint applies only to **paper documents**; the local code repository itself (training artifacts, `src/`, model checkpoints, etc.) is **never touched** — it is the author's research asset and is tied to the reproducibility statement.
+- **Disclose placeholders and clean them up once filled**: when polishing genuinely needs a placeholder (e.g. `[repository URL to be added]`, `[dataset licence to be confirmed]`, `[ORCID to be added]`), **do not silently keep it** — list the "placeholders to fill" at delivery and ask the user for the values; once the user provides real values, replace the placeholders promptly and re-check that none remain. Placeholders are temporary scaffolding and must not reach the final version.
+- **Lean delivery**: after saving, give only the path plus one or two key points (which section was changed, what type of change, how many items await confirmation), and **do not re-paste the full polished draft inline** — the original/polished comparison and the change notes are already in the output file, and pasting them again is redundant noise.
 
 ---
 
-## 后续衔接
+## Follow-up handoffs
 
-润色完成、交付后，附一句最相关的下一步。本技能是论文线的旁支，后续按常用度排序：
+After the polish is delivered, append one line with the most relevant next step. This skill is a side branch of the paper line; the follow-ups are sorted by how often they apply:
 
-- **`/lucas`**：复盘本次润色中 skill 暴露的问题（尺度把握是否偏重 / 偏轻、faithfulness 边界
-  是否守得住、AI 腔清除是否到位、中译英是否逐句翻译了）
-- **`/lucas-paper-search`**：润色中发现某处该有引用却缺、或要核验一个"首次/最优"类论断时，
-  **不要臆造引用**——引导用户去检索查证，把真实命中补回来
+- **`/lucas`**: reflect on the problems this skill exposed during the polish (was the scale too heavy or too light, did the faithfulness boundary hold, was the AI tone fully removed, did the Chinese-to-English rewrite slip into sentence-by-sentence translation)
+- **`/lucas-paper-search`**: when the polish reveals a citation that should exist but is missing, or a "first / best" claim that needs verification, **do not fabricate a citation** — point the user to search and verify, and restore the real hits
 
-> 话术示例：「润色稿已落盘 `outputs/lucas-paper-polish/..._{slug}.md`，3 处措辞校准 + 1 处含义
-> 改动待你确认（见文档内 before/after）。想复盘这次润色的尺度把握，可用 `/lucas`。」
+> Example phrasing: "The polished draft is saved to `outputs/lucas-paper-polish/..._{slug}.md`; 3 wording calibrations + 1 meaning change await your confirmation (see the before/after inside the document). To review how this polish handled scale, use `/lucas`."
 
 ---
 
-## 重要约定
+## Key conventions
 
-- **一篇论文一个润色文件、不就地改原稿**：润色稿写到 `./outputs/lucas-paper-polish/{paper-slug}.md`，
-  同篇多次润色累积到同一文件（除非用户要求新开）；原稿保持作者版本不动。
-- **落盘文档保留原结构 + 原文/润色对比**：沿用原章节标题，每节给【原文】↔【润色后】+ 改动说明
-  + 待确认，让作者不翻原文件即可对照。
-- **含义风险必标**：任何可能改变科学含义的改动，要么不做、要么明确标出请作者确认——绝不
-  偷偷改。
-- **绝不臆造**：原文没有的数据/引用/论断一律不加；缺处留括注给作者。
-- **默认轻手**：能小改不大改、能不改不改；结构重写要先征得作者同意。
-- **不替代审稿**：只改语言；逻辑断裂或核心 claim 存疑时如实说，建议重写或自查，不替作者
-  辩护。
-- **不污染作者稿件**：润色稿是作者原稿，polish 的任何产出（润色稿与报告）都不加出处块/仓库信息。
-- **交付精简**：不内联重复完整润色稿；只给路径/改动要点 + 待确认项。
-- **润色产出自解耦**：final/落盘稿不得含本地仓库或代码位置（本地路径、文件名、开发元字段），
-  图表路径除外；遇占位符要告知用户、补全后及时清理。本地代码仓库本身不动。
+- **One polish file per paper, never edit the original in place**: write the polished draft to `./outputs/lucas-paper-polish/{paper-slug}.md`, accumulating sessions on the same paper into one file (unless the user asks for a new one); the original stays untouched as the author's version.
+- **Saved documents keep the original structure + original/polished comparison**: follow the original headings, and for each section give [Original]↔[Polished] + change notes + pending confirmation, so the author can compare without opening the original file.
+- **Meaning risks must be flagged**: any change that could alter the scientific meaning is either not made or explicitly flagged for the author to confirm — never changed silently.
+- **Never fabricate**: no data, citations, or claims that are absent from the original; where something is missing, leave a bracketed note for the author.
+- **Light touch by default**: prefer a small change to a large one, and no change to any change; a structural rewrite needs the author's consent first.
+- **Do not replace review**: change language only; when the logic is broken or the core claim is doubtful, say so honestly and recommend a rewrite or a self-check instead of defending the author.
+- **Do not contaminate the author's manuscript**: the polished draft belongs to the author; no output of this skill (polished draft or report) carries a provenance block or repository information.
+- **Lean delivery**: do not re-paste the full polished draft inline; give the path / change points + the pending items only.
+- **Polish output is self-decoupled**: the final/saved version must contain no local repository or code locations (local paths, file names, development metadata fields), figure paths excepted; disclose placeholders to the user and clean them up once filled. The local code repository itself is not touched.
 
 ---
 
-## 质量底线
+## Quality floor
 
-- **逐句对照原文自检含义**：每句都问"和作者写下的是同一回事吗"，每一处"不太一样"都要标注。
-- **区分纯语言改动与含义改动**：拿不准时按含义改动处理（标注待确认）。
-- **分节而治**：不同章节用不同语体，别一刀切。
-- **措辞匹配证据**：强结论才用强动词；AI 腔与注水论断一律软化或标注。
-- **诚实标注读不了/读不懂**：不猜、不编 plausible 内容。
-- **长文不划水**：全文同等认真，分块时每块都是完整产物，不谎称已完成。
+- **Check meaning against the original sentence by sentence**: ask of every sentence "is this the same thing the author wrote down", and flag every "not quite".
+- **Distinguish pure language changes from meaning changes**: when in doubt, treat it as a meaning change (flag for confirmation).
+- **Polish section by section**: different sections use different registers; do not apply one template across the board.
+- **Wording matches evidence**: strong verbs only for strong conclusions; AI tone and inflated claims are softened or flagged.
+- **Honestly flag what cannot be read or understood**: do not guess, do not invent plausible content.
+- **No coasting on long texts**: the whole text gets the same care, each chunk is a complete product, and completion is never falsely claimed.
 
 ---
 
-## Reference 文件索引
+## Reference file index
 
-| 文件 | 何时 Read |
+| File | When to Read |
 |------|-----------|
-| `references/section-conventions.md` | 需要按章节精修时（各节必答问题、顺序、常见毛病） |
-| `references/academic-phrasebank.md` | 校准措辞 / 中译英选词时（动词阶梯、gap / 局限 / 过渡表达） |
-| `references/ai-tone-guardrails.md` | 去 AI 腔 / 软化注水论断时（信号清单、高风险词表、替换方向） |
-| `references/decoupling-and-format.md` | 润色理论/建模章节或整篇体检时（理论↔实验解耦、符号出场、图表与命名规范、去结构冗余） |
-| `assets/paradigms/README.md` | 定润色方向时先读（类型判断、各节专属审稿维度速查、总信条、边界重申） |
-| `assets/paradigms/{abstract,introduction,related-work,methods,experiments,conclusion}.md` | 按节精修时 Read 对应文件（组织范式 + 本节专属审稿维度/避坑 + 自检；研究型 vs 综述型两变体） |
+| `references/section-conventions.md` | when polishing section by section (the questions each section must answer, the order, the common faults) |
+| `references/academic-phrasebank.md` | when calibrating wording / choosing words for Chinese-to-English (verb ladder, gap / limitation / transition phrasing) |
+| `references/ai-tone-guardrails.md` | when removing AI tone / softening inflated claims (signal list, high-risk wordlist, replacement directions) |
+| `references/decoupling-and-format.md` | when polishing theory/modeling sections or auditing a whole paper (theory↔experiment decoupling, symbol entry, figure/table and naming conventions, removing structural redundancy) |
+| `assets/paradigms/README.md` | read first when setting the polishing direction (paper-type decision, per-section review-dimension quick reference, overall creed, boundary restatement) |
+| `assets/paradigms/{abstract,introduction,related-work,methods,experiments,conclusion}.md` | when polishing a specific section, Read the matching file (organization paradigm + that section's review dimensions / pitfalls + self-check; research and survey variants) |
 
 ---
 
-## 版本管理
+## Version management
 
-**当前版本**：见 frontmatter `version` 与 `CHANGELOG.md` 最新条目。
+**Current version**: see frontmatter `metadata.version` and the latest entry in `CHANGELOG.md`.
 
-每次修改本技能**必须**：
-1. 递增 `SKILL.md` frontmatter `version`
-2. 写入 `CHANGELOG.md`（Added / Changed / Fixed / Removed）
-3. 向用户说明版本号与变更要点
-4. 本 skill 源目录或 frontmatter 有增删/重命名时，按工作区规范跑 `link-project.sh` 同步发现层
+Every change to this skill **must**:
+1. bump `metadata.version` in `SKILL.md`
+2. add a `CHANGELOG.md` entry (Added / Changed / Fixed / Removed)
+3. tell the user the version number and the change highlights
+4. when this skill's source directory or frontmatter adds, removes, or renames anything, run `link-project.sh` per the workspace convention to sync the discovery layer
 
-版本号规则：MAJOR（流程/输出规范 breaking）/ MINOR（新 reference、新指导）/ PATCH（措辞、typo）。
+Version numbering rules: MAJOR (workflow / output-spec breaking) / MINOR (new reference, new guidance) / PATCH (wording, typo).

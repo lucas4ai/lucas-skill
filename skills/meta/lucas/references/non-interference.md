@@ -1,59 +1,59 @@
-# 不干扰其他 Skill — 正反例
+# Not Interfering with Other Skills — Positive and Negative Examples
 
-lucas 是**可选·事后·不占用·不干扰**的附加反省层（见 `SKILL.md` §定位原则）。本文件用正反例界定"不干扰"的边界，确保 lucas 不会影响其他 skill 的功能发挥。
+lucas is an **optional, post-hoc, non-occupying, non-interfering** additional reflex layer (see `SKILL.md` §Positioning principle). This file draws the boundary of "non-interference" with positive and negative examples, so that lucas never affects another skill's ability to do its job.
 
-## 四条不干扰原则
+## Four non-interference principles
 
-| 原则 | 含义 | 违反后果 |
-|------|------|---------|
-| 让位 | 收到其他 skill 的任务型输入时不接管，简短说明后让位 | 占用别的 skill 的功能 |
-| 事后 | 只在其他任务完成后反省，不在任务进行中插入 | 打断其他 skill 的执行 |
-| 只读 | 反省时可 `Read`/`Grep` 其他 skill 源做归因，但绝不 `Edit`/`Write` | 篡改别的 skill 的源/产出 |
-| 不改写误触发 | 纯任务型误触发只让位、不建 reflex；用户补充了真实 skill 设计观察时才反省 | 把误触发拔高为反省主题，浪费会话 |
-
----
-
-## 正反例
-
-### 场景 1 — 用户传入其他 skill 的任务型参数
-
-> `/lucas /lucas-paper-search 免训练的智能文档方法`
-
-- ✅ **让位**：简短回应"我是事后反省技能，不接管检索；请用 `/lucas-paper-search 免训练的智能文档方法`"，然后停止。不跑 intake/六维，不建 reflex。
-- ❌ **接管任务**：lucas 自己去构造检索词 / 调检索 API / 返回检索结果——占用了 `lucas-paper-search` 的功能。
-- ❌ **改写为 reflex**：把"用户误传检索参数"当成问题跑完整六维、建 reflex 文档——把单纯误触发拔高为反省主题。
-
-### 场景 2 — 任务进行中
-
-> 用户正在跑 `/lucas-paper-search`，中途觉得检索词偏了。
-
-- ✅ **不插入**：lucas 不在检索进行中触发或插入收集；用户继续完成检索，结束后再 `/lucas` 反省"检索词构造偏了"。
-- ❌ **任务中插入**：lucas 在检索中途弹出收集问题线索 / 要求用户停下来反省——打断其他 skill 的执行（即已驳回的 P1-B capture 模式）。
-
-### 场景 3 — 反省其他 skill 时接触其源文件
-
-> `/lucas 刚才 lucas-paper-search 的分页解析好像有问题`（检索已完成）
-
-- ✅ **只读归因**：`Read`/`Grep` `skills/lucas-paper-search/scripts/` 找根因，把"改分页解析"写进 reflex 确认区，状态「待确认」。
-- ❌ **顺手改源**：直接 `Edit` 检索 skill 的脚本"修一下"——违反不越界护栏，改了别的 skill 的功能产出。
-- ❌ **重跑/改写结果**：重新执行检索、或改写检索 skill 的输出——接管检索 skill 的职责。
-
-### 场景 4 — 反省产出后的执行
-
-> reflex 确认区有待确认建议："调整 `lucas-paper-search` 的检索词构造策略"。
-
-- ✅ **建议归建议**：只在 reflex 文档里列建议（待确认），由用户/维护流程在 `skills/lucas-paper-search/` 源执行。
-- ❌ **越界执行**：lucas 自己去改 `skills/lucas-paper-search/`——哪怕用户没确认也动手。
-
-### 场景 5 — 与多个 skill 同会话
-
-> 会话先后用了 `lucas-paper-search` → `lucas-paper-read` → 现在想反省整个流程的 skill 问题。
-
-- ✅ **附加反省**：在所有任务完成后被调用，只读各 skill 源做归因，产出一份 reflex；不回溯修改已完成的检索/精读结果。
-- ❌ **回溯篡改**：试图修改之前检索或精读的产出 / 要求重做某步——干扰已完成的 skill 工作。
+| Principle | Meaning | Consequence if violated |
+|-----------|---------|-------------------------|
+| Yield | When task-type input for another skill arrives, do not take it over — state it briefly and yield | Occupies another skill's function |
+| Post-hoc | Reflect only after other tasks are done, never insert during a task | Interrupts another skill's execution |
+| Read-only | May `Read`/`Grep` other skill sources for attribution, but never `Edit`/`Write` | Corrupts another skill's source or output |
+| No rewriting a mis-trigger | A pure task-type mis-trigger is only yielded to, with no reflex created; reflect only when the user adds a genuine skill-design observation | Elevates a mis-trigger into a reflex topic and wastes the session |
 
 ---
 
-## 边界：何时"误触发"可转为 reflex
+## Positive and negative examples
 
-纯任务型误触发（如场景 1）只让位、不建 reflex。但若用户在误触发后**补充了真实的 skill 设计观察**（如"我希望 lucas 能边做任务边收集"），则不再是"单纯误触发"——这是对 skill 定位的反馈，走关联判定（`references/skill-linkage.md`）后可反省（参见 `./outputs/lucas/reflex_20260714090842_lucas-nonblocking-collection`）。
+### Scenario 1 — the user passes another skill's task-type argument
+
+> `/lucas /lucas-paper-search 免训练的智能文档方法` ("training-free intelligent document methods")
+
+- ✅ **Yield**: reply briefly "I'm a post-hoc reflex skill and do not take over search; please use `/lucas-paper-search 免训练的智能文档方法`" — then stop. No intake, no six-dimension analysis, no reflex created.
+- ❌ **Take over the task**: lucas constructs the queries / calls the search API / returns search results itself — occupying `lucas-paper-search`'s function.
+- ❌ **Rewrite it as a reflex**: treating "the user passed a search argument by mistake" as a problem, running the full six dimensions and creating a reflex document — elevating a plain mis-trigger into a reflex topic.
+
+### Scenario 2 — mid-task
+
+> The user is running `/lucas-paper-search` and partway through feels the queries have drifted.
+
+- ✅ **Do not insert**: lucas neither triggers nor inserts collection while the search is running; the user finishes the search, then runs `/lucas` to reflect on "the query construction was off".
+- ❌ **Insert mid-task**: lucas pops up mid-search to collect problem leads / asks the user to stop and reflect — interrupting another skill's execution (i.e. the already-rejected P1-B capture mode).
+
+### Scenario 3 — touching another skill's source files while reflecting on it
+
+> `/lucas 刚才 lucas-paper-search 的分页解析好像有问题` ("the pagination parsing in lucas-paper-search looked wrong just now"; the search has finished)
+
+- ✅ **Read-only attribution**: `Read`/`Grep` `skills/lucas-paper-search/scripts/` to find the root cause, and write "fix the pagination parsing" into the reflex confirmation section with status "pending confirmation".
+- ❌ **Change the source in passing**: directly `Edit` the search skill's script to "fix it a bit" — violating the no-overreach guardrail and altering another skill's functional output.
+- ❌ **Rerun / rewrite the results**: rerunning the search, or rewriting the search skill's output — taking over the search skill's job.
+
+### Scenario 4 — execution after the reflex is produced
+
+> The reflex confirmation section holds a pending suggestion: "adjust `lucas-paper-search`'s query-construction strategy".
+
+- ✅ **Suggestions stay suggestions**: list the suggestion in the reflex document only (pending confirmation), for the user / maintenance flow to execute in the `skills/lucas-paper-search/` source.
+- ❌ **Overreaching execution**: lucas changes `skills/lucas-paper-search/` itself — even when the user has not confirmed.
+
+### Scenario 5 — sharing a session with multiple skills
+
+> The session used `lucas-paper-search` → `lucas-paper-read` in turn, and now the user wants to reflect on the skill problems of the whole flow.
+
+- ✅ **Additional reflex**: invoked after all tasks are done, it reads each skill's source read-only for attribution and produces one reflex; it does not retroactively modify the completed search / deep-read results.
+- ❌ **Retroactive tampering**: attempting to modify earlier search or deep-read outputs / asking to redo a step — interfering with completed skill work.
+
+---
+
+## Boundary: when a "mis-trigger" can become a reflex
+
+A pure task-type mis-trigger (as in Scenario 1) is only yielded to, with no reflex created. But if, after the mis-trigger, the user **adds a genuine skill-design observation** (e.g. `我希望 lucas 能边做任务边收集`, "I want lucas to collect while the task is running"), it is no longer a "pure mis-trigger" — it is feedback on the skill's positioning, and after the linkage judgement (`references/skill-linkage.md`) it may be reflected on (see `./outputs/lucas/reflex_20260714090842_lucas-nonblocking-collection`).

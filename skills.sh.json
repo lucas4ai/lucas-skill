@@ -1,0 +1,61 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Paper",
+      "description": "Search, parse, deep-read, polish, typeset and poster workflows for academic papers.",
+      "skills": [
+        "lucas-paper-search",
+        "lucas-pdf-parse",
+        "lucas-paper-read",
+        "lucas-paper-polish",
+        "lucas-paper-latex",
+        "lucas-paper-poster"
+      ]
+    },
+    {
+      "title": "Writing",
+      "description": "Turn papers and reports into readable posts, distill author voice, and pass submission reviews.",
+      "skills": [
+        "lucas-paper-blog",
+        "lucas-report-blog",
+        "lucas-tech-writing",
+        "lucas-style-distill",
+        "lucas-kunpeng-publish"
+      ]
+    },
+    {
+      "title": "Research",
+      "description": "Event reporting, requirement research, and prior-art reuse decisions before building.",
+      "skills": [
+        "lucas-news-report",
+        "lucas-command-query",
+        "lucas-prior-art"
+      ]
+    },
+    {
+      "title": "Engineering",
+      "description": "Scaffold new projects, check domain availability, and ship static product sites.",
+      "skills": [
+        "lucas-project-scaffold",
+        "lucas-domain",
+        "lucas-product-site"
+      ]
+    },
+    {
+      "title": "Patent",
+      "description": "Chinese invention patent workflow: patentability screening, disclosure drafting, CNIPA novelty search, DOCX export.",
+      "skills": [
+        "lucas-patent"
+      ]
+    },
+    {
+      "title": "Meta",
+      "description": "Post-hoc reflection on how the other skills were used in a session.",
+      "skills": [
+        "lucas"
+      ]
+    }
+  ]
+}

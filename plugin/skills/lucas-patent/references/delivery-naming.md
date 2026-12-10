@@ -1,52 +1,52 @@
-# 交付文件命名（必遵循）
+# Delivery File Naming (must follow)
 
-凡向用户**落盘交付**的技术交底书 `.md` / `.docx`，须遵循本规则（首次定稿与每次迭代相同）。
+Every technical disclosure `.md` / `.docx` **written to disk for the user** must follow these rules (identically for the first finalization and every iteration).
 
-## 1. 提取案件名
+## 1. Extract the case name
 
-从正文 `**案件名称**：` 行取完整发明名称；去掉占位（`[待填写]`、`【待填写】`）、首尾空格。
+Take the full invention title from the `**案件名称**：` (case name) line in the body; strip placeholders (`[待填写]`, `【待填写】`) and leading/trailing spaces.
 
-## 2. 规范化
+## 2. Normalize
 
-- 删除或替换 Windows 非法字符：`\ / : * ? " < > |` 与换行
-- 连续空格可压为单个或删去
+- Remove or replace characters illegal on Windows: `\ / : * ? " < > |` and line breaks
+- Consecutive spaces may be collapsed to one or removed
 
-## 3. 长度
+## 3. Length
 
-文件名（不含扩展名）建议 **≤ 80 字符**；超长则截断到约 80 字并保留语义（如截在「方法及系统」等结尾词前）。
+The file name (without extension) should be **≤ 80 characters**; when too long, truncate to about 80 characters while preserving meaning (e.g. cut before an ending word like "方法及系统" ("method and system")).
 
-## 4. 时间戳后缀（凡交付必带）
+## 4. Timestamp suffix (every delivery carries one)
 
-主文件名：
+Base file name:
 
 ```text
-{规范化案件名}_{YYYYMMDDHHmmss}.md
-{规范化案件名}_{YYYYMMDDHHmmss}.docx
+{normalized-case-name}_{YYYYMMDDHHmmss}.md
+{normalized-case-name}_{YYYYMMDDHHmmss}.docx
 ```
 
-- `YYYYMMDDHHmmss` 为**落盘时本地时间** 14 位数字（如 `20260703180530`）
-- **首次定稿**与**迭代合并/纠正**同一规则
-- **禁止覆盖**已有交付文件；每次交付即新时间戳、新文件名（用户明确要求覆盖时从其意）
-- 过程性中间稿文件名可自定，**最终交付**不得省略时间戳
+- `YYYYMMDDHHmmss` is the **local time at write time**, 14 digits (e.g. `20260703180530`)
+- The same rule for the **first finalization** and for **iteration merges/corrections**
+- **Never overwrite** an existing delivered file; every delivery means a new timestamp and a new file name (follow the user's instruction when explicitly asked to overwrite)
+- Intermediate working drafts may be named freely; the **final delivery** must not omit the timestamp
 
-## 5. 双格式交付
+## 5. Dual-format delivery
 
-定稿须**同时**交付 Markdown 与 Word：
+The finalization must deliver Markdown and Word **together**:
 
 ```bash
 python3 ${SKILL_DIR}/scripts/render_disclosure_docx.py \
-  --input "{案件名}_{时间戳}.md" \
-  --output "{案件名}_{时间戳}.docx" \
-  --base-dir "{案件目录}"
+  --input "{case-name}_{timestamp}.md" \
+  --output "{case-name}_{timestamp}.docx" \
+  --base-dir "{case-directory}"
 ```
 
-Agent 落盘时即采用上述命名，并在回复中写明完整路径。
+The Agent uses this naming when writing to disk and states the full path in the reply.
 
-## 6. 产出目录
+## 6. Output directory
 
-默认 `./outputs/{案件标识}/`；用户指定路径时从其指定。`outputs/` 由 `.gitignore` 忽略。
+Default `./outputs/{case-slug}/`; follow the user when a path is specified. `outputs/` is ignored by `.gitignore`.
 
-## 7. 例外
+## 7. Exceptions
 
-- 用户书面指定文件名时从其意（仍建议保留时间戳）
-- 仓库内 `examples/` 教学示例可用固定名
+- Follow the user when a file name is specified in writing (keeping the timestamp is still recommended)
+- Fixed names are acceptable for teaching examples under the repository's `examples/`

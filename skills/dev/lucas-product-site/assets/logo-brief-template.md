@@ -4,29 +4,29 @@ meaning: "{{NAME_MEANING}}"
 tone: "{{BRAND_TONE}}"
 ---
 
-# Logo 设计说明
+# Logo design brief
 
-## 名字与语义
+## Name and semantics
 
-{{PRODUCT_NAME}} 的含义是 {{NAME_MEANING}}。Logo 用 {{LOGO_CONCEPT}} 表达这一含义，避免与名字无关的装饰。
+{{PRODUCT_NAME}} means {{NAME_MEANING}}. The logo expresses that meaning through {{LOGO_CONCEPT}} and avoids decoration unrelated to the name.
 
-## 图形
+## Graphics
 
-- 主符号：{{PRIMARY_SYMBOL}}（必须承载名字含义，不用单一几何形）
-- 辅助元素：{{SUPPORTING_ELEMENTS}}（如轨道、节点、光斑、描边、内发光，至少 2 层）
-- 字标：{{WORDMARK_TREATMENT}}
-- 品牌色：{{BRAND_COLOR}}；中性色沿用设计 token；允许克制的渐变，避免复杂纹理。
-- 缩放：32px 下主符号仍可辨认。
-- 深浅主题：符号在两种背景下都保持识别度，必要时调整透明度而非换形状。
+- Primary symbol: {{PRIMARY_SYMBOL}} (must carry the name's meaning; not a single geometric shape)
+- Supporting elements: {{SUPPORTING_ELEMENTS}} (such as orbits, nodes, light spots, strokes, inner glow — at least 2 layers)
+- Wordmark: {{WORDMARK_TREATMENT}}
+- Brand color: {{BRAND_COLOR}}; neutrals come from the design tokens; restrained gradients are allowed, complex textures are not.
+- Scaling: the primary symbol stays recognizable at 32px.
+- Themes: the symbol stays identifiable on both backgrounds; adjust opacity rather than changing the shape when needed.
 
-## 交付文件
+## Deliverable files
 
-- `public/logo.svg`：可编辑主文件。
-- `public/logo.png`：512×512，由 SVG 渲染。
-- `public/favicon.svg`：简化单色版本。
-- `public/og-image.png`：1200×630，用于分享卡片。
+- `public/logo.svg`: the editable master file.
+- `public/logo.png`: 512×512, rendered from the SVG.
+- `public/favicon.svg`: a simplified monochrome version.
+- `public/og-image.png`: 1200×630, used for share cards.
 
-## 提示词模板
+## Prompt template
 
 ```text
 Minimal vector logo for {{PRODUCT_NAME}}, concept: {{LOGO_CONCEPT}}, flat geometric mark, no gradients, no mockup, no text other than the product wordmark, works in light and dark themes, SVG-friendly.

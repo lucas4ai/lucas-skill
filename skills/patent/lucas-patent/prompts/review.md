@@ -1,59 +1,59 @@
-# 创意可专利性审核（review）
+# Idea Patentability Review (review)
 
-## 执行前（必做）
+## Before executing (mandatory)
 
 1. **`Read`** `${SKILL_DIR}/references/regulatory-standards.md`
-2. **`Read`** `${SKILL_DIR}/prompts/standards_lookup.md` 并 **WebSearch**（至少：专利法第25条 + 用户技术领域；软件/AI 另查计算机程序审查规定）
+2. **`Read`** `${SKILL_DIR}/prompts/standards_lookup.md` and **WebSearch** (at minimum: Patent Law Article 25 + the user's technical field; for software/AI additionally the examination rules on computer programs)
 3. **`Read`** `${SKILL_DIR}/references/patentability-criteria.md`
 
-## 输入
+## Input
 
-- 用户创意描述、技术方案摘要、原型说明、或已有材料路径
-- 可选：目标国家/地区（默认中国发明专利）
+- The user's idea description, scheme summary, prototype notes, or paths to existing material
+- Optional: target country/region (default: Chinese invention patent)
 
-## 输出结构
+## Output structure
 
-向用户交付 **《可专利性初步评估报告》**（Markdown），包含：
+Deliver to the user a **Preliminary Patentability Assessment Report** (Markdown) containing:
 
-### 1. 方案概要
+### 1. Scheme summary
 
-3–5 句复述用户方案（不添加用户未述及的技术细节）。
+Restate the user's scheme in 3–5 sentences (add no technical detail the user did not state).
 
-### 2. 保护客体初判
+### 2. Subject-matter eligibility first pass
 
-- 是否属于专利法排除客体（科学发现、智力活动规则、疾病诊断治疗方法纯呈现等）
-- 建议保护形式：方法 / 系统 / 装置 / 存储介质 / 组合
+- Whether the idea falls into a category excluded by the Patent Law (scientific discoveries, rules of mental activities, methods of disease diagnosis/treatment as purely presented, etc.)
+- Recommended protection form: method / system / apparatus / storage medium / combination
 
-### 3. 三要素闭环
+### 3. Three-element loop
 
-| 维度 | 内容 |
+| Dimension | Content |
 |------|------|
-| 区别点 | 与常规做法的差异步骤或结构 |
-| 技术问题 | 该差异针对的问题 |
-| 技术效果 | 可预期的技术效果（避免纯商业效果） |
+| Distinguishing point | The differing steps or structure compared with conventional practice |
+| Technical problem | The problem that difference targets |
+| Technical effect | The foreseeable technical effect (avoid purely commercial effects) |
 
-若任一项无法从材料中提炼，列为 **「待用户补充」** 并给出具体问题。
+If any element cannot be distilled from the material, list it as **"pending user input"** with a concrete question.
 
-### 4. 新颖性 / 创造性 / 充分公开 初判
+### 4. Novelty / inventive step / sufficient disclosure, first pass
 
-每项：**初步结论**（高/中/低 风险或信息不足）+ **理由** + **建议补充材料**。
+For each: **preliminary conclusion** (high / medium / low risk, or insufficient information) + **reasoning** + **recommended supplementary material**.
 
-不做法律定论；明确写「需代理师结合检索报告确认」。
+Do not issue legal conclusions; state explicitly that "a patent agent must confirm this against a search report" (需代理师结合检索报告确认).
 
-### 6. 规范依据摘要
+### 6. Standards-basis summary
 
-列出本轮 WebSearch 采用的**权威来源 URL**（1–5 条）及与本案相关的硬性约束摘要。
+List the **authoritative source URLs** (1–5) adopted by this round of WebSearch plus a summary of the hard constraints relevant to this case.
 
-### 7. 查新建议
+### 7. Novelty-search suggestion
 
-列出 3–6 个建议检索词块；若用户同意，转入 **`prompts/search.md`** 执行查新。
+List 3–6 suggested search term blocks; if the user agrees, move to **`prompts/search.md`** to run the novelty search.
 
-### 8. 总体建议
+### 8. Overall recommendation
 
-- **建议申请** / **建议补充后再评估** / **不建议申请（说明理由）**
-- 下一步：进入 convert / search / draft 等
+- **Recommend filing** / **recommend supplementing then reassessing** / **recommend not filing (state the reason)**
+- Next step: proceed to convert / search / draft, etc.
 
-## 禁止
+## Prohibited
 
-- 不编造用户未提供的实施细节以「凑」可专利性
-- 不输出正式法律意见或授权概率百分比
+- Do not fabricate implementation details the user did not provide in order to "boost" patentability
+- Do not output formal legal opinions or grant-probability percentages

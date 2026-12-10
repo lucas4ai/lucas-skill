@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# install.sh — lucas-skill 一键安装：从 GitHub 下载 skill（实体拷贝）到 Claude Code 个人技能目录
+# install.sh — lucas-skill one-line install: download skills from GitHub (real copies) into the Claude Code personal skills directory
 #
-# 用法：
+# Usage:
 #   curl -fsSL https://raw.githubusercontent.com/yjmm10/lusca-skill/main/scripts/install.sh | bash
 #   curl -fsSL https://raw.githubusercontent.com/yjmm10/lusca-skill/main/scripts/install.sh | bash -s -- lucas-paper-read lucas-paper-blog
-#   bash install.sh <skill-name>...    # 本地运行
+#   bash install.sh <skill-name>...    # run locally
 #
-# 行为：浅克隆仓库到临时目录 → 把 skills/<category>/<name>/ 实体拷贝到 ~/.claude/skills/<name>/
-#   * 不用软链，无需开发者模式 / 管理员权限（Windows 在 Git Bash 里直接跑）
-#   * 重复运行 = 更新（整目录替换；已存在的软链会被安全替换为实体拷贝）
-#   * 自定义目标：CLAUDE_SKILLS_DIR=/path bash install.sh
+# Behavior: shallow-clone the repo to a temp dir -> copy skills/<category>/<name>/ as real directories into ~/.claude/skills/<name>/
+#   * No symlinks, no Developer Mode / admin rights (on Windows just run inside Git Bash)
+#   * Rerunning = update (whole-directory replacement; existing symlinks are safely replaced by real copies)
+#   * Custom destination: CLAUDE_SKILLS_DIR=/path bash install.sh
 set -euo pipefail
 
 REPO="yjmm10/lusca-skill"
@@ -19,23 +19,23 @@ DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
 say() { printf '%s\n' "$*"; }
 die() { printf '[ERROR] %s\n' "$*" >&2; exit 1; }
 
-command -v git >/dev/null 2>&1 || die "需要 git（Windows 请在 Git Bash / WSL 里运行）"
+command -v git >/dev/null 2>&1 || die "git required (on Windows run inside Git Bash / WSL)"
 command -v curl >/dev/null 2>&1 || command -v wget >/dev/null 2>&1 || true
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-say "▸ 克隆 $REPO（浅克隆）..."
-git clone --quiet --depth 1 -b "$BRANCH" "https://github.com/$REPO" "$TMP/repo" || die "克隆失败：检查网络或仓库名"
+say "▸ cloning $REPO (shallow)..."
+git clone --quiet --depth 1 -b "$BRANCH" "https://github.com/$REPO" "$TMP/repo" || die "clone failed: check network or repo name"
 
-# 收集可用 skill 名（skills/<category>/<name>/ 含 SKILL.md）
+# Collect available skill names (skills/<category>/<name>/ containing SKILL.md)
 AVAILABLE="$(find "$TMP/repo/skills" -type f -name SKILL.md -exec dirname {} \; | while IFS= read -r d; do basename "$d"; done | sort)"
-[ -n "$AVAILABLE" ] || die "仓库中未发现任何 SKILL.md"
+[ -n "$AVAILABLE" ] || die "no SKILL.md found in the repo"
 
 if (($#)); then
   WANT=("$@")
   for name in "${WANT[@]}"; do
-    grep -qx "$name" <<<"$AVAILABLE" || die "未知 skill：$name（可用：$(echo "$AVAILABLE" | tr '\n' ' ')）"
+    grep -qx "$name" <<<"$AVAILABLE" || die "unknown skill: $name (available: $(echo "$AVAILABLE" | tr '\n' ' '))"
   done
 else
   # shellcheck disable=SC2207
@@ -53,6 +53,22 @@ for name in "${WANT[@]}"; do
 done
 
 say ""
-say "✔ 完成：$installed 个 skill → $DEST"
-say "  验证：新开 Claude Code 会话，输入 /${WANT[0]} 或用自然语言触发（如「帮我精读这篇论文」）"
-say "  更新：重新运行本脚本即可整目录替换"
+say "✔ done: $installed skill(s) -> $DEST"
+say "  verify: start a fresh Claude Code session, type /${WANT[0]} or trigger naturally (e.g. 'deep-read this paper')"
+say "  update: rerun this script for a whole-directory refresh"
+
+# Post-install validation: every installed skill must satisfy the Agent Skills spec.
+if [ -f "$TMP/repo/scripts/check-skill.py" ]; then
+  bad=0
+  for name in "${WANT[@]}"; do
+    python "$TMP/repo/scripts/check-skill.py" "$DEST/$name" >/dev/null 2>&1 || bad=$((bad + 1))
+  done
+  if [ "$bad" -ne 0 ]; then
+    say "[WARN] $bad installed skill(s) failed the Agent Skills spec check:"
+    for name in "${WANT[@]}"; do
+      python "$TMP/repo/scripts/check-skill.py" "$DEST/$name" 2>&1 | grep -E '^FAIL' || true
+    done
+  else
+    say "  check: all installed skill(s) pass the Agent Skills spec"
+  fi
+fi

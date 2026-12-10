@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将交底书 Markdown 渲染为 A4 Word 文档（封装 tools/md_to_docx.py）。"""
+"""将交底书 Markdown 渲染为 A4 Word 文档（封装 scripts/md_to_docx.py）。"""
 from __future__ import annotations
 
 import argparse

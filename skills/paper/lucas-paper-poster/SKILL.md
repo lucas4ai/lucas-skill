@@ -1,35 +1,37 @@
 ---
 name: lucas-paper-poster
 description: >-
-  基于 lucas-paper-read 阅读笔记生成会议尺寸可编辑海报（60×36in）：提炼文案、只用以有 imgs/、
-  生成 QR、固定 HTML 模板、FULL 90% 门控最多 3 轮、导出 poster.pptx。用户提到从阅读笔记做海报、
-  论文海报、paper poster、出海报 pptx、/lucas-paper-poster 时使用。不替代 ResearchStudio paper2poster 全链。
-version: "0.1.1"
-author: lucas
-user-invocable: true
-argument-hint: "[lucas-paper-read 笔记.md 或 slug 目录]"
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep
+  Generates a conference-size editable poster (60x36 in) from a lucas-paper-read reading note:
+  distills the copy, uses only an existing imgs/ directory, generates the QR code, fills a fixed
+  HTML template, enforces the FULL 90% content gate in at most 3 rounds, and exports poster.pptx.
+  Use when the user mentions a paper poster, making a poster from reading notes, or exporting
+  poster pptx. Not a replacement for the ResearchStudio paper2poster pipeline.
+metadata:
+  version: "0.1.2"
+  author: lucas
+  user-invocable: true
+  command_hint: "[lucas-paper-read note .md or slug directory]"
+allowed-tools: Read Write Edit Bash Glob Grep
 ---
 
-# lucas-paper-poster — 阅读笔记 → 可编辑会议海报
+# lucas-paper-poster — reading note → editable conference poster
 
-**定位**：`lucas-paper-read` 落盘之后的旁支交付。上游只吃笔记 + `imgs/`；中间固定 HTML（60×36 in）；
-主交付 **可编辑 `poster.pptx`**。保留 QR 与 **FULL 90% 门控（最多 3 轮）**；不做旁白、机构 logo 抓取、多轴样式随机、paper2assets 抽图。
+**Role**: the side-branch deliverable that runs after `lucas-paper-read` has written its note. Upstream input is only the note plus `imgs/`; the middle layer is a fixed HTML canvas (60x36 in); the main deliverable is an **editable `poster.pptx`**. It keeps the QR code and the **FULL 90% gate (at most 3 rounds)**; it does not do narration, institution logo scraping, multi-axis style randomization, or paper2assets figure extraction.
 
-## 与体系内其它 skill 的分工
+## Division of labor with the rest of the toolkit
 
-| 场景 | 技能 |
+| Scenario | Skill |
 |------|------|
-| 精读 / 阅读笔记 | `lucas-paper-read`（上游） |
-| **从笔记出海报 pptx** | **本技能** |
-| ResearchStudio 原版全链海报（多轴 + 长 fill） | 第三方 `paper2poster`（不经本技能） |
+| Close reading / reading note | `lucas-paper-read` (upstream) |
+| **Poster pptx from a note** | **This skill** |
+| ResearchStudio's full poster pipeline (multi-axis + long fill) | third-party `paper2poster` (not through this skill) |
 
-## 触发 / 不触发
+## Triggers / non-triggers
 
-- 触发：从阅读笔记做海报、论文海报、poster pptx、`/lucas-paper-poster`
-- 不触发：裸 PDF 要跑完整 ResearchStudio 流水线 → 用 `/paper2poster`；只要精读 → `/lucas-paper-read`
+- Trigger: making a poster from a reading note, paper poster, poster pptx, `/lucas-paper-poster`
+- Non-trigger: a bare PDF that needs the full ResearchStudio pipeline → use `/paper2poster`; close reading only → `/lucas-paper-read`
 
-## 主流程
+## Main flow
 
 ```
 resolve note → distill poster_copy.json → validate (≤2)
@@ -37,33 +39,33 @@ resolve note → distill poster_copy.json → validate (≤2)
   → slack gate loop (≤3, FULL 90%) → export_pptx → report
 ```
 
-1. **Resolve**：`python3 skills/lucas-paper-poster/scripts/resolve_note.py <path> --json`
-2. **Read** 笔记 + `Glob` `imgs/*`；按 `references/distill-guide.md` / `figure-pick.md` / `copy-budget.md` **Write**  
+1. **Resolve**: `python3 skills/lucas-paper-poster/scripts/resolve_note.py <path> --json`
+2. **Read** the note + `Glob` `imgs/*`; follow `references/distill-guide.md` / `figure-pick.md` / `copy-budget.md` to **Write**
    `outputs/lucas-paper-poster/{slug}/poster_copy.json`
-3. **Validate**：`validate_copy.py … --note-dir <note_dir>`；失败则改短 JSON，**最多 2 次**
-4. **Figures**：`copy_figures.py --copy … --note-dir … --outdir …`
-5. **QR**：`make_qr.py --copy … --outdir …`（无 URL 时 exit 1 可继续，扫描区隐藏）
-6. **HTML**：`fill_html.py --copy … --outdir …` → `poster.html`
-7. **Fill 门控（最多 3 轮）**：见 `references/fill-loop.md`  
-   `run_slack_gate.py <outdir>/poster.html`  
-   - exit 0 → 进入导出  
-   - 非 0 → 按 slack 报告改 `poster.html`，**累计 ≤ 3 次** gate；第 3 次仍失败则带警告继续导出
-8. **PPTX**：`export_pptx.py --html <outdir>/poster.html --out <outdir>/poster.pptx`
-9. **交付**：pptx（+ html）绝对路径；用图与 QR 说明；后续衔接一句
+3. **Validate**: `validate_copy.py … --note-dir <note_dir>`; on failure shorten the JSON, **at most 2 times**
+4. **Figures**: `copy_figures.py --copy … --note-dir … --outdir …`
+5. **QR**: `make_qr.py --copy … --outdir …` (exits 1 when there is no URL; safe to continue, the scan area then stays hidden)
+6. **HTML**: `fill_html.py --copy … --outdir …` → `poster.html`
+7. **Fill gate (at most 3 rounds)**: see `references/fill-loop.md`
+   `run_slack_gate.py <outdir>/poster.html`
+   - exit 0 → go to export
+   - non-zero → edit `poster.html` per the slack report, **≤ 3 gate runs in total**; if the third run still fails, export anyway with a warning
+8. **PPTX**: `export_pptx.py --html <outdir>/poster.html --out <outdir>/poster.pptx`
+9. **Deliver**: absolute path of the pptx (plus the html); state which figures and QR were used; one line of follow-up suggestions
 
-### 画幅
+### Canvas size
 
-- 设计画布 / HTML `@page`：**60×36 in**（与 paper2poster landscape 一致）
-- 导出 PPTX 时 OOXML 单边上限 56 in：`html2pptx` 会等比缩到约 **56×33.6 in**（设计视口仍按 60×36 量测）
-- v0.1 **不做** portrait A0
+- Design canvas / HTML `@page`: **60x36 in** (matching paper2poster landscape)
+- OOXML caps a single page side at 56 in, so `html2pptx` scales proportionally to about **56x33.6 in** (measurement still uses the 60x36 design viewport)
+- v0.1 does **not** support portrait A0
 
-### 明确不做（v0.1）
+### Explicit non-goals (v0.1)
 
-- 旁白 TTS、机构 logo 抓取、style/theme/header 多轴 random
-- PDF 抽图 / paper2assets
-- 超过 3 轮的 staged-fill；html2pptx 视觉审计环（本技能调用 one-shot `html_to_pptx`）
+- Narration TTS, institution logo scraping, random style/theme/header axes
+- PDF figure extraction / paper2assets
+- Staged-fill beyond 3 rounds; the html2pptx visual audit loop (this skill calls the one-shot `html_to_pptx`)
 
-## 输出布局
+## Output layout
 
 ```text
 outputs/lucas-paper-poster/{slug}/
@@ -74,18 +76,17 @@ outputs/lucas-paper-poster/{slug}/
 └── assets/qr/{paper,code}.png
 ```
 
-## Reference 文件索引
+## Reference file index
 
-| 文件 | 何时 Read |
+| File | When to Read |
 |------|-----------|
-| `references/distill-guide.md` | 写 `poster_copy.json` 前 |
-| `references/copy-budget.md` | 提炼 / validate 失败改短时 |
-| `references/figure-pick.md` | 选 `figures.*` 时 |
-| `references/fill-loop.md` | `fill_html` 之后跑 slack 门控时 |
-| `assets/poster_copy.schema.json` | 对照字段（validate 脚本已强制） |
-| `assets/templates/poster_landscape_60x36.html` | 勿手改源模板；由 `fill_html.py` 写出到 outdir |
+| `references/distill-guide.md` | Before writing `poster_copy.json` |
+| `references/copy-budget.md` | While distilling, or when shortening after a validate failure |
+| `references/figure-pick.md` | When choosing `figures.*` |
+| `references/fill-loop.md` | When running the slack gate after `fill_html` |
+| `assets/poster_copy.schema.json` | Cross-checking fields (already enforced by the validate script) |
+| `assets/templates/poster_landscape_60x36.html` | Do not hand-edit the source template; `fill_html.py` writes it into the outdir |
 
-## 后续衔接
+## Follow-up
 
-- 主交付即为海报 pptx；旁支可用 `/lucas` 复盘本技能门控/提炼问题
-
+- The main deliverable is the poster pptx itself; the `/lucas` side branch can review this skill's gate/distillation issues afterwards

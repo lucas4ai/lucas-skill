@@ -1,148 +1,159 @@
 ---
 name: lucas-product-site
 description: >-
-  为产品/工具/项目搭建静态产品官网：落地页 + 数据页 + 关于页，数据页作为事实单一源，落地页最新区块从产品数据派生；默认技术路线 Astro+TS+Tailwind，**不套模板生成代码，由 AI 按架构理论差异化搭建**；含深浅主题与跟随系统、中英文、SEO/GEO、组件调研、性能与缓存、品牌命名与 SVG/PNG logo、说明文档和页面截图。支持审核已有站点：按本技能验收标准体检现有项目，缺失项交用户确认。用户提到做产品站、产品官网、静态展示站、落地页、数据展示页、关于页、项目主页、官网改版、给产品做个网站、官网体检、审核现有官网、检查我的官网、site audit、product site、landing page、data page、about page、SEO/GEO、多语言官网、深浅主题官网、产品 logo 与截图时使用本技能——哪怕只说“帮我给这个项目做个官网”也走本技能。
-version: "0.2.0"
-author: lucas
-user-invocable: true
-allowed-tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
+  Builds a static product site for a product, tool, or project: landing page + data page + about page,
+  the data page acting as the single source of truth and the landing page's latest blocks derived from
+  the same product data; default stack Astro + TypeScript + Tailwind, **no template cloning — the AI
+  builds differentiated code from architecture principles**; covers dark/light/system themes, Chinese
+  and English, SEO/GEO, component research, performance and caching, brand naming and SVG/PNG logo,
+  docs and page screenshots. Also audits an existing site: health-checks a live project against
+  this skill's acceptance criteria and hands missing items to the user for confirmation. Use when the
+  user mentions product site, landing page, data page, about page, project homepage, site redesign,
+  build a site for my product, site health check, audit my site, review my website, site audit,
+  SEO/GEO, multilingual site, dark/light theme site, or product logo and screenshots — even if they
+  only say "make my project a website".
+metadata:
+  version: "0.2.1"
+  author: lucas
+  user-invocable: true
+allowed-tools: Read Write Edit Bash Glob Grep WebSearch WebFetch
 ---
 
-# lucas-product-site — 静态产品站搭建
+# lucas-product-site — building a static product site
 
-输入产品资料/数据 + 约束 → 产出可直接运行、可部署、可索引的静态产品站：落地页、数据页、关于页，以及品牌、文档、截图和验证结果。默认技术路线是 **Astro + TypeScript + Tailwind CSS**；动态交互以岛屿方式按需加载，保持静态优先。
+Input: product material/data + constraints → output: a static product site that runs, deploys, and indexes out of the box — landing page, data page, about page, plus brand assets, documentation, screenshots, and verification results. The default stack is **Astro + TypeScript + Tailwind CSS**; dynamic interaction loads on demand as islands, keeping static-first delivery.
 
-## 输入与产出
+## Inputs and outputs
 
-- **输入**：产品一句话定位、目标用户、产品数据（JSON/MDX/CSV/API 链接/文本表格均可）、可选参考站、已有 logo、部署平台、语言与品牌偏好；**审核模式**则是已有项目目录（新建/审核的判定见「运行模式」）。
-- **产出**：差异化静态站（Astro 项目，AI 按架构理论从零搭建）、统一设计 token、三页内容、中英文与主题切换、SEO/GEO 文件、组件调研记录、logo SVG/PNG、README/文档、页面截图、验证报告。
-- **数据边界**：数据页是事实单一源；落地页的“最新动态”“核心指标”“精选能力”必须从同一份产品数据派生，不另写一套可能冲突的文案。
+- **Inputs**: a one-sentence product positioning, target audience, product data (JSON/MDX/CSV/API link/pasted text table all work), optional reference sites, an existing logo, deployment platform, language and brand preferences. In **audit mode** the input is an existing project directory (see "Operating modes" for how new-build vs. audit is decided).
+- **Outputs**: a differentiated static site (an Astro project the AI builds from zero on architecture principles), a unified design token set, three pages of content, Chinese/English and theme switching, SEO/GEO files, a component research record, logo SVG/PNG, README/docs, page screenshots, and a verification report.
+- **Data boundary**: the data page is the single source of truth. The landing page's "latest updates", "core metrics", and "featured capabilities" must be derived from that same product data — never a second hand-written copy that can drift out of sync.
 
-## 红线
+## Red lines
 
-- **不臆造事实**：指标、客户、奖项、日期、链接、引用必须来自用户提供的数据或可核验来源；缺数据时用明确标注为“示例”的结构化占位，并在 README 列出替换点。
-- **组件要查证**：选型前查官方文档/GitHub 的维护状态、版本、许可证、无障碍、主题与国际化支持；把依据写进 `docs/ui-decisions.md`，不要凭印象点名组件。
-- **命名要确认**：先发散再收敛，短名优先（单词或神话/东西方文化意象），做 GitHub/npm/域名基础可用性检查；商标与实际可用性只提示人工核验，不宣称已清权。
-- **参考页只借结构**：参考站只提炼信息层级和布局，不复制代码、文案、图片或品牌资产。
-- **反模板化**：验收标准统一，实现必须差异化——不套固定模板、不产出千站一面；布局、视觉、命名、动效从产品特质出发，结构完整性由验收清单与 `validate_site.py` 保障，而不是由代码模板保障。
-- **脚本只做工具不做生成器**：本技能脚本只负责数据校验/派生（`normalize_data.py`）、验收（`validate_site.py`）、截图（`capture_screenshots.py`）；站点代码由 AI 按理论从零写，不提供也不维护代码模板。
-- **文档按专业标准交付**：保留原 frontmatter；正文段落一项一行、不硬换行；结尾不写“AI 生成/仅供参考/欢迎指正”这类免责尾巴。关于页里的“免责声明”是产品内容，按事实写清边界即可。
+- **Never invent facts**: metrics, customers, awards, dates, links, and quotes must come from user-provided data or a verifiable source. When data is missing, use structured placeholders explicitly labeled as examples and list the replacement points in the README.
+- **Verify components**: before choosing, check official docs/GitHub for maintenance status, version, license, accessibility, and theme/i18n support; record the evidence in `docs/ui-decisions.md` — never name a component from memory.
+- **Confirm the name**: diverge first, then converge; prefer short names (a single word, or a mythological / Eastern or Western cultural image) and run basic GitHub/npm/domain availability checks. Trademark and actual availability are flagged for the user's manual verification — never claim clearance.
+- **Reference sites lend structure only**: extract information hierarchy and layout from a reference site; never copy its code, copy, images, or brand assets.
+- **Anti-template**: acceptance criteria are uniform, implementation must be differentiated — no fixed templates, no one-look-fits-all sites. Layout, visuals, naming, and motion all start from the product's own traits; structural completeness is guaranteed by the acceptance checklist and `validate_site.py`, not by a code template.
+- **Scripts are tools, not generators**: this skill's scripts only handle data validation/derivation (`normalize_data.py`), acceptance (`validate_site.py`), and screenshots (`capture_screenshots.py`). Site code is written from zero by the AI on theory; no code templates are provided or maintained.
+- **Deliver documentation to professional standard**: preserve existing frontmatter; one paragraph per source line with no hard wrapping; no disclaimer tails such as "AI-generated / for reference only / corrections welcome". The "disclaimer" on the about page is product content — state the concrete boundaries factually.
 
-## 运行模式
+## Operating modes
 
-- **新建模式（默认）**：从零搭建，走下方主流程 1-9。
-- **审核模式**：用户已有站点，要求检查/体检/验收（“帮我看看这个官网合不合格”“官网改版前体检”“按你们的标准审一下”）。走「审核已有项目」流程：产出审核报告，缺失项交用户确认后再决定是否修补。
+- **New-build mode (default)**: build from zero through steps 1-9 of the main workflow below.
+- **Audit mode**: the user already has a site and wants it checked/health-checked/accepted ("does this site of mine pass?", "pre-redesign health check", "audit it against your standard"). Follow the "Auditing an existing project" flow: produce an audit report and let the user confirm missing items before deciding whether to repair them.
 
-判定：输入指向**不存在的目录或明确要新建** → 新建模式；指向**已有项目**且意图是检查/改版前评估 → 审核模式；拿不准就问一句。
+Decision rule: the input points at a **non-existent directory or an explicit request to build** → new-build mode; it points at an **existing project** with the intent of checking/pre-redesign assessment → audit mode; if unsure, ask one question.
 
-### 审核已有项目
+### Auditing an existing project
 
-1. **定位项目**：确认项目根（package.json + astro.config 等特征）；结构完全不符 Astro 骨架也能审——文件缺失项本身就是审核结论的一部分，不要求对方先改造成骨架。
-2. **机械审核**：跑 `python scripts/validate_site.py <项目>`（先不加 `--strict` 看全貌），逐项对照本技能验收标准；每条 FAIL 记录缺失证据。
-3. **人工审核**（脚本查不了的）：数据单一源是否真实成立（落地页指标能否在数据页溯源）、来源标注是否可核验、参考页是否有抄袭嫌疑、文案是否达到专业编辑标准、品牌一致性。
-4. **产出审核报告**：✅ 符合项 / ❌ 缺失项 / ⚠️ 风险项，逐条给证据（文件与位置）；落盘 `docs/site-audit.md`（如项目可写）。
-5. **缺失项交用户确认**：逐项问「补 / 跳过 / 以后再说」。**必须补**的是红线类（臆造数据、无来源、AI 免责尾巴）；建议补的是 SEO/GEO、i18n、性能、截图、组件调研记录。用户的跳过决定记录进报告，不反复劝。
-6. **确认后修补**：同意的项回主流程对应步骤执行；完成后重跑 `validate_site.py --strict` 复验，报告给出前后对比。
+1. **Locate the project**: confirm the project root (package.json + astro.config and similar markers). A structure that does not match the Astro skeleton at all can still be audited — missing files are themselves part of the audit findings; do not require the user to refactor into the skeleton first.
+2. **Mechanical audit**: run `python scripts/validate_site.py <project>` (without `--strict` first, for the full picture) and walk this skill's acceptance criteria item by item; record the evidence for every FAIL.
+3. **Human audit** (what the script cannot check): whether the single-source-of-truth claim actually holds (can landing-page metrics be traced back to the data page?), whether sources are verifiable, whether reference pages look plagiarized, whether copy meets professional editorial standards, and brand consistency.
+4. **Produce the audit report**: ✅ compliant / ❌ missing / ⚠️ at risk, each item with evidence (file and location); write it to `docs/site-audit.md` (if the project is writable).
+5. **Hand missing items to the user**: ask item by item "fix / skip / revisit later". **Must fix** are the red-line items (invented data, missing sources, AI disclaimer tails); recommended are SEO/GEO, i18n, performance, screenshots, and the component research record. Record the user's skip decisions in the report and do not push again.
+6. **Repair after confirmation**: run the approved items through the corresponding steps of the main workflow; when done, re-run `validate_site.py --strict` and give a before/after comparison in the report.
 
-## 主流程
+## Main workflow
 
-### 1. 确认约束
+### 1. Confirm constraints
 
-问清并在 `docs/product-overview.md` 记录：产品是什么、给谁看、数据从哪里来、默认语言（zh/en）、部署平台、是否需要展示真实截图、是否已有品牌名与 logo。用户未指定时给出 2-4 个选项，不替用户拍板。
+Ask and record in `docs/product-overview.md`: what the product is, who it is for, where the data comes from, the default language (zh/en), the deployment platform, whether real screenshots are needed, and whether a brand name and logo already exist. When the user has not specified, offer 2-4 options instead of deciding for them.
 
-数据“最新内容”的规则：无论原始来源是本地文件、API 还是表格，都先归一到 `src/data/product.json`，再从 `updates`、`metrics`、`features` 派生落地页摘要；落地页不直接维护另一份“最新消息”。
+Rule for "latest content" data: regardless of whether the raw source is a local file, an API, or a table, normalize it into `src/data/product.json` first, then derive the landing-page summaries from `updates`, `metrics`, and `features`; the landing page never maintains a second "latest news" copy.
 
-### 2. 命名与品牌
+### 2. Naming and brand
 
-按 `references/naming-brand.md` 发散 5-10 个短名 → 筛 2-3 个 → 基础撞名检查 → 用户确认。优先一个词、好读、能讲出意象（如神话/天文/器物/东方意象），避免多个英文单词用连字符硬拼。logo 的图形语义必须能说回名字含义，产出 `public/logo.svg` 与 `public/logo.png`（至少 512×512），并派生 favicon/OG 图。
+Follow `references/naming-brand.md`: diverge into 5-10 short names → shortlist 2-3 → basic name-collision checks → user confirmation. Prefer a single word that is easy to read and carries an image (mythology, astronomy, artifacts, Eastern imagery); avoid hyphen-glued multi-word English names. The logo's graphic semantics must be explainable from the name's meaning; produce `public/logo.svg` and `public/logo.png` (at least 512×512) and derive favicon/OG images.
 
-### 3. 归一产品数据
+### 3. Normalize product data
 
-按 `references/data-contract.md` 把来源数据映射成统一 schema；运行 `scripts/normalize_data.py` 校验并生成 `src/data/highlights.json`。每条指标保留 `label/value/unit/period/source`，每条动态保留 `date/title/summary/source`，允许追溯来源。字段缺失时留空或标示例，不补造。
+Follow `references/data-contract.md` to map the source data onto the unified schema; run `scripts/normalize_data.py` to validate and generate `src/data/highlights.json`. Every metric keeps `label/value/unit/period/source`, every update keeps `date/title/summary/source`, and every item stays traceable. When a field is missing, leave it empty or mark it as an example — never fabricate.
 
-### 4. 搭建骨架（理论指引，反模板）
+### 4. Build the skeleton (theory-guided, anti-template)
 
-按 `references/architecture-pages.md` 的三页信息架构、职责边界与动效原则，结合产品特质**从零搭建**项目：结构完整性由架构理论与验收清单保障，布局、视觉、文案、组件命名全部从产品差异化出发——不做与其它站雷同的模板站。token 体系（单一 token 文件）与数据契约（`src/data/product.json` 单一源）不变。**先落骨架再调研**：骨架与三页是可交付底线，组件调研结论可之后写进 `docs/ui-decisions.md`，不让调研阻塞骨架产出。
+Using the three-page information architecture, responsibility boundaries, and motion principles in `references/architecture-pages.md`, **build the project from zero** around the product's own traits: structural completeness comes from the architecture theory and the acceptance checklist, while layout, visuals, copy, and component naming all start from product differentiation — no template site that looks like every other one. The token system (a single token file) and the data contract (`src/data/product.json` as the single source) do not change. **Land the skeleton before research**: the skeleton and three pages are the deliverable floor; component research conclusions can go into `docs/ui-decisions.md` afterwards, so research never blocks skeleton delivery.
 
-### 5. 调研 UI 组件
+### 5. Research UI components
 
-按 `references/ui-research.md` 检索官方组件库文档与技术博客，至少 3 个核心来源；用“可维护性 / 无障碍 / 包体 / 主题与 i18n / 许可证 / 与 Astro 集成”六维比较。结论落到 `docs/ui-decisions.md`。默认优先 Tailwind 样式层 + 原生 Astro 组件；只在图表、表格、轮播等确有收益时引入 React 岛屿或轻量组件。检索时间控制在少数几次调用内，够支撑决策即可。
+Follow `references/ui-research.md` to look up official component library docs and technical blogs, with at least 3 core sources; compare on six axes — maintainability / accessibility / bundle size / theme and i18n / license / Astro integration. Record conclusions in `docs/ui-decisions.md`. Default to a Tailwind styling layer plus native Astro components; introduce React islands or lightweight components only for charts, tables, carousels, and other cases with a real payoff. Keep search within a handful of calls — enough to support the decision.
 
-### 6. 页面与视觉
+### 6. Pages and visuals
 
-- **落地页**：一屏一个主张，顺序为 Hero → 产品渲染图/界面预览 → 核心指标（最多 3-6 个，按重要性）→ 最新动态（来自 `highlights.json`）→ 能力/场景 → 证据/FAQ → CTA。动效只服务于理解：进场渐显、指标轻动、预览切换；避免自动轮播打断阅读。
-- **数据页**：展示完整条目、筛选/排序、更新时间、来源链接、口径说明。表格在移动端转卡片，关键列固定或优先显示；空状态、加载状态和异常状态都要可解释。
-- **关于页**：产品为何存在、作者/团队、可核验链接、联系方式、免责声明；免责声明写清数据时效、非建议声明、商标归属等具体边界，不写模板腔。
-- **视觉**：单一 token 文件控制颜色/字体/间距/圆角/阴影；主色从品牌色派生，语义色跟随深浅主题；标题层级和留白体现专业权威感，不用密集卡片墙。数据条目先回答“这是什么、为什么重要、数据何时、来自哪里”。
+- **Landing page**: one claim per screen, ordered Hero → product render/UI preview → core metrics (3-6 at most, by importance) → latest updates (from `highlights.json`) → capabilities/use cases → evidence/FAQ → CTA. Motion serves comprehension only: entrance fades, subtle metric animation, preview switching; avoid auto-rotating carousels that interrupt reading.
+- **Data page**: full entries, filter/sort, last-updated time, source links, and methodology notes. Tables turn into cards on mobile; key columns are pinned or shown first; empty, loading, and error states all need an explanation.
+- **About page**: why the product exists, author/team, verifiable links, contact, and disclaimer; the disclaimer states concrete boundaries — data freshness, not-advice notice, trademark attribution — without template phrasing.
+- **Visuals**: a single token file controls color/type/spacing/radius/shadow; the primary color derives from the brand color, semantic colors follow the theme; heading hierarchy and whitespace convey professional authority instead of a dense card wall. Data entries first answer "what is this, why does it matter, when is the data from, where does it come from".
 
-### 7. SEO / GEO / 多语言 / 主题
+### 7. SEO / GEO / i18n / theme
 
-按 `references/seo-geo.md` 配 canonical、hreflang、OG/Twitter、sitemap、robots、JSON-LD、`llms.txt`；GEO 指生成式引擎可见性，靠清晰实体定义、稳定事实句、可抓取文本、FAQ 与来源链接，不靠堆关键词。按 `references/i18n-theme.md` 实现 zh 默认、`/en/` 英文、主题跟随系统且可手动切换、无 FOUC；截图脚本通过 `?theme=light|dark` 固定主题。
+Follow `references/seo-geo.md` to set canonical, hreflang, OG/Twitter, sitemap, robots, JSON-LD, and `llms.txt`; GEO means generative-engine visibility, earned through clear entity definitions, stable fact sentences, crawlable text, FAQ, and source links — not keyword stuffing. Follow `references/i18n-theme.md` to implement zh as default, English under `/en/`, a theme that follows the system and can be toggled manually, and no FOUC; the screenshot script pins the theme via `?theme=light|dark`.
 
-### 8. 性能与缓存
+### 8. Performance and caching
 
-按 `references/performance-cache.md` 保持静态输出、按需 hydration、图片 WebP/AVIF 与明确尺寸、字体子集化、关键 CSS、懒加载非首屏资源。为静态资产生成不可变缓存策略（按部署平台写入 `_headers` / `vercel.json` / `netlify.toml`），HTML 用短缓存或重新验证。目标：LCP ≤ 2.5s、CLS ≤ 0.1、INP ≤ 200ms、首屏 JS 尽量 < 150KB；达不到时报告实际值与取舍，不谎报达标。
+Follow `references/performance-cache.md` to keep static output, hydrate on demand, serve WebP/AVIF images at explicit dimensions, subset fonts, inline critical CSS, and lazy-load below-the-fold resources. Generate an immutable cache policy for static assets (write `_headers` / `vercel.json` / `netlify.toml` for the deployment platform) and use short caching or revalidation for HTML. Targets: LCP ≤ 2.5s, CLS ≤ 0.1, INP ≤ 200ms, above-the-fold JS preferably < 150KB; when a target is missed, report the measured value and the tradeoff — never claim a pass you did not measure.
 
-### 9. 验证、截图与交付
+### 9. Verification, screenshots, and delivery
 
-先跑 `scripts/validate_site.py <目标> --strict`。截图是可选项，按「探测 → 询问 → 跳过」处理，**不因环境缺 Playwright 而卡交付**：
+Run `scripts/validate_site.py <target> --strict` first. Screenshots are optional and follow "detect → ask → skip"; **never block delivery on a missing Playwright environment**:
 
-1. **探测**：`python scripts/capture_screenshots.py <目标> --check`（exit 0 可用 / 3 未装并附安装提示）
-2. **可用** → 问用户是否生成截图；同意 → 启动 `npm run dev` 后跑 `capture_screenshots.py`（至少落地页/数据页/关于页中文浅色，推荐补深色与英文）
-3. **未装** → 把安装命令给用户（项目里 `npm i -D playwright && npx playwright install chromium`），问是否安装；安装后同上
-4. **不装 / 不截** → 跳过截图：validate 改用 `--strict --skip-screenshots`（截图项记 SKIP 不算失败），交付说明明确标注「截图：用户选择跳过 + 原因」
+1. **Detect**: `python scripts/capture_screenshots.py <target> --check` (exit 0 = available / 3 = not installed, with install hints)
+2. **Available** → ask the user whether to generate screenshots; if yes, start `npm run dev` and run `capture_screenshots.py` (at minimum the Chinese light-theme landing, data, and about pages; dark theme and English recommended)
+3. **Not installed** → give the user the install command (`npm i -D playwright && npx playwright install chromium` inside the project) and ask whether to install; if installed, proceed as above
+4. **Not installing / not capturing** → skip screenshots: switch validate to `--strict --skip-screenshots` (screenshot items are recorded as SKIP, not failures) and state "screenshots: user chose to skip + reason" explicitly in the delivery notes
 
-注意：`--skip-screenshots` 只豁免截图项；组件调研占位（ui-decisions 含“待补充”或来源 <3 个）在 `--strict` 下**必须 FAIL**——那是红线，回第 5 步补调研，不要绕过。交付时给出项目路径、关键文件、验证结果（含 SKIP 项与原因）、未确认事项，以及 1-3 条后续衔接建议。
+Note: `--skip-screenshots` only exempts screenshot items; the component research placeholder (`docs/ui-decisions.md` still carrying the unfilled marker that `validate_site.py` greps for — its sentinel is the Chinese string for "to be filled in" — or citing fewer than 3 sources) **must FAIL** under `--strict` — that is a red line, so go back to step 5 and complete the research instead of bypassing it. At delivery, provide the project path, key files, verification results (including SKIP items and reasons), unconfirmed items, and 1-3 follow-up suggestions.
 
-## 脚本用法（只做工具，不生成代码）
+## Script usage (tools only, no code generation)
 
-在仓库根执行，把 `<skill>` 替换为 `skills/dev/lucas-product-site`：
+Run from the repository root and replace `<skill>` with `skills/dev/lucas-product-site`:
 
 ```bash
-python <skill>/scripts/normalize_data.py <目标目录>/src/data/product.json --output <目标目录>/src/data/highlights.json
-python <skill>/scripts/validate_site.py <目标目录> --strict            # + --skip-screenshots 跳过截图项
-python <skill>/scripts/capture_screenshots.py <目标目录> --check       # 探测 Playwright（exit 0 可用 / 3 未装）
-python <skill>/scripts/capture_screenshots.py <目标目录> --url http://localhost:4321
+python <skill>/scripts/normalize_data.py <target>/src/data/product.json --output <target>/src/data/highlights.json
+python <skill>/scripts/validate_site.py <target> --strict            # + --skip-screenshots to skip screenshot items
+python <skill>/scripts/capture_screenshots.py <target> --check       # detect Playwright (exit 0 = available / 3 = not installed)
+python <skill>/scripts/capture_screenshots.py <target> --url http://localhost:4321
 ```
 
-`capture_screenshots.py` 依赖本地 Playwright；用户选择不装时用 `validate_site.py --skip-screenshots` 跳过（见第 9 步）。
+`capture_screenshots.py` depends on a local Playwright; when the user chooses not to install it, skip with `validate_site.py --skip-screenshots` (see step 9).
 
-## Reference 文件索引
+## Reference file index
 
-| 文件 | 何时 Read |
-|------|-----------|
-| `references/naming-brand.md` | 第 2 步起名、检查撞名、确定 logo 意象时 |
-| `references/data-contract.md` | 第 3 步把任意来源映射为产品数据、派生落地页最新内容时 |
-| `references/ui-research.md` | 第 5 步联网调研组件、写 `docs/ui-decisions.md` 时 |
-| `references/architecture-pages.md` | 第 4 步搭建骨架、第 6 步设计三页信息层级、职责边界与交互动效时 |
-| `references/seo-geo.md` | 第 7 步配置 SEO/GEO、结构化数据与索引文件时 |
-| `references/i18n-theme.md` | 第 7 步做中英文与深浅主题、避免 FOUC 时 |
-| `references/performance-cache.md` | 第 8 步做性能预算、图片字体、部署缓存时 |
-| `references/docs-screenshots.md` | 第 9 步写 README/文档、生成截图索引时 |
-| `references/delivery-checklist.md` | 交付前逐项验收时 |
-| `assets/product.example.json` | 需要数据样例或字段解释时 |
-| `assets/product.schema.json` | 校验数据字段、给外部数据源做映射时 |
-| `assets/README-template.md` | 写项目 README 时 |
-| `assets/logo-brief-template.md` | 生成 logo 设计说明与提示词时 |
-| `assets/ui-decision-template.md` | 写组件调研结论时 |
-| `assets/screenshot-plan.md` | 规划截图清单与预览文档时 |
-| `assets/tokens.css` | 建立或检查设计 token 时 |
+| File | When to Read |
+|------|--------------|
+| `references/naming-brand.md` | Step 2: naming, collision checks, deciding the logo concept |
+| `references/data-contract.md` | Step 3: mapping any source onto product data, deriving landing-page latest content |
+| `references/ui-research.md` | Step 5: online component research, writing `docs/ui-decisions.md` |
+| `references/architecture-pages.md` | Step 4: building the skeleton; step 6: designing the three pages' hierarchy, responsibility boundaries, and interaction motion |
+| `references/seo-geo.md` | Step 7: configuring SEO/GEO, structured data, and index files |
+| `references/i18n-theme.md` | Step 7: Chinese/English and dark/light themes, avoiding FOUC |
+| `references/performance-cache.md` | Step 8: performance budgets, images and fonts, deployment caching |
+| `references/docs-screenshots.md` | Step 9: writing README/docs, generating the screenshot index |
+| `references/delivery-checklist.md` | Before delivery: item-by-item acceptance |
+| `assets/product.example.json` | When you need data samples or field explanations |
+| `assets/product.schema.json` | Validating data fields, mapping an external data source |
+| `assets/README-template.md` | Writing the project README |
+| `assets/logo-brief-template.md` | Writing the logo design brief and prompts |
+| `assets/ui-decision-template.md` | Writing component research conclusions |
+| `assets/screenshot-plan.md` | Planning the screenshot list and preview docs |
+| `assets/tokens.css` | Creating or checking design tokens |
 
-## 完成前检查
+## Pre-delivery checklist
 
-- [ ] 产品名短且已由用户确认；`public/logo.svg` 与 `public/logo.png` 存在且语义一致
-- [ ] 三页齐全：落地页、数据页、关于页；关于页含作者/产品/免责声明
-- [ ] 数据页是单一源；落地页最新区块来自 `highlights.json`，无手写冲突数据
-- [ ] `docs/ui-decisions.md` 有至少 3 个可核验来源，选型理由与代价写清
-- [ ] zh/en 文案与 hreflang 完整；主题支持系统/亮/暗且无闪烁
-- [ ] canonical、sitemap、robots、OG、JSON-LD、`llms.txt` 均存在
-- [ ] 首屏 JS、图片尺寸、懒加载、缓存头已检查；构建通过
-- [ ] README、`docs/screenshots.md` 与至少 3 张真实截图存在
-- [ ] `validate_site.py --strict` 通过（用户明确跳过的截图项为 SKIP 并已在交付说明标注）；未解决项明确列出
-- [ ] **审核模式**：审核报告含符合/缺失/风险三段与证据；缺失项已逐项获用户确认（补/跳过/以后再说），修补后复验给出前后对比
+- [ ] The product name is short and confirmed by the user; `public/logo.svg` and `public/logo.png` exist and share the same semantics
+- [ ] All three pages exist: landing, data, about; the about page covers author/product/disclaimer
+- [ ] The data page is the single source; landing-page latest blocks come from `highlights.json` with no hand-written conflicting data
+- [ ] `docs/ui-decisions.md` cites at least 3 verifiable sources and states both the rationale and the cost
+- [ ] zh/en copy and hreflang are complete; the theme supports system/light/dark with no flash
+- [ ] canonical, sitemap, robots, OG, JSON-LD, and `llms.txt` all exist
+- [ ] Above-the-fold JS, image dimensions, lazy loading, and cache headers have been checked; the build passes
+- [ ] README, `docs/screenshots.md`, and at least 3 real screenshots exist
+- [ ] `validate_site.py --strict` passes (screenshot items the user explicitly skipped are SKIP and noted in the delivery notes); unresolved items are listed explicitly
+- [ ] **Audit mode**: the audit report has compliant/missing/at-risk sections with evidence; every missing item was confirmed by the user (fix/skip/revisit later), and the post-repair re-check gives a before/after comparison
 
-## 后续衔接
+## Follow-up handoffs
 
-- 产品站搭好后，需要首批功能介绍/教程内容，可用 `/lucas-tech-writing` 产出成稿再填入数据页。
-- 若用户给了参考站点要统一文风，先用 `/lucas-style-distill` 提炼风格 DNA，再回到本技能落地页面文案。
-- 交付后要做索引与 AI 可见性复查，可用 `/ai-seo` 针对线上结果继续优化。
+- Once the site is up and you need the first round of feature intros or tutorials, use `/lucas-tech-writing` to produce finished copy and fill it into the data page.
+- If the user supplied a reference site whose voice should be matched, first distill the style DNA with `/lucas-style-distill`, then come back to this skill to write the page copy.
+- After delivery, for an index and AI-visibility review, use `/ai-seo` to keep optimizing against the live results.

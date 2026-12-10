@@ -1,55 +1,55 @@
-# 交底书与申请书自检清单（内部）
+# Disclosure and Application Self-Check List (internal)
 
-**不写入交付正文**；draft / iterate / upgrade 定稿前在后台逐项核对，有问题直接改稿。
+**Not written into the delivered body**; before finalizing draft / iterate / upgrade, verify item by item in the background and fix the draft directly where problems are found.
 
-## 结构与逻辑
+## Structure and logic
 
-> 法定约束见 `regulatory-standards.md` 第四、五节检查表。
+> Statutory constraints: see the checklists in Sections 4 and 5 of `regulatory-standards.md`.
 
-- [ ] 三要素闭环（区别点→问题→效果）贯穿全文
-- [ ] 1.2 缺点与第二章问题、第四章优点一一对应
-- [ ] 3.3–3.4 与权利要求/保护点（第五章）可追溯
-- [ ] 无论文直译腔、无孤立定义堆叠
+- [ ] The three-element loop (distinguishing point → problem → effect) runs through the whole text
+- [ ] The 1.2 shortcomings map one-to-one onto the Chapter 2 problem and the Chapter 4 advantages
+- [ ] 3.3–3.4 are traceable to the claims/protection points (Chapter 5)
+- [ ] No paper-translation tone, no piles of isolated definitions
 
-## 查新与引用
+## Novelty search and citations
 
-- [ ] 1.1 每条相关现有技术有可打开 URL
-- [ ] 国知局条目已读 abstract，无与摘要矛盾表述
-- [ ] 未编造专利号或链接
+- [ ] Every relevant prior-art entry in 1.1 has a URL that opens
+- [ ] For CNIPA entries the abstract has been read; nothing contradicts it
+- [ ] No fabricated patent numbers or links
 
-## 术语与符号
+## Terminology and symbols
 
-- [ ] 全文术语统一
-- [ ] 3.4.1 与 3.5 符号同形
-- [ ] 公式有引入与解释
+- [ ] Terminology consistent throughout
+- [ ] 3.4.1 and 3.5 use the same symbol forms
+- [ ] Every formula has an introduction and an explanation
 
-## 附图
+## Figures
 
-- [ ] 3.2 / 3.4 为 mermaid 或已渲染 PNG（非 ASCII 框图）
-- [ ] 附图模块名与正文一致
+- [ ] 3.2 / 3.4 are mermaid or rendered PNG (not ASCII block diagrams)
+- [ ] Figure module names match the body text
 
-## 材料忠实度
+## Material fidelity
 
-- [ ] 无源材料未支持的新特征、参数、效果
-- [ ] `【待补充】` 已列出或已向用户追问
+- [ ] No new features, parameters, or effects unsupported by the source material
+- [ ] `【待补充】` (pending) items are listed or have been followed up with the user
 
-## 申请书专用（upgrade）
+## Application-specific (upgrade)
 
-- [ ] 权利要求无禁词、仅句末句号
-- [ ] 从权引用基础成立
-- [ ] 摘要≤300 字、名称全文一致
-- [ ] 实施方式逐步骤四问齐全
+- [ ] Claims contain no banned words, only the end-of-claim period
+- [ ] Dependent-claim reference bases hold
+- [ ] Abstract ≤300 characters; the title is identical throughout
+- [ ] Every step of the embodiments answers the four questions
 
-## 脱敏
+## Desensitization
 
-- [ ] 已按 `desensitization.md` 处理行业/产品/分类/敏感数值
-- [ ] 正文无内部项目代号、仓库路径、客户名
+- [ ] Industry/product/classification/sensitive values handled per `desensitization.md`
+- [ ] No internal project codenames, repository paths, or customer names in the body
 
-## 交付 hygiene
+## Delivery hygiene
 
-- [ ] 命名符合 `delivery-naming.md`（案件名 + 14 位时间戳）
-- [ ] 同时交付 .md 与 .docx（DOCX 失败时已说明）
-- [ ] 迭代轮次已追加 `交底书修订对话记录.md`
-- [ ] 迭代对话含「合并摘要（留档）」或「纠正摘要（留档）」
-- [ ] 已附固定免责声明（对话中）
-- [ ] 正文无自检清单、无 skill 仓库脚注
+- [ ] Naming follows `delivery-naming.md` (case name + 14-digit timestamp)
+- [ ] .md and .docx delivered together (a DOCX failure is stated)
+- [ ] Iteration rounds appended to `交底书修订对话记录.md` (the disclosure revision dialog log)
+- [ ] The iteration conversation contains 「合并摘要（留档）」 (merge summary, archived) or 「纠正摘要（留档）」 (correction summary, archived)
+- [ ] The fixed disclaimer was attached (in the conversation)
+- [ ] No self-check list and no skill-repository footnote in the body

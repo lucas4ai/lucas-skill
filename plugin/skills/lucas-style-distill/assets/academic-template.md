@@ -1,118 +1,118 @@
-# 学术 / 技术写作风格 DNA 模板 — lucas-style-distill
+# Academic / Technical Writing Style DNA Template — lucas-style-distill
 
-<!-- 文体判定为「学术/技术」（IMRaD / Abstract / References / 公式 / 实验章节 / 被动语态密集 / claim+hedging）时，按本模板落盘。 -->
-<!-- 原则不变：每条判断必带原文佐证（不脑补）、可迁移清单写具体动作、给反例、风格≠内容。 -->
-<!-- 6 维度统一，学术/技术侧重 B 句法（时态主被动）/ C 用词（术语引用纪律、claim 校准）/ F 立场（claim 校准、公允度、限定语）——这三维展开讲透，A/D/E 有判断+佐证即可。 -->
-<!-- 学术文 D 修辞通常"稀薄、类比只在解释概念时用"——这本身就是一条特征，写出来，别留空。 -->
-<!-- 段落不硬换行：正文与列表项写在一行，段间空行分隔（遵 CLAUDE.md）。 -->
+<!-- Use this template when the genre decision is "academic/technical" (IMRaD / Abstract / References / formulas / experiment sections / dense passive voice / claim + hedging). -->
+<!-- Principles unchanged: every judgment carries source-text evidence (nothing invented); the transferable list contains concrete actions; give counter-examples; style ≠ content. -->
+<!-- The 6 dimensions are shared; academic/technical emphasizes B syntax (tense, active/passive) / C diction (terminology & citation discipline, claim calibration) / F stance (claim calibration, fairness, qualifiers) — develop those three in depth; A/D/E need judgment + evidence only. -->
+<!-- In academic prose, D rhetoric is usually "sparse, analogy used only to explain a concept" — that itself is a feature; write it down, do not leave it blank. -->
+<!-- No hard line breaks inside paragraphs: body paragraphs and list items each on one line, paragraphs separated by blank lines (follow CLAUDE.md). -->
 
 ---
-target: "<作者 / 出处（期刊 / 会议 / 专栏）>"
+target: "<author / source (journal / conference / column)>"
 genre: academic
 source_articles: 1
-sample_scope: "<取样范围：哪些章节 / 头中尾>"
+sample_scope: "<sampling scope: which sections / beginning-middle-end>"
 created_at: "<YYYY-MM-DD>"
 last_updated: "<YYYY-MM-DD>"
-generator: "lucas-style-distill v1.0.0"
+generator: "lucas-style-distill v1.0.2"
 ---
 
-# 风格 DNA — {作者 / 出处}
+# Style DNA — {author / source}
 
-<!-- 一句话定性：这位作者的学术/技术写作"听起来"是什么调子——传统期刊客观腔、还是学术专栏带主张、还是技术博客偏口语。2-4 句。 -->
+<!-- One-line characterization: what this author's academic/technical writing "sounds" like — traditional-journal objective register, an academic column with a position, or a colloquial technical blog. 2-4 sentences. -->
 
-## 一句话定性
+## One-line characterization
 
-<这段文字的学术腔调——客观克制 / 带主张 / 技术口语，权威感来自数据还是逻辑还是经验。素描式，不下好坏判断。>
+<The academic register of this text — objective and restrained / position-taking / colloquial technical; authority grounded in data, logic, or experience. A sketch; no quality judgment.>
 
-## 维度拆解
+## Dimension breakdown
 
-<!-- 每维：先一句话点特征，再引原文佐证。学术/技术 B/C/F 三维展开讲（多条特征），A/D/E 至少一条特征 + 佐证。 -->
-<!-- 佐证格式：> 「原文句」（出处：Abstract / Methods 第 X 段 / Results / Discussion）。 -->
+<!-- Per dimension: one sentence naming the feature, then the source evidence. In academic/technical writing, develop B/C/F (multiple features); A/D/E need at least one feature + evidence. -->
+<!-- Evidence format: > "<source sentence>" (location: Abstract / Methods paragraph X / Results / Discussion). -->
 
-### A. 语态与人格
+### A. Voice & Persona
 
-- <传统期刊客观腔 / 学术专栏带主张 / 技术博客偏口语——哪一种>。佐证：「<原文句>」（<章节>）
-- <人称使用：隐去人称 / "we" 主动 / 第一人称单数主张>。佐证：「<原文句>」（<章节>）
+- <Which one: traditional-journal objective register / academic column with a position / colloquial technical blog>. Evidence: "<source sentence>" (<section>)
+- <Person usage: depersonalized / active "we" / first-person-singular position-taking>. Evidence: "<source sentence>" (<section>)
 
-### B. 句法指纹
+### B. Syntax
 
-<!-- 学术文核心：时态、主被动、名词化。展开讲。 -->
+<!-- Core of academic prose: tense, active/passive, nominalization. Develop in depth. -->
 
-- **时态纪律**：<陈述事实用现在时、实验用过去时、引他人工作用……——抓分配习惯>。佐证：「<原文句>」（<章节>）
-- **主被动选择**：<传统被动 vs 现代主动 we；跨节是否混用>。佐证：「<原文句>」（<章节>）
-- **句长与名词化**：<长句铺陈密度 / 名词化短语堆叠程度>。佐证：「<连续原句>」（<章节>）
+- **Tense discipline**: <present for stated facts, past for experiments, ... for citing others — capture the allocation habit>. Evidence: "<source sentence>" (<section>)
+- **Active/passive choice**: <traditional passive vs modern active "we"; mixed across sections?>. Evidence: "<source sentence>" (<section>)
+- **Sentence length and nominalization**: <density of long flowing sentences / degree of nominalized-phrase stacking>. Evidence: "<consecutive source sentences>" (<section>)
 
-### C. 用词癖好
+### C. Diction
 
-<!-- 学术文核心：术语一致性、缩写规范、claim 校准词。展开讲。 -->
+<!-- Core of academic prose: terminology consistency, abbreviation conventions, claim-calibration words. Develop in depth. -->
 
-- **术语一致性**：<同一概念贯穿用同一词，还是中途漂移>。佐证：<举一个稳定或漂移的例子>
-- **缩写引入规范**：<是否"全称（缩写）"首次定义后用缩写>。佐证：「<原文句>」（<首次出现处>）
-- **claim 校准词**：<show/demonstrate（强）—suggest/indicate（中）—may/appear to（弱）的分配习惯；用词是否匹配证据强度>。佐证：「<原文句>」（<章节>）
+- **Terminology consistency**: <same term throughout for one concept, or drifting midway>. Evidence: <give one example of stability or drift>
+- **Abbreviation conventions**: <"full name (ABBR)" defined at first occurrence, abbreviation-only afterwards?>. Evidence: "<source sentence>" (<first occurrence>)
+- **Claim-calibration words**: <allocation across show/demonstrate (strong) — suggest/indicate (medium) — may/appear to (weak); does word strength match evidence strength?>. Evidence: "<source sentence>" (<section>)
 
-### D. 修辞与意象
+### D. Rhetoric & Imagery
 
-- <学术文通常修辞稀薄：比喻只在解释抽象概念时用，几乎无母题——若如此，写明这条特征>。佐证：「<若有类比，引解释概念的那处>」（<章节>）
+- <Academic prose is usually rhetoric-sparse: metaphor only when explaining an abstract concept, motifs essentially absent — if so, record this explicitly as a feature>. Evidence: "<if an analogy exists, quote the passage where it explains a concept>" (<section>)
 
-### E. 节奏与结构
+### E. Rhythm & Structure
 
-- **段落主题句**：<是否每段以一句 topic sentence 开头后接支撑>。佐证：「<某段首句>」（<章节>）
-- **章节骨架与图表指代**：<IMRaD 意识 / 节间过渡 / 怎么引图表（"as shown in Fig. X"）>。佐证：「<原文句>」（<章节>）
+- **Topic sentences**: <does each paragraph open with one topic sentence followed by support?>. Evidence: "<first sentence of some paragraph>" (<section>)
+- **Section skeleton and figure pointing**: <IMRaD awareness / transitions between sections / how figures are referenced ("as shown in Fig. X")>. Evidence: "<source sentence>" (<section>)
 
-### F. 立场与论证姿态
+### F. Stance & Argumentation
 
-<!-- 学术文核心：claim 校准姿态、公允度、限定语纪律。展开讲。 -->
+<!-- Core of academic prose: claim-calibration posture, fairness, qualifier discipline. Develop in depth. -->
 
-- **claim 校准姿态**：<claim 是否跟着证据强度走，还是跑在数据前面（如 prove 用在薄弱证据上=过度主张）>。佐证：「<原文句>」（<章节>）
-- **公允度**：<转述他人工作是精确说差异，还是压成稻草人衬托自己>。佐证：「<原文句>」（<章节>）
-- **限定语纪律**：<是否系统用"仅在此数据集上""在 X 条件下"圈定结论边界>。佐证：「<原文句>」（<章节>）
+- **Claim-calibration posture**: <do claims track evidence strength, or run ahead of the data (e.g. "prove" on thin evidence = overclaiming)?>. Evidence: "<source sentence>" (<section>)
+- **Fairness**: <when paraphrasing others' work, does the author state the difference precisely, or flatten it into a strawman for contrast?>. Evidence: "<source sentence>" (<section>)
+- **Qualifier discipline**: <are conclusions systematically bounded with "on this dataset only" / "under condition X"?>. Evidence: "<source sentence>" (<section>)
 
-## 签名清单
+## Signature list
 
-- **签名词 / 句式**：<反复出现的标志性表达 + 各引 1 处佐证>
-- **claim 姿态签名**：<如"一贯保守 hedging"或"关键贡献处才上强动词"——引 2 处证反复>
-- **结构签名**：<如"每节末尾必有一句 limit 句"——引 2 处>
+- **Signature words / sentence patterns**: <recurring marker expressions, each with 1 piece of evidence>
+- **Claim-posture signature**: <e.g. "consistently conservative hedging" or "strong verbs only at the key contribution" — cite 2 occurrences to prove recurrence>
+- **Structural signature**: <e.g. "every section ends with a limitations sentence" — cite 2 occurrences>
 
-## 可迁移清单（想写成这种学术风格就照做）
+## Transferable checklist (follow this to write in the academic style)
 
-<!-- 写具体动作。学术风格的可迁移重点落在时态、术语、claim 校准、结构纪律上。 -->
+<!-- Write concrete actions. For academic style, the transferable items concentrate on tense, terminology, claim calibration, and structural discipline. -->
 
-**Do**：
-- <具体动作，如"报告自己的实验一律过去时，陈述既有事实用现在时">
-- <具体动作，如"术语首次出现给全称（缩写），此后只用缩写，不中途换说法">
-- <具体动作，如"claim 用词匹配证据：弱证据用 suggest / consistent with，扎实证据才用 demonstrate">
-- <具体动作，如"每段以一句 topic sentence 开头，后接支撑句">
+**Do**:
+- <Concrete action, e.g. "report your own experiments in past tense; state established facts in present tense">
+- <Concrete action, e.g. "give the full name (ABBR) at a term's first occurrence, abbreviation-only afterwards — never switch terms midway">
+- <Concrete action, e.g. "match claim words to evidence: weak evidence gets suggest / consistent with; solid evidence alone earns demonstrate">
+- <Concrete action, e.g. "open every paragraph with one topic sentence, support after">
 
-**Don't**：
-- <具体动作，如"别在薄弱证据上用 prove / conclusively / state-of-the-art">
-- <具体动作，如"别把他人工作压成稻草人来衬托自己——精确说出差异">
-- <具体动作，如"别在正文重复图表已给的全部数字——只点关键趋势">
+**Don't**:
+- <Concrete action, e.g. "never use prove / conclusively / state-of-the-art on thin evidence">
+- <Concrete action, e.g. "never flatten prior work into a strawman for contrast — state the difference precisely">
+- <Concrete action, e.g. "never repeat every number the figure already shows in the prose — point out the key trend only">
 
-## 反例（什么样不属于这个风格）
+## Counter-examples (what does not belong to this style)
 
-- <"如果看到 X，那就跑偏了"——如"满屏感叹号与口语化断句"就不是这位作者的学术调子>
-- <与相邻风格（如技术博客体 / 传统期刊体）的差异点明>
+- <"If you see X, it has drifted" — e.g. exclamation marks everywhere with colloquial clipped sentences is not this author's academic register>
+- <State the difference from neighboring registers (e.g. technical-blog register / traditional-journal register)>
 
-## 风格样本（可选）
+## Style sample (optional)
 
-<!-- 用上述 DNA 重写一小段（≤150 字）验证画像抓得准——仅作提取质量自检，不是交付主体。标明是重写验证。 -->
+<!-- Rewrite a short passage (≤150 words) using the DNA above to verify the profile captures the style — a self-check on extraction quality only, not the main deliverable. Mark it as rewrite-for-verification. -->
 
-<基于上述 DNA 重写的一小段验证样本>
+<A short verification passage rewritten from the DNA above>
 
 
 <!-- ============================================================ -->
-<!-- 自查清单（落盘前过一遍）-->
+<!-- Self-check list (run before saving) -->
 <!-- ============================================================ -->
-<!-- [ ] 一句话定性点明学术腔调类型（传统期刊 / 学术专栏 / 技术博客），不是好坏评价 -->
-<!-- [ ] 6 维度都有判断 + 原文佐证；B/C/F 三维展开多条 -->
-<!-- [ ] B 维度讲清时态纪律、主被动、名词化——各有佐证 -->
-<!-- [ ] C 维度讲清术语一致性、缩写规范、claim 校准词——各有佐证 -->
-<!-- [ ] F 维度讲清 claim 校准姿态、公允度、限定语纪律——各有佐证 -->
-<!-- [ ] D 维度若修辞稀薄，写明"稀薄、类比只在解释概念时用"这条特征，不留空 -->
-<!-- [ ] 每条判断都能指回原文某句——指不出的删掉或补证据；佐证是真实原文，没编 -->
-<!-- [ ] 签名清单只列反复出现的，不把一次性用法当签名 -->
-<!-- [ ] Do/Don't 是具体动作，不是形容词；claim 校准相关条目落到具体用词（show/suggest/may） -->
-<!-- [ ] 有反例，写出跑偏的样子 -->
-<!-- [ ] 没越界评价科学内容是否成立（风格≠内容；内容对错交给 lucas-paper-read） -->
-<!-- [ ] 风格样本（若有）标明是重写验证，不是原文 -->
-<!-- [ ] frontmatter 齐全 + 段落不硬换行 -->
+<!-- [ ] The one-line characterization names the academic register type (traditional journal / academic column / technical blog), not a quality judgment -->
+<!-- [ ] All 6 dimensions have judgment + source evidence; B/C/F have multiple features each -->
+<!-- [ ] Dimension B covers tense discipline, active/passive, nominalization — each with evidence -->
+<!-- [ ] Dimension C covers terminology consistency, abbreviation conventions, claim-calibration words — each with evidence -->
+<!-- [ ] Dimension F covers claim-calibration posture, fairness, qualifier discipline — each with evidence -->
+<!-- [ ] In dimension D, if rhetoric is sparse, the feature "sparse, analogy used only to explain a concept" is written down — never left blank -->
+<!-- [ ] Every judgment points back to a specific source sentence — delete or supply evidence for any that does not; the evidence is real source text, not invented -->
+<!-- [ ] The signature list contains only recurring items; one-off usages are not signatures -->
+<!-- [ ] Do/Don'ts are concrete actions, not adjectives; claim-calibration items name specific words (show/suggest/may) -->
+<!-- [ ] Counter-examples present, describing what drift looks like -->
+<!-- [ ] No overreach into judging whether the scientific content holds (style ≠ content; content correctness belongs to lucas-paper-read) -->
+<!-- [ ] The style sample (if any) is marked as rewrite-for-verification, not original text -->
+<!-- [ ] Frontmatter complete + no hard line breaks inside paragraphs -->

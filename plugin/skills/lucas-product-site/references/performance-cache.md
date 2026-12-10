@@ -1,40 +1,40 @@
-# 性能与缓存
+# Performance and caching
 
-目标是“静态优先、按需交互、缓存明确”。性能数字必须来自真实构建/测量；达不到目标时报告差距，不写虚假达标。
+The goal is "static first, interact on demand, explicit caching". Performance numbers must come from a real build or real measurement; when a target is missed, report the gap instead of claiming a pass.
 
-## 构建与加载
+## Build and loading
 
-- Astro `output: 'static'`，默认不整站 hydration；交互组件用 `client:visible` 或 `client:idle`。
-- 首屏 CSS 优先，非关键样式与脚本延后；避免阻塞渲染的第三方脚本。
-- 预览图与截图放 `public/images/`，生成 WebP/AVIF 版本；`<img>` 写明确宽高、loading 与 decoding。
-- 字体自托管、子集化并预加载关键字重；系统字体可作为无网络降级。
-- 数据页筛选只在必要时加载客户端脚本；无 JS 时仍可读完整表格。
-- 动效用 transform/opacity，避免触发布局抖动；预留图片与卡片空间控制 CLS。
+- Astro `output: 'static'`, no site-wide hydration by default; interactive components use `client:visible` or `client:idle`.
+- Above-the-fold CSS first, non-critical styles and scripts deferred; avoid render-blocking third-party scripts.
+- Put preview images and screenshots in `public/images/` and generate WebP/AVIF versions; give `<img>` explicit width/height plus `loading` and `decoding`.
+- Self-host and subset fonts, preload the key weights; system fonts can serve as the no-network fallback.
+- Load client scripts for data-page filtering only when needed; the full table must stay readable without JS.
+- Animate with transform/opacity to avoid layout thrash; reserve space for images and cards to control CLS.
 
-## 预算
+## Budget
 
-| 指标 | 目标 |
-|------|------|
+| Metric | Target |
+|--------|--------|
 | LCP | ≤ 2.5s |
 | CLS | ≤ 0.1 |
 | INP | ≤ 200ms |
-| 首屏 JS | 尽量 < 150KB |
-| 单张预览图 | 尽量 < 200KB（视实际清晰度调整） |
+| Above-the-fold JS | preferably < 150KB |
+| A single preview image | preferably < 200KB (adjust to the clarity actually needed) |
 
-这些是工程目标，不是承诺；用 Lighthouse、WebPageTest 或浏览器面板实测后记录结果。
+These are engineering targets, not promises; measure with Lighthouse, WebPageTest, or browser panels and record the results.
 
-## 缓存策略
+## Caching strategy
 
-- HTML：短缓存或 `no-cache` + 重新验证，保证内容更新及时。
-- 带 hash 的 JS/CSS/图片：`public, max-age=31536000, immutable`。
-- `sitemap.xml`、`robots.txt`、`llms.txt`：短缓存，便于更新后被抓取。
-- 根据部署平台保留匹配文件：Netlify/Cloudflare `_headers`、Vercel `vercel.json`、GitHub Pages 依赖 CDN 默认策略并在文档中说明限制。
-- 数据源更新后重新构建站点；不要在静态页里承诺实时性。
+- HTML: short cache or `no-cache` + revalidation, so content updates land promptly.
+- Hashed JS/CSS/images: `public, max-age=31536000, immutable`.
+- `sitemap.xml`, `robots.txt`, `llms.txt`: short cache, so updates get picked up quickly.
+- Keep the file matching the deployment platform: Netlify/Cloudflare `_headers`, Vercel `vercel.json`; GitHub Pages relies on CDN defaults, so document that limitation.
+- Rebuild the site after the data source changes; never promise real-time freshness from a static page.
 
-## 验证清单
+## Verification checklist
 
-- `npm run build` 成功。
-- 检查构建产物里没有超大的未压缩图片或意外整站 bundle。
-- 检查首屏正文是否在 HTML 源码中可抓取。
-- 在桌面与移动视口检查 CLS、图片加载和主题切换。
-- 记录实测数据与仍未优化项到 `docs/seo-geo.md`。
+- `npm run build` succeeds.
+- Check the build output for oversized uncompressed images or an accidental site-wide bundle.
+- Check that above-the-fold body text is crawlable in the HTML source.
+- Check CLS, image loading, and theme switching in desktop and mobile viewports.
+- Record measured numbers and any remaining unoptimized items in `docs/seo-geo.md`.

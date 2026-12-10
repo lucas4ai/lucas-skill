@@ -1,6 +1,6 @@
 {
   "name": "lucas-skill",
-  "description": "lucas-skill 多 Skill 工作区：论文科研 / 写作发布 / 调研 / 工程脚手架全流程技能包",
+  "description": "lucas-skill multi-skill workspace: a full-stack skill pack for paper research, writing & publishing, research, and engineering scaffolding",
   "owner": {
     "name": "Lucas (yjmm10)",
     "url": "https://yjmm10.github.io"
@@ -9,7 +9,7 @@
     {
       "name": "lucas-skills",
       "source": "./plugin",
-      "description": "16 个 Claude Code skill：文献检索、PDF 解析、精读、润色、LaTeX、博客化、事件调研、脚手架等"
+      "description": "Claude Code / pi skills following the Agent Skills open standard: literature search, PDF parsing, paper reading & polishing, LaTeX, paper posters, paper/report blogging, news research, project scaffolding, domain checks, patents and more"
     }
   ]
 }

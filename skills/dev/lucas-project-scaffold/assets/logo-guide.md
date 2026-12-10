@@ -1,20 +1,20 @@
-# Logo 绘制指南
+# Logo drawing guide
 
-用**内联 SVG** 生成，不依赖外部图片服务。目标是「简洁、单色可反白、小尺寸可识别」，不是复杂插画。
+Generate an **inline SVG** with no dependency on external image services. The goal is "simple, single-color that inverts cleanly, recognizable at small sizes" — not an intricate illustration.
 
-## 步骤
+## Steps
 
-1. **取意象**：从项目名取首字母，或取一个核心图形隐喻（如 Radar→同心圆、Notes→书签、Dash→色块网格、Flow→折线）
-2. **定颜色**：主色从项目 design tokens 取（如 `--color-primary` 对应的值）；tokens 尚未建立时先定一个主题色，并同步写进 tokens
-3. **选方向**：给用户 2-3 个方向选择（选项格式：「方向名 + 一句视觉效果描述 + 一句代价」）：
-   - 字母标（monogram）：最快、最稳，小尺寸清晰
-   - 图形标（abstract mark）：品牌感强，但抽象图形要用户认可
-   - 组合标（图形 + 名称）：信息最全，但页头占宽
-4. **落盘**：存 `assets/logo.svg`，README 顶部引用；建议 `viewBox="0 0 512 512"`
-5. **配套**：同色系生成 32×32 的 favicon（`public/favicon.svg` 或静态站 `assets/favicon.svg`），并在入口 HTML `<head>` 加：
+1. **Pick the image**: take the project name's initial, or a core graphic metaphor (Radar→concentric circles, Notes→bookmark, Dash→color block grid, Flow→polyline)
+2. **Set the color**: take the primary color from the project's design tokens (the value behind `--color-primary`, say); if tokens do not exist yet, pick a theme color first and write it into tokens at the same time
+3. **Choose directions**: give the user 2-3 directions (option format: "direction name + one line on the visual effect + one line on the cost"):
+   - Monogram: fastest and safest; stays crisp at small sizes
+   - Abstract mark: strong brand feel, but the abstraction needs the user's buy-in
+   - Combination mark (mark + name): most informative, but takes header width
+4. **Save it**: store as `assets/logo.svg` and reference it at the top of the README; `viewBox="0 0 512 512"` is recommended
+5. **Companion asset**: generate a 32×32 favicon in the same color family (`public/favicon.svg`, or `assets/favicon.svg` for static sites), and add this to the entry HTML `<head>`:
    `<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />`
 
-## 成品示例 A：字母标（首字母）
+## Worked example A: monogram (initial)
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -25,7 +25,7 @@
 </svg>
 ```
 
-## 成品示例 B：图形标（同心圆 = Radar/监测类项目）
+## Worked example B: abstract mark (concentric circles = Radar/monitoring projects)
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -36,7 +36,7 @@
 </svg>
 ```
 
-## 成品示例 C：图形标（书签 = 笔记/收藏类项目）
+## Worked example C: abstract mark (bookmark = notes/clipping projects)
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -46,16 +46,16 @@
 </svg>
 ```
 
-## 给用户的选项消息模板
+## Option message template for the user
 
-> logo 给三个方向，选一个（也可以描述你的想法我重新画）：
-> 1. **字母标**：圆角方块 + 首字母「M」，最简洁，缩小到 favicon 也清晰
-> 2. **图形标-同心圆**：呼应「监测/雷达」含义，品牌感强，但含义需要解释
-> 3. **图形标-书签**：呼应「笔记/收藏」含义，具象好懂，图形感略普通
+> Three logo directions — pick one (or describe your idea and I will redraw it):
+> 1. **Monogram**: rounded square + the initial "M"; the most restrained, still legible shrunk to a favicon
+> 2. **Abstract mark — concentric circles**: echoes the "monitoring/radar" meaning, strong brand feel, but the meaning needs explaining
+> 3. **Abstract mark — bookmark**: echoes the "notes/clipping" meaning, concrete and easy to grasp, though a fairly ordinary shape
 
-## 注意
+## Notes
 
-- `<text>` 依赖系统字体，跨环境渲染有差异；正式用途把字母转成 `<path>` 或改用纯图形
-- 圆角、底色、前景色全部应来自项目 tokens 的色值，保持品牌一致
-- 深浅两种背景都要可用：必要时出 `logo-dark.svg` / `logo-light.svg` 两版
-- 改完 logo 同步更新：README 顶部引用、favicon、（如有）PWA manifest 的 icon 项
+- `<text>` depends on system fonts and renders differently across environments; for production, convert the letter to `<path>` or switch to a pure graphic
+- Radii, background color, and foreground color should all come from the project tokens' values to keep the brand consistent
+- It must work on both light and dark backgrounds: ship `logo-dark.svg` / `logo-light.svg` versions when needed
+- After changing the logo, update in sync: the README reference, the favicon, and (if present) the PWA manifest icon entries

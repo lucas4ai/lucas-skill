@@ -1,6 +1,6 @@
-<!-- 本文件为 lucas-paper-polish 的 references 单一源；改动请直接编辑此处。 -->
+<!-- Single source for this file under lucas-paper-polish; edit it here directly. -->
 
-# AI 腔护栏与注水论断词表
+# AI-Tone Guardrails and Inflated-Claim Wordlist
 
 Scan against these two lists when removing AI flavor or calibrating claim strength.
 A hit does not automatically mean "delete"; it means stop and ask whether the word
@@ -61,7 +61,9 @@ groundbreaking, new paradigm, best, superior, state-of-the-art, proves,
 conclusively, perfectly, first (without evidence), innovative, pioneering,
 transformative, surpass, excel, breakthrough.
 
-**Chinese**: 卓越、首次、唯一、最高、完美、碾压、遥遥领先、颠覆性、最优。
+**Chinese specimens**: "卓越" (outstanding), "首次" (first), "唯一" (the only), "最高" (the
+highest), "完美" (perfect), "碾压" (crushing), "遥遥领先" (far ahead), "颠覆性" (disruptive),
+"最优" (optimal).
 
 Safer replacement directions:
 

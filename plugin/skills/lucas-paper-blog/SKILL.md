@@ -1,225 +1,221 @@
 ---
 name: lucas-paper-blog
 description: >-
-  把一篇学术论文转成面向开发者/技术社区的通俗科普博客：通俗易懂、深入浅出、循序渐进、戳领域痛点引发行业共鸣、
-  带自问自答与轻度打趣的互动语气、8-12 分钟阅读、活泼标题（论文关键词/简称 + 面向开发者的钩子）。
-  输入支持三种：默认 lucas-pdf-parse 解析结果、lucas-paper-read 精读笔记，或直接给论文地址（arXiv ID/URL/PDF/文本）。
-  绝不编造论文未说的内容，公式只讲用途不讲推导。用户提到把论文写成博客、论文科普、通俗解读这篇论文、
-  博客化分析、写公众号文章解读论文、给同行讲讲这篇论文、论文故事化、深入浅出讲一下这篇、
-  paper to blog、explain this paper、paper explainer 时使用本技能。
-version: "1.7.3"
-author: lucas
-user-invocable: true
-argument-hint: "[parse 结果 / 精读笔记 / 论文地址 / arXiv ID / URL / PDF / 粘贴文本]"
-allowed-tools: Read, Write, Bash, WebFetch
+  Turns one academic paper into a lay developer/tech-community blog post: plain-English, progressive, pain-point-resonant, with self-Q&A and light humor, 8-12 minute read, lively title (paper keyword/acronym + developer hook). Three input modes: lucas-pdf-parse result (default), lucas-paper-read notes, or a direct paper address (arXiv ID/URL/PDF/text). Never fabricates content the paper does not state; formulas are explained, not derived. Use when the user mentions paper to blog, explain this paper, paper explainer, turn this paper into a blog post.
+metadata:
+  version: "1.7.4"
+  author: lucas
+  user-invocable: true
+  command_hint: "[parse result / reading notes / paper address / arXiv ID / URL / PDF / pasted text]"
+allowed-tools: Read Write Bash WebFetch
 ---
 
-# lucas-paper-blog — 论文博客化解读
+# lucas-paper-blog — Turn a paper into a blog post
 
-**核心理念：把一篇论文"翻译"成开发者/技术从业者愿意点开、读得懂、读完觉得"这和我方向相关"的博客——不是缩写论文，而是讲一个戳中行业痛点、带点自问自答和打趣的故事。**
+**Core idea: "translate" one paper into a blog post that developers and technical practitioners want to open, can understand, and finish thinking "this is relevant to my field" — not an abridged paper, but a story that hits an industry pain point, with some self-Q&A and light humor.**
 
-输入一篇论文的 `lucas-pdf-parse` 解析结果（默认）、`lucas-paper-read` 精读笔记、或论文地址本身，按"问题→思路→效果→与你何干"的叙事线，用**领域痛点**与**技术圈共鸣**拉近距离，再用**自问自答和轻度打趣**让它读起来像有人在跟你聊（生活类比只用于解释具体技术概念），产出 8-12 分钟可读完、标题活泼、段落短小、通俗但不丢要点的科普博客。立足**传播视角**：目标是让读者愿意点开、读完、记住一个 takeaway 并觉得"这能解我的问题"，而非复现论文或做学术评估。
+Given a paper's `lucas-pdf-parse` result (default), a `lucas-paper-read` reading note, or the paper address itself, follow the narrative line "problem → approach → results → what this means for you", close the distance with **domain pain points** and **tech-community resonance**, then let **self-Q&A and light humor** make it read like someone talking with the reader (everyday analogies are used only to explain concrete technical concepts). Produce an 8-12 minute read with a lively title, short paragraphs, and plain language that still keeps the key points. Stand on the **dissemination side**: the goal is for readers to open it, finish it, remember one takeaway and feel "this solves my problem" — not to reproduce the paper or to run an academic assessment.
 
-## 与体系内其它 skill 的分工
+## Division of labor with the other skills in this system
 
-| 场景 | 使用技能 |
-|------|----------|
-| 检索论文 | `lucas-paper-search` |
-| PDF 解析为结构化 Markdown（忠实原文 + 图片抽取） | `lucas-pdf-parse` |
-| 精读论文 / 批判性阅读笔记（给自己看） | `lucas-paper-read` |
-| **把论文写成通俗科普博客（给同行读）** | **本技能（lucas-paper-blog）** |
-| 论文润色（已有学术初稿） | `lucas-paper-polish` |
-| 从精读笔记做会议海报 | `lucas-paper-poster` |
+| Scenario | Skill |
+|----------|-------|
+| Search for papers | `lucas-paper-search` |
+| Parse a PDF into structured Markdown (faithful text + image extraction) | `lucas-pdf-parse` |
+| Close reading / critical reading notes (for yourself) | `lucas-paper-read` |
+| **Turn a paper into a lay explainer blog post (for peers)** | **this skill (lucas-paper-blog)** |
+| Polish a paper (existing academic draft) | `lucas-paper-polish` |
+| Build a conference poster from reading notes | `lucas-paper-poster` |
 
-**在主链中的位置**：本技能消费 `lucas-pdf-parse` 的解析结果（默认）、`lucas-paper-read` 的精读笔记，或直接读论文地址。parse 负责"还原原文"、read 负责"读透"、blog 负责"讲好"——三种输入任选其一。
+**Where it sits in the main chain**: this skill consumes the `lucas-pdf-parse` result (default), the `lucas-paper-read` notes, or reads the paper address directly. parse restores the original text, read gets you through it, blog tells it well — pick whichever input you have.
 
 ---
 
-## 触发条件
+## Trigger conditions
 
-- 明确提及：写篇博客解读这篇论文、论文科普、通俗讲讲这篇、博客化分析、公众号文章解读、给同行讲讲、论文故事化、深入浅出讲一下这篇论文
-- 英文：paper to blog, explain this paper, paper explainer, write a blog post about this paper, make this paper accessible
-- 斜杠指令：`/lucas-paper-blog`、`/论文博客`
-- 提供了 parse 结果 / 精读笔记 / 论文地址 / arXiv ID / URL，并希望产出通俗解读
+- Explicit mention: write a blog post explaining this paper, paper explainer, explain this paper in plain language, blog-ify the analysis, tech-community write-up of a paper, tell peers about this paper, turn this paper into a story, walk me through this paper
+- English: paper to blog, explain this paper, paper explainer, write a blog post about this paper, make this paper accessible
+- Slash command: `/lucas-paper-blog`, `/paper-blog`
+- A parse result / reading note / paper address / arXiv ID / URL is provided and a lay explainer is wanted
 
-**不触发**：
-- 想要给自己看的结构化精读笔记（→ `lucas-paper-read`）
-- 已有学术初稿要润色（→ `lucas-paper-polish`）
-- 想要会议海报（→ `lucas-paper-poster`）
-- 只想把 PDF 解析成 Markdown（→ `lucas-pdf-parse`）
-- 只想检索相关论文（→ `lucas-paper-search`）
-
----
-
-## 输入
-
-博客化接受三种输入来源，从 `$ARGUMENTS` 与上下文自动识别：
-
-- **`lucas-pdf-parse` 解析结果（默认）**：`outputs/lucas-pdf-parse/{slug}/parsed/*.md` + 同目录 `images/`。版面还原的忠实 Markdown（双栏重排、表格转写、公式保留、图已抽到本地），是博客事实层的首选来源——方法、公式、图表、结果数字都原样在册。图片复用 `parsed/images/`
-- **`lucas-paper-read` 精读笔记**：`outputs/lucas-paper-read/{slug}/*.md` + `imgs/`。已提炼好研究问题/贡献/方法要点/关键结果/caveat，省去再读一遍；但**博客事实层以论文原文为准**（笔记含读者主观评估），笔记的批判性观点可参考进 caveat 节。图片复用 `imgs/`
-- **论文地址（arXiv ID / URL / PDF 路径 / 粘贴文本）**：直接给论文链接时，skill 用 `WebFetch` 抓取全文（arXiv 优先 `arxiv.org/html/<id>`，无 HTML 版则下载 PDF 用 `Read` 分块读）再写博客。手头没有 parse/read 产出时走这条；复杂版面（双栏/公式/表格密集）先 `/lucas-pdf-parse` 解析更准，但直接给地址完全可行——它是和 parse/read 并列的一等输入
-
-**默认**：未明确指定时按 parse 结果处理。**只追问一次**：完全找不到任何来源时，问一句位置后继续（这是唯一允许的追问）。
+**Do not trigger**:
+- Structured close-reading notes for yourself (→ `lucas-paper-read`)
+- An existing academic draft that needs polishing (→ `lucas-paper-polish`)
+- A conference poster (→ `lucas-paper-poster`)
+- Only parsing a PDF into Markdown (→ `lucas-pdf-parse`)
+- Only searching for related papers (→ `lucas-paper-search`)
 
 ---
 
-## 主流程
+## Input
+
+Blogging accepts three input sources, recognized automatically from `$ARGUMENTS` and the context:
+
+- **`lucas-pdf-parse` result (default)**: `outputs/lucas-pdf-parse/{slug}/parsed/*.md` plus the `images/` directory next to it. Faithful Markdown restored from the layout (two-column reflow, tables transcribed, formulas preserved, figures already extracted locally) — the preferred source for the blog's factual layer: methods, formulas, figures, result numbers are all there verbatim. Reuse figures from `parsed/images/`
+- **`lucas-paper-read` notes**: `outputs/lucas-paper-read/{slug}/*.md` plus `imgs/`. Research question, contributions, method points, key results and caveats are already distilled, saving a re-read; but **the blog's factual layer follows the paper itself** (notes contain the reader's subjective assessment) — the notes' critical points may feed the caveat section. Reuse figures from `imgs/`
+- **Paper address (arXiv ID / URL / PDF path / pasted text)**: given a paper link directly, the skill uses `WebFetch` to fetch the full text (prefer `arxiv.org/html/<id>` for arXiv; if there is no HTML version, download the PDF and read it in chunks with `Read`) and then writes the blog. Take this route when no parse/read output exists; for complex layouts (dense two-column text / formulas / tables) running `/lucas-pdf-parse` first is more accurate, but handing over an address works fine — it is a first-class input alongside parse/read
+
+**Default**: when nothing is specified, treat it as a parse result. **Ask only once**: if no source can be found at all, ask one question about where it is and then continue (this is the only allowed follow-up question).
+
+---
+
+## Main flow
 
 ```
 locate-source → read-or-reuse → outline-blog → write-blog → polish-tone → save
 ```
 
-1. **定位来源**：解析 `$ARGUMENTS`——默认识别为 parse 结果；明确是 read 笔记则按笔记复用；是论文地址（arXiv/URL/PDF/文本）则 `WebFetch` 或 `Read` 读全文
-2. **读/复用**：从来源提炼六样东西——研究问题（领域痛点）、核心贡献、方法要点（只讲思路与用途）、关键结果（1-3 个最亮数字）、主要 caveat、可用图片。**建立图片清单**：每张图标明「内容 → 归位节」，复用 parse/read 的图片直接拷贝到 `{slug}/imgs/`
-3. **搭骨架**：`Read` `assets/blog-template.md`，对照博客结构模板规划各节；从模板的**标题范式**选一个活泼标题（论文关键词/简称 + 面向开发者的钩子）
-4. **写博客**：按模板逐节写，遵循下方「核心准则」——通俗、深入浅出、行业共鸣、互动语气、篇幅、段落控制
-5. **润色语气**：通读一遍——删学术腔、补自问自答与打趣（点缀别过密）、拆长段、检查标题与小标题是否干净、确认每段不超过 4-5 行
-6. **落盘**：写到 `./outputs/lucas-paper-blog/{slug}/{YYYYMMDDHHmmss}_{slug}.md`，图片到 `{slug}/imgs/`；带 YAML frontmatter（见模板）；不带文末出处块（全仓已废除）。落盘后跑 `python3 skills/lucas-paper-read/scripts/check_imgs.py outputs/lucas-paper-blog/{slug}/` 自检无孤儿图
-7. **交付**：路径 + 标题 + 一句话定位；附后续衔接建议（见 §后续衔接）；**不内联重复展示完整博客**——已落盘，再贴一遍是冗余噪声
+1. **Locate the source**: parse `$ARGUMENTS` — by default it is a parse result; if it is clearly a read note, reuse the note; if it is a paper address (arXiv/URL/PDF/text), read the full text with `WebFetch` or `Read`
+2. **Read / reuse**: pull six things out of the source — the research question (domain pain point), core contribution, method points (approach and purpose only), key results (1-3 brightest numbers), main caveats, usable figures. **Build a figure inventory**: for each figure note "content → which section it belongs to"; copy figures from parse/read straight into `{slug}/imgs/`
+3. **Draft the skeleton**: `Read` `assets/blog-template.md` and plan the sections against the blog structure template; pick a lively title from the template's **title paradigms** (paper keyword/acronym + developer-facing hook)
+4. **Write the blog**: fill in section by section per the template, following the "Core rules" below — plain language, progressive structure, industry resonance, interactive tone, length, paragraph control
+5. **Polish the tone**: read it end to end — strip academic register, add self-Q&A and light humor (as seasoning, not densely), split long paragraphs, check titles and subheadings are clean, confirm no paragraph runs past 4-5 lines
+6. **Save**: write to `./outputs/lucas-paper-blog/{slug}/{YYYYMMDDHHmmss}_{slug}.md`, figures into `{slug}/imgs/`; include YAML frontmatter (see the template); no source-attribution block at the end (abolished repo-wide). After saving, run `python3 skills/lucas-paper-read/scripts/check_imgs.py outputs/lucas-paper-blog/{slug}/` to self-check for orphan images
+7. **Deliver**: path + title + one-line positioning; add follow-up suggestions (see §Next steps); **do not re-print the whole blog inline** — it is already on disk, and pasting it again is redundant noise
 
 ---
 
-## 核心准则
+## Core rules
 
-### 通俗：把论文"翻译"成人话（但保留专业名词让人学到）
+### Plain language: "translate" the paper into human speech (but keep the technical terms so readers learn them)
 
-通俗不等于"把术语全换成大白话"——**专业名词要保留**，让读者读完既读懂论文又学到几个领域术语，只是首次出现时配一句白话：
+Plain language does not mean "replace every term with everyday words" — **keep the technical terms**, so readers both understand the paper and pick up a few domain terms; just attach one plain-language clause the first time each appears:
 
-- **保留专业名词 + 配白话**：术语首次出现用「术语（白话解释）」格式，如"GRPO（Group Relative Policy Optimization，一种强化学习算法）""TEDS（表格还原准确度，越接近 100 越好）"；解释要说清"它是什么、怎么读这个数"
-- **评测指标要给判读方向**：报数字时附带"是什么量、越高/越低越好"，别让读者面对一串陌生缩写无从判断
-- **公式只讲用途，不讲推导**：写"这个公式的任务是给每个词算一个重要性分数"，不写推导步骤；论文的核心公式最多给一个，且只用文字解释它"做什么"
-- **绝不编造**：论文没说的不补；类比可以发挥，但论文事实（数字、方法、结论）必须忠于原文；读不清的标 `(uncertain)`
+- **Keep the term + attach plain language**: on first appearance use the pattern "term (plain-language explanation)", e.g. "GRPO (Group Relative Policy Optimization, a reinforcement learning algorithm)", "TEDS (table-reconstruction accuracy, the closer to 100 the better)"; the explanation must say what it is and how to read the number
+- **Evaluation metrics need a reading direction**: every quoted number comes with what quantity it is and whether higher or lower is better — do not leave readers facing a string of unfamiliar acronyms with no way to judge
+- **Formulas: explain the purpose, not the derivation**: write "this formula's job is to compute an importance score for every word", not the derivation steps; give at most one core formula from the paper, and explain only in words what it does
+- **Never fabricate**: do not add what the paper does not say; analogies may be creative, but paper facts (numbers, methods, conclusions) must stay faithful to the original; mark anything unclear as `(uncertain)`
 
-### 深入浅出：why → how → what
+### Progressive: why → how → what
 
-- 先讲**为什么这个问题重要**（读者的痛 / 场景），再讲**作者怎么想的**（思路，不是实现细节），最后讲**效果如何**（一个让人记住的对比）
-- 复杂机制配**一个生活类比**：如把"长文档抽取截断"类比为"让你一口气抄完一整本电话簿，抄到一半手就酸了、后半本全凭印象编"
-- **循序渐进**：每个概念先用一句话点透，再展开；不要一上来就堆术语
+- First explain **why the problem matters** (the reader's pain / scenario), then **how the authors thought about it** (the idea, not implementation details), and finally **how well it works** (one comparison the reader will remember)
+- Pair a complex mechanism with **one everyday analogy**: e.g. treat "long-document extraction truncation" as "asking you to copy an entire phone book in one sitting — your hand gives out halfway and you improvise the second half from memory"
+- **Go step by step**: state each concept in one sentence first, then expand; do not open with a pile of terminology
 
-### 行业共鸣：戳开发者的领域痛点
+### Industry resonance: hit developers' domain pain points
 
-读者是**开发者和技术从业者**——他们点进来是为了判断"这和我方向相关吗、能解决我的问题吗"。共鸣的主线是**领域痛点与技术圈共识**，不是日常生活：
+Readers are **developers and technical practitioners** — they clicked in to judge "is this relevant to my work, does it solve my problem". The resonance line is **domain pain points and tech-community consensus**, not everyday life:
 
-- **导语用领域痛点或技术圈近期事件切入**：选目标读者大概率正在头疼/刚经历过的事（"做 RAG 的都被 PDF 表格解析丢数据坑过""刚发布的某大模型在长文档上翻车了"），把论文要解决的问题"演"成他们的切身体验，再引出论文
-- **结合最近的技术新闻/产品发布/框架更新**：论文主题若关联近期热点（某模型上线、某基准刷榜、某趋势），可 `WebFetch` 查一条作开篇 hook，但只用于共鸣引子，**不用于改论文事实**
-- **生活类比只用于解释具体技术概念**（如把注意力机制类比成"划重点"、把长文档截断类比成"抄电话簿抄到手酸"），**不作为共鸣主线**——开发者要的是"这正是我遇到的问题"，不是"这个比喻真巧妙"
-- 痛点要**具体到方向/技术栈/场景**（"做 RAG 的人""调过 agent 的""踩过文档解析坑的"），越具体越能筛出目标读者
+- **Open the intro with a domain pain point or a recent tech-community event**: pick something the target reader is probably wrestling with or just went through ("anyone building RAG has been burned by a PDF table parser losing data", "the model that just shipped flopped on long documents"), stage the paper's problem as their own experience, then bring in the paper
+- **Tie in recent tech news / product launches / framework updates**: if the paper's topic connects to a current hot spot (a model release, a benchmark being topped, a trend), you may `WebFetch` one item as the opening hook, but use it only as a resonance lead-in, **never to alter paper facts**
+- **Everyday analogies are only for explaining concrete technical concepts** (attention as "highlighting the important lines", long-document truncation as "copying a phone book until your hand cramps"), **never the resonance line itself** — developers want "this is exactly my problem", not "what a clever metaphor"
+- Pain points must be **specific to a direction / stack / scenario** ("people building RAG", "anyone who has tuned an agent", "anyone who has stepped in a document-parsing pothole"); the more specific, the better it filters for the target reader
 
-### 语气：可以自问自答，可以轻度打趣
+### Tone: self-Q&A is fine, light humor is fine
 
-博客不是论文，允许也更欢迎一点"有人在跟你聊"的语气——这是通俗博客区别于论文摘要的关键亲和力：
+A blog is not a paper, and a bit of "someone is talking to you" tone is allowed and welcome — it is the key warmth that separates a lay blog post from a paper abstract:
 
-- **自问自答推进**：用"为什么会这样？因为……""那怎么办？"这类设问把读者带入下一个论点，比平铺直叙更抓人，尤其在抛出反直觉发现或转折时
-- **轻度打趣拉近距离**：在破冰、段间过渡、点出反常识结果时用一句打趣（"对，就是你想的那个坑""听起来离谱，但数据就是这么写的"），让读者会心一下
-- **自我互动的引子**：开头可以用一个设问或半开玩笑的吐槽把读者拉进来，再切入正题——"先问一个可能戳到你的问题……"比"本文提出……"好用得多
-- **边界**：打趣服务于理解，不油滑、不抢事实；caveat、数字、方法原理这些地方保持清楚克制，不在严肃处抖机灵；通篇打趣密度别高，点缀即可，多了就腻
+- **Advance with self-Q&A**: use questions like "Why does this happen? Because ..." and "So what do we do?" to carry the reader into the next point; far more gripping than flat narration, especially when presenting a counterintuitive finding or a turn
+- **Light humor closes the distance**: drop one line of humor at the ice-breaker, the transition between sections, or when naming a counterintuitive result ("yes, that pothole you are thinking of", "sounds absurd, but that is what the numbers say"), giving readers a moment of recognition
+- **A self-interacting opener**: you may pull readers in with a question or a half-joking complaint before getting to the point — "let me start with a question that may hit close to home ..." works far better than "this paper proposes ..."
+- **Boundaries**: humor serves understanding — not slick, never overshadowing facts; keep caveats, numbers and method mechanics clear and restrained, do not crack jokes in serious places; keep the humor density low across the whole piece, seasoning only, too much turns cloying
 
-### 观点：要有自己的思考，别只当复读机
+### Point of view: have your own thinking, don't just be a repeater
 
-博客区别于论文摘要的另一点是**作者在场**——读者想看的是"一个懂行的人怎么看这篇论文"，不是论文摘要的转述：
+The other thing that separates a blog from a paper abstract is that **the author is present** — readers want "how does someone who knows the field read this paper", not a paraphrase of the abstract:
 
-- **给解读和判断**：在关键结果处给出自己的读法（"这个数字最值得在意的是……""我倾向于把它理解成……"），而不是只复述"论文报告了 X"
-- **温和的质疑和推测**：对可疑之处可以提（"这里我有个怀疑""一种可能的解释是"），但标明是你的推测而非论文结论，稳妥的放到 caveat 节
-- **换角度旁评**：偶尔跳出论文框架给一句（"换个角度看，这其实也说明……"），帮读者看到论文没明说的东西
-- **边界**：自己的思考是基于事实的解读与判断，不是编造数据；论文没有的数字、引用、结论绝不补；推测要标明是推测
+- **Offer interpretation and judgment**: at key results, give your own reading ("the number most worth caring about here is ...", "I tend to read it as ..."), rather than only restating "the paper reports X"
+- **Gentle doubt and conjecture**: you may raise doubts ("I have a suspicion here", "one possible explanation is"), but mark them as your conjecture and not the paper's conclusion; keep the safe ones in the caveat section
+- **Step outside for an aside now and then**: occasionally step out of the paper's frame with one line ("seen from another angle, this also suggests ..."), helping readers see what the paper does not spell out
+- **Boundaries**: your own thinking is fact-based interpretation and judgment, not invented data; never add numbers, citations or conclusions the paper does not have; label conjectures as conjectures
 
-### 篇幅与节奏：8-12 分钟，段落短小
+### Length and rhythm: 8-12 minutes, short paragraphs
 
-- **篇幅**：8-12 分钟阅读，中文约 400-550 字/分钟 → **目标 3500-6500 字**（含标题与空行）；宁可精炼不要注水
-- **每段 ≤ 4-5 行**：长段拆成短段或列表；读者常在手机上读，大段文字会被跳过
-- **多用小标题与列表**：降低视觉压力，但要保持叙事连贯，别碎成碎片
+- **Length**: an 8-12 minute read; Chinese runs at roughly 400-550 characters per minute → **target 3500-6500 characters** (including headings and blank lines); prefer tight over padded
+- **Each paragraph ≤ 4-5 lines**: split long paragraphs into short ones or lists; readers are often on a phone, and big blocks of text get skipped
+- **Use subheadings and lists generously**: lower the visual pressure, but keep the narrative continuous — don't shatter it into fragments
 
-### 结构：分点用列表，段间要连贯
+### Structure: list parallel points, keep paragraphs connected
 
-并列内容要让人扫得动、全文要让人读得顺，结构上做到两件事：
+Parallel content should be scannable and the whole piece should read smoothly; do two things structurally:
 
-- **并列分点用 markdown 列表，不要塞在一段**：凡是用"第一/第二""一是/二是""首先/其次/最后"或顿号罗列的并列要点，一律拆成无序列表逐行写；只有 2 个且语义紧密连贯的并列可留在段里，3 个及以上必须列表化
-- **列表不要孤立**：列表前一句要"引出"（"我建议你关注三点""几个该打问号的地方"），列表后要有一句收束或过渡到下一段，别让列表突兀地夹在段落之间
-- **段间要有承接**：每段开头尽量接住上一段尾巴（"那……""换句话说""但这还不够""落到实操""再往远看"），让全文读起来是一条线，不是一堆散点
-- **一句话总结放开头作 TL;DR**：放氛围图后、导语前，用引用块给核心结论（用什么方法解决什么问题、对谁有用），让读者一眼抓核心、判断要不要读下去；结尾不再重复
+- **Put parallel points in markdown lists, not one paragraph**: anything enumerated as "first / second", "one is / another is", "first, next, finally", or a semicolon-style run-on of parallel items must be split into a bulleted list, one line each; only two closely connected parallel items may stay in a paragraph — three or more must become a list
+- **Do not leave lists stranded**: the sentence before a list must introduce it ("three things I'd watch", "a few places worth a question mark"), and after a list there must be a sentence that closes it or transitions to the next paragraph; do not wedge a list abruptly between paragraphs
+- **Connect paragraph to paragraph**: each paragraph should pick up the previous one's tail ("so ...", "in other words", "but that is not enough", "down to practice", "further out"), so the whole piece reads as one line rather than scattered dots
+- **Put a one-sentence summary at the top as the TL;DR**: after the mood image and before the intro, use a blockquote for the core conclusion (which method solves which problem, useful to whom), so readers can grab the point at a glance and decide whether to keep reading; do not repeat it at the end
 
-宁可把多个机制/理由/条件拆成列表，也不要压成"一段塞五点"——后者读者会跳读，而且显得零散。
+Better to split several mechanisms / reasons / conditions into a list than to compress them into "five points stuffed into one paragraph" — readers skim the latter, and it looks scattered.
 
-### 标题：活泼 + 论文关键词 + 面向开发者的钩子
+### Title: lively + paper keyword + developer-facing hook
 
-- **用论文的易识别关键词**——简称、缩写或核心概念（如 ExtractBench、Mamba、CRISPR-Kids），**不塞完整冗长标题**；完整标题留给 frontmatter `paper` 字段与正文自然提及
-- **加一个面向开发者的钩子**：戳领域痛点的提问 / 数字反差 / 技术受益点，任选其一，别堆；钩子要让人感到"这可能和我有关"
-- **小标题（H2）干净直白**：用"它的思路是什么？""效果到底怎么样？"这样的直白问句，**不带"（不钻细节）""（小段 caveat）"这类指导性括注**——那是模板里的写法提示，不是成文标题
-- 范式与范例见 `assets/blog-template.md` 的「标题范式」节——**写标题前必读**
+- **Use the paper's most recognizable keyword** — an acronym, abbreviation or core concept (e.g. ExtractBench, Mamba, CRISPR-Kids); **do not cram in the full verbose title** — the full title belongs in the frontmatter `paper` field and in a natural mention in the body
+- **Add one developer-facing hook**: a question that hits a domain pain point / a numeric contrast / a technical benefit — pick exactly one, do not stack them; the hook should make people feel "this might concern me"
+- **Subheadings (H2) stay clean and direct**: use plain questions like "What is its approach?" and "How well does it actually work?", **without instructional parentheticals such as "(skip the details)" or "(short caveat section)"** — those are writing hints in the template, not finished headings
+- Paradigms and examples are in the "Title paradigms" section of `assets/blog-template.md` — **read it before writing a title**
 
-### 图片与视觉：外部氛围图一张 + 论文原图该嵌就嵌
+### Images and visuals: one external mood image + embed the paper's own figures as needed
 
-两类图分工，"一张"只约束外部氛围图，不约束论文原图：
+The two kinds of image split the work; "one" constrains only the external mood image, not the paper's figures:
 
-- **外部氛围图只要一张（开头）**：**跑 `scripts/fetch_cover.py` 获取**（禁止手选——手选会反复取同一张），放 H1 后正文最开头，**无下方 caption**。脚本合并 Bing 每日一图池（≈ 15 张）与 picsum.photos 全量池（≈ 300 张）为候选，用持久化登记文件（`~/.cache/lucas-skill/lucas-paper-blog/used_covers.json`，跨项目跨会话）记录已用过的图，**每次只从没用过的里选**——两池全用完才清空登记重新循环，保证跨文章长期不重复；离线取不到时退化为带唯一 seed 的 picsum 直链。正文直接用脚本返回的外链 URL，脚本同时下载备份到 `imgs/cover.jpg`。全篇只这一张外部图，不再多处点缀
-- **论文原图该嵌就嵌（不限张数）**：结果图、架构图、pipeline 图等承载事实的论文图，转存到 `imgs/` 嵌入正文，**配一句白话 caption**（解释图说明什么、读者该看什么），**严禁只写文字路径**——这是事实层，和氛围图不是一回事，别因为"一张图"就删掉
-- **封面图获取脚本用法（必跑）**：
+- **Exactly one external mood image (at the top)**: **run `scripts/fetch_cover.py` to get it** (manual picking is forbidden — it keeps returning the same image), place it right after the H1 at the very start of the body, **with no caption below**. The script merges the Bing daily-image pool (~15 images) with the full picsum.photos pool (~300 images) into candidates, uses a persistent registry file (`~/.cache/lucas-skill/lucas-paper-blog/used_covers.json`, user-level, across projects and sessions) to record used images, and **only ever picks from unused ones** — the registry is cleared and the cycle restarts only after both pools are exhausted, guaranteeing long-term no-repeat across articles; offline, it degrades to a picsum direct link with a unique seed. Use the external URL the script returns directly in the body; the script also downloads a backup to `imgs/cover.jpg`. This is the only external image in the whole piece; do not sprinkle others
+- **Embed the paper's own figures as needed (no count limit)**: result figures, architecture diagrams, pipeline diagrams — any paper figure carrying facts — get copied into `imgs/` and embedded in the body, **each with one plain-language caption** (saying what the figure shows and what the reader should look at); **never just write the text path** — this is the factual layer, a different matter from the mood image, so do not delete them because of "one image"
+- **Cover-fetch script usage (must run)**:
   ```bash
   python3 skills/lucas-paper-blog/scripts/fetch_cover.py <slug> <YYYYMMDDHHmmss> outputs/lucas-paper-blog/<slug>/
   ```
-  输出 JSON `{"url": "...", "backup": "imgs/cover.jpg", "source": "..."}` → `url` 用于正文 `![氛围图](url)` + frontmatter `cover`（必须 http 开头）；`backup` → frontmatter `cover_backup`；`source` → frontmatter `cover_source`
-- **emoji 适当点缀，不堆砌**：资源块每条配平台 emoji（📄 论文 / 💻 代码 / 🧩 模型 / 📊 数据集 / 🎮 Demo）；正文也适当加——H2 小标题配一个语义 emoji（如 🎯🛠️📈🤔🧊💡）、列表关键词配相关 emoji（如 🎓 学、🔁 迭代、📋 表格、➗ 公式）；约束：数字/基准结果/caveat 严肃处不加、语义相关不重复、不每句都加
+  Outputs JSON `{"url": "...", "backup": "imgs/cover.jpg", "source": "..."}` → `url` goes into the body as `![mood image](url)` and into frontmatter `cover` (must start with http); `backup` → frontmatter `cover_backup`; `source` → frontmatter `cover_source`
+- **Emoji as light accents, not piles**: give each resource-block line a platform emoji (📄 paper / 💻 code / 🧩 model / 📊 dataset / 🎮 demo); the body may take some too — one semantic emoji per H2 subheading (e.g. 🎯🛠️📈🤔🧊💡), relevant emoji on list keywords (e.g. 🎓 learn, 🔁 iterate, 📋 table, ➗ formula); constraints: none on numbers / benchmark results / caveats, no duplicate semantics, not on every sentence
 
-### 项目资源块：前面就给链接，方便动手
+### Project resource block: hand out the links up front so people can try it
 
-开发者点进来常带着"能不能去试"的问题，别让他们翻到结尾才找到链接：
+Developers click in often asking "can I try this" — don't make them scroll to the end for a link:
 
-- **在导语后、正文第一节前，放一个资源链接块**：论文（arXiv/PDF）、代码仓库、数据集、项目主页/demo，用引用块、**每条一行**、**markdown 链接 `[显示文字](URL)`**；显示文字用平台/资源名（如 `GitHub · org/repo`、`arXiv <id>`、`HuggingFace · <name>`），别堆在一行、别裸贴长 URL
-- 链接从论文 frontmatter / abstract / footnote / 附录搜集；**没有的不编、不留"待补充"占位**，有几个列几个
-- 用博客语气的提示语领起（"想自己动手？""资源在这"），比干巴巴的"相关链接"更搭调
+- **Put a resource-link block after the intro and before the first body section**: paper (arXiv/PDF), code repo, dataset, project page/demo, in a blockquote, **one line each**, as **markdown links `[display text](URL)`**; display text uses the platform/resource name (e.g. `GitHub · org/repo`, `arXiv <id>`, `HuggingFace · <name>`) — do not cram them onto one line, do not paste long bare URLs
+- Collect links from the paper's frontmatter / abstract / footnotes / appendix; **if it isn't there, don't invent it and don't leave a "to be added" placeholder** — list however many exist
+- Lead with a blog-voiced prompt ("want to try it yourself?", "resources are here") — a better fit than a dry "Related links"
 
 ---
 
-## 输出与存放
+## Output and storage
 
-- **目录结构**（每篇论文一个文件夹，图片放其下 `imgs/`）：
+- **Directory layout** (one folder per paper, images under its `imgs/`):
   ```
   outputs/lucas-paper-blog/{slug}/
-    ├── {YYYYMMDDHHmmss}_{slug}.md   # 博客文章
-    └── imgs/                         # 复用自 parse/read 或转存自论文的图
+    ├── {YYYYMMDDHHmmss}_{slug}.md   # the blog post
+    └── imgs/                         # figures reused from parse/read or saved from the paper
   ```
-- **slug**：取自论文标题或 arXiv ID（kebab-case）；若基于 parse/read 产出，与上游同 slug 以便对照
-- **frontmatter**：`title`（博客标题，活泼版，用关键词不塞全名）/ `subtitle`（可选）/ `paper`（原论文完整标题）/ `authors` / `arxiv` / `blog_date` / `read_minutes` / `slug` / `category`（单一主分类）/ `tags`（2-4 个泛化技术标签）/ `abstract`（≤200 字博文摘要）/ `cover`（氛围图外链 URL）/ `cover_backup`（本地备份路径）/ `cover_source`（可选，来源描述）——见模板
-- **`category` 与 `tags` 用泛化技术标签，不造论文专属细标签**（如 ExtractBench、某模型代号只进标题与正文，不进 tags）：
-  - **`category`（单选，技术大类）**：人工智能 / 大模型（LLM） / 机器学习 / 深度学习 / NLP / 计算机视觉 / 多模态 / 强化学习 / RAG / Agent / 智能文档 / 知识图谱
-  - **`tags`（多选 2-4 个，泛化）**：LLM / AIGC / 人工智能 / 机器学习 / 深度学习 / NLP / 计算机视觉 / 多模态 / 强化学习 / RAG / Agent / 智能文档 / 知识图谱 / 大模型应用 / AI 评测
-- **`cover` 必须是 http(s):// 开头的图片直链**——正文实际能加载的远程图片地址，❌ 严禁填 `Bing 每日一图 · <copyright>` 这类文字描述（文字来源描述放 `cover_source`）；落盘前自检 `cover` 以 `http` 开头，否则不合规
-- **`abstract` 是 frontmatter 的博文摘要**（≤200 字中文）：用于平台描述/SEO/列表预览，概括"论文讲了什么、核心贡献、对读者意味什么"；与正文 TL;DR（一句话钩子）互补——abstract 是完整段落、TL;DR 是一句话
-- **不带文末出处块**：正文结尾**不加**任何仓库/skill 内部信息（作者/版本/出处三行）——全仓已废除文末出处块规范，产出保持自解耦、可直接发布
-- **结尾不带免责 / 特别说明**：遵 CLAUDE.md——不写「（数据与结论均来自论文原文，解读部分为作者观点，欢迎交流。）」「仅供参考」这类免责式尾巴；事实与解读的边界写在行文里（如「论文没说，我的判断是…」），结尾干净收束，像专业作者的成稿
-- **段落不硬换行**：遵 CLAUDE.md——正文段落与列表项在源码里写在一行，段间空行分隔，不在句中按列宽折行
+- **slug**: taken from the paper title or the arXiv ID (kebab-case); if it builds on parse/read output, use the same slug as upstream so the pair can be compared
+- **frontmatter**: `title` (blog title, lively version, keyword-driven rather than the full name) / `subtitle` (optional) / `paper` (full original paper title) / `authors` / `arxiv` / `blog_date` / `read_minutes` / `slug` / `category` (single primary category) / `tags` (2-4 generalized technical tags) / `abstract` (post abstract ≤200 characters) / `cover` (external mood-image URL) / `cover_backup` (local backup path) / `cover_source` (optional, source description) — see the template
+- **`category` and `tags` use generalized technical labels, never paper-specific narrow tags** (e.g. ExtractBench or a model codename belongs only in the title and body, not in tags):
+  - **`category` (single choice, broad technical area)**: Artificial Intelligence / LLM / Machine Learning / Deep Learning / NLP / Computer Vision / Multimodal / Reinforcement Learning / RAG / Agent / Intelligent Documents / Knowledge Graph
+  - **`tags` (2-4 choices, generalized)**: LLM / AIGC / Artificial Intelligence / Machine Learning / Deep Learning / NLP / Computer Vision / Multimodal / Reinforcement Learning / RAG / Agent / Intelligent Documents / LLM Applications / AI Evaluation
+- **`cover` must be an image direct link starting with http(s)://** — a remote image address that actually loads in the body; ❌ never fill in a text description such as `Bing daily image · <copyright>` (text source descriptions go in `cover_source`); self-check before saving that `cover` starts with `http`, otherwise it is non-compliant
+- **`abstract` is the frontmatter post abstract** (≤200 characters): used for platform description / SEO / list preview, summarizing "what the paper is about, the core contribution, what it means for readers"; it complements the body TL;DR (one-sentence hook) — abstract is a full paragraph, the TL;DR is one sentence
+- **No source-attribution block at the end**: the body **must not** end with any repo/skill-internal information (the three lines of author/version/source) — the end-of-document attribution block is abolished repo-wide; output stays self-contained and directly publishable
+- **No disclaimer or special note at the end**: follow CLAUDE.md — do not write tails such as "(data and conclusions all come from the original paper; the interpretation is the author's opinion, discussion welcome)" or "for reference only"; the boundary between fact and interpretation lives in the prose (e.g. "the paper doesn't say; my read is ..."), and the ending closes cleanly like a professional piece
+- **No hard line breaks inside paragraphs**: follow CLAUDE.md — body paragraphs and list items go on one line in the source, separated by blank lines; do not wrap at column width mid-sentence
 
 ---
 
-## 后续衔接
+## Next steps
 
-博客落盘后——按常用度排序：
+After the blog is saved — ordered by how often they are wanted:
 
-- **`/lucas-paper-poster`**：博客 + `imgs/` 可进一步做成会议尺寸海报 pptx（一图传播）
-- **`/lucas-paper-read`**：若本 skill 直接基于 parse 结果或论文地址写博客，可回头补一份精读笔记作为个人存档与批判性评估——博客是给别人看的，笔记是给自己看的
-- **`/lucas`**：复盘本次博客化中 skill 暴露的问题（通俗化程度、篇幅控制、行业共鸣与互动语气是否到位）
+- **`/lucas-paper-poster`**: the blog + `imgs/` can be turned into a conference-size poster pptx (one-image dissemination)
+- **`/lucas-paper-read`**: when this skill wrote the blog straight from the parse result or paper address, you can add a reading note afterwards as a personal archive and critical assessment — the blog is for others, the note is for yourself
+- **`/lucas`**: review what the skill exposed during this blogging run (degree of plain language, length control, whether industry resonance and interactive tone landed)
 
-> 话术示例：博客路径 + 标题后补一句「想做成一图传播的会议海报可用 `/lucas-paper-poster`；想给自己留一份批判性精读笔记可用 `/lucas-paper-read`」。
+> Wording example: after giving the blog path + title, add one line — "for a one-image conference poster, use `/lucas-paper-poster`; for your own critical reading note, use `/lucas-paper-read`".
 
 ---
 
-## Reference 文件索引
+## Reference file index
 
-| 文件 | 何时 Read / Run |
+| File | When to Read / Run |
 |------|-----------|
-| `assets/blog-template.md` | 落盘前必读：博客结构骨架 + 5 种标题范式 + frontmatter + 各节字数指导 |
-| `scripts/fetch_cover.py` | 获取封面图时**必跑**（禁止手选）：从 Bing + picsum 合并池选**没用过**的图（登记去重，跨文章不重复） |
+| `assets/blog-template.md` | Must read before saving: blog structure skeleton + 5 title paradigms + frontmatter + per-section length guidance |
+| `scripts/fetch_cover.py` | **Must run** when getting the cover image (manual picking forbidden): picks an **unused** image from the merged Bing + picsum pool (registry-based dedup, no repeats across articles) |
 
 ---
 
-## 版本管理
+## Versioning
 
-**当前版本**：见 frontmatter `version` 与 `CHANGELOG.md` 最新条目。
+**Current version**: see frontmatter `version` and the latest entry in `CHANGELOG.md`.
 
-每次修改本技能**必须**：
-1. 递增 `SKILL.md` frontmatter `version`
-2. 写入 `CHANGELOG.md`（Added / Changed / Fixed / Removed）
-3. 向用户说明版本号与变更要点
-4. 本 skill 源目录有增删/重命名时，跑 `./scripts/link-project.sh` 同步发现层
+Every change to this skill **must**:
+1. Bump `version` in `SKILL.md` frontmatter
+2. Write to `CHANGELOG.md` (Added / Changed / Fixed / Removed)
+3. Tell the user the version number and the key changes
+4. If skill directories were added/removed/renamed, run `./scripts/link-project.sh` to sync the discovery layer
 
-版本号规则：MAJOR（流程/输出规范 breaking）/ MINOR（新节、新范式、新 reference）/ PATCH（措辞、typo）。
+Version rules: MAJOR (process/output-spec breaking) / MINOR (new section, new paradigm, new reference) / PATCH (wording, typo).

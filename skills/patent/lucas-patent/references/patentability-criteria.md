@@ -1,51 +1,51 @@
-# 可专利性评估维度
+# Patentability Assessment Dimensions
 
-> **硬约束**见 `references/regulatory-standards.md`（专利法第 22、25 条及审查指南摘要）。  
-> **review 前**须 Read 该文件并按 `prompts/standards_lookup.md` WebSearch 核验。
+> **Hard constraints** are in `references/regulatory-standards.md` (summaries of Patent Law Articles 22 and 25 and the Examination Guidelines).  
+> **Before review** you must Read that file and verify via **WebSearch** per `prompts/standards_lookup.md`.
 
-## 1. 保护客体（《专利法》第2、25条）
+## 1. Protectable subject matter (Patent Law Articles 2 and 25)
 
-**可专利**：对产品、方法或其改进提出的**新的技术方案**。
+**Patentable**: a **new technical solution** proposed for a product, a process, or an improvement thereof.
 
-**通常排除或需谨慎**：
+**Usually excluded or requiring caution**:
 
-- 科学发现、智力活动规则和方法（纯算法、商业方法无技术载体）
-- 疾病诊断和治疗方法（产品/设备/试剂组合等可能可专利，需个案）
-- 违反法律、社会公德或妨害公共利益
-- 仅呈现自然存在物质（基因片段等规则见审查指南）
+- Scientific discoveries; rules and methods of mental activities (pure algorithms, business methods without a technical carrier)
+- Methods of disease diagnosis and treatment (products/devices/reagent combinations may be patentable — case by case)
+- Inventions violating the law, social morality, or public interest
+- Mere presentations of naturally existing substances (rules on gene fragments etc. are in the Examination Guidelines)
 
-**计算机领域**（审查指南第二部分第九章）：须体现**技术问题 + 技术手段 + 技术效果**；纯算法或纯商业规则且无技术特征 → 第 25 条(2)。
+**Computer field** (Examination Guidelines, Part II, Chapter 9): must embody **technical problem + technical means + technical effect**; a pure algorithm or pure business rule without technical features → Article 25(2).
 
-## 2. 新颖性（《专利法》第22条）
+## 2. Novelty (新颖性, Patent Law Article 22)
 
-- 不属于现有技术；不存在抵触申请
-- 现有技术：申请日（有优先权则优先权日）前公众可得的技术
-- 本 skill 通过 **search** 辅助，不能替代正式检索报告
+- Not part of the prior art; no conflicting application (抵触申请)
+- Prior art: technology publicly available before the filing date (or the priority date, if priority is claimed)
+- This skill's **search** assists but does not replace a formal search report
 
-## 3. 创造性
+## 3. Inventive step (创造性)
 
-- 发明：相对最接近现有技术，**突出的实质性特点** + **显著的进步**
-- 审查参考：三步法（最接近现有技术 → 区别特征 → 实际技术问题 → 是否显而易见）
-- 缺乏对比文件时标记「信息不足」，建议查新
+- Invention: relative to the closest prior art, **prominent substantive features** + **notable progress**
+- Examination reference: the three-step method (closest prior art → distinguishing features → actual technical problem → whether obvious)
+- When no comparison documents are available, mark "insufficient information" and recommend a novelty search
 
-## 4. 实用性
+## 4. Practical applicability (实用性)
 
-- 能够制造或使用，产生**积极效果**
-- 方案是否可实施、是否仅停留在概念
+- Can be made or used and produces a **positive effect**
+- Whether the solution is implementable, or remains only a concept
 
-## 5. 充分公开（撰写阶段）
+## 5. Sufficient disclosure (drafting stage)
 
-- 本领域技术人员能够实施
-- 关键步骤、参数、模块连接是否足够清楚
+- A person skilled in the art can implement it
+- Are the key steps, parameters, and module connections clear enough
 
-## 6. 评估输出等级
+## 6. Assessment output levels
 
-| 等级 | 含义 |
+| Level | Meaning |
 |------|------|
-| 建议申请 | 三要素完整、客体清晰、无明显公开风险（仍须查新） |
-| 建议补充后再评估 | 缺材料 / 效果 / 对比 / 规范依据不足 |
-| 不建议申请 | 明确属于排除客体，或与已知方案无实质差异且用户无新细节 |
+| Recommend filing | Three elements complete, subject matter clear, no obvious disclosure risk (a novelty search is still required) |
+| Recommend supplementing, then reassessing | Missing material / effects / comparisons / insufficient standards basis |
+| Recommend not filing | Clearly an excluded subject, or no substantive difference from known solutions and the user offers no new detail |
 
-## 7. 与侵权分析的区别
+## 7. Difference from infringement analysis
 
-本 skill **search** 关注「现有技术 / 重复」；不做竞品侵权 claim chart。
+This skill's **search** concerns "prior art / duplication"; it does not produce competitor infringement claim charts.

@@ -1,10 +1,10 @@
-# Fill 门控（最多 3 轮）
+# Fill gate (at most 3 rounds)
 
-在 `fill_html.py` 写出 `poster.html` 之后：
+After `fill_html.py` has written `poster.html`:
 
-1. 运行 `scripts/run_slack_gate.py <outdir>/poster.html`（内部调用 paper2poster `check_poster.py slack --strict --with-polish --canvas 60x36in`）。
-2. **exit 0**：全部 section `FULL`（fullRatio 0.90–1.00）且无 polish 硬失败 → 进入 `export_pptx.py`。
-3. **非 0**：根据报告的 `EDIT TARGETS` / `needPx`，**Edit** `poster.html`（增删 bullet、微调字号/间距、调整 figure `max-height`），再跑 gate。
-4. 累计 gate 调用 **≤ 3**。第 3 次仍失败 → **仍导出 pptx**，交付时注明未达 FULL，并附最后一轮 verdict 摘要。
+1. Run `scripts/run_slack_gate.py <outdir>/poster.html` (it calls paper2poster's `check_poster.py slack --strict --with-polish --canvas 60x36in`).
+2. **exit 0**: every section is `FULL` (fullRatio 0.90–1.00) and there is no polish hard failure → go on to `export_pptx.py`.
+3. **Non-zero**: edit `poster.html` following the report's `EDIT TARGETS` / `needPx` (add or drop bullets, nudge font size and spacing, adjust figure `max-height`), then rerun the gate.
+4. Total gate runs **≤ 3**. If the third run still fails → **export the pptx anyway**, and at delivery note that FULL was not reached together with the last verdict summary.
 
-不要重启超过 3 轮的长 staged-fill；不要为凑 FULL 编造数字。
+Do not restart a long staged-fill that exceeds 3 rounds; do not fabricate numbers to reach FULL.

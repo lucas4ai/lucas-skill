@@ -1,215 +1,218 @@
 ---
 name: lucas-news-report
 description: >-
-  对一个新闻/热点事件做多平台深度调研，产出完整事件报告。先核验新闻真实存在（无报道、多义、疑似谣言时与用户确认再继续），
-  再采集各大平台反馈（官方宣传与答复、权威媒体报道、社交平台与用户评价），整合成带时间线与模块化分析的完整报告；
-  可按需追加通俗博文版（完整报告太官方、用于发布时）。绝不编造未核实内容，区分事实与评估，信源分级，不确定标 uncertain。
-  用户提到追某个新闻、查事件来龙去脉、新闻调研、热点事件复盘、整理这个事的资讯、各大平台怎么看、新闻汇总、
-  帮我扒一下 XX、XX 怎么回事、event report、news dive、news research 时务必使用本技能——
-  哪怕用户只丢一句"帮我看看 XX 这件事"，只要意图是了解一个真实事件的来龙去脉与各方反应，就走本技能。
-version: "1.2.0"
-author: lucas
-user-invocable: true
-argument-hint: "[新闻事件 / 主题 / 关键词 / 链接]"
-allowed-tools: Read, Write, Bash, WebSearch, WebFetch
+  Runs deep multi-platform research on a news story or hot event and produces a complete event
+  report: first verify the event actually exists (confirm with the user when there is no coverage,
+  the reference is ambiguous, or it smells like a rumor), then gather platform reactions (official
+  statements and replies, authoritative media coverage, social platforms and user comments), and
+  integrate them into a full report with a timeline and modular analysis; optionally append a lay
+  blog version. Never fabricates unverified content, separates facts from assessment, grades
+  sources, marks uncertain items. Use when the user mentions news dive, event report, news research,
+  what happened with X, dig into this news story.
+metadata:
+  version: "1.2.1"
+  author: lucas
+  user-invocable: true
+  command_hint: "[news event / topic / keyword / link]"
+allowed-tools: Read Write Bash WebSearch WebFetch
 ---
 
-# lucas-news-report — 新闻/事件深度调研与完整报告
+# lucas-news-report — Deep research and full report on a news event
 
-**核心理念：调研一个事件的价值在于把来龙去脉、各方立场、可信证据一并摆清——但前提是这个事件真实存在、且找对了那件事。在模糊信息上盖一份详尽报告，比不写更糟。**
+**Core idea: the value of researching an event lies in laying out the whole story, who stands where, and the credible evidence — but only if the event is real and you picked the right one. Wrapping vague information in a detailed report is worse than not writing one.**
 
-输入用户描述的事件/主题/关键词/链接，先**核验新闻真实存在并消歧**（不实或无法定位就停下来与用户确认），再**多平台采集反馈**（官方宣传与答复、权威媒体、社交平台与用户评价），整合成带**时间线 + 模块化分析**的完整事件报告；完整报告偏官方，如需发布可**追加通俗博文版**。立足**读者视角**：让没追过这件事的人读完即懂"发生了什么、各方怎么看、可信度如何"，而非堆砌链接或站队。
+Take the event / topic / keyword / link the user describes, **verify the news actually exists and disambiguate it** (stop and confirm with the user when it cannot be located or is untrue), then **collect reactions across platforms** (official statements and replies, authoritative media, social platforms and user comments) and integrate them into a full event report with a **timeline + modular analysis**. The full report reads official, so for publishing you can **append a lay blog version**. Stay in the **reader's shoes**: someone who never followed the story should finish it knowing "what happened, how each side sees it, how reliable this is" — not a pile of links or a side taken.
 
-## 与体系内其它 skill 的分工
+## Division of labor with other skills in this workspace
 
-| 场景 | 使用技能 |
+| Scenario | Skill |
 |------|----------|
-| **新闻/热点事件深度调研、多平台反馈汇总、完整事件报告** | **本技能（lucas-news-report）** |
-| 学术论文检索 | `lucas-paper-search` |
-| 论文精读 / 批判性评估 | `lucas-paper-read` |
-| 把论文写成通俗科普博客 | `lucas-paper-blog` |
-| 复盘本会话中 skill 暴露的问题 | `lucas` |
+| **Deep research on a news story / hot event, multi-platform reaction roundup, complete event report** | **this skill (lucas-news-report)** |
+| Academic paper search | `lucas-paper-search` |
+| Close reading / critical appraisal of a paper | `lucas-paper-read` |
+| Turning a paper into a lay science blog post | `lucas-paper-blog` |
+| Retrospecting skill problems surfaced in this session | `lucas` |
 
-**与 `lucas-paper-blog` 的边界**：`lucas-paper-blog` 专门把"学术论文"博客化；本技能的博文版专门把"新闻/事件"通俗化——内容对象不同，不互相替代。
-
----
-
-## 触发条件
-
-- 明确提及：追某个新闻、查这件事的来龙去脉、新闻调研、热点事件复盘、整理这个事的资讯、各大平台怎么看、新闻汇总、事件梳理、帮我扒一下 XX、XX 怎么回事
-- 英文：research this news, event report, news dive, what happened with X, roundup of coverage on X
-- 斜杠指令：`/lucas-news-report`、`/追新闻`
-- 提供了一个事件/主题/关键词/链接，意图是了解真实事件的来龙去脉与各方反应
-
-**不触发**：
-- 只想查一个已知事实/单篇报道的详情（直接 WebFetch / WebSearch 即可，无需完整调研流程）
-- 检索学术论文（→ `lucas-paper-search`）
-- 把论文写成博客（→ `lucas-paper-blog`）
-- 对当前会话做 skill 反省（→ `lucas`）
+**Boundary with `lucas-paper-blog`**: `lucas-paper-blog` turns an "academic paper" into a blog post; this skill's blog version popularizes a "news story / event" — different content objects, neither replaces the other.
 
 ---
 
-## 输入
+## Trigger conditions
 
-从 `$ARGUMENTS` 与上下文自动解析事件描述（事件名 / 主体 / 关键词 / 链接 / 时间线索）。**本技能设两道确认门**（见 §核验护栏）——这是它与文献检索类 skill 的关键差异，**不是啰嗦**：学术论文有稳定标识（arXiv ID / DOI），而新闻事件模糊、时效、同名实体多，盖着一份详尽报告后才发现"查错事件"或"追了个谣言"，会浪费整轮多平台采集、还会误导读者。所以信息不足或无法定位时，**先停下来问一句**，比闷头写完更负责。
+- Explicit mentions: follow up on a news story, dig into the whole story of this event, news research, hot-event retrospective, round up the coverage on this, how the platforms are reacting, news roundup, piece together the event, dig this story out for me, what is actually going on with X
+- English: research this news, event report, news dive, what happened with X, roundup of coverage on X
+- Slash command: `/lucas-news-report`
+- An event / topic / keyword / link is supplied and the intent is to learn the real story of that event and how each side reacted
+
+**Do not trigger**:
+- The user only wants a known fact or the details of a single article (WebFetch / WebSearch directly is enough; no full research pipeline)
+- Searching academic papers (→ `lucas-paper-search`)
+- Turning a paper into a blog post (→ `lucas-paper-blog`)
+- Retrospecting skills of the current session (→ `lucas`)
 
 ---
 
-## 主流程
+## Input
+
+Parse the event description from `$ARGUMENTS` and the context (event name / subject / keyword / link / time cues). **This skill has two confirmation gates** (see §Verification guardrails) — this is the key difference from literature-search skills, and it is **not verbosity**: academic papers have stable identifiers (arXiv ID / DOI), whereas news events are fuzzy, time-sensitive, and full of same-name entities. Discovering only after a detailed report that you "researched the wrong event" or "chased a rumor" wastes an entire round of multi-platform collection and misleads readers. So when information is insufficient or the event cannot be located, **stop and ask one question** — that is more responsible than plowing ahead.
+
+---
+
+## Main flow
 
 ```
-intake → 核验(确认门) → 多平台采集 → 整合分析 → 完整报告 → (可选)博文版 → save
+intake → verify (confirmation gates) → multi-platform collection → integrate & analyze → full report → (optional) blog version → save
 ```
 
-1. **intake**：解析事件描述，提炼检索关键词（中英、主体名、时间窗）。完全无信息时追问一次（唯一非确认门的追问）
-2. **核验（确认门，见 §核验护栏）**：用 WebSearch 确认新闻真实存在、定位是哪一件事、查辟谣状态
-3. **多平台采集**：`Read` `references/platforms.md`，按"官方 / 权威媒体 / 社交平台 / 用户评价 / 垂直专业"五类渠道检索，采集宣传方式、用户评价、官方答复
-4. **整合分析**：先定叙事主线（这件事整体怎么讲清楚——见 §融会贯通），再按模块取材（背景 / 事实 / 时间线 / 各方反应 / 影响 / 争议 / 信息缺口）
-5. **完整报告**：`Read` `assets/report-template.md`，对照模板结构成稿——模块是检索骨架，行文按 §融会贯通 织成连贯叙事，落盘
-6. **（可选）博文版**：用户要求"出个博文版 / 公众号版 / 通俗版"时，`Read` `assets/blog-post-template.md`，基于完整报告改写成通俗可发布的博文
-7. **save**：报告落盘到 `./outputs/lucas-news-report/{slug}/{YYYYMMDDHHmmss}_{slug}.md`（博文版同目录加 `_blog` 后缀）；交付路径 + 一两句要点 + 后续衔接；**不内联重复展示完整报告**
+1. **intake**: parse the event description and derive search keywords (Chinese and English, subject names, time window). Ask once when there is no information at all (the only follow-up that is not a confirmation gate)
+2. **verify (confirmation gates, see §Verification guardrails)**: use WebSearch to confirm the news actually exists, pin down which event it is, and check its debunking status
+3. **multi-platform collection**: `Read` `references/platforms.md` and search across the five channel classes "official / authoritative media / social platforms / user reviews / vertical and professional", collecting messaging, user reactions, and official replies
+4. **integrate & analyze**: fix the narrative spine first (how to tell this event clearly overall — see §Coherence), then gather material module by module (background / facts / timeline / reactions / impact / controversy / information gaps)
+5. **full report**: `Read` `assets/report-template.md` and write against the template structure — the modules are a retrieval skeleton, so weave the prose into a coherent narrative per §Coherence, then write it to disk
+6. **(optional) blog version**: when the user asks for "a blog version / WeChat post version / lay version", `Read` `assets/blog-post-template.md` and rewrite the full report into a popular, publishable blog post
+7. **save**: write the report to `./outputs/lucas-news-report/{slug}/{YYYYMMDDHHmmss}_{slug}.md` (the blog version goes in the same folder with a `_blog` suffix); deliver the path + one or two key points + follow-up handoffs; **never paste the full report inline again**
 
 ---
 
-## 核验护栏（核心）
+## Verification guardrails (core)
 
-新闻调研最容易在源头翻车：调研了根本不存在的事、调研了同名事件里的错的一件、把营销号炒作当成真新闻深挖。故设两道确认门——**信息不足就停、歧义就问、疑似谣言就标记**。
+News research goes wrong most easily at the source: researching something that never happened, researching the wrong one of two same-name events, or treating marketing-account hype as real news and digging deeper. Hence two confirmation gates — **insufficient information means stop, ambiguity means ask, suspected rumor means flag**.
 
-**门 1 · 真实存在 + 可定位**：首轮 WebSearch 后，若**无任何权威 / 一手报道**命中（只有自媒体互抄、无首发来源、无时间地点），**停下**告知用户"未检索到该事件的可靠报道"，请其补全（时间 / 人物 / 出处链接 / 关键词），不要在空气上盖报告。
+**Gate 1 · Really exists + locatable**: after the first WebSearch round, if **no authoritative / first-hand coverage** hits (only self-media copying each other, no original source, no time or place), **stop** and tell the user "no reliable coverage of this event was found", asking them to fill in the gaps (time / people / source link / keywords). Do not build a report on thin air.
 
-**门 2 · 消歧**：若命中**多个可能匹配的事件**（同名、同主体不同时间、同主题不同事件），**停下**列出候选（每条一行：事件 + 时间 + 一句区分），请用户确认是哪一件后再继续。
+**Gate 2 · Disambiguation**: if **multiple candidate events** match (same name, same subject at different times, same topic but different events), **stop** and list the candidates (one line each: event + time + one-line distinction), and ask the user to confirm which one before continuing.
 
-**疑似谣言标记**：若事件仅见于营销号 / 匿名消息、或已有权威辟谣，**不当作已证实事实深挖**——明确标注"该消息目前未经验证 / 已被辟谣"，与用户确认是按"未经证实"继续，还是中止。
+**Suspected-rumor flag**: if the event appears only in marketing accounts / anonymous messages, or has already been authoritatively debunked, **do not dig into it as established fact** — mark clearly "this claim is currently unverified / has been debunked" and confirm with the user whether to continue on an "unverified" basis or abort.
 
-> 通过两道门后，后续采集与分析**不再逐条追问**；遇到单条信源冲突，在报告里如实并列并标可信度即可。
+> Once past both gates, **do not ask question-by-question afterwards**; a conflict between individual sources is simply listed side by side in the report with its credibility marked.
 
 ---
 
-## 多平台采集（核心）
+## Multi-platform collection (core)
 
-**为何要全平台**：单一信源只给一个切面。官方只说想说的、媒体各有立场、用户评价藏在评论区。把五类渠道都扫一遍，才能让读者看到事件全貌而非某一方的话术。详见 `references/platforms.md`（每类渠道的检索词构造、典型入口、注意事项 + 信源可信度分级表）。
+**Why every platform**: a single source gives only one slice. Officials say only what they want to say, media each hold their own line, and user reactions hide in the comments. Only by sweeping all five channel classes does the reader see the whole event rather than one side's talking points. Details in `references/platforms.md` (query construction per channel class, typical entry points, caveats + source credibility grading table).
 
-| 渠道 | 采集什么 | 典型入口 |
+| Channel | What to collect | Typical entry points |
 |------|---------|---------|
-| 官方 | 宣传方式、口径、声明、致歉、答复 | 官网 / 公告、官方微博 / 公众号、X/Twitter、发布会实录 |
-| 权威媒体 | 事实层核实、关键时间点、数据 | 主流新闻媒体报道 |
-| 社交平台/社区 | 舆论倾向、用户评价、争议焦点 | 微博、知乎、Reddit、X、B站、小红书、抖音、V2EX、HN |
-| 用户评价 | 真实使用者反馈、投诉、评分 | 应用商店、黑猫投诉、电商评价 |
-| 垂直专业 | 行业视角、KOL / 分析师判断 | 行业媒体、专业评测、领域 KOL |
+| Official | Messaging, official line, statements, apologies, replies | Official site / notices, official Weibo / WeChat Official Account, X/Twitter, launch event transcripts |
+| Authoritative media | Fact-level verification, key timestamps, figures | Mainstream news outlets |
+| Social platforms / communities | Public sentiment, user reactions, controversy focal points | Weibo, Zhihu, Reddit, X, Bilibili, Xiaohongshu, Douyin, V2EX, HN |
+| User reviews | Feedback from real users, complaints, ratings | App stores, Black Cat Complaint, e-commerce reviews |
+| Vertical and professional | Industry view, KOL / analyst judgment | Trade media, professional reviews, domain KOLs |
 
-采集要点：
+Collection rules:
 
-- **官方宣传 vs 事实**：分开记。官方"怎么说"是宣传口径，"实际发生了什么"以一手 / 权威为准——二者冲突时在报告里并列并标可信度
-- **用户评价要带分布**：不只挑最赞 / 最骂，给"正 / 中 / 负"的分布与代表性观点，避免以偏概全
-- **官方答复要溯源**：引用官方声明尽量给可点击出处（公告链接 / 微博链接 / 截图说明），让读者可追溯
-- **平台覆盖按事件相关性裁剪**：技术事件重 HN / Reddit / V2EX / 知乎；消费事件重 小红书 / 电商 / 应用商店；政策事件重 权威媒体 / 官方——不必每件事都扫全平台，但要在报告里说明"扫了哪些、没扫哪些、为什么"
+- **Official messaging vs. facts**: record them separately. What the official side "says" is its line; "what actually happened" follows first-hand / authoritative sources — when they conflict, list both in the report with credibility marks
+- **User reactions need a distribution**: do not just pick the most praised / most damning; give the positive / neutral / negative split plus representative views, avoiding over-generalization
+- **Official replies need provenance**: cite official statements with a clickable source where possible (notice link / Weibo link / screenshot caption), so the reader can trace them
+- **Trim platform coverage to the event**: technical events lean on HN / Reddit / V2EX / Zhihu; consumer events on Xiaohongshu / e-commerce / app stores; policy events on authoritative media / official channels — you need not sweep every platform, but state in the report "which were swept, which were not, and why"
 
-### 图片采集（与文字并行，让报告"有图有真相"）
+### Image collection (parallel to text, so the report "shows the evidence")
 
-纯文字报告读起来干，且官方截图/数据图本身就是证据。多平台采集时**同步收集关键图片**：
+A text-only report reads dry, and official screenshots / data charts are themselves evidence. While collecting across platforms, **collect key images at the same time**:
 
-- **优先采集的图类型**：
-  - 📋 **官方截图**：公告、声明、致歉信、发布会 PPT（证明"官方确实说了这些"）
-  - 📊 **数据图表**：评分分布、性能对比、舆情趋势（让数字可视化）
-  - 🖼️ **事件/产品照片**：事件现场、产品界面、发布会照片（让读者"看到"事件）
-  - 💬 **社交高赞反应**：高赞评论/帖子截图（作舆论切面证据；**模糊个人头像/ID 保护隐私**）
-- **怎么获取**：WebFetch 返回内容中注意图片 URL；若需提取页面全部图片，用 `curl -sL "<url>" | grep -oiP '<img[^>]+src="\K[^"]+"'` 扫出图片地址，挑相关的 `curl -L -o imgs/<descriptive-name>.<ext> "<img-url>"` 下载到 `imgs/`
-- **嵌入规则**：每张图配**事实性 caption**（"图：X 官方公告截图，来源：[链接] / [序号]"），与来源索引交叉引用；**只下载页面真实存在的图片 URL，绝不编造图片地址**；某节无图可采不硬凑，留文字即可
-- **封面图**：报告标题后（博文版正文开头）放一张事件氛围图——优先用采集中最代表性的实拍/截图；无合适图时用 picsum.photos（`seed=<slug>-<timestamp>`，每次不同）：`curl -L -o imgs/cover.jpg "https://picsum.photos/seed/<slug>-<timestamp>/1200/600"`
-
----
-
-## 完整报告（核心准则）
-
-### 严谨：事实层绝不编造，区分事实与评估
-
-- **基于已核实信源**：每个关键事实尽量指向一手或权威来源；读不清、未证实的标 `(uncertain)` 或"未经证实"，绝不补全
-- **区分事实与评估**：第 1–4 节（核验 / 背景 / 时间线 / 各方反应）是客观陈述；分析性判断用"评估："前缀或明确语气区分，不混入事实陈述
-- **信源可信度分级**：报告"信息来源索引"按 一手（官方 / 当事人 / 权威通报）> 主流权威媒体 > 行业垂直媒体 > 社交大V / KOL > 普通用户评论 > 营销号 / 匿名消息 分级，让读者自行权衡
-- **辟谣 / 营销号识别**：仅见于营销号、或已被权威辟谣的内容，不当作已证实事实写入；疑似谣言单独标注
-
-### 融会贯通：专业编辑标准，不机械分层
-
-报告按模块组织（对照 `assets/report-template.md`）：背景与核心事实、时间线、各方反应（官方 / 媒体 / 用户 / KOL 分节）、影响与受众、争议与风险、信息缺口——但**模块是给读者的检索骨架，不是写作顺序**，更不是填空题。
-
-- **先定叙事主线再动笔**：落笔前回答「这件事整体怎么讲」——谁做了什么、引发什么、各方如何博弈、现在走到哪一步；写作时跨模块取材、按主线组织，不让读者自己拼拼图
-- **背景写成叙事，不填 5W1H 表**：背景与核心事实用 2-4 段连贯叙述把 5W1H 织进去，像专业记者的导语与主体，不是 Who: … / What: … 的问答填表
-- **各方反应写对照与张力**：每节先一句概述该方立场，再把代表性观点织成有比较、有冲突的叙述（如「官方称 X [1]，但媒体核实为 Y [2]，用户实测更接近 Z [3]」），不是每条来源一个 bullet 的罗列
-- **同一事实只展开一次**：一条信息在其最能发挥作用的一节展开，他处需要时一句带过并交叉引用（「详见 §三时间线」），不跨节重复
-- **节间有衔接**：每节开头一句承上启下，让报告读起来是一条线，不是七个孤立抽屉
-- **每个模块都要「分析」而非「罗列」**：给出该模块说明了什么、可信度如何、有无信息缺口
-
-### 时间线：节点带意义，解读讲逻辑
-
-- **节点 = 时间 + 事件 + 意义 / 影响**：每个节点不只写「发生了 X」，写清「X 改变了什么」（官方回应 / 立场转变 / 舆论转向 / 事态升级 / 辟谣纠错）；关键转折点显式标注
-- **关键节点带来源**：节点标注来源序号（`[序号]`），与来源索引联动
-- **形式按需选**：默认表格（时间 | 事件 | 意义 / 影响 | 来源）；因果链清晰、阶段分明时用 mermaid `timeline` / `flowchart TD`（节点文案同样带意义，不用字母 ID）
-- **解读讲发展逻辑，不是套话**：表 / 图下的解读回答——各方动作如何互相触发、关键转折为何发生、事件当前处于哪个阶段（发酵 / 回应 / 定性 / 收尾）、接下来该观察什么；禁止「起点 → 转折 → 当前状态」式空洞概括
-- **一次性事件无时间线的，省略并说明**
-
-### 段落与结构
-
-遵 CLAUDE.md「文档输出规范」：正文段落与列表项在源码里**写在一行**（不在句中按列宽折行），段间空行分隔；并列分点（≥3 个）用 markdown 列表，不塞在一段；mermaid 节点 ID 语义化、解读用内容不用字母 ID（遵 `lucas-paper-read` 约定）。
+- **Image types to prioritize**:
+  - 📋 **Official screenshots**: notices, statements, apology letters, launch-event slides (proof that "the official side really said this")
+  - 📊 **Data charts**: rating distributions, performance comparisons, sentiment trends (make numbers visual)
+  - 🖼️ **Event / product photos**: the scene, the product UI, launch-event photos (let the reader "see" the event)
+  - 💬 **High-upvote social reactions**: screenshots of top comments / posts (as evidence of a slice of opinion; **blur avatars/IDs to protect privacy**)
+- **How to get them**: watch for image URLs in WebFetch output; to extract every image on a page, scan addresses with `curl -sL "<url>" | grep -oiP '<img[^>]+src="\K[^"]+"'`, then download the relevant ones to `imgs/` with `curl -L -o imgs/<descriptive-name>.<ext> "<img-url>"`
+- **Embedding rules**: give every image a **factual caption** ("Figure: screenshot of X's official notice, source: [link] / [#]"), cross-referenced with the source index; **only download image URLs that really exist on the page, never invent an image address**; if a section has no usable image, leave the text alone rather than forcing one
+- **Cover image**: place one mood image after the report title (at the start of the blog body) — prefer the most representative photo / screenshot from collection; when none fits, use picsum.photos (`seed=<slug>-<timestamp>`, different every time): `curl -L -o imgs/cover.jpg "https://picsum.photos/seed/<slug>-<timestamp>/1200/600"`
 
 ---
 
-## 博文版（可选）
+## Full report (core standards)
 
-完整报告偏官方、信息密度高，适合存档与决策；若要**发布给大众读**（公众号 / 博客 / 社区），追加一份博文版：基于完整报告的事实层，用通俗、有共鸣、带互动的语气重讲一遍事件——不是缩写报告，而是讲一个让普通读者愿意点开、读完、有 takeaway 的故事。
+### Rigor: never fabricate at the fact level, separate facts from assessment
 
-- **触发**：用户要求"出个博文版 / 公众号版 / 通俗版 / 发出去的版本"时才写；默认只出完整报告
-- **保留事实层、换表达层**：博文版的事实必须与完整报告一致（不因通俗而编造或夸大），只换语气与结构；不确定沿用 `(uncertain)`
-- **对照 `assets/blog-post-template.md`**：氛围图 + 一句话带走 + 戳共鸣导语 + 白话讲事件 + 各方怎么看（轻量）+ 简化时间线 + 我怎么看 + 冷静一下；tone 参考 `lucas-paper-blog` 的通俗 / 互动 / 作者在场（但内容对象是事件不是论文）
+- **Based on verified sources**: point every key fact at a first-hand or authoritative source where possible; mark anything unclear or unverified as `(uncertain)` or "unverified", never fill the gap
+- **Separate facts from assessment**: sections 1–4 (verification / background / timeline / reactions) are objective statements; analytical judgments carry an "Assessment:" prefix or clearly distinct tone, never mixed into factual statements
+- **Grade source credibility**: the "Source index" grades every source as first-hand (official / the party involved / authoritative bulletin) > mainstream authoritative media > vertical trade media > social influencers / KOLs > ordinary user comments > marketing accounts / anonymous messages, so the reader can weigh them
+- **Debunking / marketing-account detection**: content seen only in marketing accounts, or already authoritatively debunked, is not written up as established fact; suspected rumors are flagged separately
+
+### Coherence: professional-editor standard, no mechanical layering
+
+The report is organized by module (per `assets/report-template.md`): background and core facts, timeline, reactions (official / media / users / KOLs in separate subsections), impact and audience, controversy and risks, information gaps — but **the modules are the reader's retrieval skeleton, not the writing order**, and certainly not a fill-in-the-blank form.
+
+- **Fix the narrative spine before writing**: answer "how is this event told as a whole" — who did what, what it triggered, how the sides maneuvered, where it stands now; then draw material across modules and organize along that spine, so the reader need not assemble the puzzle alone
+- **Write background as narrative, not a 5W1H table**: weave the 5W1H into 2-4 coherent paragraphs of background and core facts, like a professional reporter's lede and body — not a Who: … / What: … questionnaire
+- **Write reactions as contrast and tension**: open each subsection with one sentence on that side's position, then weave representative views into a narrative with comparisons and conflicts (e.g. "the official side says X [1], but media verification puts it at Y [2], while hands-on user tests land closer to Z [3]") — not one bullet per source
+- **Expand each fact once**: develop a piece of information in the section where it does the most work, mention it in one clause elsewhere and cross-reference ("see §3 Timeline"), never repeat across sections
+- **Sections connect**: open each section with a sentence that carries the thread forward, so the report reads as one line, not seven isolated drawers
+- **Every module must analyze, not enumerate**: say what the module shows, how reliable it is, and whether information is missing
+
+### Timeline: nodes carry meaning, interpretation follows logic
+
+- **Node = time + event + meaning / impact**: do not just write "X happened", write what X changed (official response / shift in position / turn in sentiment / escalation / debunking correction); mark turning points explicitly
+- **Key nodes carry sources**: tag nodes with source numbers (`[#]`), linked to the source index
+- **Pick the form as needed**: table by default (time | event | meaning / impact | source); when the causal chain is clear and phases are distinct, use a mermaid `timeline` / `flowchart TD` (node text likewise carries meaning, no letter IDs)
+- **Interpretation explains the logic of events, not boilerplate**: the reading under the table / chart answers how the sides' moves triggered each other, why the key turn happened, which phase the event is in (fermenting / responding / being characterized / wrapping up), and what to watch next; "starting point → turning point → current state" empty summaries are forbidden
+- **For one-off events with no timeline, omit it and say so**
+
+### Paragraphs and structure
+
+Follow CLAUDE.md "Document output conventions": body paragraphs and list items are **written on a single source line** (never folded mid-sentence at column width), separated by blank lines; three or more parallel points go in a markdown list rather than being stuffed into one paragraph; mermaid node IDs stay semantic and interpretation uses content rather than letter IDs (per the `lucas-paper-read` convention).
 
 ---
 
-## 输出与存放
+## Blog version (optional)
 
-- **目录结构**（每个事件一个文件夹）：
+The full report reads official and dense, suited to archiving and decisions; to **publish for a general audience** (WeChat Official Account / blog / community) append a blog version: retell the event from the full report's fact layer in a popular, relatable, interactive voice — not an abridged report, but a story an ordinary reader wants to open, finish, and take something away from.
+
+- **Trigger**: write it only when the user asks for "a blog version / WeChat post version / lay version / something I can publish"; by default deliver only the full report
+- **Keep the fact layer, change the expression layer**: the blog version's facts must match the full report (popularity is no license to fabricate or exaggerate); only the voice and structure change; keep `(uncertain)` marks
+- **Follow `assets/blog-post-template.md`**: mood image + one-line takeaway + relatable lede + the event in plain words + how each side sees it (lightweight) + simplified timeline + my read + a cool-down; for tone, borrow `lucas-paper-blog`'s popular / interactive / author-present style (the content object is an event, not a paper)
+
+---
+
+## Output and storage
+
+- **Directory layout** (one folder per event):
   ```
   outputs/lucas-news-report/{slug}/
-    ├── {YYYYMMDDHHmmss}_{slug}.md          # 完整事件报告
-    ├── {YYYYMMDDHHmmss}_{slug}_blog.md     # 博文版（可选）
-    └── imgs/                                # 关键截图（官方公告 / 数据图 / 社交反应 / 封面图）
+    ├── {YYYYMMDDHHmmss}_{slug}.md          # full event report
+    ├── {YYYYMMDDHHmmss}_{slug}_blog.md     # blog version (optional)
+    └── imgs/                                # key screenshots (official notices / data charts / social reactions / cover)
   ```
-- **slug**：取自事件简称（kebab-case）
-- **frontmatter**：`title` / `event`（事件全称）/ `subject`（主题标签）/ `time_range` / `platforms`（扫过的渠道）/ `generated_at` / `generator`（本技能名与版本）/ `uncertain_count`（uncertain 条目数）/ `cover`（可选，封面图 URL）
-- **结尾不带免责 / 特别说明**：遵 CLAUDE.md——报告与博文版都不写「（以上信息来自公开渠道，观点仅供参考，欢迎交流。）」这类免责式尾巴；信源边界由「信息来源索引 + 可信度分级」承担，正文干净收束
-- **交付精简**：落盘后只返回路径 + 一两句要点（事件定位 + 最关键发现 / 不确定），**不内联重复展示完整报告**——完整内容已落盘，再贴一遍是冗余噪声
+- **slug**: from the event's short name (kebab-case)
+- **frontmatter**: `title` / `event` (full event name) / `subject` (topic tags) / `time_range` / `platforms` (channels actually swept) / `generated_at` / `generator` (this skill's name and version) / `uncertain_count` (number of uncertain items) / `cover` (optional, cover image URL)
+- **No disclaimer / special-note tail**: follow CLAUDE.md — neither the report nor the blog version ends with a disclaimer such as "(The information above comes from public sources; the views are for reference only; feedback welcome.)"; the source boundary is carried by the "source index + credibility grading", and the body closes clean.
+- **Lean delivery**: after writing to disk, return only the path + one or two key points (where the event landed + the most important finding / uncertainty); **do not paste the full report inline again** — the content is already on disk, re-pasting it is redundant noise
 
 ---
 
-## 后续衔接
+## Follow-up handoffs
 
-完整报告落盘后——按常用度排序：
+After the full report is written — ordered by how often they apply:
 
-- **（若未出）博文版**：报告太官方、要发布给大众时，基于报告追加通俗博文版（公众号 / 博客可发）
-- **`/lucas`**：复盘本次调研中 skill 暴露的问题（核验判断、平台覆盖、信源分级、模块分析质量）
-- **`/lucas-paper-search`**：若事件涉及学术 / 技术论文，可顺带检索相关论文佐证（如某 AI 产品的技术报告）
+- **(if not yet produced) blog version**: when the report reads too official and needs to go out to a general audience, append a popular blog version based on it (publishable on WeChat Official Account / blog)
+- **`/lucas`**: retrospect the problems this research surfaced in the skill (verification judgment, platform coverage, source grading, quality of module analysis)
+- **`/lucas-paper-search`**: if the event involves academic / technical papers, search related papers for corroboration along the way (e.g. the technical report of an AI product)
 
-> 话术示例：报告路径 + 要点后补一句「要发公众号的话，我可以基于这份报告再出个通俗博文版；觉得这次调研哪里不到位，可用 `/lucas` 复盘」。
+> Example wording: after the path + key points, add "if you want this on a WeChat Official Account, I can turn this report into a popular blog version; and if anything in this research fell short, `/lucas` can retrospect it."
 
 ---
 
-## Reference 文件索引
+## Reference file index
 
-| 文件 | 何时 Read |
+| File | When to Read |
 |------|-----------|
-| `references/platforms.md` | 多平台采集时——五类渠道的检索词构造、典型入口、注意事项 + 信源可信度分级表 |
-| `assets/report-template.md` | 落盘完整报告时——复制为本次报告骨架（含 frontmatter + 各模块 + 时间线 + 来源索引 + 自查清单） |
-| `assets/blog-post-template.md` | 追加博文版时——复制为博文骨架（通俗语气、面向发布） |
+| `references/platforms.md` | during multi-platform collection — query construction, typical entry points, caveats for the five channel classes + the source credibility grading table |
+| `assets/report-template.md` | when writing the full report — copy it as this report's skeleton (frontmatter + modules + timeline + source index + self-check list) |
+| `assets/blog-post-template.md` | when appending a blog version — copy it as the blog skeleton (popular voice, publish-oriented) |
 
 ---
 
-## 版本管理
+## Version management
 
-**当前版本**：见 frontmatter `version` 与 `CHANGELOG.md` 最新条目。
+**Current version**: see frontmatter `version` and the latest entry in `CHANGELOG.md`.
 
-每次修改本技能**必须**：
+Every change to this skill **must**:
 
-1. 递增 `SKILL.md` frontmatter `version`
-2. 写入 `CHANGELOG.md`（Added / Changed / Fixed / Removed）
-3. 向用户说明版本号与变更要点
-4. 本 skill 源目录或 frontmatter 有增删 / 重命名时，按工作区规范跑 `./scripts/link-project.sh` 同步发现层
+1. Bump the `SKILL.md` frontmatter `version`
+2. Write to `CHANGELOG.md` (Added / Changed / Fixed / Removed)
+3. Tell the user the version number and the gist of the change
+4. When this skill's source directory or frontmatter gains / removes / renames anything, run `./scripts/link-project.sh` per the workspace convention to sync the discovery layer
 
-版本号规则：MAJOR（流程 / 输出规范 breaking）/ MINOR（新渠道、新模块、新 reference）/ PATCH（措辞、typo）。
+Version rules: MAJOR (flow / output-convention breaking) / MINOR (new channel, new module, new reference) / PATCH (wording, typos).

@@ -1,48 +1,48 @@
-# A4 排版与导出（export）
+# A4 Layout and Export (export)
 
-## 目标
+## Goal
 
-交付 **Markdown + A4 Word（.docx）**；环境允许时可建议用户自行转 PDF。
+Deliver **Markdown + A4 Word (.docx)**; when the environment allows, suggest the user convert to PDF themselves.
 
-## 步骤
+## Steps
 
-### 1. 确认源稿与命名
+### 1. Confirm the source draft and naming
 
-使用最新 `{案件名}_{时间戳}.md` 或用户指定路径。命名规则见 **`references/delivery-naming.md`**。
+Use the latest `{case-name}_{timestamp}.md` or the user-specified path. Naming rules are in **`references/delivery-naming.md`**.
 
-### 2. 图示（若有 mermaid）
+### 2. Diagrams (when mermaid is present)
 
-若 3.2 / 3.4 含 mermaid 围栏且需嵌入 Word：
+When 3.2 / 3.4 contain mermaid fences that need embedding into the Word file:
 
-- 优先用 Node `mmdc` / puppeteer 转 PNG 后嵌入（见 `tools/README.md`）
-- 工具不可用时：保留 mermaid 源码于 MD，DOCX 中注明「定稿前需渲染附图」，或对话中提供 mermaid 预览
+- Prefer converting to PNG with Node `mmdc` / puppeteer, then embed (see `scripts/README.md`)
+- When that tooling is unavailable: keep the mermaid source in the MD, note in the DOCX that "figures must be rendered before finalization" (定稿前需渲染附图), or offer a mermaid preview in the conversation
 
-### 3. 生成 DOCX
+### 3. Generate the DOCX
 
 ```bash
 pip install -r ${SKILL_DIR}/requirements.txt
 python3 ${SKILL_DIR}/scripts/render_disclosure_docx.py \
   --input {path}.md \
   --output {path}.docx \
-  --base-dir {md所在目录}
+  --base-dir {directory-containing-the-md}
 ```
 
-`md_to_docx.py` 默认按 A4 常用边距与标题样式排版。
+`md_to_docx.py` lays out with common A4 margins and built-in heading styles by default.
 
-### 4. 交付清单
+### 4. Delivery checklist
 
-告知用户：
+Tell the user:
 
-- `.md` 与 `.docx` 完整路径
-- 文件名规则（案件名 + 时间戳）
-- 附图/公式渲染限制（若有）
-- **固定免责声明**（原样附在对话，不写入正文）
+- Full paths of the `.md` and `.docx`
+- The file-naming rule (case name + timestamp)
+- Figure/formula rendering limitations (if any)
+- The **fixed disclaimer** (appended verbatim to the conversation, not written into the body)
 
-### 5. 失败降级
+### 5. Failure fallback
 
-- DOCX 失败：仍交付 MD，给出 stderr 与手动命令
-- 依赖缺失：提示 `pip install -r requirements.txt`
+- DOCX fails: still deliver the MD, give the stderr and the manual command
+- Missing dependency: suggest `pip install -r requirements.txt`
 
-## 完整申请书
+## Full application
 
-用户要五大部分正式文本时，转 **`prompts/upgrade.md`**（可另出申请书专用 DOCX）。
+When the user wants the formal text of the five-part application, switch to **`prompts/upgrade.md`** (a dedicated application DOCX may also be produced).

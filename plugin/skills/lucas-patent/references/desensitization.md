@@ -1,39 +1,39 @@
-# 脱敏成稿要求
+# Desensitization Requirements for the Final Text
 
-交底书正文须**脱敏**：便于对外流转与代理人撰写，同时保留技术可实施性。成稿前与 `references/disclosure-checklist.md` 一并核对。
+The disclosure body must be **desensitized**: easy to circulate externally and for the agent to draft from, while keeping the technology implementable. Check together with `references/disclosure-checklist.md` before finalizing.
 
-## 脱敏对照表
+## Desensitization mapping table
 
-| 类型 | 脱敏方式 | 示例 |
+| Type | Desensitization method | Example |
 |------|----------|------|
-| 业务/行业 | 抽象为通用描述 | 「XX 质检」→「多标签分类场景」 |
-| 具体分类 | 用字母类替代 | 「类别 1、类别 2」→「分类 A、分类 B、分类 C」 |
-| 具体数值 | 范围或示例说明 | 「每日 5000 人」→「每日一定规模」 |
-| 公司/产品 | 不出现具体名称 | 删除或替换为「某系统」「某平台」 |
-| 客户/项目代号 | 不出现 | 替换为「某应用场景」 |
-| 个人姓名/工号 | 文头联系人可占位「待填写」 | 正文不出现真实身份 |
+| Business/industry | Abstract into a generic description | "XX 质检" ("XX quality inspection") → "多标签分类场景" ("a multi-label classification scenario") |
+| Specific classifications | Replace with letter classes | "类别 1、类别 2" ("class 1, class 2") → "分类 A、分类 B、分类 C" ("category A, category B, category C") |
+| Specific values | Ranges or example statements | "每日 5000 人" ("5,000 users per day") → "每日一定规模" ("a certain daily scale") |
+| Company/product | No concrete names | Delete or replace with "某系统" ("a certain system"), "某平台" ("a certain platform") |
+| Customer/project codenames | Must not appear | Replace with "某应用场景" ("a certain application scenario") |
+| Personal names/staff IDs | The header contact may hold a "to be filled" placeholder | No real identities in the body |
 
-## 脱敏检查表（完稿前）
+## Desensitization check table (before finalizing)
 
-| 检查项 | 要求 |
+| Check item | Requirement |
 |--------|------|
-| 业务/行业名称 | 已抽象为通用描述 |
-| 具体分类标签 | 已用 A/B/C 等替代 |
-| 具体数值 | 已用范围或「预设值」「典型值」等 |
-| 公司/产品名 | 已删除或「某系统」 |
-| 内部路径/仓库名 | 正文不出现 |
+| Business/industry names | Abstracted into generic descriptions |
+| Specific classification labels | Replaced with A/B/C etc. |
+| Specific values | Replaced with ranges or "preset value" / "typical value" phrasing |
+| Company/product names | Deleted or replaced with "a certain system" |
+| Internal paths/repository names | Must not appear in the body |
 
-## 与忠实原文的关系
+## Relation to source fidelity
 
-- **convert / draft**：从源材料提取技术方案时保留技术逻辑；**成稿交付前**对商业敏感标识脱敏
-- **不得**为脱敏而删除关键技术步骤或参数关系；必要时用「预设阈值」「典型取值范围」保留可实施性
-- 用户明确要求保留原名时，在对话中确认授权后再保留
+- **convert / draft**: preserve the technical logic when extracting the solution from the source material; desensitize the business-sensitive identifiers **before delivering the final text**
+- **Never** delete key technical steps or parameter relationships for the sake of desensitization; where needed, keep implementability with "preset threshold" (预设阈值) or "typical value range" (典型取值范围) phrasing
+- When the user explicitly asks to keep a real name, confirm the authorization in the conversation before keeping it
 
-## 交付正文禁忌
+## Body-delivery taboos
 
-- **禁止**在交底书文末加入技能仓库、示例路径、「教学示例」「不构成法律承诺」等**元脚注**
-- 固定免责声明仅出现在**对话说明**中，不写入 `.md`/`.docx` 正文（除非用户明确要求）
+- **Forbidden**: meta-footnotes at the end of the disclosure such as skill-repository paths, example paths, "teaching example", "carries no legal commitment"
+- The fixed disclaimer appears only in the **conversational note**, not in the `.md`/`.docx` body (unless the user explicitly asks)
 
-## 引用材料时的脱敏
+## Desensitization when citing material
 
-扫描项目文档、设计稿、PPT 时：记录引用路径供内部核对，交底书中用脱敏表述（「参见某设计文档中的模块划分」），不写内部文件名或仓库路径。
+When scanning project documents, design drafts, or slide decks: record the cited path for internal verification, but use desensitized phrasing in the disclosure ("see the module division in a certain design document", 参见某设计文档中的模块划分), never internal file names or repository paths.

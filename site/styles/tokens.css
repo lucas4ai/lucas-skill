@@ -1,11 +1,11 @@
 /* ============================================================
-   设计 token 唯一来源 — lucas-skill 官网（暖瓷设计语言，与作者个人品牌 yjmm10.github.io 同源）
-   分层规则：基础色板层（唯一允许十六进制）→ 语义层（组件只引用这一层）
-   规则详见 lucas-project-skill references/design-tokens.md
+   single source of design tokens — lucas-skill site (warm-ceramic design language, same origin as the author's brand yjmm10.github.io)
+   layering rule: base palette layer (the only place hex values are allowed) -> semantic layer (components reference only this layer)
+   see lucas-project-skill references/design-tokens.md for the rules
    ============================================================ */
 
 :root {
-  /* ---------- 1. 基础色板 ---------- */
+  /* ---------- 1. base palette ---------- */
   --rust-50: #f6e8e0;
   --rust-600: #b14e2f;
   --rust-700: #8f3d23;
@@ -22,16 +22,16 @@
   --blue-50: #eef3f9;
   --blue-600: #4a6fa5;
 
-  --sand-50: #f3f0e9;   /* 页面底 */
-  --sand-100: #eae5d9;  /* 浅分隔 */
-  --sand-200: #ddd6c8;  /* 描边 */
-  --porcelain: #fffdf9; /* 卡面 */
+  --sand-50: #f3f0e9;   /* page background */
+  --sand-100: #eae5d9;  /* light divider */
+  --sand-200: #ddd6c8;  /* stroke */
+  --porcelain: #fffdf9; /* card surface */
 
   --ink-900: #2b2620;
   --ink-600: #5b5344;
   --ink-400: #8a8172;
 
-  /* ---------- 2. 语义层 ---------- */
+  /* ---------- 2. semantic layer ---------- */
   --color-primary: var(--rust-600);
   --color-primary-hover: var(--rust-700);
   --color-primary-soft: var(--rust-50);
@@ -49,7 +49,7 @@
   --color-warning: var(--amber-600);
   --color-danger: #c2372a;
 
-  /* 分类语义色 */
+  /* category semantic colors */
   --cat-paper: var(--rust-600);
   --cat-paper-soft: var(--rust-50);
   --cat-writing: var(--green-600);
@@ -61,7 +61,7 @@
   --cat-meta: var(--amber-600);
   --cat-meta-soft: var(--amber-50);
 
-  /* ---------- 3. 字体 ---------- */
+  /* ---------- 3. typography ---------- */
   --font-sans: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
 
@@ -75,7 +75,7 @@
   --leading-tight: 1.25;
   --leading-normal: 1.65;
 
-  /* ---------- 4. 间距 ---------- */
+  /* ---------- 4. spacing ---------- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -84,7 +84,7 @@
   --space-8: 2rem;
   --space-12: 3rem;
 
-  /* ---------- 5. 圆角 / 阴影 / 动效 ---------- */
+  /* ---------- 5. radius / shadow / motion ---------- */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -97,7 +97,7 @@
   --transition-normal: 250ms ease;
 }
 
-/* ---------- 6. 基础重置 ---------- */
+/* ---------- 6. base reset ---------- */
 * { box-sizing: border-box; }
 
 body {

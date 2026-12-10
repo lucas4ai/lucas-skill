@@ -1,71 +1,71 @@
 ---
-title: "<活泼标题：事件关键词 + 单个让读者想点的钩子，不塞完整冗长事件名>"
-subtitle: "<可选：一句话副标题>"
-event: "<事件全称>"
+title: "<lively title: event keyword + a single hook that makes the reader click, no long full event name>"
+subtitle: "<optional: one-line subtitle>"
+event: "<full event name>"
 blog_date: "<YYYY-MM-DD>"
 read_minutes: <5-10>
 slug: "<kebab-case slug>"
-tags: [<主题标签>]
-cover: "<开头氛围图来源：Bing 每日一图 · <copyright> 或 picsum.photos；无则留空>"
-based_on: "<对应完整报告文件名，便于回溯事实层>"
+tags: [<topic tags>]
+cover: "<source of the opening mood image: Bing daily image · <copyright> or picsum.photos; leave empty if none>"
+based_on: "<file name of the corresponding full report, to trace back the fact layer>"
 ---
 
-<!-- 博文版：基于完整报告的事实层，用通俗、有共鸣、带互动的语气重讲事件，用于发布。 -->
-<!-- 事实必须与完整报告一致（不因通俗而编造/夸大）；只换语气与结构。不确定标 (uncertain)。 -->
-<!-- tone 参考 lucas-paper-blog 的通俗/互动/作者在场，但内容对象是事件不是论文。 -->
-<!-- 段落不硬换行：正文与列表项写在一行，段间空行分隔（遵 CLAUDE.md）。 -->
+<!-- Blog version: retell the event from the full report's fact layer in a popular, relatable, interactive voice, for publishing. -->
+<!-- Facts must match the full report (popularity is no license to fabricate / exaggerate); change only the voice and structure. Mark uncertain items (uncertain). -->
+<!-- For tone, borrow lucas-paper-blog's popular / interactive / author-present style, but the content object is an event, not a paper. -->
+<!-- No hard-wrapped paragraphs: write body text and list items on one line, separate paragraphs with blank lines (per CLAUDE.md). -->
 
-![氛围图](imgs/cover.jpg)
-<!-- 封面图：picsum.photos（seed=slug-timestamp）或从报告中选代表性图 -->
+![Mood image](imgs/cover.jpg)
+<!-- Cover: picsum.photos (seed=slug-timestamp) or a representative image picked from the report -->
 
-> 💡 **一句话带走**：<1-2 句核心——发生了什么、各方怎么看、值不值得在意>
+> 💡 **One-line takeaway**: <1-2 sentences on the core — what happened, how each side sees it, whether it is worth caring about>
 
-## 导语：把读者拉进来
+## Lede: pull the reader in
 
-<!-- 2-3 短段，约 200-400 字。用一个设问/半开玩笑的吐槽/戳共鸣的痛点开头，引出事件。 -->
-<!-- 比报告多一份"有人在跟你聊"的语气，但别油滑。 -->
+<!-- 2-3 short paragraphs, about 200-400 characters. Open with a rhetorical question / a half-joking gripe / a pain point that resonates, then lead into the event. -->
+<!-- One notch more "someone is talking with you" than the report, but never slick. -->
 
-## 这事到底怎么回事？
+## So what actually happened?
 
-<!-- 约 400-700 字。用白话把事件讲清楚——谁、做了什么、关键转折。复杂处配一个生活类比。 -->
-<!-- 如报告中有事件/产品图，嵌入此处增加直观感 -->
-<!-- 第一次自然带出事件全名，不堆元信息。时间/数字忠于报告事实层。 -->
+<!-- About 400-700 characters. Explain the event in plain words — who, did what, key turns. Add a real-life analogy where it gets complex. -->
+<!-- If the report has event / product images, embed them here for visual immediacy -->
+<!-- Bring out the full event name naturally on first mention, without piling on metadata. Keep times / numbers faithful to the report's fact layer. -->
 
-## 各方都怎么看？
+## How does each side see it?
 
-<!-- 约 500-900 字。官方怎么说、媒体怎么报、用户怎么吐槽——分小节轻量讲，每方挑最代表的一条。 -->
-<!-- 官方话术 vs 实际、用户差评分布、争议焦点——给读者一个"切面感"，不用像报告那样全铺开。 -->
-<!-- 用"为什么会这样？因为……"的自问自答推进，点缀打趣但不在严肃处抖机灵。 -->
+<!-- About 500-900 characters. What the official side says, how media report it, what users grumble about — light subsections, one most representative item per side. -->
+<!-- Official talking points vs. reality, the spread of negative user reviews, controversy focal points — give the reader a "sense of the slice", without laying everything out as the report does. -->
+<!-- Drive it with "why is it like this? because …" self-questioning, with touches of humor that never joke at serious moments. -->
 
-## 时间线（简化版）
+## Timeline (simplified)
 
-<!-- 用 mermaid 或几行列表给关键节点，比报告版本精简——只留读者跟得上主线的几个转折。 -->
+<!-- Use mermaid or a few list lines for the key nodes, more compact than the report version — keep only the turns a reader needs to follow the thread. -->
 
-## 我怎么看？
+## What do I make of it?
 
-<!-- 约 200-500 字。作者在场的部分：给自己的解读、温和的质疑或推测（标明是推测）、so what。 -->
-<!-- 这是博文区别于报告摘要的关键——讲"一个懂行的人怎么看这事"，不是中立播报。 -->
+<!-- About 200-500 characters. The author-present part: your own reading, a gentle doubt or speculation (marked as speculation), and the so-what. -->
+<!-- This is what separates a blog post from a report summary — "how someone who knows the field reads this", not neutral announcing. -->
 
-## 冷静一下
+## A moment of cool
 
-<!-- 约 100-300 字，1-2 短段。诚实点出局限/争议/信息缺口，像朋友提醒，不像通报。 -->
-<!-- 严肃处保持克制，不打趣。 -->
+<!-- About 100-300 characters, 1-2 short paragraphs. Honestly name the limits / controversy / information gaps, like a friend's reminder, not a bulletin. -->
+<!-- Stay restrained at serious points, no jokes. -->
 
 ---
 
 
 <!-- ============================================================ -->
-<!-- 自查清单（落盘前过一遍）-->
+<!-- Self-check list (run through before writing to disk) -->
 <!-- ============================================================ -->
-<!-- [ ] 事实层与完整报告一致，未因通俗而编造/夸大 -->
-<!-- [ ] 标题用事件关键词 + 单个钩子，不塞完整冗长事件名 -->
-<!-- [ ] 导语有破冰（设问/吐槽/戳共鸣），没一上来就通报式播报 -->
-<!-- [ ] 有互动语气（自问自答/轻度打趣），但不油滑、不在严肃处抖机灵 -->
-<!-- [ ] 有作者自己的思考（解读/质疑/推测标明），不只复述 -->
-<!-- [ ] 每段 ≤ 4-5 行；并列 ≥3 已列表化 -->
-<!-- [ ] 一句话带走放开头作 TL;DR -->
-<!-- [ ] 冷静一下诚实点了信息缺口/不确定 -->
-<!-- [ ] 篇幅 2000-4500 字（比报告短，比论文博客可更短） -->
-<!-- [ ] frontmatter 齐全（含 based_on 指回完整报告） -->
-<!-- [ ] 封面图就位（picsum seed=slug-timestamp）；如有事件图已嵌入正文 -->
-<!-- [ ] 结尾无免责/特别说明尾巴（"解读为作者观点，欢迎交流"等），干净收束 -->
+<!-- [ ] Fact layer matches the full report; nothing fabricated / exaggerated for the sake of popularity -->
+<!-- [ ] Title uses the event keyword + a single hook, not the long full event name -->
+<!-- [ ] Lede breaks the ice (question / gripe / resonating point), not a bulletin-style announcement from the first line -->
+<!-- [ ] Interactive voice (self-questioning / light humor) without being slick or joking at serious moments -->
+<!-- [ ] Has the author's own thinking (reading / doubts / speculation, marked), not just retelling -->
+<!-- [ ] Each paragraph ≤ 4-5 lines; three or more parallel points turned into lists -->
+<!-- [ ] One-line takeaway at the top as the TL;DR -->
+<!-- [ ] "A moment of cool" honestly names the information gaps / uncertainties -->
+<!-- [ ] Length 2000-4500 characters (shorter than the report; may be shorter than a paper blog post) -->
+<!-- [ ] frontmatter complete (including based_on pointing back to the full report) -->
+<!-- [ ] Cover image in place (picsum seed=slug-timestamp); event images embedded in the body where available -->
+<!-- [ ] No disclaimer / special-note tail at the end ("the reading is the author's view, feedback welcome" etc.), closing clean -->

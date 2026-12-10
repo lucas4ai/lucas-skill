@@ -1,170 +1,170 @@
-# 专利创意与撰写技术规范（约束基线）
+# Patent Idea and Drafting Technical Standards (constraint baseline)
 
-> 本文件为 skill **硬性约束基线**，来源于《专利法》（2020 修正）、《专利审查指南》（2023 修订精神）及国知局公开业务提醒。  
-> **执行 review / draft / upgrade 前必须 Read 本文件**；并依 `prompts/standards_lookup.md` **WebSearch 核验**最新领域要求。
+> This file is the skill's **hard constraint baseline**, derived from the Patent Law (2020 amendment), the Patent Examination Guidelines (2023 revision spirit), and CNIPA public business notices.  
+> **Read this file before running review / draft / upgrade**; then verify the latest field requirements by **WebSearch** per `prompts/standards_lookup.md`.
 
 ---
 
-## 一、可专利性（创意审核约束）
+## I. Patentability (idea-review constraints)
 
-### 1.1 法定三性（专利法第 22 条）
+### 1.1 The statutory three requirements (Patent Law Article 22)
 
-| 要件 | 约束要点 | 来源 |
+| Requirement | Constraint highlights | Source |
 |------|----------|------|
-| **新颖性** | 不属于现有技术；无抵触申请 | [专利法第22条](https://www.cnipa.gov.cn/art/2020/11/23/art_97_155167.html) |
-| **创造性** | 发明：相对现有技术**突出的实质性特点** + **显著的进步** | 同上；《审查指南》第二部分第四章 |
-| **实用性** | 能够制造或使用，并能产生**积极效果** | 同上 |
+| **Novelty (新颖性)** | Not prior art; no conflicting application | [Patent Law Article 22](https://www.cnipa.gov.cn/art/2020/11/23/art_97_155167.html) |
+| **Inventive step (创造性)** | Invention: **prominent substantive features** + **notable progress** relative to the prior art | same; Examination Guidelines Part II Chapter 4 |
+| **Practical applicability (实用性)** | Can be made or used, and produces a **positive effect** | same |
 
-**现有技术**：申请日（有优先权则优先权日）以前**公众可得**的技术（出版物、公开使用等）。
+**Prior art (现有技术)**: technology **publicly available** before the filing date (or the priority date, if priority is claimed) (publications, public use, etc.).
 
-**创造性审查参考**：最接近现有技术 → 区别特征 → 实际解决的技术问题 → 是否显而易见（三步法）。
+**Inventive-step examination reference**: closest prior art → distinguishing features → the actually solved technical problem → whether obvious (the three-step method, 三步法).
 
-### 1.2 不授予专利权客体（专利法第 25 条）
+### 1.2 Subject matter not patentable (Patent Law Article 25)
 
-下列情形**不得**按可专利发明推进撰写（须 review 阶段明确指出）：
+The following **must not** be advanced as patentable inventions for drafting (the review stage must flag them explicitly):
 
-1. 科学发现  
-2. **智力活动的规则和方法**（纯规则、纯算法、纯商业方法且无技术特征）  
-3. 疾病的诊断和治疗方法  
-4. 动物和植物品种（生产方法除外）  
-5. 原子核变换方法及所获物质  
-6. 主要起标识作用的平面印刷品设计  
+1. Scientific discoveries  
+2. **Rules and methods of mental activities** (pure rules, pure algorithms, pure business methods without technical features)  
+3. Methods of disease diagnosis and treatment  
+4. Animal and plant varieties (production methods thereof excepted)  
+5. Methods of nuclear transformation and substances obtained thereby  
+6. Two-dimensional printed designs serving mainly as identification marks  
 
-**软件/AI 特别规则**：权利要求若**除主题名称外均为**算法或商业规则特征 → 属第 25 条(2)；若**整体含技术特征**且通过技术手段解决技术问题并产生技术效果 → 不应仅依第 25 条排除，再审查是否属技术方案（审查指南第二部分第九章）。
+**Special rules for software/AI**: a claim whose features are, **apart from the subject-matter name, entirely** algorithmic or business-rule features → Article 25(2); if it **contains technical features as a whole** and solves a technical problem by technical means with a technical effect → it must not be excluded merely under Article 25, and is then examined for whether it is a technical solution (Examination Guidelines Part II Chapter 9).
 
-### 1.3 技术方案（专利法第 2 条）
+### 1.3 Technical solution (Patent Law Article 2)
 
-技术方案是对**技术问题**采用**技术手段**并产生**技术效果**的集合。创意审核须检验：
+A technical solution is a collection of **technical means** applied to a **technical problem** that produces a **technical effect**. The idea review must verify:
 
-- 是否有具体技术手段（非纯思维规则）  
-- 是否解决可界定技术问题（非纯商业目标）  
-- 是否可预期技术效果（可验证、可实施）
+- Whether concrete technical means exist (not pure mental rules)  
+- Whether they solve a definable technical problem (not a purely commercial goal)  
+- Whether a foreseeable technical effect results (verifiable, implementable)  
 
 ---
 
-## 二、技术交底书撰写约束
+## II. Technical disclosure drafting constraints
 
-交底书为**内部技术说明**，支撑代理人撰写申请文件；结构应使代理人能实施理解。
+The disclosure is an **internal technical description** supporting the agent's drafting of the application documents; its structure should let the agent understand and implement.
 
-### 2.1 推荐模块（与审查指南说明书结构对应）
+### 2.1 Recommended modules (matching the Guidelines' description structure)
 
-| 模块 | 约束 |
+| Module | Constraint |
 |------|------|
-| **名称** | 通用技术术语；简明全面；**建议 ≤25 字** |
-| **技术领域** | 所属及直接应用的具体领域；先宽后窄 |
-| **背景技术** | 最接近现有技术 + 客观缺点；**围绕技术内容**；注明出处/检索线索 |
-| **发明内容** | **技术问题 + 技术方案 + 有益效果** 三位一体 |
-| **附图说明** | 有图则逐幅说明；实用新型必须有附图 |
-| **具体实施方式** | 足够详细、可实施；必要时实施例与参数 |
+| **Title** | Generic technical terms; concise yet comprehensive; **recommended ≤25 characters** |
+| **Technical field** | The field of the invention and the specific field of direct application; broad first, then narrow |
+| **Background** | Closest prior art + objective shortcomings; **centered on technical content**; cite sources / search leads |
+| **Summary of the invention** | **Technical problem + technical solution + beneficial effects**, the three in one |
+| **Brief description of drawings** | One sentence per figure when figures exist; utility models must have drawings |
+| **Detailed embodiments** | Detailed enough to implement; embodiments and parameters where necessary |
 
-### 2.2 国知局撰写提醒（2025）
+### 2.2 CNIPA drafting reminders (2025)
 
-- 申请文件核心为**技术方案**，避免无关内容（尤其背景技术、附图）  
-- 背景技术缺点应围绕**技术**，避免政治、经济、文化等与技术无直接关系的信息  
-- 说明书：**用词规范、语句清楚**；不得使用「如权利要求……所述的……」；不得商业性宣传用语  
+- The core of the application documents is the **technical solution**; avoid irrelevant content (especially in the background and the drawings)  
+- Background shortcomings must be **technical**; avoid political, economic, or cultural information not directly related to the technology  
+- Description: **standard wording, clear sentences**; do not use "如权利要求……所述的……" ("the … described in claim …"); no commercial promotional language  
 
-来源：国知局《进一步规范专利申请文件撰写要求》业务提醒（2025-04）。
+Source: CNIPA business reminder《进一步规范专利申请文件撰写要求》(Further Standardizing the Drafting Requirements of Patent Application Documents), 2025-04.
 
-### 2.3 本 skill 交底书额外红线
+### 2.3 Additional red lines for this skill's disclosures
 
-- 三要素闭环：区别点 → 技术问题 → 技术效果  
-- 1.1 现有技术条目须含**可核验 URL**（查新后）  
-- 脱敏成稿：见 `desensitization.md`  
-- 禁止论文腔、禁止编造源材料外技术特征  
-
----
-
-## 三、发明专利申请书撰写约束
-
-### 3.1 说明书（审查指南 第二部分 第二章 2.2）
-
-**组成部分及顺序**（标题除外）：
-
-1. 技术领域  
-2. 背景技术（对理解、检索、审查有用；可引证背景技术文件）  
-3. 发明内容（技术问题、技术方案、有益效果）  
-4. 附图说明  
-5. 具体实施方式（优选实施方式；有附图则对照说明）
-
-### 3.2 权利要求书（审查指南 + 团体规范摘要）
-
-**形式**：
-
-- 阿拉伯数字顺序编号；编号前**不得**冠以「权利要求」「权项」  
-- **不得有插图**；可以有化学式、数学式；必要时表格  
-- **每一项仅结尾一个句号**；中间用分号、逗号  
-
-**实质**：
-
-- 以说明书为依据；清楚、简要地限定保护范围（专利法第 26 条第 4 款）  
-- 至少一项独立权利要求  
-- 独立权利要求：前序部分 + 「**其特征在于**」+ 特征部分（方法/系统体例见 `claims-rules.md`）
-
-**禁止用语**（权利要求中不应出现，除非领域公认明确含义）：
-
-`等`、`约`、`大约`、`可能`、`也许`、`例如`、`比如`、`优选`、`可以`、`不限于`、`基本`、`接近`、`左右`、`必要时`、`尤其是`、`或类似物`、`某种程度上`
-
-以及：**商品名称、商标、公司名称、产品型号、商业宣传用语**
-
-**不宜绝对化**：`仅`、`所有`、`全部`、`必须`、`一定不` 等（除非技术确需）
-
-参考：T/CIPSA 0007-2024《专利申请文本撰写规范》5.3.1；与审查指南冲突以审查指南为准。
-
-### 3.3 说明书摘要
-
-- **不超过 300 字**  
-- 名称与请求书/权利要求一致  
-- 技术问题、方案要点、主要效果  
+- Three-element loop: distinguishing point → technical problem → technical effect  
+- 1.1 prior-art entries must carry **verifiable URLs** (after the novelty search)  
+- Desensitize the final text: see `desensitization.md`  
+- No paper tone; no fabricating technical features absent from the source material  
 
 ---
 
-## 四、创意审核输出须对照的检查表
+## III. Invention patent application drafting constraints
 
-review 模式交付前，逐项标注 **符合 / 风险 / 信息不足**：
+### 3.1 Description (Examination Guidelines Part II Chapter 2, 2.2)
 
-```
-□ 是否属于专利法第 25 条排除客体？
-□ 是否具备技术方案三要素（手段-问题-效果）？
-□ 新颖性：是否有明显公开文献/产品风险（结合 search）？
-□ 创造性：区别特征是否可能被视为常规组合或显而易见？
-□ 实用性：能否制造/使用、有无积极效果？
-□ 充分公开：材料是否足以支撑具体实施方式？
-□ 软件/AI：是否含必要技术特征（非纯算法/纯商业规则）？
-```
+**Components and order** (excluding the title):
+
+1. Technical field  
+2. Background (useful for understanding, searching, examination; background documents may be cited)  
+3. Summary of the invention (technical problem, technical solution, beneficial effects)  
+4. Brief description of drawings  
+5. Detailed embodiments (preferred embodiments; described with reference to the drawings when present)
+
+### 3.2 Claims (Examination Guidelines + association-standard summary)
+
+**Form**:
+
+- Sequential Arabic numbering; **never** prefix the number with "claim" (权利要求 / 权项)  
+- **No drawings**; chemical and mathematical formulas are allowed; tables when necessary  
+- **Each claim ends with exactly one period**; semicolons and commas in between  
+
+**Substance**:
+
+- Supported by the description; defining the protection scope clearly and briefly (Patent Law Article 26(4))  
+- At least one independent claim  
+- Independent claim: preamble + "**其特征在于**" ("characterized in that") + characterizing portion (method/system forms in `claims-rules.md`)
+
+**Forbidden wording** (must not appear in claims unless the term has an unambiguous, field-accepted meaning):
+
+`等` (and the like), `约` (about), `大约` (approximately), `可能` (may), `也许` (perhaps), `例如` (for example), `比如` (for instance), `优选` (preferred), `可以` (may), `不限于` (not limited to), `基本` (basically), `接近` (near), `左右` (or so), `必要时` (when necessary), `尤其是` (especially), `或类似物` (or the like), `某种程度上` (to some extent)
+
+Plus: **trade names, trademarks, company names, product model numbers, commercial promotional language**
+
+**Avoid absolutes**: `仅` (only), `所有` (all), `全部` (all), `必须` (must), `一定不` (definitely not), etc. (unless technically required)
+
+Reference: T/CIPSA 0007-2024《专利申请文本撰写规范》5.3.1; where it conflicts with the Examination Guidelines, the Guidelines prevail.
+
+### 3.3 Abstract of the description
+
+- **No more than 300 characters**  
+- The title is consistent with the request and the claims  
+- Technical problem, key points of the solution, main effect  
 
 ---
 
-## 五、draft / upgrade 输出须对照的检查表
+## IV. Checklist for idea-review output
+
+Before delivering the review mode, mark each item **compliant / risk / insufficient information**:
 
 ```
-□ 章节结构符合第二节 / 3.1  
-□ 背景技术无无关政治经济内容  
-□ 发明内容与权利要求（upgrade）逻辑一致  
-□ 权利要求无禁词、标点、引用基础错误（upgrade）  
-□ 说明书无「如权利要求…所述」、无商业宣传  
-□ 摘要 ≤300 字（upgrade）  
-□ 名称全文一致（upgrade）  
+□ Does it fall into a Patent Law Article 25 excluded subject?
+□ Does it possess the three technical-solution elements (means - problem - effect)?
+□ Novelty: any obvious publication/product risk (combined with search)?
+□ Inventive step: could the distinguishing features be seen as a routine combination or obvious?
+□ Practical applicability: can it be made/used; any positive effect?
+□ Sufficient disclosure: is the material enough to support the detailed embodiments?
+□ Software/AI: does it contain the necessary technical features (not a pure algorithm/pure business rule)?
 ```
 
 ---
 
-## 六、规范更新
+## V. Checklist for draft / upgrade output
 
-法律与审查指南以国知局公布为准。遇以下情况 **必须** 执行 `prompts/standards_lookup.md` 联网核验：
-
-- 新技术领域（AI、大模型、基因编辑等）  
-- 用户询问「最新规范」「2025 要求」  
-- bundled 规范与检索到的国知局新通知冲突  
+```
+□ Section structure complies with Section II / 3.1
+□ The background contains no unrelated political or economic content
+□ The summary of the invention is logically consistent with the claims (upgrade)
+□ The claims have no banned words, punctuation, or reference-basis errors (upgrade)
+□ The description contains no "如权利要求…所述" and no commercial promotion
+□ The abstract is ≤300 characters (upgrade)
+□ The title is identical throughout (upgrade)
+```
 
 ---
 
-## 参考链接
+## VI. Standards updates
 
-| 文档 | URL |
+The law and the Examination Guidelines are governed by CNIPA publications. In the following situations you **must** run the online verification per `prompts/standards_lookup.md`:
+
+- New technical fields (AI, large models, gene editing, etc.)  
+- The user asks about "the latest standards" / "the 2025 requirements"  
+- The bundled standards conflict with a newly found CNIPA notice  
+
+---
+
+## Reference links
+
+| Document | URL |
 |------|-----|
-| 专利法（2020 修正） | https://www.cnipa.gov.cn/art/2020/11/23/art_97_155167.html |
-| 专利审查指南（说明书法） | https://www.kancloud.cn/veyip/patentguideline/1559980 |
-| 专利审查指南（权利要求书） | https://www.kancloud.cn/veyip/patentguideline/1559740 |
-| 国知局撰写规范业务提醒 | https://cloud.tencent.com.cn/developer/news/2424724（转载通知） |
-| 计算机程序发明审查 | https://www.cypatent.com/cn/sczn2-9.htm |
-| T/CIPSA 0007-2024 摘要 | https://ndls.org.cn/standard/detail/d23fd540bb321e9b05a45c0dddd652ee |
+| Patent Law (2020 amendment) | https://www.cnipa.gov.cn/art/2020/11/23/art_97_155167.html |
+| Patent Examination Guidelines (description law) | https://www.kancloud.cn/veyip/patentguideline/1559980 |
+| Patent Examination Guidelines (claims) | https://www.kancloud.cn/veyip/patentguideline/1559740 |
+| CNIPA drafting-standards business reminder | https://cloud.tencent.com.cn/developer/news/2424724 (reprinted notice) |
+| Computer-program invention examination | https://www.cypatent.com/cn/sczn2-9.htm |
+| T/CIPSA 0007-2024 summary | https://ndls.org.cn/standard/detail/d23fd540bb321e9b05a45c0dddd652ee |

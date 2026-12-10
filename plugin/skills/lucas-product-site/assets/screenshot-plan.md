@@ -1,20 +1,20 @@
-# 截图计划
+# Screenshot plan
 
-## 必拍
+## Required
 
-- `landing-zh-light.png`：中文浅色落地页，完整首屏 + 最新动态区域。
-- `data-zh-light.png`：中文浅色数据页，包含表格与来源说明。
-- `about-zh-light.png`：中文浅色关于页，包含作者与免责声明。
+- `landing-zh-light.png`: the Chinese light-theme landing page, full first screen plus the latest-updates section.
+- `data-zh-light.png`: the Chinese light-theme data page, including the table and source notes.
+- `about-zh-light.png`: the Chinese light-theme about page, including the author and the disclaimer.
 
-## 推荐补充
+## Recommended additions
 
-- `landing-zh-dark.png`、`data-zh-dark.png`：验证深色主题。
-- `landing-en-light.png`：验证英文路径与 hreflang 页面内容。
-- 移动视口一张：验证表格转卡片与导航。
+- `landing-zh-dark.png`, `data-zh-dark.png`: verify the dark theme.
+- `landing-en-light.png`: verify the English path and the hreflang page content.
+- One mobile-viewport shot: verify the table-to-card conversion and the navigation.
 
-## 拍摄条件
+## Capture conditions
 
-- 本地开发服务或预览服务已启动。
-- 主题通过 `?theme=light|dark` 固定，不依赖系统设置。
-- 视口建议 1440×900，整页截图；移动视口建议 390×844。
-- 截图来自真实页面；未启动时只写计划，不创建假图。
+- A local dev server or preview server is running.
+- The theme is pinned via `?theme=light|dark` and does not depend on system settings.
+- Suggested viewport is 1440×900 with a full-page capture; for mobile, 390×844.
+- Screenshots come from real pages; when the site is not running, write the plan only and create no fake images.

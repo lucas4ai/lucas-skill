@@ -3,6 +3,12 @@
 所有 notable 变更记于此。版本号规则：MAJOR（流程/输出规范 breaking）/ MINOR（新 reference、
 新指导）/ PATCH（措辞、typo）。
 
+## [1.10.3] - 2026-12-09
+
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md, references, and paradigm assets to English; Chinese specimen sentences retained in quotes with English glosses.
+
 ## [1.10.2] - 2026-09-08
 
 ### Removed

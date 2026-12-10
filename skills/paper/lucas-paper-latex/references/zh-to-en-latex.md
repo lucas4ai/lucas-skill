@@ -1,123 +1,123 @@
-# 中文稿 → 英文 LaTeX 翻译
+# Chinese manuscript → English LaTeX translation
 
-中文稿转 LaTeX 时查本文件。翻译是"学术翻译"——把作者用中文写下的科学内容，用地道的学术英文重新表达，再排进 LaTeX。**不是逐句直译，也不是再次润色**（润色是 `lucas-paper-polish` 的事；本技能把中文译到位即止，英文稿不润色）。
+Consult this file when converting a Chinese manuscript to LaTeX. Translation here is "academic translation" — take the scientific content the author wrote in Chinese, re-express it in idiomatic academic English, then typeset it into LaTeX. **It is not sentence-by-sentence literal rendering, and not a second polish** (polishing is `lucas-paper-polish`'s job; this skill stops once the Chinese is translated well, and never polishes English manuscripts).
 
-## 1. 先保护，再翻译
+## 1. Protect first, then translate
 
-翻译前先把 LaTeX 敏感片段抽成占位符（主流程第 3 步），译完还原：
+Before translating, pull LaTeX-sensitive fragments into placeholders (workflow step 3), and restore them when done:
 
-- `$...$` `$$...$$` `\[...\]` `equation` `align` → `[[M0]]` `[[M1]]`（公式内容**不译**）
-- `\cite{key}` `\ref{sec:x}` `\label{...}` `\url{...}` `\href{...}` → `[[C0]]`（命令与 key**不译**）
-- 代码块、`` `inline code` `` → `[[V0]]`（代码**不译**）
-- 已有的 `\textbf{}` `\usepackage{}` 自定义宏 → `[[C1]]`（保留原样）
+- `$...$` `$$...$$` `\[...\]` `equation` `align` → `[[M0]]` `[[M1]]` (formula content is **not translated**)
+- `\cite{key}` `\ref{sec:x}` `\label{...}` `\url{...}` `\href{...}` → `[[C0]]` (commands and keys are **not translated**)
+- Code blocks, `` `inline code` `` → `[[V0]]` (code is **not translated**)
+- Existing `\textbf{}` `\usepackage{}` custom macros → `[[C1]]` (kept as-is)
 
-只对占位之外的中文叙述翻译。还原后 `grep '\[\['` 确认零残留。
+Translate only the Chinese narrative outside the placeholders. After restoring, `grep '\[\['` and confirm zero residue.
 
-## 2. 学术翻译五原则
+## 2. The five principles of academic translation
 
-### ① 先取义，再造句
+### ① Grasp the meaning, then build the sentence
 
-不要跟着中文语序逐字走。把每句的核心命题用自己的话朴素复述，再写成地道的学术英文。
+Do not walk word by word along Chinese word order. Restate each sentence's core proposition plainly in your own words, then write it as idiomatic academic English.
 
-- ❌ "本方法的优势是显而易见的" → "The advantage of this method is obvious"（中式直译、还多了"是"）
-- ✅ → "The advantage of this method is evident" / "This method offers a clear advantage"
+- ❌ A word-for-word carry-over: the Chinese source's "the advantage of this method is self-evident" becomes "The advantage of this method is obvious" — Chinese word order kept and a needless copula added
+- ✅ "The advantage of this method is evident" / "This method offers a clear advantage"
 
-### ② 补回被中文语序藏起来的逻辑
+### ② Restore the logic hidden by Chinese word order
 
-中文学术写作常把转折、因果、让步、递进藏在语序里，英文要把它们用连接词说出来：
+Chinese academic writing often hides contrast, causation, concession, and progression in word order; English must make them explicit with connectives:
 
-- 中文："该方法精度高，计算量大" （并列？转折？因果？中文不说）
-- 英文要选一种关系："The method achieves high accuracy **but** incurs substantial computational cost."（转折）/ "The method **trades** computational cost **for** high accuracy."（取舍）
+- Chinese source: "this method is accurate, the computation is heavy" — two clauses with no connective; is it parallel? contrast? causal? the Chinese does not say
+- English must pick one relation: "The method achieves high accuracy **but** incurs substantial computational cost." (contrast) / "The method **trades** computational cost **for** high accuracy." (trade-off)
 
-拿不准原文是哪种关系时，**不要替作者定**——选最保守的那个，或保留原文的并列结构，加一句译注让作者定。
+When you cannot tell which relation the original means, **do not decide for the author** — pick the most conservative reading, or keep the original parallel structure and add a translator's note asking the author to decide.
 
-### ③ 术语全文稳定一个译法
+### ③ One stable translation per term throughout
 
-专业术语、基因 / 蛋白名、模型名、数据集名、统计术语：选一个译法，**贯穿全文**，绝不意译成模糊描述。
+For technical terms, gene / protein names, model names, dataset names, and statistical terminology: pick one rendering and **use it consistently throughout**, never paraphrase into something vague.
 
-- 建一张术语表（term → translation），全文对照一致
-- 缩写首次出现给全称 + 缩写：`Gradient Descent (GD)`，之后用 GD
-- 中英混合稿里的英文术语（Transformer、BERT、ResNet）**保留英文原名**，不译成"变形金刚"之类
+- Build a term table (term → translation) and keep it consistent across the whole manuscript
+- Spell out an abbreviation at first occurrence with the short form in parentheses: `Gradient Descent (GD)`, then GD
+- English terms in mixed manuscripts (Transformer, BERT, ResNet) **keep their English form** — never translate them into something else
 
-### ④ 修常见中式英语
+### ④ Fix common Chinglish
 
-中译英的高频病灶，翻译时一并修正：
+The high-frequency lesions of Chinese-to-English, corrected during translation:
 
-| 病灶 | 修正 |
+| Lesion | Fix |
 |------|------|
-| 冠词缺失（"深度学习是流行技术"） | 补 a / the："Deep learning is **a** popular technology" |
-| 复数漏（"多个模型"） | 复数 -s："multiple **models**" |
-| 时态错（Methods 该用过去时） | Methods / Results 用过去时；普遍事实用现在时；引用他人已发表工作用现在时或过去时（按领域惯例） |
-| 话题优先开头（"这个方法，它的优势…"） | 改主谓句："**The advantage of** this method…" |
-| 弱动词堆砌（make / do / get / use） | 换精确动词：construct / perform / obtain / employ |
-| 冗余范畴词（"进行研究" "实现改善"） | 删冗余："research"（非 "conduct research" 在紧凑句里）、"improve"（非 "achieve improvement"） |
-| 名词化堆叠（"特征提取模块的实现与优化"） | 还原成动词："implementing and optimizing the feature extraction module" |
-| 绝对化（"显然" "证明" "完全"） | 学术对冲：appears to / suggests / substantially（详见 §6 不注水） |
+| Missing articles (bare count noun as predicate: "deep learning is popular technology") | Add a / the: "Deep learning is **a** popular technology" |
+| Missing plurals (Chinese has no plural marker: "multiple model") | Add the plural -s: "multiple **models**" |
+| Wrong tense (Methods should use past tense) | Methods / Results use past tense; general facts use present tense; citations of published work use present or past per field convention |
+| Topic-first openings (the Chinese topic-comment frame carried over: "this method, its advantage…") | Rewrite as subject-verb: "**The advantage of** this method…" |
+| Piles of weak verbs (make / do / get / use) | Use precise verbs: construct / perform / obtain / employ |
+| Redundant category nouns (literal renderings of Chinese verb-object pairs: "conduct research", "achieve improvement") | Delete the redundancy: "research" (not "conduct research" in a compact sentence), "improve" (not "achieve improvement") |
+| Stacked nominalizations ("the implementation and optimization of the feature extraction module") | Restore the verbs: "implementing and optimizing the feature extraction module" |
+| Absolutes ("obviously", "proves", "completely") | Academic hedging: appears to / suggests / substantially (see §6 on no inflation) |
 
-### ⑤ 标点、数字、单位
+### ⑤ Punctuation, numbers, units
 
-- 中文全角标点 → 英文半角：`，` `,`；`。` `.`；`：` `:`；`；` `;`；`（ ）` `( )`
-- 中文引号 `" "` → LaTeX ``` ``...'' ```（左两个反引号、右两个单引号）；单引号 `' '` → `` `...` ``
-- 省略号 `……` → `\dots`（数学里）或 `...`（正文）
-- 破折号 `——` → `---`（em dash）
-- 数字与单位间留空格：`20 ms`、`90\%`（百分号在 LaTeX 正文要转义为 `\%`）、`32\,000` 或 `32{,}000`（千分位）
-- 数字范围：`10--20`（en dash），不是 `10-20`
-- 角度 / 摄氏度：`$20^{\circ}\mathrm{C}$`
+- Full-width Chinese punctuation → half-width English: full-width comma → `,`; full-width period → `.`; full-width colon → `:`; full-width semicolon → `;`; full-width parentheses → `( )`
+- Chinese quotation marks → LaTeX ``` ``...'' ``` (two backticks on the left, two single quotes on the right); single quotes → `` `...` ``
+- Ellipsis `……` → `\dots` (in math) or `...` (in body text)
+- Em dash `——` → `---`
+- Put a space between numbers and units: `20 ms`, `90\%` (a percent sign in LaTeX body text must be escaped as `\%`), `32\,000` or `32{,}000` (thousands separator)
+- Number ranges: `10--20` (en dash), not `10-20`
+- Angles / degrees Celsius: `$20^{\circ}\mathrm{C}$`
 
-## 3. 中英混合稿的处理
+## 3. Handling mixed Chinese-English manuscripts
 
-常见情形：中文叙述夹英文术语、公式、引用。处理：
+Common case: Chinese narrative carrying English terms, formulas, and citations. Handling:
 
-- **英文术语保留原英文**：Transformer、softmax、cross-entropy、ImageNet——不译
-- **中文叙述译成英文**：连接词、动词、描述性内容
-- **公式与引用原样保护**：走占位符，不译
+- **English terms stay in English**: Transformer, softmax, cross-entropy, ImageNet — do not translate
+- **Chinese narrative is translated into English**: connectives, verbs, descriptive content
+- **Formulas and citations are protected as-is**: they go through the placeholders and are not translated
 
-混合稿按中文稿处理（走翻译支路），但翻译量小于全中文稿——只译中文部分。
+A mixed manuscript is treated as a Chinese manuscript (goes down the translation branch), but the translation volume is smaller than for an all-Chinese manuscript — only the Chinese parts are translated.
 
-## 4. 数字、百分号、单位的 LaTeX 处理
+## 4. LaTeX handling of numbers, percent signs, and units
 
-翻译时顺手处理 LaTeX 语法：
+Handle the LaTeX syntax while translating:
 
-- 正文百分号：`90%` → `90\%`（`%` 是注释符，必转义）
-- 数学里的百分号：`$90\%$` 也可，或写 `0.90` 比例
-- 温度 / 角度：`20$^{\circ}$C` 或 `$20^{\circ}\mathrm{C}$`
-- 乘号：`3×10^8` → `$3 \times 10^{8}$`（Unicode `×` 转 `\times`）
-- 范围：`3-5` → `3--5`（en dash 表范围）
+- Percent signs in body text: `90%` → `90\%` (`%` is the comment character and must be escaped)
+- Percent signs in math: `$90\%$` also works, or express the proportion as `0.90`
+- Temperature / angles: `20$^{\circ}$C` or `$20^{\circ}\mathrm{C}$`
+- Multiplication: `3×10^8` → `$3 \times 10^{8}$` (Unicode `×` becomes `\times`)
+- Ranges: `3-5` → `3--5` (en dash for ranges)
 
-## 5. 分节语气（翻译时参考）
+## 5. Section-by-section register (reference while translating)
 
-不同章节英文语体不同，与 `lucas-paper-polish` 的分节惯例一致：
+English register differs by section, consistent with `lucas-paper-polish`'s section conventions:
 
-- **Abstract**：现在时陈述普遍事实 + 过去时陈述本文所做；紧凑、150–250 词
-- **Introduction**：现在时陈述已知、现在完成时陈述近期进展、本文贡献用 we propose / we present
-- **Methods / Methodology**：过去时（"We trained..."）
-- **Results**：过去时陈述发现（"The model achieved..."），现在时引用图表（"Table 1 shows..."）
-- **Discussion**：现在时陈述解读、过去时引用自己的结果
-- **Conclusion**：现在时总结贡献、概括意义
+- **Abstract**: present tense for general facts + past tense for what this paper did; compact, 150–250 words
+- **Introduction**: present tense for what is known, present perfect for recent progress, first person we propose / we present for this paper's contributions
+- **Methods / Methodology**: past tense ("We trained...")
+- **Results**: past tense for findings ("The model achieved..."), present tense when pointing at figures and tables ("Table 1 shows...")
+- **Discussion**: present tense for interpretation, past tense when citing your own results
+- **Conclusion**: present tense to summarize contributions and state significance
 
-## 6. 不注水（继承 polish 的校准）
+## 6. No inflation (inherits polish's calibration)
 
-翻译不改论证强度。谨慎的中文不等于可以改成更强的英文：
+Translation never changes the strength of an argument. A cautious Chinese sentence does not justify a stronger English one:
 
-- `可能` `提示` `在某种程度上` → may / suggest / partly，不译成 prove / demonstrate / conclusively
-- `首次` `最优` `碾压` `颠覆性` → 没证据时不译成 first / optimal / outperform everything / groundbreaking；软化或标注待作者确认
-- 拿不准中文的论断强度时，**就低不就高**——译成较保守的英文，让作者决定是否加强
+- "may", "suggests", "to some extent" → may / suggest / partly; never prove / demonstrate / conclusively
+- "first", "best", "crushes", "disruptive" → without evidence, never first / optimal / outperform everything / groundbreaking; soften it or flag it for the author to confirm
+- When unsure about the strength of a claim in the Chinese, **err on the weaker side** — translate into the more conservative English and let the author decide whether to strengthen it
 
-完整动词阶梯与注水词表参见 `lucas-paper-polish` 的 `references/academic-phrasebank.md` 与 `references/ai-tone-guardrails.md`——本技能翻译时参照同一套尺度，但不负责对英文稿做二次润色。
+For the full verb ladder and inflation word list, see `references/academic-phrasebank.md` and `references/ai-tone-guardrails.md` in `lucas-paper-polish` — this skill uses the same scale while translating, but does not perform a second polish on English manuscripts.
 
-## 7. 不臆造
+## 7. No fabrication
 
-翻译同样守 polish 的底线：
+Translation also honors polish's floor:
 
-- 原文没有的数据、引用、实验结果、机理性解释——一律不加
-- 原文模糊处（"某方法" 未指明）——保留模糊或加译注 `[which method?]`，不替作者补具体
-- 读不清的中文（OCR 噪声、笔误）——加 `% TODO: 原文此处不清，译法待确认` 注释，不猜
+- Data, citations, experimental results, or mechanistic explanations absent from the original are never added
+- Where the original is vague ("a certain method", the method left unspecified) — keep the vagueness or add a translator's note `[which method?]`; never fill in specifics for the author
+- Illegible Chinese (OCR noise, typos) — add a `% TODO: source unclear here; translation to be confirmed` comment; do not guess
 
-## 8. 自检：翻译完成后
+## 8. Self-check: after translation
 
-逐句对照中文源稿与英文 `.tex`：
+Compare the Chinese source against the English `.tex` sentence by sentence:
 
-- 这句英文的科学内容，和中文写下的，是同一回事吗？（每一处"不太一样"都要回退或标注）
-- 术语是不是全文统一？（grep 关键术语，确认译法一致）
-- 公式 / 引用 / 命令是不是零误伤？（占位符还原、`grep '\[\['` 清零）
-- 有没有把中文的谨慎译成了英文的强论断？（就低不就高）
+- Is the scientific content of this English sentence the same thing the Chinese wrote? (every "not quite the same" must be reverted or flagged)
+- Is the terminology consistent throughout? (grep the key terms and confirm one rendering)
+- Are formulas / citations / commands untouched? (placeholders restored, `grep '\[\['` comes up empty)
+- Did any cautious Chinese get translated into a strong English claim? (err on the weaker side)

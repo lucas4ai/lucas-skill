@@ -1,74 +1,77 @@
 ---
 name: lucas-paper-search
 description: >-
-  多源并行文献检索：arXiv/DBLP/OpenAlex/OpenReview/Semantic Scholar/Crossref/
-  DeepXiv/Sciverse 八大开源 API + 模型自身知识，覆盖英文 CS/理工与顶会
-  (NeurIPS/ICLR/ICML)。用户提到搜论文、查文献、找 related work、prior art、
-  近 X 年某主题发表时使用本技能。
-version: "2.1.4"
-author: lucas
-user-invocable: true
-argument-hint: "[可选：检索主题 / 年份范围 / 指定来源]"
-allowed-tools: Read, Write, Bash, WebSearch
+  Parallel multi-source literature search across eight open APIs (arXiv, DBLP, OpenAlex,
+  OpenReview, Semantic Scholar, Crossref, DeepXiv, Sciverse) plus the model's own knowledge,
+  covering English-language CS and engineering work and top venues (NeurIPS/ICLR/ICML).
+  Use when the user mentions find papers, search papers, literature search, prior art,
+  related work, or recent publications on a topic.
+metadata:
+  version: "2.1.5"
+  author: lucas
+  user-invocable: "true"
+  command_hint: "[optional: search topic / year range / specific sources]"
+allowed-tools: Read Write Bash WebSearch
 ---
 
-# lucas-paper-search — 多源并行文献检索
+# lucas-paper-search — Parallel Multi-Source Literature Search
 
-**核心理念：文献检索的价值在于完整召回——漏掉一篇可能意味着漏掉一条引用或一次重复研究。**
+**Core idea: the value of a literature search is complete recall — a missed paper can mean a missed citation or a duplicated research effort.**
 
-通过 `${SKILL_DIR}/scripts/search_papers.py` 在 **arXiv / DBLP / OpenAlex /
-OpenReview（NeurIPS/ICLR/ICML）/ Semantic Scholar / Crossref / DeepXiv /
-Sciverse** 八大开源 API 之间**并发**检索。脚本把结果**合并成一张表**（完整索引，
-纯数据、脚本直出）；AI 据此产出**研究导览**（发展脉络 / 研究热点 / 推荐阅读）。
+`${SKILL_DIR}/scripts/search_papers.py` queries **arXiv / DBLP / OpenAlex /
+OpenReview (NeurIPS/ICLR/ICML) / Semantic Scholar / Crossref / DeepXiv /
+Sciverse** — eight open APIs — **in parallel**. The script **merges the results into one
+table** (the complete index: pure data, printed straight by the script); the AI turns that
+into a **research guide** (development lineage / research hotspots / recommended reading).
 
-## 路径约定
+## Path conventions
 
-- **`${SKILL_DIR}`**：本技能根目录（含本 `SKILL.md` 的文件夹）。Claude Code 下等价于
-  `CLAUDE_SKILL_DIR`；经 symlink 发现层加载时即为 `skills/lucas-paper-search/`。
-- 为简洁起见，下文用 `$SEARCH` 指代 `${SKILL_DIR}/scripts/search_papers.py`。
-  **始终用绝对路径调用**，避免 `cd scripts && ...` 在不同 cwd 下失效。
-- 检索报告默认落盘到 `./outputs/lucas-paper-search/{YYYYMMDDHHmmss}_{slug}.md`（用户指定路径时从其指定）。
+- **`${SKILL_DIR}`**: this skill's root directory (the folder holding this `SKILL.md`). Under
+  Claude Code it equals `CLAUDE_SKILL_DIR`; when loaded through a symlinked discovery layer it
+  resolves to `skills/lucas-paper-search/`.
+- For brevity, `$SEARCH` below stands for `${SKILL_DIR}/scripts/search_papers.py`.
+  **Always invoke it by absolute path**, so `cd scripts && ...` does not fail under a different cwd.
+- Search reports land by default in `./outputs/lucas-paper-search/{YYYYMMDDHHmmss}_{slug}.md` (follow the user's path when one is given).
 
-## 与体系内其它 skill 的分工
+## Division of labor with other skills
 
-| 场景 | 使用技能 |
+| Situation | Skill to use |
 |------|----------|
-| **文献检索 / related work / prior art** | **本技能（lucas-paper-search）** |
-| 精读一篇论文 / 批判性评估 / 阅读笔记 | `lucas-paper-read` |
-| 已有初稿，润色论文表达与结构 | `lucas-paper-polish` |
-| 中国发明专利全流程 | `patent-skills` |
-| 复盘本会话中 skill 暴露的问题 | `lucas` |
+| **Literature search / related work / prior art** | **this skill (lucas-paper-search)** |
+| Close reading of a paper / critical assessment / reading notes | `lucas-paper-read` |
+| Draft exists, polish its wording and structure | `lucas-paper-polish` |
+| End-to-end Chinese invention patent workflow | `lucas-patent` |
+| Retrospective on the problems this session exposed in a skill | `lucas` |
 
 ---
 
-## 触发条件
+## Trigger conditions
 
-- 明确提及：搜论文、查文献、查找文献、找 related work、prior art、近期发表、近 X 年某主题
-- 英文：find papers, search papers, literature search, prior art, recent publications on X
-- 斜杠指令：`/lucas-paper-search`、`/搜论文`
-- 提及具体会议：NeurIPS / ICLR / ICML / ACL / CVPR 等
+- Explicit mentions: find papers, search papers, literature search, related work, prior art, recent publications, what was published on a topic in the last X years
+- Slash command: `/lucas-paper-search`
+- Named venues: NeurIPS / ICLR / ICML / ACL / CVPR, and so on
 
-**不触发**：用户只是要查单个已知 DOI/URL 的详情（直接 WebFetch 即可），或在 `lucas-paper-polish` 润色流程中引用已有文献（无需重新检索）。
-
----
-
-## 输入（全部自动推断——绝不向用户追问确认）
-
-从用户消息中自动推导，首轮即跑：
-
-- **query**：把用户问题改写为一个聚焦的检索短语。
-- **start_year**（int）：用户给出年份则直接用；说"近 2 年"则从今天回推。默认：2 年前。
-- **end_year**（int）：默认：当前年份。
-- **max_papers**（int）：每个来源返回条数。默认：10。
-- **sources**：检索哪些来源。默认：8 个 API 源 + model_knowledge，按以下规范顺序（信号由高到低，让最优结果先渲染）：
-  `semantic_scholar open_alex arxiv openreview crossref dblp deepxiv sciverse model_knowledge`。
-  仅当用户明确要求时才收窄来源。
+**Do not trigger**: the user only wants the details of a single known DOI/URL (a direct WebFetch is enough), or is citing existing references inside a `lucas-paper-polish` pass (no fresh search needed).
 
 ---
 
-## 如何运行
+## Inputs (all inferred — never ask the user to confirm)
 
-首选：直接调用 CLI。基本检索：
+Derive them from the user message and run on the first turn:
+
+- **query**: rewrite the user's question into one focused search phrase.
+- **start_year** (int): use the year the user gives; for "the last 2 years", count back from today. Default: 2 years ago.
+- **end_year** (int): default: the current year.
+- **max_papers** (int): results per source. Default: 10.
+- **sources**: which sources to query. Default: the eight API sources plus model_knowledge, in this canonical order (highest signal first, so the best results render first):
+  `semantic_scholar open_alex arxiv openreview crossref dblp deepxiv sciverse model_knowledge`.
+  Narrow the list only when the user explicitly asks for it.
+
+---
+
+## How to run
+
+Preferred: call the CLI directly. Basic search:
 
 ```bash
 python "$SEARCH" \
@@ -78,7 +81,7 @@ python "$SEARCH" \
     --max-papers 10
 ```
 
-限制特定来源：
+Restrict the sources:
 
 ```bash
 python "$SEARCH" \
@@ -87,7 +90,7 @@ python "$SEARCH" \
     --sources arxiv semantic_scholar openreview
 ```
 
-关闭并发（极少需要）：
+Disable concurrency (rarely needed):
 
 ```bash
 python "$SEARCH" \
@@ -96,13 +99,13 @@ python "$SEARCH" \
     --no-parallel
 ```
 
-需要消费结构化 dict 而非 CLI 文本时，可直接调用函数（较少需要，见 `references/programmatic_api.md`）。
+When you need a structured dict rather than CLI text, call the function directly (rarely needed; see `references/programmatic_api.md`).
 
 ---
 
-## 有效来源
+## Available sources
 
-| 来源 | Key |
+| Source | Key |
 |:---|:---|
 | arXiv | `arxiv` |
 | DBLP | `dblp` |
@@ -110,18 +113,18 @@ python "$SEARCH" \
 | OpenReview | `openreview` |
 | Semantic Scholar | `semantic_scholar` |
 | Crossref | `crossref` |
-| DeepXiv（arXiv/bioRxiv/medRxiv 语义检索） | `deepxiv` |
-| Sciverse（结构化元数据检索） | `sciverse` |
-| 模型知识（LLM 自回忆，无 API 调用） | `model_knowledge` |
+| DeepXiv (semantic search over arXiv/bioRxiv/medRxiv) | `deepxiv` |
+| Sciverse (structured metadata search) | `sciverse` |
+| Model knowledge (the LLM recalls from training data, no API call) | `model_knowledge` |
 
-各来源的依赖、Token 要求与失败模式见 `references/sources.md`。
+Per-source dependencies, token requirements and failure modes are in `references/sources.md`.
 
 ---
 
-## 输出 schema
+## Output schema
 
-`search_papers()` 返回**扁平 `list[dict]`**，跨源去重后按 source 规范顺序、组内
-`publication_date` 降序排列。每条 paper：
+`search_papers()` returns a **flat `list[dict]`**, cross-source deduped and ordered by canonical
+source order, then by `publication_date` descending within a source. Each paper:
 
 ```
 {
@@ -133,137 +136,156 @@ python "$SEARCH" \
   "venue": str,
   "citation_count": int,
   "publication_date": str,
-  "source": str,                 # 主来源（信息最全那条的原 source）
-  "sources": [str, ...],        # 跨源去重后所有命中来源（含主来源）
-  "code_links": [str, ...]      # 从摘要提取的 GitHub / HuggingFace / 项目页链接
+  "source": str,                 # primary source (the original source of the most complete record)
+  "sources": [str, ...],         # every source that matched after dedup (includes the primary)
+  "code_links": [str, ...]       # GitHub / HuggingFace / project-page links extracted from the abstract
 }
 ```
 
-CLI 一次输出两段（AI 一次拿全）：
+The CLI prints two sections in one run (so the AI gets everything at once):
 
-- `===DATA===`：上述扁平 JSON 数组，**含完整 abstract / citation_count** → 供 AI 读做导览分析。
-- `===TABLE===`：合并 markdown 表格（7 列）→ 供 AI 原样贴报告。
-- 末行：`Total: <M> unique papers (<H> hits before dedup) from <K> sources.`
+- `===DATA===`: the flat JSON array above, **with full abstract / citation_count** → for the AI to read and analyse.
+- `===TABLE===`: the merged markdown table (7 columns) → for the AI to paste into the report verbatim.
+- Last line: `Total: <M> unique papers (<H> hits before dedup) from <K> sources.`
 
-两段顺序一致：`===DATA===` 第 i 条 ≡ `===TABLE===` 第 i+1 行 → 导览用 `[序号]` 引用表格、序号稳定。
-
----
-
-## 去重与链接提取（脚本自动）
-
-聚合器在返回前对全部来源做两道自动处理，LLM 无需手工干预：
-
-1. **跨源标题去重**：标题归一化（小写、去标点、压缩空白）后相同者合并为一条，
-   **保留最优版本**——**DBLP 优先级最低**（DBLP 无原生摘要、信息不足，重复组里只要有
-   非 dblp 源就丢弃 dblp 版本）；非 dblp 之间再按字段完整度加权取最全（摘要 3、URL 2、
-   其余元数据各 1；`citation_count=0` 视为有效字段）。合并后的记录在其主来源下展示，并以
-   `sources` 字段记录所有命中来源（含 dblp）。无标题的论文不参与去重，原样保留。
-   - **仅合并标题相同的跨源重复项，不按分数删除任何论文**（见 §重要约定）。
-2. **代码 / 项目链接提取**：对保留的每条记录，从摘要中正则抽取 GitHub、HuggingFace、
-   GitLab、Bitbucket 等链接，存入 `code_links`，供 Step 1 的 Code/Resources 列展示。
-
-> 这两步由 `search_papers.py` 完成；**语义相关度评分与技术脉络分析**是 LLM 的工作（见下文），不进脚本。
+Both sections are in the same order: item i of `===DATA===` ≡ row i+1 of `===TABLE===` → the guide
+cites the table with `[n]` and the numbering stays stable.
 
 ---
 
-## 输出给用户
+## Dedup and link extraction (automatic in the script)
 
-检索完成后，输出顺序为：**研究导览（AI 分析）先行 → 完整索引（脚本直出）附后 →
-model_knowledge 附录**。认知先行，完整索引保证不漏召回。
+Before returning, the aggregator applies two automatic passes over all sources; the LLM does not
+intervene by hand:
 
-**为何要完整召回**：调用本技能的用户在做文献综述、related-work 调研或 prior-art 核查。
-价值来自看到完整命中集——漏掉一篇可能意味着漏掉一条引用或一次重复研究。导览用来**补充**
-完整索引，而非替代；不要"为节省篇幅"把索引折叠。用户能自己略读，但无法找回从未展示的论文。
+1. **Cross-source title dedup**: titles are normalized (lowercase, punctuation stripped, whitespace
+   collapsed) and identical ones merge into one record, **keeping the best version** — **DBLP has the
+   lowest priority** (DBLP carries no native abstract and too little information, so whenever a
+   duplicate group contains any non-DBLP source the DBLP copy is dropped); among non-DBLP sources the
+   record with the most complete fields wins (abstract 3, URL 2, each other metadata field 1;
+   `citation_count=0` counts as a valid field). The merged record is displayed under its primary
+   source and records every matching source (DBLP included) in `sources`. Papers without a title skip
+   dedup and are kept as-is.
+   - **Only cross-source duplicates with identical titles are merged; no paper is ever deleted by score** (see Important conventions).
+2. **Code / project link extraction**: for every kept record, GitHub, HuggingFace, GitLab, Bitbucket
+   and similar links are regex-extracted from the abstract into `code_links`, for the Code/Resource
+   column in Step 1.
 
-### 第一步：跑脚本，拿 DATA + TABLE
+> Both steps are done by `search_papers.py`; **semantic relevance scoring and technical-lineage
+> analysis** are the LLM's job (below) and never enter the script.
+
+---
+
+## Delivering to the user
+
+After the search completes, the order is: **research guide (AI analysis) first → complete index
+(straight from the script) after it → model_knowledge appendix**. Cognition first, complete index to
+guarantee recall.
+
+**Why full recall matters**: users of this skill are writing literature reviews, related-work surveys
+or prior-art checks. The value comes from seeing the full hit set — a missed paper can mean a missed
+citation or a duplicated research effort. The guide **supplements** the complete index, it does not
+replace it; never collapse the index "to save space". The user can skim past what they do not need,
+but cannot recover a paper that was never shown.
+
+### Step 1: run the script, take DATA + TABLE
 
 ```bash
 python "$SEARCH" --query "<QUERY>" --start-year <YYYY> --end-year <YYYY> --max-papers 10
 ```
 
-输出含 `===DATA===`（JSON）与 `===TABLE===`（markdown 表）。**TABLE 原样采用**，不重排、
-不分析、不打分。索引表字段：
+The output contains `===DATA===` (JSON) and `===TABLE===` (markdown table). **Adopt TABLE verbatim** —
+no reordering, no analysis, no scoring. Index table columns:
 
 | # | Title | Author | Date | Venue | Code/Resource | Source |
 |---|-------|--------|------|-------|---------------|--------|
 
-- **#**：全局连续序号（与 DATA 下标 +1 一致）。
-- **Title**：论文 URL 的可点击链接；无 URL 时纯文本。
-- **Author**：≤3 人全列；>3 人列前 3 加 `et al.`。
-- **Date**：`YYYY-MM`；无则 `year`；再无则 `—`。
-- **Code/Resource**：取自 `code_links`（GitHub→`[code]`、HuggingFace→`[model]`）；无则 `—`。
-- **Source**：所有命中来源，主来源在前，逗号分隔。
+- **#**: a global running number (equals the DATA index + 1).
+- **Title**: clickable link on the paper URL; plain text when there is no URL.
+- **Author**: list all when ≤3 authors; with >3 list the first 3 plus `et al.`.
+- **Date**: `YYYY-MM`; fall back to `year`; otherwise `—`.
+- **Code/Resource**: from `code_links` (GitHub → `[code]`, HuggingFace → `[model]`); otherwise `—`.
+- **Source**: every matching source, primary first, comma-separated.
 
-某来源检索出错：脚本把错误打到 stderr——**原样上报，绝不隐瞒**。
+When a source errors: the script prints the error to stderr — **report it as-is, never hide it**.
 
-### 第二步：研究导览（AI 分析，认知先行）
+### Step 2: research guide (AI analysis, cognition first)
 
-读完 `===DATA===` 后，按**固定顺序**写三节。所有论文引用用索引表 `[序号]`。
+After reading `===DATA===`, write three sections in a **fixed order**. Cite papers by their index-table `[n]`.
 
-1. **技术发展脉络**：用 mermaid `flowchart TD`，节点为关键论文/方法（标 `[序号]`），边为
-   演进关系，按时间自上而下分层（奠基在上、新兴在下）。图下附三五句：起点（奠基工作）→
-   关键转折 → 当前主流 → 新兴方向；点出主导会议与引用量级随时间的变化。**克制，不展开单篇**
-   （深度精读是 `lucas-paper-read` 的事）。
-2. **研究热点**：跨全部命中聚类 3–6 主题，每行 `Theme | 一行描述 | 代表论文[序号] | 趋势(↑→↓)
-   | counts(该主题论文数)`。判定参考聚类内论文数、`citation_count` 与时间分布。
-3. **推荐阅读**：与用户原始 query 最相关、最有影响力的 3–5 篇，按奠基 → 最新排序，每篇
-   `[序号] 标题 —— 一行理由`。理由结合语义相关度、`citation_count`、会议声望——**这是评分
-   判断的归宿**，不再单列分数列。
+1. **Technical development lineage**: a mermaid `flowchart TD` whose nodes are the key papers/methods
+   (labelled `[n]`) and whose edges are evolution relations, layered top-down by time (foundational at
+   the top, emerging at the bottom). Under the diagram add three to five sentences: starting point
+   (foundational work) → key turning point → current mainstream → emerging direction; note how the
+   dominant venues and citation magnitudes shift over time. **Stay restrained, do not expand on single
+   papers** (deep reading is `lucas-paper-read`'s job).
+2. **Research hotspots**: cluster all hits into 3–6 themes, one row each: `Theme | one-line description | representative papers [n] | trend (↑→↓) | counts (papers in this theme)`. Judge by
+   papers per cluster, `citation_count` and temporal distribution.
+3. **Recommended reading**: the 3–5 most relevant and most influential papers for the user's original
+   query, ordered foundational → newest, each as `[n] title — one-line reason`. Reasons combine
+   semantic relevance, `citation_count` and venue prestige — **this is where scoring judgement lands**;
+   there is no separate score column.
 
 ---
 
-## model_knowledge 源
+## The model_knowledge source
 
-`model_knowledge` 与其它来源不同：无 API、无脚本调用。CLI 检索返回后，从自身训练数据中
-再回忆 5–10 篇匹配 query 与年份范围的论文，作为独立来源呈现。
+`model_knowledge` differs from the other sources: no API, no script call. After the CLI search
+returns, recall a further 5–10 papers matching the query and year range from your own training data
+and present them as a separate source.
 
-### 为何纳入
+### Why include it
 
-API 检索高精度但低召回，在两种可预见场景下尤其明显：
-1. **奠基性旧文**：从业者总引用但关键词检索漏掉的（如检索某近期变体时漏掉原始 BERT / ResNet 论文）。
-2. **跨学科经典**：活在 API 索引较差的会议里。
+API search is high precision but low recall, and that shows up in two predictable cases:
+1. **Foundational older work**: papers practitioners always cite but keyword search misses (e.g.
+   searching a recent variant never surfaces the original BERT / ResNet paper).
+2. **Cross-disciplinary classics**: work living in venues that APIs index poorly.
 
-模型回忆补充 API，浮现那些"人人都知道"但新鲜关键词检索未必返回的论文。
+Model recall complements the APIs by surfacing the papers "everyone knows" that a fresh keyword
+search does not necessarily return.
 
-### 如何填充
+### How to fill it
 
-CLI 跑完后：
+After the CLI run:
 
-1. 回顾你对 query 主题的所知。
-2. 列出至多 10 篇符合 query 与年份范围的训练数据论文，含：标题、主要作者、年份、会议、一行相关性理由。
-3. 与 API 结果**去重**——若某篇已出现在任一 API 来源，不要在 `model_knowledge` 下重复。
-4. **诚实标注置信度**。model_knowledge 列无引用数、无实时 URL；若不确定某篇是否确切如你记忆所是，
-   在表中标注 `(uncertain — verify)`，而非当作已确认。
+1. Recall what you know about the query topic.
+2. List up to 10 training-data papers matching the query and year range, with: title, main authors, year, venue, one-line relevance reason.
+3. **Dedup** against the API results — if a paper already appears in any API source, do not repeat it under `model_knowledge`.
+4. **State confidence honestly**. The model_knowledge column has no citation counts and no live URLs; if you are unsure whether a paper is exactly as you remember, mark it `(uncertain — verify)` in the table instead of presenting it as confirmed.
 
-### 为何诚实至关重要
+### Why honesty matters
 
-虚构论文标题是本任务的经典 LLM 失败模式。一个假的"Smith et al., 2023, NeurIPS"在 markdown
-表里与真实的一模一样，用户无从分辨。本来源的目的是浮现 **API 漏掉的真实论文**，而非凑数。
-若无法以合理置信度回忆 ≥5 篇，就少给；model_knowledge 节为空是诚实且可接受的。
+Fabricating paper titles is the classic LLM failure mode for this task. A fake "Smith et al., 2023,
+NeurIPS" looks exactly like a real one in a markdown table, and the user cannot tell. The point of this
+source is to surface **real papers the APIs missed**, not to pad the count. If you cannot recall ≥5
+papers with reasonable confidence, give fewer; an empty model_knowledge section is honest and
+acceptable.
 
-### 展示格式
+### Presentation format
 
-model_knowledge **不进索引表**（无 JSON、无脚本介入）。CLI 跑完后，AI 把回忆到的论文作为
-报告末尾的**附录**列出，与 API 索引表分离：
+`model_knowledge` **never enters the index table** (no JSON, no script involvement). After the CLI run,
+the AI lists the recalled papers as an **appendix** at the end of the report, separate from the API
+index table:
 
 ```
-## 附录：model_knowledge 补充候选（N papers，可能含 uncertain 条目）
+## Appendix: model_knowledge supplementary candidates (N papers, may include uncertain entries)
 
-| Title | 主要作者 | Year | Venue | 一行相关性理由 |
-|-------|---------|------|-------|---------------|
-| [Title](https://scholar.google.com/scholar?q=Title) | Jane Doe | 2018 | NeurIPS | 奠基性；常被近期 X 工作引用 |
+| Title | Main authors | Year | Venue | One-line relevance reason |
+|-------|--------------|------|-------|---------------------------|
+| [Title](https://scholar.google.com/scholar?q=Title) | Jane Doe | 2018 | NeurIPS | foundational; frequently cited by recent X work |
 | [Title](...) | .. | 2024 | ICLR | (uncertain — verify) |
 ```
 
-标题可链接到检索查询（Google Scholar / arXiv 检索）而非规范 URL，因为无经验证链接。
+Titles may link to a search query (Google Scholar / arXiv search) rather than a canonical URL, since
+there is no verified link.
 
 ---
 
-## 示例
+## Examples
 
-用户："找一下 2023 到 2024 年机器人 diffusion policy 的论文。"
+User: "Find papers on diffusion policy in robotics from 2023 to 2024."
 
-执行（`$SEARCH` 见"路径约定"）：
+Run (`$SEARCH` as defined in Path conventions):
 ```bash
 python "$SEARCH" \
     --query "diffusion policy robotics" \
@@ -271,7 +293,7 @@ python "$SEARCH" \
     --max-papers 10
 ```
 
-只检索特定来源：
+Search specific sources only:
 ```bash
 python "$SEARCH" \
     --query "diffusion policy robotics" \
@@ -280,57 +302,69 @@ python "$SEARCH" \
     --max-papers 10
 ```
 
-随后读输出并按上述规则汇总。
+Then read the output and summarise it by the rules above.
 
 ---
 
-## 重要约定
+## Important conventions
 
-- **落盘检索报告。** 完成检索后，按 `assets/report-template.md` 的模板写一份 markdown 文件到
-  `./outputs/lucas-paper-search/{YYYYMMDDHHmmss}_{slug}.md`。
-  - **顶部必须有 frontmatter**：至少含 `title`、`query`、`sources`、`year_range`、`total_hits`
-    （去重前，取 CLI 末行 `H`）、`unique_papers`（去重后，取 `M`）、`generated_at`、
-    `generator`（本技能名与版本）。
-  - 正文顺序：**研究导览（三节）→ 完整索引（脚本 TABLE 原样）→ model_knowledge 附录**，不截断。
-- **表格纯数据。** 索引表 = 脚本 `===TABLE===` 原样采用，AI 不重排、不打分、不增删列。
-  打分/聚类/脉络判断**只在导览里**出现。
-- **完整报告同步内联展示。** 把完整报告内联返回——导览三节 + 完整索引表 + 附录，绝不折叠。
-- **去重 ≠ 删除。** 脚本跨源去重只合并标题相同的重复条目（保留最优版本——DBLP 优先级最低，见上），不丢弃任何论文。
-- **绝不追问确认。** 全部输入自动推断（见「输入」节）。首轮即跑。
-- **错误原样上报。** 某来源失败时，把 stderr 消息如实报给用户，而非隐瞒或盲目重试。
-- **交付附后续衔接。** 落盘报告交付时，除路径 + 要点外，附一句后续可衔接操作（见 §后续衔接）。
-
----
-
-## 后续衔接
-
-检索导览 + 索引落盘后，交付时附一句最相关的下一步。本技能是「检索→解析→精读」主链的**起点**：
-
-- **`/lucas-pdf-parse`**（最常见，主链下一步）：把「推荐阅读」挑出的那篇 PDF 解析成干净 Markdown——复杂版面（双栏 / 公式密集 / 表格）不乱、图不丢
-- 解析完再交 **`/lucas-paper-read`** 基于该 Markdown 精读（完整链路：检索→解析→精读，比直接读 PDF 更准、图不丢）
-- **`/lucas`**：复盘本次检索中 skill 暴露的问题（检索词构造、来源选择、去重 / 导览质量）
-
-> 话术示例：报告路径 + 要点后补一句「挑出想深读的那篇，先 `/lucas-pdf-parse` 解析成 Markdown，再 `/lucas-paper-read` 精读（比直接读 PDF 更准、图不丢）」。
+- **Write the search report to disk.** After the search, write a markdown file to
+  `./outputs/lucas-paper-search/{YYYYMMDDHHmmss}_{slug}.md` following `assets/report-template.md`.
+  - **Frontmatter is mandatory at the top**: at least `title`, `query`, `sources`, `year_range`,
+    `total_hits` (before dedup, the CLI last-line `H`), `unique_papers` (after dedup, `M`),
+    `generated_at`, `generator` (this skill's name and version).
+  - Body order: **research guide (three sections) → complete index (script TABLE verbatim) → model_knowledge appendix**, never truncated.
+- **The table is pure data.** The index table = the script's `===TABLE===` adopted verbatim; the AI
+  does not reorder it, score it, or add or drop columns. Scoring / clustering / lineage judgement
+  **appears only in the guide**.
+- **Show the full report inline too.** Return the complete report inline — the three guide sections +
+  the full index table + the appendix — never collapsed.
+- **Dedup ≠ deletion.** Cross-source dedup only merges duplicate entries with identical titles (keeping
+  the best version — DBLP lowest priority, see above) and never discards a paper.
+- **Never ask for confirmation.** All inputs are inferred (see Inputs). Run on the first turn.
+- **Report errors as-is.** When a source fails, relay the stderr message to the user truthfully rather
+  than hiding it or retrying blindly.
+- **Close delivery with a handoff.** When delivering the written report, add one line on the most
+  relevant next step alongside the path and key points (see Handoff).
 
 ---
 
-## Reference 文件索引
+## Handoff
 
-| 文件 | 何时 Read |
-|------|-----------|
-| `references/sources.md` | 需要了解各 API 源依赖、Token 要求、失败模式时 |
-| `references/programmatic_api.md` | 需要直接调用 `search_papers()` 函数、消费结构化 dict 时 |
-| `assets/report-template.md` | 落盘检索报告时，复制为本次报告骨架（含 frontmatter） |
+Once the guide and index are written, close the delivery with one line on the most relevant next step.
+This skill is the **starting point** of the search → parse → read chain:
+
+- **`/lucas-pdf-parse`** (most common, the next link in the chain): parse the PDF of the paper picked
+  from "Recommended reading" into clean Markdown — complex layouts (two-column / formula-dense /
+  table-heavy) survive intact and images are not lost.
+- Then hand that Markdown to **`/lucas-paper-read`** for close reading (full chain: search → parse →
+  read; more accurate than reading the PDF directly and no figures are lost).
+- **`/lucas`**: retrospective on the problems this search exposed in the skill (query construction,
+  source selection, dedup / guide quality).
+
+> Sample wording: after the report path and key points, add "Pick the one you want to read deeply, run
+> `/lucas-pdf-parse` to turn it into Markdown, then `/lucas-paper-read` to read it closely (more
+> accurate than reading the PDF directly, and no figures are lost)."
 
 ---
 
-## 版本管理
+## Reference file index
 
-**当前版本**：见 frontmatter `version` 与 `CHANGELOG.md` 最新条目。
+| File | When to read |
+|------|--------------|
+| `references/sources.md` | When you need each API source's dependencies, token requirements or failure modes |
+| `references/programmatic_api.md` | When you need to call `search_papers()` directly and consume the structured dict |
+| `assets/report-template.md` | When writing the search report to disk; copy it as the skeleton (frontmatter included) |
 
-每次修改本技能**必须**：
-1. 递增 `SKILL.md` frontmatter `version`
-2. 写入 `CHANGELOG.md`（Added / Changed / Fixed / Removed）
-3. 向用户说明版本号与变更要点
+---
 
-版本号规则：MAJOR（流程/输出规范 breaking）/ MINOR（新来源、新 prompt、新 reference）/ PATCH（措辞、typo）。
+## Versioning
+
+**Current version**: see `metadata.version` in the frontmatter and the latest entry in `CHANGELOG.md`.
+
+Every change to this skill **must**:
+1. Bump `metadata.version` in the `SKILL.md` frontmatter
+2. Add an entry to `CHANGELOG.md` (Added / Changed / Fixed / Removed)
+3. Tell the user the version number and what changed
+
+Version rules: MAJOR (breaking workflow/output-spec change) / MINOR (new source, new prompt, new reference) / PATCH (wording, typo).

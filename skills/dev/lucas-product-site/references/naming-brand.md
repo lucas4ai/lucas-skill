@@ -1,50 +1,50 @@
-# 命名与品牌
+# Naming and brand
 
-目标：得到一个短、可讲、能与 logo 互相解释的产品名。好名字减少解释成本，也让域名、页面标题和结构化数据里的实体更稳定。
+Goal: arrive at a short, tellable product name that explains the logo and is explained by it. A good name lowers the cost of explanation and keeps the domain, page titles, and the entity in structured data stable.
 
-## 工作流
+## Workflow
 
-1. 提取产品本质：一句话说清它做什么、给谁、气质是什么（可靠/锋利/温和/探索/秩序）。
-2. 发散 5-10 个候选：优先一个词，避免多个英文单词用连字符拼接。过长或太泛时，换成同特质的神话、天文、器物、地理或东方文化意象。
-3. 初筛 2-3 个：按读音、拼写、记忆、语义贴合、中文/英文可读性打分。
-4. 做基础可用性检查：GitHub 仓库名、npm 包名、主域名、`site:` 搜索歧义。结果只作为线索，商标与法律可用性提示用户人工核验。
-5. 让用户确认最终名；没有确认前只写“候选名”，不要宣称定稿。
-6. 写 `docs/brand.md`：名字、含义、气质、候选落选原因、基础检查结果、logo 解释。
+1. Extract the essence: state in one sentence what the product does, who it is for, and its temperament (reliable / sharp / gentle / exploratory / orderly).
+2. Diverge into 5-10 candidates: prefer a single word and avoid hyphen-glued multi-word English names. When a name is too long or too generic, switch to a mythological, astronomical, artifact, geographic, or Eastern cultural image with the same trait.
+3. Shortlist 2-3: score them on pronunciation, spelling, memorability, semantic fit, and readability in both Chinese and English.
+4. Run basic availability checks: GitHub repository name, npm package name, the primary domain, and `site:` search ambiguity. Results are clues only; flag trademark and legal availability for the user's manual verification.
+5. Have the user confirm the final name; before that, call it a "candidate name" and never announce it as final.
+6. Write `docs/brand.md`: the name, its meaning, temperament, why the rejected candidates lost, basic check results, and the logo rationale.
 
-## 命名启发
+## Naming inspiration
 
-- 可靠/基础设施：Aegis、Atlas、Vault、Keystone、磐石、玄圭。
-- 速度/洞察：Aether、Lumen、Pulse、Comet、流萤、青鸾。
-- 工艺/创造：Hephaestus、Forge、Loom、Anvil、匠星、鲁班。
-- 数据/秩序：Canvas、Prism、Index、Ledger、衡镜、星槎。
+- Reliable / infrastructure: Aegis, Atlas, Vault, Keystone, Panshi ("bedrock"), Xuangui ("dark jade tablet").
+- Speed / insight: Aether, Lumen, Pulse, Comet, Liuying ("firefly"), Qingluan ("blue luan", a mythic bird).
+- Craft / creation: Hephaestus, Forge, Loom, Anvil, Jiangxing ("artisan star"), Lu Ban (patron of craftsmen).
+- Data / order: Canvas, Prism, Index, Ledger, Hengjing ("balance mirror"), Xingcha ("star raft").
 
-这些只是意象起点，不代表可用性；真正采用前必须按产品语义与检查结果判断。
+These are starting images only and say nothing about availability; before adopting one, judge it against the product's semantics and the check results.
 
-## Logo 一致性
+## Logo consistency
 
-- 结构分层：主符号（图形隐喻）+ 辅助元素（轨道/节点/光斑/描边等）+ 可选字标；单一几何形或纯文字不算合格 logo。
-- 主符号必须能从名字含义讲出来，例如 Aether 用轨道 + 星芒（空中介质/星光），Atlas 用承托结构，青鸾用鸟翼抽象。
-- 设计感词汇库（按产品气质选 2-4 项组合，不要全堆）：
-  - **刻度环**：表盘式虚线刻度圈，增加精密仪器感；
-  - **古罗奇纹理**：低透明度同心细环做背景肌理（防伪印刷质感）；
-  - **双轨道**：实线轨道 + 虚线卫星轨道交叉，带大小节点；
-  - **星图连线**：小星芒与主符号之间用虚线连接，讲“星座/导航”故事；
-  - **光晕与高光**：主符号底部大比例低透明度复制层、核心点的偏移高光点；
-  - **多层描边**：徽章内双细线内框，外粗内细。
-- 克制原则：缩小到 32px 时主符号仍一眼可认，辅助元素可消失但不能变成脏点；渐变最多两段主色；深浅主题下都成立。
-- 使用设计 token 里的品牌色与中性色。
-- 同时交付 `public/logo.svg`、`public/logo.png`（至少 512×512）、`public/favicon.svg`，并生成 OG 分享图（1200×630，徽章 + 内容剪影）。
-- SVG 必须简洁、可编辑、无外链字体；PNG 由 SVG 渲染，不单独手绘出第二套视觉；渲染不可用时用脚本以相同几何直接绘制光栅版（刻度环用环形角度门控、虚线轨道用参数角门控近似）。
+- Structural layering: a primary symbol (graphic metaphor) + supporting elements (orbits/nodes/light spots/strokes, etc.) + an optional wordmark; a single geometric shape or plain text does not qualify as a logo.
+- The primary symbol must be explainable from the name's meaning — for example Aether uses an orbit plus star flare (ethereal medium / starlight), Atlas a load-bearing structure, Qingluan ("blue luan", a mythic bird) an abstracted bird wing.
+- Design vocabulary library (pick 2-4 that match the product's temperament and combine them; do not pile on all of them):
+  - **Graduated ring**: a dial-style dashed scale ring for a precision-instrument feel;
+  - **Guilloche texture**: low-opacity concentric fine rings as background texture (security-print feel);
+  - **Dual orbit**: a solid orbit crossing a dashed satellite orbit, with nodes of different sizes;
+  - **Star-map connections**: dashed lines from small star flares to the primary symbol, telling a "constellation/navigation" story;
+  - **Halo and highlight**: a large low-opacity duplicate of the primary symbol beneath it, plus an offset highlight point on the core node;
+  - **Multi-layer strokes**: a double hairline inner frame inside the badge, thick outside and thin inside.
+- Restraint principle: the primary symbol stays recognizable at 32px, supporting elements may disappear but must not turn into dirty specks; at most two gradient stops of the brand color; it must hold in both light and dark themes.
+- Use the brand and neutral colors from the design tokens.
+- Deliver `public/logo.svg`, `public/logo.png` (at least 512×512), and `public/favicon.svg` together, and generate an OG share image (1200×630, badge + content silhouette).
+- The SVG must be simple, editable, and free of external fonts; the PNG is rendered from the SVG rather than hand-drawn as a second visual — when rendering is unavailable, draw the raster version with a script using the same geometry (approximate the scale ring with angular ring gating and the dashed orbits with parameterized angle gating).
 
-## 交付格式
+## Delivery format
 
 ```markdown
-## 候选名
-- Aether：轻量、空中介质，契合“让数据透明呈现”；GitHub/npm 基础检查结果：...
-- 青鸾：东方意象，传达快速传递信息；基础检查结果：...
+## Candidate names
+- Aether: light, ethereal medium — fits "make data transparently visible"; basic GitHub/npm check results: ...
+- Qingluan ("blue luan", a mythic bird): an Eastern image conveying fast transmission of information; basic check results: ...
 
-## 推荐
-名称：...
-理由：...
-需要用户确认：域名、商标、已有品牌冲突。
+## Recommendation
+Name: ...
+Reason: ...
+Needs user confirmation: domain, trademark, conflicts with an existing brand.
 ```

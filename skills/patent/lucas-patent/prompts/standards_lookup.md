@@ -1,30 +1,30 @@
-# 联网规范查询（standards_lookup）
+# Online Standards Lookup (standards_lookup)
 
-## 目的
+## Purpose
 
-本 skill 的创意审核与文本撰写须**以现行专利法律与审查规范为硬约束**。除阅读 `${SKILL_DIR}/references/regulatory-standards.md` 外，在下列节点须 **WebSearch** 补充/核验最新要求，并将检索结论用于后续输出。
+This skill's idea review and text drafting must treat **the current patent law and examination standards as hard constraints**. Besides reading `${SKILL_DIR}/references/regulatory-standards.md`, at the nodes below **WebSearch** to supplement/verify the latest requirements, and carry the findings into the subsequent output.
 
-**原则**：规范冲突时，**官方法律与国知局公开文件**优先于行业文章；检索不到权威来源时，标注「规范依据不足」并保守处理。
+**Principle**: when standards conflict, **official law and CNIPA-published documents** outrank industry articles; when no authoritative source can be found, flag "standards basis insufficient" (规范依据不足) and act conservatively.
 
 ---
 
-## 必查节点
+## Mandatory lookup nodes
 
-| 模式 | 何时联网 | 最低检索动作 |
+| Mode | When to search | Minimum search action |
 |------|----------|--------------|
-| **review** | 开始评估前 | 查「专利法 第二十五条 + 用户技术领域」；软件/AI 类另查「专利审查指南 计算机程序」 |
-| **convert** | 材料涉及算法、商业方法、医疗、生物时 | 查对应领域审查指南章节 |
-| **draft** | 首次撰写交底书前 | 查「技术交底书 撰写规范」+「国知局 专利申请文件 撰写要求」 |
-| **upgrade** | 生成权利要求/说明书前 | 查「权利要求书 撰写规范 专利审查指南」+「T/CIPSA 0007 权利要求」 |
-| **search** | 查新结论涉及创造性初判时 | 可选查「创造性 三步法 专利审查指南」 |
+| **review** | Before starting the assessment | Search "专利法 第二十五条 + 用户技术领域" (Patent Law Article 25 + user's technical field); for software/AI also "专利审查指南 计算机程序" (Examination Guidelines, computer programs) |
+| **convert** | When the material involves algorithms, business methods, medical, or biological subject matter | Search the corresponding field's Examination Guidelines chapter |
+| **draft** | Before first drafting the disclosure | Search "技术交底书 撰写规范" + "国知局 专利申请文件 撰写要求" (disclosure drafting standards + CNIPA application-document drafting requirements) |
+| **upgrade** | Before generating claims/description | Search "权利要求书 撰写规范 专利审查指南" + "T/CIPSA 0007 权利要求" (claims drafting standards per the Examination Guidelines + the T/CIPSA 0007 claims standard) |
+| **search** | When the novelty conclusion touches an inventive-step judgment | Optional: "创造性 三步法 专利审查指南" (inventive step, three-step method, Examination Guidelines) |
 
-**不必每次全查**：若本会话内同领域已检索且用户未跨领域，可引用会话内已有检索摘要。
+**No need to re-run everything every time**: if the same field was already searched this session and the user has not switched fields, cite the session's existing search summary.
 
 ---
 
-## 推荐检索 query 模板
+## Recommended query templates
 
-### 可专利性 / 创意审核
+### Patentability / idea review
 
 ```
 专利法 第二十二条 新颖性 创造性 实用性 site:cnipa.gov.cn OR site:gov.cn
@@ -32,7 +32,7 @@
 专利审查指南 涉及计算机程序 发明专利 [若含软件/AI]
 ```
 
-### 交底书撰写
+### Disclosure drafting
 
 ```
 技术交底书 撰写 背景技术 发明内容 实施例
@@ -40,7 +40,7 @@
 专利审查指南 说明书 撰写方式和顺序
 ```
 
-### 权利要求 / 申请书
+### Claims / application
 
 ```
 专利审查指南  makes 权利要求书 清楚 简要
@@ -48,49 +48,49 @@
 专利申请文本撰写规范 T/CIPSA 0007 权利要求
 ```
 
-### 领域专项（按需）
+### Field-specific (as needed)
 
-| 领域 | 追加 query |
+| Field | Additional query |
 |------|------------|
-| 软件/AI | `专利审查指南 计算机程序 技术特征 算法` |
-| 医疗 | `专利法 第二十五条 诊断治疗方法` |
-| 生物 | `专利审查指南 生物材料 序列表` |
-| 商业方法 | `智力活动规则 商业方法 技术特征` |
+| Software/AI | `专利审查指南 计算机程序 技术特征 算法` (Examination Guidelines, computer programs, technical features, algorithms) |
+| Medical | `专利法 第二十五条 诊断治疗方法` (Patent Law Article 25, diagnosis and treatment methods) |
+| Biological | `专利审查指南 生物材料 序列表` (Examination Guidelines, biological material, sequence listing) |
+| Business methods | `智力活动规则 商业方法 技术特征` (rules of mental activities, business methods, technical features) |
 
 ---
 
-## 检索结果处理
+## Handling search results
 
-1. **记录**：内部笔记含来源标题、URL、与本案相关的 1–3 条硬性约束
-2. **映射**：将约束写入当前任务检查项（review 报告 / 交底书 / 权利要求）
-3. **冲突**：官方法 > 团体标准 > 自媒体；无法确认时不放宽撰写红线
-4. **交付**：review/upgrade 可在报告末尾附「规范依据摘要」（URL 列表）；交底书正文不写 URL
+1. **Record**: internal notes carry the source title, URL, and the 1–3 hard constraints relevant to this case
+2. **Map**: write the constraints into the current task's checklist (review report / disclosure / claims)
+3. **Conflicts**: official law > association standards > self-media; when it cannot be confirmed, do not relax the drafting red lines
+4. **Delivery**: review/upgrade may attach a "standards-basis summary" (URL list) at the end of the report; the disclosure body carries no URLs
 
 ---
 
-## 与 bundled 参考的关系
+## Relation to the bundled references
 
-| 文件 | 作用 |
+| File | Role |
 |------|------|
-| `references/regulatory-standards.md` | 离线基线约束（法律条文摘要 + 撰写红线） |
-| 本 prompt + WebSearch | 核验更新、领域专项、国知局新业务提醒 |
+| `references/regulatory-standards.md` | Offline baseline constraints (law-text summaries + drafting red lines) |
+| This prompt + WebSearch | Verify updates, field-specific items, new CNIPA business notices |
 
-**执行顺序**：`Read regulatory-standards.md` → 按上表 WebSearch → 再进入 review/convert/draft/upgrade 正文。
-
----
-
-## 权威来源优先级
-
-1. [国家知识产权局](https://www.cnipa.gov.cn/) 法律、审查指南、业务通知
-2. 《中华人民共和国专利法》（2020 修正）及实施细则
-3. 《专利审查指南》（2023 修订及后续公开版本）
-4. 团体标准如 T/CIPSA 0007-2024《专利申请文本撰写规范》（与审查指南不一致时以审查指南为准）
-5. 专利审查指南公开转载（看云、专业站点）— 仅作辅助查阅
+**Execution order**: `Read regulatory-standards.md` → WebSearch per the table above → then enter the review/convert/draft/upgrade main flow.
 
 ---
 
-## 禁止
+## Authoritative-source priority
 
-- 未检索、未读 bundled 规范即输出「符合专利法」等结论
-- 将自媒体观点当作法定要求
-- 用检索结果编造不存在的法条或审查标准
+1. [CNIPA (国家知识产权局)](https://www.cnipa.gov.cn/) — law, Examination Guidelines, business notices
+2. Patent Law of the People's Republic of China (2020 amendment) and its Implementing Regulations
+3. Patent Examination Guidelines (2023 revision and later published versions)
+4. Association standards such as T/CIPSA 0007-2024《专利申请文本撰写规范》 (Patent Application Text Drafting Specification); where inconsistent with the Examination Guidelines, the Guidelines prevail
+5. Public reprints of the Examination Guidelines (Kancloud, professional sites) — auxiliary reference only
+
+---
+
+## Prohibited
+
+- Concluding "compliant with the Patent Law" without having searched or read the bundled standards
+- Treating self-media opinions as statutory requirements
+- Using search results to invent laws or examination standards that do not exist

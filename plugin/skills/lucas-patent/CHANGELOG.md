@@ -2,6 +2,13 @@
 
 本文件记录 lucas-patent 的版本演进。版本号规则：MAJOR（流程/输出规范 breaking）/ MINOR（新模式、新 reference）/ PATCH（措辞、typo）。
 
+## [1.0.1] - 2026-12-09
+
+### Changed
+- Normalized frontmatter to the Agent Skills open standard (non-standard fields moved under `metadata`; `allowed-tools` now space-separated).
+- Translated SKILL.md and bundled references to English.
+- Chinese legal terms retained in parentheses on first use; quoted statutory text kept as specimens with glosses.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added
