@@ -1,6 +1,6 @@
 {
   "$schema": "https://lucas4ai.github.io/project.schema.json",
-  "id": "lusca-skill",
+  "id": "lucas-skill",
   "name": {
     "en": "lucas-skill",
     "zh": "lucas-skill"
@@ -33,10 +33,10 @@
     }
   ],
   "links": {
-    "site": "https://lucas4ai.github.io/lusca-skill/",
-    "github": "https://github.com/yjmm10/lucas-skill"
+    "site": "https://lucas4ai.github.io/lucas-skill/",
+    "github": "https://github.com/lucas4ai/lucas-skill"
   },
   "launched": "2026-07",
-  "logo": "https://lucas4ai.github.io/lusca-skill/assets/logo.svg",
-  "image": "https://lucas4ai.github.io/lusca-skill/assets/cover.png"
+  "logo": "https://lucas4ai.github.io/lucas-skill/assets/logo.svg",
+  "image": "https://lucas4ai.github.io/lucas-skill/assets/cover.png"
 }
