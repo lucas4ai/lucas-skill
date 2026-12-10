@@ -2,7 +2,7 @@
 
 <div align="center">
   <img src="assets/logo.svg" width="120" alt="lucas-skill logo: solid center block is the single skills/ source, four links connect hollow blocks for the symlink discovery layer" />
-  <p><a href="https://yjmm10.github.io/lusca-skill/">Live site</a> · <a href="https://github.com/yjmm10/lucas-skill">GitHub</a></p>
+  <p><a href="https://lucas4ai.github.io/lusca-skill/">Live site</a> · <a href="https://github.com/lucas4ai/lucas-skill">GitHub</a></p>
 </div>
 
 This repository maintains multiple Claude Code (cc) / pi skills with a **single source + symlink discovery layer**: edit once, every consumer stays current. Skill sources live only in `skills/<category>/<name>/`; discovery layers (`.claude/skills/`, `~/.claude/skills/`) are always symlinks.
@@ -51,11 +51,11 @@ skills/<category>/<skill-name>/
 
 ## Install & use
 
-Pick one per scenario (details on the [live site](https://yjmm10.github.io/lusca-skill/)):
+Pick one per scenario (details on the [live site](https://lucas4ai.github.io/lusca-skill/)):
 
 ```bash
 # 1. Recommended one-liner (cc, real copy; rerun to update)
-curl -fsSL https://raw.githubusercontent.com/yjmm10/lucas-skill/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/lucas4ai/lucas-skill/main/scripts/install.sh | bash
 ```
 
 ```text
@@ -66,14 +66,14 @@ curl -fsSL https://raw.githubusercontent.com/yjmm10/lucas-skill/main/scripts/ins
 
 ```bash
 # 3. pi (one command; auto-tracks remote main, updates silently)
-pi install git:github.com/yjmm10/lucas-skill
+pi install git:github.com/lucas4ai/lucas-skill
 #   Local dev tryout: pi -e /path/to/lucas-skill
 #   Machines already registered via link-pi.sh should NOT install again — same-name skills would double-load
 ```
 
 ```bash
 # 4. Maintainer: clone + symlink (single-source development; Windows needs Developer Mode or WSL)
-git clone https://github.com/yjmm10/lucas-skill && cd lucas-skill
+git clone https://github.com/lucas4ai/lucas-skill && cd lucas-skill
 ./scripts/link-project.sh   # or link-global.sh for machine-wide availability
 ```
 
@@ -94,9 +94,9 @@ single `skills/` source:
 | Channel | How | Notes |
 |---------|-----|-------|
 | **skills.sh / `npx skills`** | `npx skills add yjmm10/lucas-skill` | The CLI scans `skills/` up to three levels deep, so `skills/<category>/<name>/SKILL.md` is discovered directly. `skills.sh.json` groups the repo page by category. |
-| **Well-known discovery** | `https://yjmm10.github.io/lusca-skill/.well-known/agent-skills/index.json` | The [Agent Skills discovery spec](https://github.com/cloudflare/agent-skills-discovery-rfc) v0.2.0: one `index.json` plus a `.tar.gz` per skill with a SHA-256 digest. `npx skills add https://yjmm10.github.io/lusca-skill` discovers them this way. |
+| **Well-known discovery** | `https://lucas4ai.github.io/lusca-skill/.well-known/agent-skills/index.json` | The [Agent Skills discovery spec](https://github.com/cloudflare/agent-skills-discovery-rfc) v0.2.0: one `index.json` plus a `.tar.gz` per skill with a SHA-256 digest. `npx skills add https://lucas4ai.github.io/lusca-skill` discovers them this way. |
 | **Claude Code plugin** | `/plugin marketplace add yjmm10/lucas-skill` then `/plugin install lucas-skills@lucas-skill` | Commands carry the `/lucas-skills:` prefix; description-based auto-triggering is unaffected. |
-| **Direct install** | `curl -fsSL https://raw.githubusercontent.com/yjmm10/lucas-skill/main/scripts/install.sh \| bash` | Copies skills into `~/.claude/skills/` (no symlinks, so no Developer Mode needed). |
+| **Direct install** | `curl -fsSL https://raw.githubusercontent.com/lucas4ai/lucas-skill/main/scripts/install.sh \| bash` | Copies skills into `~/.claude/skills/` (no symlinks, so no Developer Mode needed). |
 
 ## License
 
@@ -107,7 +107,7 @@ per-skill table.
 
 ## Site (GitHub Pages)
 
-- **URL**: <https://yjmm10.github.io/lusca-skill/> — three fixed tabs: landing / Skills / about (hash routing, no 404 on refresh)
+- **URL**: <https://lucas4ai.github.io/lusca-skill/> — three fixed tabs: landing / Skills / about (hash routing, no 404 on refresh)
 - **Form**: pure static, build-free (vanilla HTML/CSS/JS + design tokens, no node dependency); CI reruns `scripts/build-site-data.py` before deploy so site data always matches the single `skills/` source
 - **Local preview**: `python scripts/build-site-data.py && python -m http.server -d site 8080` → open `http://localhost:8080`
 - **Deploy**: push to `main` triggers `.github/workflows/deploy.yml`; first setup requires Settings → Pages → Source = GitHub Actions
