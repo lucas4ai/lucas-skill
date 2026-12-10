@@ -2,7 +2,7 @@
 
 <div align="center">
   <img src="assets/logo.svg" width="120" alt="lucas-skill logo: solid center block is the single skills/ source, four links connect hollow blocks for the symlink discovery layer" />
-  <p><a href="https://yjmm10.github.io/lusca-skill/">Live site</a> · <a href="https://github.com/yjmm10/lusca-skill">GitHub</a></p>
+  <p><a href="https://yjmm10.github.io/lusca-skill/">Live site</a> · <a href="https://github.com/yjmm10/lucas-skill">GitHub</a></p>
 </div>
 
 This repository maintains multiple Claude Code (cc) / pi skills with a **single source + symlink discovery layer**: edit once, every consumer stays current. Skill sources live only in `skills/<category>/<name>/`; discovery layers (`.claude/skills/`, `~/.claude/skills/`) are always symlinks.
@@ -55,25 +55,25 @@ Pick one per scenario (details on the [live site](https://yjmm10.github.io/lusca
 
 ```bash
 # 1. Recommended one-liner (cc, real copy; rerun to update)
-curl -fsSL https://raw.githubusercontent.com/yjmm10/lusca-skill/main/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/yjmm10/lucas-skill/main/scripts/install.sh | bash
 ```
 
 ```text
 # 2. Plugin marketplace (cc official channel; commands carry the /lucas-skills: prefix)
-/plugin marketplace add yjmm10/lusca-skill
+/plugin marketplace add yjmm10/lucas-skill
 /plugin install lucas-skills@lucas-skill
 ```
 
 ```bash
 # 3. pi (one command; auto-tracks remote main, updates silently)
-pi install git:github.com/yjmm10/lusca-skill
-#   Local dev tryout: pi -e /path/to/lusca-skill
+pi install git:github.com/yjmm10/lucas-skill
+#   Local dev tryout: pi -e /path/to/lucas-skill
 #   Machines already registered via link-pi.sh should NOT install again — same-name skills would double-load
 ```
 
 ```bash
 # 4. Maintainer: clone + symlink (single-source development; Windows needs Developer Mode or WSL)
-git clone https://github.com/yjmm10/lusca-skill && cd lusca-skill
+git clone https://github.com/yjmm10/lucas-skill && cd lucas-skill
 ./scripts/link-project.sh   # or link-global.sh for machine-wide availability
 ```
 
@@ -93,10 +93,10 @@ single `skills/` source:
 
 | Channel | How | Notes |
 |---------|-----|-------|
-| **skills.sh / `npx skills`** | `npx skills add yjmm10/lusca-skill` | The CLI scans `skills/` up to three levels deep, so `skills/<category>/<name>/SKILL.md` is discovered directly. `skills.sh.json` groups the repo page by category. |
+| **skills.sh / `npx skills`** | `npx skills add yjmm10/lucas-skill` | The CLI scans `skills/` up to three levels deep, so `skills/<category>/<name>/SKILL.md` is discovered directly. `skills.sh.json` groups the repo page by category. |
 | **Well-known discovery** | `https://yjmm10.github.io/lusca-skill/.well-known/agent-skills/index.json` | The [Agent Skills discovery spec](https://github.com/cloudflare/agent-skills-discovery-rfc) v0.2.0: one `index.json` plus a `.tar.gz` per skill with a SHA-256 digest. `npx skills add https://yjmm10.github.io/lusca-skill` discovers them this way. |
-| **Claude Code plugin** | `/plugin marketplace add yjmm10/lusca-skill` then `/plugin install lucas-skills@lucas-skill` | Commands carry the `/lucas-skills:` prefix; description-based auto-triggering is unaffected. |
-| **Direct install** | `curl -fsSL https://raw.githubusercontent.com/yjmm10/lusca-skill/main/scripts/install.sh \| bash` | Copies skills into `~/.claude/skills/` (no symlinks, so no Developer Mode needed). |
+| **Claude Code plugin** | `/plugin marketplace add yjmm10/lucas-skill` then `/plugin install lucas-skills@lucas-skill` | Commands carry the `/lucas-skills:` prefix; description-based auto-triggering is unaffected. |
+| **Direct install** | `curl -fsSL https://raw.githubusercontent.com/yjmm10/lucas-skill/main/scripts/install.sh \| bash` | Copies skills into `~/.claude/skills/` (no symlinks, so no Developer Mode needed). |
 
 ## License
 
@@ -206,4 +206,4 @@ cc loads skill descriptions and routing at session start. Editing source files m
 
 `docs/superpowers/specs/2026-07-14-lucas-skill-workspace-design.md` (Plan A)
 
-> Legacy note: `patent-skills/`, `ResearchStudio/`, `paper_search/`, `project-uav-skill/` etc. are historical directories pending consolidation under Plan A (some contain their own `.git`).
+> Legacy note: `patent-skills/`, `ResearchStudio/`, `paper_search/`, `lucas-skill/` etc. are historical directories pending consolidation under Plan A (some contain their own `.git`).
