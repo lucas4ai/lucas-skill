@@ -1,0 +1,39 @@
+name: Register with skills.sh
+
+# skills.sh indexes a repository the first time someone runs
+# `npx skills add <owner>/<repo>`; the CLI's install telemetry then creates
+# the repo page and picks up skills.sh.json. This workflow re-runs that
+# registration on every push to main so the listing and skill set stay in
+# sync with the single source, and re-validates the skill format at the
+# same time.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install validation dependencies
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Validate skills against the Agent Skills spec
+        run: python3 scripts/check-skill.py
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Register skills with skills.sh (install telemetry)
+        run: |
+          tmp="$(mktemp -d)"
+          cd "$tmp"
+          # Installs all discovered skills into a throwaway directory; the
+          # telemetry call is what creates/refreshes the skills.sh repo page.
+          npx -y skills add lucas4ai/lucas-skill --skill '*' -y

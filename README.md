@@ -93,7 +93,7 @@ single `skills/` source:
 
 | Channel | How | Notes |
 |---------|-----|-------|
-| **skills.sh / `npx skills`** | `npx skills add lucas4ai/lucas-skill` | The CLI scans `skills/` up to three levels deep, so `skills/<category>/<name>/SKILL.md` is discovered directly. `skills.sh.json` groups the repo page by category. |
+| **skills.sh / `npx skills`** | `npx skills add lucas4ai/lucas-skill` | The CLI scans `skills/` up to three levels deep, so `skills/<category>/<name>/SKILL.md` is discovered directly. `skills.sh.json` groups the repo page by category. A GitHub Action re-runs this registration on every push to `main`. |
 | **Well-known discovery** | `https://lucas4ai.github.io/lucas-skill/.well-known/agent-skills/index.json` | The [Agent Skills discovery spec](https://github.com/cloudflare/agent-skills-discovery-rfc) v0.2.0: one `index.json` plus a `.tar.gz` per skill with a SHA-256 digest. `npx skills add https://lucas4ai.github.io/lucas-skill` discovers them this way. |
 | **Claude Code plugin** | `/plugin marketplace add lucas4ai/lucas-skill` then `/plugin install lucas-skills@lucas-skill` | Commands carry the `/lucas-skills:` prefix; description-based auto-triggering is unaffected. |
 | **Direct install** | `curl -fsSL https://raw.githubusercontent.com/lucas4ai/lucas-skill/main/scripts/install.sh \| bash` | Copies skills into `~/.claude/skills/` (no symlinks, so no Developer Mode needed). |
