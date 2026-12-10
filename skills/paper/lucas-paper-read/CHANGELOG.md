@@ -69,10 +69,10 @@
 ## [1.9.4] — 2026-07-17
 
 ### Changed
-- 文末出处块统一为远程链接：`SKILL.md`「输出与存放」出处说明与 `assets/reading-note-template.md` 占位，出处由仓库相对路径 `skills/lucas-paper-read/` 改为远程链接 `https://github.com/yjmm10/lucas-skill/tree/main/skills/paper/lucas-paper-read`，作者写定为 `lucas`（遵 CLAUDE.md「文档输出规范」）
+- 文末出处块统一为远程链接：`SKILL.md`「输出与存放」出处说明与 `assets/reading-note-template.md` 占位，出处由仓库相对路径 `skills/lucas-paper-read/` 改为远程链接 `https://github.com/lucas4ai/lucas-skill/tree/main/skills/paper/lucas-paper-read`，作者写定为 `lucas`（遵 CLAUDE.md「文档输出规范」）
 
 ### Added
-- frontmatter 新增 `author: lucas` 字段（项目统一署名，主页 https://github.com/yjmm10）
+- frontmatter 新增 `author: lucas` 字段（项目统一署名，主页 https://github.com/lucas4ai）
 
 ## [1.9.3] — 2026-07-17
 

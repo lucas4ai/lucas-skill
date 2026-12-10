@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "The lucas-skill collection: literature search → PDF parse → deep read → polish → LaTeX → poster, paper/report blogging, news research, project scaffolding and product sites. Skill instructions carry the plugin prefix (/lucas-skills:<skill-name>); description-based auto-triggering is unaffected. Follows the Agent Skills open standard; skill content in English.",
   "author": {
-    "name": "Lucas (yjmm10)",
-    "url": "https://yjmm10.github.io"
+    "name": "Lucas (lucas4ai)",
+    "url": "https://lucas4ai.github.io"
   },
-  "homepage": "https://yjmm10.github.io/lusca-skill/",
-  "repository": "https://github.com/yjmm10/lucas-skill"
+  "homepage": "https://lucas4ai.github.io/lucas-skill/",
+  "repository": "https://github.com/lucas4ai/lucas-skill"
 }

@@ -1,4 +1,4 @@
-/* lucas-skill site logic: hash-routed tab switching + skills.json rendering + author card (data from yjmm10.github.io, built-in snapshot fallback) */
+/* lucas-skill site logic: hash-routed tab switching + skills.json rendering + author card (data from lucas4ai.github.io, built-in snapshot fallback) */
 (function () {
   "use strict";
 
@@ -145,14 +145,14 @@
     $("#info-generated").textContent = DATA.generated_at;
   }
 
-  /* ---------- author card (interaction modeled on fj-starmap: avatar click-to-toggle / icon-hover QR / skill-pill tag wall; data from profile.json + projects.json at yjmm10.github.io, built-in snapshot fallback so first paint never jitters) ---------- */
+  /* ---------- author card (interaction modeled on fj-starmap: avatar click-to-toggle / icon-hover QR / skill-pill tag wall; data from profile.json + projects.json at lucas4ai.github.io, built-in snapshot fallback so first paint never jitters) ---------- */
   var SNAPSHOT = {
     name: "Lucas",
-    handle: "yjmm10",
+    handle: "lucas4ai",
     role: "Independent Developer",
-    avatar: "https://yjmm10.github.io/assets/avatar.webp",
-    avatar_alt: "https://yjmm10.github.io/assets/avatar-alt.webp",
-    website: "https://yjmm10.github.io/",
+    avatar: "https://lucas4ai.github.io/assets/avatar.webp",
+    avatar_alt: "https://lucas4ai.github.io/assets/avatar-alt.webp",
+    website: "https://lucas4ai.github.io/",
     slogan: "Technology is an extension of thinking, never the goal itself",
     expertise: ["Intelligent document processing", "Full-stack generative AI", "UAV trajectory optimization"],
     skills: [
@@ -162,10 +162,10 @@
     ],
     thoughts: ["Small and complete beats large and sprawling.", "Done means actually used.", "Polish is a form of seriousness."],
     links: {
-      github: "https://github.com/yjmm10",
+      github: "https://github.com/lucas4ai",
       email: "lucas4ai@outlook.com",
-      wechat_qr: "https://yjmm10.github.io/assets/wechat-qr.png",
-      reward_qr: "https://yjmm10.github.io/assets/reward-qr.png"
+      wechat_qr: "https://lucas4ai.github.io/assets/wechat-qr.png",
+      reward_qr: "https://lucas4ai.github.io/assets/reward-qr.png"
     }
   };
   var WIP_SNAPSHOT = [
@@ -356,8 +356,8 @@
   function initProfile() {
     renderProfile(SNAPSHOT, WIP_SNAPSHOT); /* paint synchronously from snapshots, then backfill live data async */
     Promise.all([
-      fetchJSON("https://yjmm10.github.io/profile.json").catch(function () { return SNAPSHOT; }),
-      fetchJSON("https://yjmm10.github.io/projects.json")
+      fetchJSON("https://lucas4ai.github.io/profile.json").catch(function () { return SNAPSHOT; }),
+      fetchJSON("https://lucas4ai.github.io/projects.json")
         .then(function (d) {
           return (d && Array.isArray(d.wip)) ? d.wip.map(function (p) {
             var name = pick(p.name);

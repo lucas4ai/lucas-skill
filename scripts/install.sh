@@ -2,8 +2,8 @@
 # install.sh — lucas-skill one-line install: download skills from GitHub (real copies) into the Claude Code personal skills directory
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/yjmm10/lucas-skill/main/scripts/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/yjmm10/lucas-skill/main/scripts/install.sh | bash -s -- lucas-paper-read lucas-paper-blog
+#   curl -fsSL https://raw.githubusercontent.com/lucas4ai/lucas-skill/main/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/lucas4ai/lucas-skill/main/scripts/install.sh | bash -s -- lucas-paper-read lucas-paper-blog
 #   bash install.sh <skill-name>...    # run locally
 #
 # Behavior: shallow-clone the repo to a temp dir -> copy skills/<category>/<name>/ as real directories into ~/.claude/skills/<name>/
@@ -12,7 +12,7 @@
 #   * Custom destination: CLAUDE_SKILLS_DIR=/path bash install.sh
 set -euo pipefail
 
-REPO="yjmm10/lucas-skill"
+REPO="lucas4ai/lucas-skill"
 BRANCH="main"
 DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
 

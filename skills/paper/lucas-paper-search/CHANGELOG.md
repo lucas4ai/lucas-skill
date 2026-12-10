@@ -39,8 +39,8 @@ This file records the version history of lucas-paper-search. Version numbering r
 ## [2.0.1] — 2026-07-17
 
 ### Added
-- frontmatter 新增 `author: lucas` 字段（项目统一署名，主页 https://github.com/yjmm10）
-- 落盘检索报告新增文末出处块：`assets/report-template.md` 末尾加占位、`SKILL.md`「重要约定」新增条目——作者 / 版本 / 远程出处链接（`https://github.com/yjmm10/lucas-skill/tree/main/skills/paper/lucas-paper-search`），遵 CLAUDE.md「文档输出规范」
+- frontmatter 新增 `author: lucas` 字段（项目统一署名，主页 https://github.com/lucas4ai）
+- 落盘检索报告新增文末出处块：`assets/report-template.md` 末尾加占位、`SKILL.md`「重要约定」新增条目——作者 / 版本 / 远程出处链接（`https://github.com/lucas4ai/lucas-skill/tree/main/skills/paper/lucas-paper-search`），遵 CLAUDE.md「文档输出规范」
 
 ## [2.0.0] — 2026-07-15
 
