@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.0.0] - 2026-12-10
+
+### Changed
+- Simplified from a nine-stage research orchestrator to a conversation-first quick scan: results are delivered in chat — short candidate list, one-line notes, a light adopt / extend / build suggestion, and 2–4 questions that help the user decide. No report file is written by default.
+- `SKILL.md` rewritten in plain language (~70 lines); the heavy analysis machinery (quality-gate checklist, 14-rule rulebook with conflict precedence, theoretical foundations, nine-stage checklists, external-skill adapter specs, report spec) is gone — the user does the deep dive themselves when needed.
+
+### Removed
+- `references/` (8 files) and `assets/research-report.md`; `scripts/search_sources.py` is kept unchanged.
+
 ## [2.2.0] - 2026-12-09
 
 ### Added

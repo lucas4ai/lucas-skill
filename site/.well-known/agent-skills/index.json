@@ -6,133 +6,133 @@
       "type": "archive",
       "description": "Optional post-hoc reflex meta skill: after other tasks finish, it analyzes skill-related problems from this session across multiple dimensions, outputs a problem plus improvement-suggestion list, and archives one document per session to ./outputs/lucas/. It never occupies another skill's function and never intercepts task-type input; it records and suggests only, never auto-modifies any skill, and suggestions need user confirmation. Use when the user mentions reflect on this session, retrospective, record this session's skill problems, lucas, or reflex.",
       "url": "lucas.tar.gz",
-      "digest": "sha256:c90a531b17ff0482f553fb34d9f4e92752500298c7bc417c7bb6409feec61c52"
+      "digest": "sha256:261c1d9c1f30aadadc5911c7d00d8cb858161a604df1ce29d4a54ea0aa3f11e1"
     },
     {
       "name": "lucas-command-query",
       "type": "archive",
       "description": "Given a topic, idea, or requirement, first confirm the understanding is right, then research commercial products, open-source projects, and related papers, organize the requirement into an evidence-backed list, and finish with a next-step opinion and feasibility plan (recommended route plus risks). Use when the user mentions research this idea, is this idea feasible, has anyone built this, competitive research, is there an open-source version, requirement organization, feasibility analysis, should I build it, how should I build it, is it worth building, or pre-project research.",
       "url": "lucas-command-query.tar.gz",
-      "digest": "sha256:b96ad1c92889978f72fe8442575d8c5fbfd4a47f96b7e0455cae6f56c0f70845"
+      "digest": "sha256:3813487b460e800d85b29a0328e40831344280cef64d8c6b8f8e473eaa330469"
     },
     {
       "name": "lucas-domain",
       "type": "archive",
       "description": "Checks domain availability and advises on purchase: given a core name (person, brand, or product), batch-checks whether domains are already registered (registry RDAP plus DNS double verification), automatically retries other TLDs when a name is taken, recommends better candidates when all are taken, and outputs a markdown table with a top pick and purchase channels; it also checks the expiry of registered domains and gives ICP-filing qualification guidance. Use when the user mentions domain check, is this domain taken, domain availability, pick a domain, buy a domain, which TLD, or domain expiry.",
       "url": "lucas-domain.tar.gz",
-      "digest": "sha256:df6a46fa07331bda42c1aff8a36bf3093bfd87cf5ebfa26cba9fb1676eb5d088"
+      "digest": "sha256:f67a82be6f41c3249482129535e21fedf66df4123b9c3502c510f6efe9c41a8e"
     },
     {
       "name": "lucas-kunpeng-publish",
       "type": "archive",
       "description": "Audits and improves technical drafts against the Kunpeng community publishing requirements — five hard requirements (no external links, no images, professionally rigorous wording, includes hands-on operations with code + commands + steps, tutorials show real application) plus the AI-trace and originality red lines; produces a review report + improved draft + human todo list. The improvement path is \"make it real\" (hands-on verification, real data, human rewriting), never disguise. Use when the user mentions kunpeng publish, submitting to the Kunpeng community, pre-submission compliance check, audit my article before publishing.",
       "url": "lucas-kunpeng-publish.tar.gz",
-      "digest": "sha256:4d32c4c18db5ba6fc3ea3f6c7304b5de6f0d6e6b97f2ceeca89892f438c6d2b9"
+      "digest": "sha256:3330e95fb8ecd0d59b7064186265822ce09b6466d24c3cdbd0be49ec683db0b2"
     },
     {
       "name": "lucas-news-report",
       "type": "archive",
       "description": "Runs deep multi-platform research on a news story or hot event and produces a complete event report: first verify the event actually exists (confirm with the user when there is no coverage, the reference is ambiguous, or it smells like a rumor), then gather platform reactions (official statements and replies, authoritative media coverage, social platforms and user comments), and integrate them into a full report with a timeline and modular analysis; optionally append a lay blog version. Never fabricates unverified content, separates facts from assessment, grades sources, marks uncertain items. Use when the user mentions news dive, event report, news research, what happened with X, dig into this news story.",
       "url": "lucas-news-report.tar.gz",
-      "digest": "sha256:9ac53c26cebe2a972b26ba4694b2029a35c66d30ad32a0b4611c40db02f0b947"
+      "digest": "sha256:30a371030833965aad01a67af2beb777221fdf034cdd81f78d34f003042f75e0"
     },
     {
       "name": "lucas-paper-blog",
       "type": "archive",
       "description": "Turns one academic paper into a lay developer/tech-community blog post: plain-English, progressive, pain-point-resonant, with self-Q&A and light humor, 8-12 minute read, lively title (paper keyword/acronym + developer hook). Three input modes: lucas-pdf-parse result (default), lucas-paper-read notes, or a direct paper address (arXiv ID/URL/PDF/text). Never fabricates content the paper does not state; formulas are explained, not derived. Use when the user mentions paper to blog, explain this paper, paper explainer, turn this paper into a blog post.",
       "url": "lucas-paper-blog.tar.gz",
-      "digest": "sha256:a8b501436e68669503a7922c19a4a42271b76c4c122d653b4e9e0cdca8b6a37e"
+      "digest": "sha256:4258fbe57615e0509feaf595fa14d5fb271121ce4751d874c2a50466682ad4cb"
     },
     {
       "name": "lucas-paper-latex",
       "type": "archive",
       "description": "Converts a polished academic manuscript (Markdown / pasted text / existing .tex draft) into compilable LaTeX; Chinese manuscripts are first translated into academic English then typeset, English ones typeset without rewriting; protects math formulas, \\cite/\\ref/\\label and custom macros, escapes special characters, maps titles/lists/figures/tables/citations legally, picks the right document class and packages, and compile-verifies (three-platform LaTeX setup in references/setup-latex.md). Never fabricates data/citations/claims. Use when the user mentions convert to latex, make it a tex paper, typeset as latex, markdown to latex, compile a tex submission.",
       "url": "lucas-paper-latex.tar.gz",
-      "digest": "sha256:cbfb8365e42482933ad15b70f11f5469fa015445912efc24dc45226b07a22d16"
+      "digest": "sha256:8b688f424faf4b211454f53d4683d0768dfe0e5c5aeee6926ff39dc4801f6134"
     },
     {
       "name": "lucas-paper-polish",
       "type": "archive",
       "description": "Polishes an existing academic draft: fixes grammar and fluency, calibrates wording to the strength of the evidence, removes AI tone, and rewrites Chinese drafts into submittable English. Never fabricates data, citations, or claims; any change that could alter the scientific meaning is flagged for the author to confirm. Use when the user mentions polishing, fixing the wording, making the text sound less AI-generated, translating a Chinese draft for English submission, asking whether a claim is too strong, or asking to tone it down — in English or in Chinese.",
       "url": "lucas-paper-polish.tar.gz",
-      "digest": "sha256:c0bce04a5960e68144eb1984c930071629cc0acd50515b626deeb9645d4d2530"
+      "digest": "sha256:07e356278dc619d1ece62b797b8559d593e0e7435a2448db5c62bef52aca52c0"
     },
     {
       "name": "lucas-paper-poster",
       "type": "archive",
       "description": "Generates a conference-size editable poster (60x36 in) from a lucas-paper-read reading note: distills the copy, uses only an existing imgs/ directory, generates the QR code, fills a fixed HTML template, enforces the FULL 90% content gate in at most 3 rounds, and exports poster.pptx. Use when the user mentions a paper poster, making a poster from reading notes, or exporting poster pptx. Not a replacement for the ResearchStudio paper2poster pipeline.",
       "url": "lucas-paper-poster.tar.gz",
-      "digest": "sha256:0c8c44bf16279d3bac570763517bc1fbc1723800c4cc24ac06af82e97c0a1725"
+      "digest": "sha256:61dda75ae9f6eeadc1c498cebb72e3b8df40bf7cb4b9bca44185a9ca96072004"
     },
     {
       "name": "lucas-paper-read",
       "type": "archive",
       "description": "Deep-reads one academic paper (PDF / link / arXiv ID / pasted text) and produces a structured reading note covering core contributions, method overview, critical assessment and reusable takeaways, combining a six-dimension close-reading framework with multi-perspective critique (including the strongest counterargument), from the reader's viewpoint — not a referee report for the authors. Use when the user mentions read this paper, paper read, deep-read this paper, walk me through this paper, what is this paper about, is this paper worth reading, reading notes for a paper, or a critical assessment of a paper.",
       "url": "lucas-paper-read.tar.gz",
-      "digest": "sha256:121b94b9b646c05af971e826b82c65d1a89d0bd651ac56c29c16ee53b263a6cd"
+      "digest": "sha256:4108fd69b1a4ff787bbc398612f15a3760a5a5e02b4dec4bbd073eeff7153ec4"
     },
     {
       "name": "lucas-paper-search",
       "type": "archive",
       "description": "Parallel multi-source literature search across eight open APIs (arXiv, DBLP, OpenAlex, OpenReview, Semantic Scholar, Crossref, DeepXiv, Sciverse) plus the model's own knowledge, covering English-language CS and engineering work and top venues (NeurIPS/ICLR/ICML). Use when the user mentions find papers, search papers, literature search, prior art, related work, or recent publications on a topic.",
       "url": "lucas-paper-search.tar.gz",
-      "digest": "sha256:1aa46db491d40f6ac3ca61a7c142098a18cb31522d39effc6730bc96133eff4a"
+      "digest": "sha256:e062b16cdd92bc3fa9886751bc05083fa44012c40dc94f5cfcdb78a9a1664db8"
     },
     {
       "name": "lucas-patent",
       "type": "archive",
       "description": "Full Chinese invention patent workflow assistant: patentability screening (Patent Law / Examination Guidelines constraints), paper-to-patent conversion, technical disclosure drafting and iterative revision, online verification of CNIPA drafting standards, CNIPA novelty search, A4 DOCX export, and full application drafting. Use when the user mentions patent, technical disclosure, patentability, drafting standards, paper to patent, novelty search, or claims.",
       "url": "lucas-patent.tar.gz",
-      "digest": "sha256:3d524e4193f699a090c12dc592595a29580545bd48b5d9d4ac374518c41de65a"
+      "digest": "sha256:fd800cd225d993033a12e5c31b18234ae8807f401453dfd0947bd2939c861379"
     },
     {
       "name": "lucas-pdf-parse",
       "type": "archive",
       "description": "Parses PDF/images/DOCX into structured Markdown via the MinerU API (layout restoration: two-column, tables, formulas, figures, reading order; images extracted to local disk). Supports local files and URLs, including arXiv PDFs, and batch mode. Use when the user mentions parsing PDFs, pdf to markdown, extracting PDF content, layout restoration, image extraction, or document digitization.",
       "url": "lucas-pdf-parse.tar.gz",
-      "digest": "sha256:9386c27534dab23a4510709b521bf8fff39491aaaf1c2b0e39228a1f4a3e0848"
+      "digest": "sha256:59665211dbd2a83ff6a90a3c0c22670fa54dc5816f047bf3f42bb05a40e29413"
     },
     {
       "name": "lucas-prior-art",
       "type": "archive",
-      "description": "Prior-art research before building: before implementing a feature, algorithm, workflow, product or system, finds existing products, open-source projects, code, packages, papers, models, datasets, standards and practitioner solutions, judges them on inspected evidence, and lands on an explicit reuse decision (adopt / configure / extend / compose / port / learn / build). A self-sufficient orchestrator: runs on its own with a bundled registry-search script plus host web tools, and optionally borrows capabilities from other installed skills, degrading instead of stopping when they are missing. Use when the user asks to build, implement, design, select, compare or improve a technical solution, or wants prior-art, ecosystem, competitor or feasibility research. User says: research before build, prior art, is there a library for X, has someone built this, is this worth writing myself, competitor and ecosystem research. Do not activate for trivial edits or when the user says not to research.",
+      "description": "Quick prior-art scan before building: before implementing a feature or choosing a library, checks local reuse options first, runs a light search across code registries, packages, papers and products, and answers in chat with a short candidate list — each with a one-line note and link — plus a simple adopt / extend / build suggestion and a few questions that help the user decide. Conversation-first: no report file is written and no deep analysis is done; the user digs deeper as needed. Use when the user asks \"is there a library for X\", \"has someone built this\", \"is this worth writing myself\", or wants a quick look at existing options before coding. Not for full research reports or competitor studies — that is lucas-command-query.",
       "url": "lucas-prior-art.tar.gz",
-      "digest": "sha256:fdf0ebba251db9be0ec994bed2863b1bc471c82df375415958d1d72c8800b8b1"
+      "digest": "sha256:5bea51f94929842b6b8753db9b10432480eb18b5867ed5fe33f771527ba6348e"
     },
     {
       "name": "lucas-product-site",
       "type": "archive",
       "description": "Builds a static product site for a product, tool, or project: landing page + data page + about page, the data page acting as the single source of truth and the landing page's latest blocks derived from the same product data; default stack Astro + TypeScript + Tailwind, **no template cloning — the AI builds differentiated code from architecture principles**; covers dark/light/system themes, Chinese and English, SEO/GEO, component research, performance and caching, brand naming and SVG/PNG logo, docs and page screenshots. Also audits an existing site: health-checks a live project against this skill's acceptance criteria and hands missing items to the user for confirmation. Use when the user mentions product site, landing page, data page, about page, project homepage, site redesign, build a site for my product, site health check, audit my site, review my website, site audit, SEO/GEO, multilingual site, dark/light theme site, or product logo and screenshots — even if they only say \"make my project a website\".",
       "url": "lucas-product-site.tar.gz",
-      "digest": "sha256:61dd74d241cec795871f4ebee8c0e4d17969ee938a8ff6052608016e3dc31000"
+      "digest": "sha256:1825f5b07f4dd28282a98e7a1059c624496c40c50fed9a6a9edff6c34c957df1"
     },
     {
       "name": "lucas-project-scaffold",
       "type": "archive",
       "description": "Scaffolds a new project from scratch: picks a fitting project name, designs the directory structure, writes the README, configures agent files (CLAUDE.md / AGENTS.md), and draws a project logo; projects deployable on github.io get GitHub Pages CI/CD wired up directly; frontend projects get a suitable framework plus a unified design spec (style changes need holistic assessment); backend projects get a framework pick, environment parameters exposed during development documented in a dedicated file and kept current, with design flaws proactively flagged; an optional About page supports user-provided reference pages, style-adapted, or skipped. Key decisions are offered as user choices and problems found mid-execution are raised immediately. Use when the user mentions new project, scaffold, project starter, init project, bootstrap a project, CI/CD, or github pages deployment — prefer over-triggering to missing.",
       "url": "lucas-project-scaffold.tar.gz",
-      "digest": "sha256:a7ae6f7b6fa0b64503e26c68e56cdd61b53f098ff82218a09f7b1bb3f016f9a7"
+      "digest": "sha256:390cd56fb823c13648899c10cdf88c50e54043705847f601c2b035a4ecf68cd9"
     },
     {
       "name": "lucas-report-blog",
       "type": "archive",
       "description": "Converts a structured, fact-dense report (event, survey, research or industry report) into a lay-reader- or peer-friendly blog post. Everything serves reader knowledge value: pick the high-value, reader-relevant content (not a mechanical transcription of every module); the author's value is selection + organization + clarity, not argumentation. The guiding principle is curating and explaining: clarifications (sources agree/conflict, what a number means, what is unverified) are woven inline rather than taking an opinions section, the timeline is folded into the prose when needed, the closure is a transition carrying the reader forward. The post is self-contained, decoupled from the source report: no full report text embedded, resource blocks link externally only, no local paths except imgs/, and it ends with \"References\" (for verification), not \"Key sources\". Never fabricates; marks uncertain items. Use when the user mentions report to blog, blog this report, turn this report into a post, or report explainer.",
       "url": "lucas-report-blog.tar.gz",
-      "digest": "sha256:a82a2076b490e61a1cc11862da0179dbb627b5dd8526fb60d7a38532e81911b9"
+      "digest": "sha256:77792f9ffd0ff807ee5743dd97ae2383302fe54a5ead467f1a47bdddbfeb3622"
     },
     {
       "name": "lucas-style-distill",
       "type": "archive",
       "description": "Extracts the writing-style DNA from one article (or several by the same author): decomposes \"who does this text sound like\" into six dimensions — voice & persona, syntactic fingerprints, lexical tics, rhetoric & imagery, rhythm & structure, stance & argumentation — every judgment backed by source-text evidence, producing a reusable style profile (signature list, transferable Do/Don'ts, counter-examples). Two built-in templates: general articles and academic/technical writing; supports single-article profiles and multi-article merged author DNA. Never invents style features the source lacks. Use when the user mentions writing style analysis, extract the voice, author voice, style DNA, capture this author's style.",
       "url": "lucas-style-distill.tar.gz",
-      "digest": "sha256:90efcb059ccc7a9b78300c67525786e7a4341092b8a4c17b37bcc0ec2f983656"
+      "digest": "sha256:12f8a389968ae9f55b3f28bdc8aed513ee804ca12ef4fe3e45813cf7c96588dd"
     },
     {
       "name": "lucas-tech-writing",
       "type": "archive",
       "description": "Given a technical topic, researches multiple web docs (official docs, blogs, tutorials; at least three core sources) and digests those scattered fragments into one beginner-readable, complete, self-contained technical blog with images and code, so the reader never opens a source doc. Modular topics get a per-module quick start; when sources lack code it proactively checks official docs and GitHub and verifies the APIs exist; images come from the source docs with a per-image watermark check (use when clean and credit it, replace when possible, keep and flag prominently when scarce and necessary, never crop or scrub). Anti-pastiche: one narrative line digests all sources; sources appear only in the final references. Delivery is substance-first, anti-redundant, anti-course-tone, and every topic gets an expansion (tuning, ecosystem, limits) once the basics are covered. Use when the user mentions write a tutorial about X, tech writing, topic to blog, turning scattered docs into one tutorial, or a post about X.",
       "url": "lucas-tech-writing.tar.gz",
-      "digest": "sha256:79fc548a58be7a08dc74f05bada53f4e3019ffb46bcccfa6b8bdd2711423b14c"
+      "digest": "sha256:150ee7976f3473ab10881436fd932999e10868c5a2a5944976a4210bdf6b1d59"
     }
   ]
 }
