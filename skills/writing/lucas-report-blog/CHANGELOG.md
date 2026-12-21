@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.6.0] - 2026-12-15
+
+### Added
+- Personal-IP practices as style standard: real-screenshot cover priority, everyday entry point, writer-went-and-did-it hands-on spine, chat-like anti-manual voice, lived community feedback as evidence.
+- Template: community-reaction image slot, anti-manual voice and hands-on-spine prompts, cover-priority self-check.
+
+### Changed
+- Image rules: report/process screenshots outrank Bing/picsum; social-reaction images are evidence beside quoted comments, never fabricated.
+- Selection: hooks and narrative spine chosen for everyday readers, not only for peers.
+
 本文件记录 lucas-report-blog 的版本演进。版本号规则见 `SKILL.md`「版本管理」。
 
 ## [1.5.3] - 2026-12-09

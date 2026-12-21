@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.0] - 2026-12-15
+
+### Added
+- Hard rule: preserve 1-3 verbatim community comments with platform/engagement/source in the reactions module (downstream blog's lived-feedback layer).
+- Reaction screenshots are required evidence where platforms allow: save to imgs/ with blurred avatars/IDs; record a one-line reason when unavailable.
+
+### Changed
+- Blog version must carry the verbatim comments and saved reaction screenshots; missing material is reported, never invented.
+- Follow-up handoff names lucas-report-blog for the blog writing layer.
+
 本文件记录 lucas-news-report 的版本演进。版本号规则见 `SKILL.md`「版本管理」。
 
 ## [1.2.1] - 2026-12-09

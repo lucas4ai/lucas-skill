@@ -7,9 +7,9 @@ read_minutes: <5-10>
 slug: "<kebab-case slug>"
 tags: [<2-4 broad technical tags, e.g. artificial intelligence / large language models / multimodal / AIGC / intelligent documents / RAG / Agent — do not invent report-specific narrow tags>]
 abstract: "<≤200-character post summary — what the report is about, the picture after explaining it, what it means for the reader; used for platform description / SEO / list preview, complementary to the body TL;DR>"
-cover: "<External URL of the opening mood image — must be a direct http(s):// image link; ❌ do not write text descriptions like 'Bing image of the day · …' or 'picsum · seed: …' here, put the text description in cover_source>"
+cover: "<External URL of the opening image — must be a direct http(s):// image link; prefer a real screenshot from the report / process, then Bing image of the day, then picsum.photos; ❌ no text descriptions here, put them in cover_source>"
 cover_backup: "<Local backup path imgs/cover.<ext> — the fallback when the external link dies>"
-cover_source: "<Optional: image source description, e.g. Bing image of the day · <copyright> or picsum · seed=<slug>, for provenance / copyright labelling>"
+cover_source: "<Optional: image source description, e.g. report screenshot · <source> / Bing image of the day · <copyright> / picsum · seed=<slug>, for provenance / copyright labelling>"
 ---
 
 <!-- Report to blog: everything serves the reader's knowledge value; meant for publication. -->
@@ -17,6 +17,7 @@ cover_source: "<Optional: image source description, e.g. Bing image of the day �
 <!--   the author's value comes from selection + organization + clarity (the reader "saves time, catches the point, understands it"), not from opinion. -->
 <!-- Guiding principle: curate and explain, do not argue/evaluate. What the author weaves in is "clarification" (sources agree/conflict here, what this number means, this is not verified yet), not "opinion/argument". -->
 <!-- Style lineage shared with lucas-paper-blog (accessible / explains the deep plainly / industry resonance / interactive tone); the content object is a "report". The fact layer stays faithful to the report; carry (uncertain) through. -->
+<!-- Personal-IP practices: real-screenshot cover / everyday entry point / writer went and did it / chat-like delivery (NO "first / second / in summary" report-speak) / real community feedback as evidence. These shape the blog layer only. -->
 <!-- Three bans (hard rules): no "my take / what I think" section, no "timeline" section (fold into a sentence of prose or drop it), no detached labels like "cool down / things to note". -->
 <!-- Structure: how sections split serves "explaining it clearly" — a continuous narrative, or by viewpoint (official/media/community), or by content theme; pick whichever explains best. When one side has several naturally parallel points, use a bulleted list (author's voice, no source-label prefix). -->
 <!-- Author clarifications go inline at key points, never in a dedicated section; the closure opens with a transition that carries the previous text forward / calls back to the hook, as the natural landing point of "explaining clearly". -->
@@ -24,7 +25,7 @@ cover_source: "<Optional: image source description, e.g. Bing image of the day �
 <!-- End with "References" (for verification), not "Key sources" (argument evidence). -->
 <!-- No hard line breaks inside paragraphs: body text and list items go on one line each, paragraphs separated by blank lines (per CLAUDE.md). -->
 
-![Mood image](imgs/cover.jpg)
+![Cover image](imgs/cover.jpg)
 
 <!-- 💡 One-sentence summary (TL;DR): after the mood image and before the intro, a blockquote giving "the picture after explaining it" so the reader can decide at a glance whether to keep reading; do not repeat it in the ending -->
 > 💡 **In one sentence**: <1-2 sentences — what the report is about, and the picture once it is explained (what holds up / what is disputed / what it means for the reader)>
@@ -32,7 +33,8 @@ cover_source: "<Optional: image source description, e.g. Bing image of the day �
 ## Intro: pull the reader in
 
 <!-- 2-3 short paragraphs, roughly 200-400 characters. Open with a question of your own / a half-joking gripe / a pain point that hits a concern, so the target reader's current headache is "played out" as a lived experience, then lead naturally into the report's core. -->
-<!-- Avoid opening with a pile of report titles and jargon. Break the ice with a relevant concern + a question to yourself. -->
+<!-- Avoid opening with a pile of report titles and jargon. Break the ice with a relevant concern + a question to yourself. Keep the voice chat-like (a friend showing you what they found); no "first / second / in summary" report-speak. -->
+<!-- If the report supports it, sketch the "what I did → what I saw" hands-on spine here and carry it through the body; never invent a hands-on process the report lacks. -->
 
 <!-- Resource block: after the intro and before the body, a blockquote with links to the key first-hand sources — external links only, no local report paths (see §Output decoupling). -->
 <!-- One per line, markdown links [display text](URL), with the source name as display text. If the report has no public URL, list only the external sources; don't pad it and don't leave a "to be added" stub. -->
@@ -63,6 +65,10 @@ cover_source: "<Optional: image source description, e.g. Bing image of the day �
 
 ![Key data chart](imgs/figX_xxx.png)
 *Caption: one plain-language sentence telling the reader what this chart shows and what to look at (the report's data charts are copied into the post's imgs; they are the fact layer, so embed them where they help)*
+
+<!-- Community reaction evidence: if the report preserved a comment screenshot / post screenshot, place it beside the quoted comment below (blur avatars/IDs if needed); if upstream did not preserve it, keep the comment as text and flag the missing image in delivery — never fabricate a screenshot. -->
+![Community reaction](imgs/figX_reaction.png)
+*Caption: <plain-language caption + source, e.g. "Figure: the most-replied comment under X's post, source: [link]">*
 
 ## <Closing section: put it plainly — a transition that carries the previous text forward / calls back to the hook; no labels like "my take" or "cool down">
 
@@ -113,6 +119,8 @@ cover_source: "<Optional: image source description, e.g. Bing image of the day �
 <!-- [ ] The report's images have been copied into the post's own imgs/, with no references to the original paths inside the report directory -->
 <!-- [ ] The title uses a report keyword + a single hook and does not cram in the long full title; subheads avoid "my take"/"timeline" style -->
 <!-- [ ] The intro enters through a domain concern / pain point, with a question or a bit of humour as an icebreaker; interactive in tone but restrained at serious points -->
+<!-- [ ] Anti-manual voice: no "first / second / in summary / to summarize" report-speak; chat-like transitions; hands-on spine where the report supports it; real community feedback kept as evidence rather than sanitized consensus -->
+<!-- [ ] Cover follows the priority: real report/process screenshot > Bing > picsum; source noted in cover_source; community reaction images embedded only when actually preserved upstream -->
 <!-- [ ] Every technical term gets a plain-language gloss at first occurrence; metrics come with a reading direction -->
 <!-- [ ] Every paragraph is ≤ 4-5 lines and long ones have been split; enumerations of ≥3 are list-ified; paragraphs are connected by transitions -->
 <!-- [ ] The one-sentence summary is up front (after the mood image) as the TL;DR, and is not repeated in the ending -->

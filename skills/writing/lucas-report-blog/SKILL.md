@@ -7,13 +7,15 @@ description: >-
   value is selection + organization + clarity, not argumentation. The guiding principle is curating
   and explaining: clarifications (sources agree/conflict, what a number means, what is unverified)
   are woven inline rather than taking an opinions section, the timeline is folded into the prose when
-  needed, the closure is a transition carrying the reader forward. The post is self-contained,
-  decoupled from the source report: no full report text embedded, resource blocks link externally
-  only, no local paths except imgs/, and it ends with "References" (for verification), not "Key
-  sources". Never fabricates; marks uncertain items. Use when the user mentions report to blog, blog
-  this report, turn this report into a post, or report explainer.
+  needed, the closure is a transition carrying the reader forward. Written as a real person who went
+  and looked themselves — a chat log, not a manual: cover with a real screenshot, everyday entry
+  points, the writer's own hands-on process, and actual community reactions as evidence. The post is
+  self-contained, decoupled from the source report: no full report text embedded, resource blocks
+  link externally only, no local paths except imgs/, and it ends with "References" (for verification),
+  not "Key sources". Never fabricates; marks uncertain items. Use when the user mentions report to
+  blog, blog this report, turn this report into a post, or report explainer.
 metadata:
-  version: "1.5.3"
+  version: "1.6.0"
   author: lucas
   user-invocable: "true"
   command_hint: "[report.md / report directory / pasted text]"
@@ -25,6 +27,8 @@ allowed-tools: Read Write Bash WebFetch
 **Core idea: everything in the post serves the reader's knowledge value — surface the information in the report that is valuable and that the reader actually cares about, and explain it so the reader finishes feeling "that saved me time, I caught the point, now I understand this." The author's value does not come from arguing a position; it comes from selection (picking what is high-value and matters to the reader) + organization (joining it into one clear picture) + clarity (why it matters, what it means for you). So the post curates and explains, it does not argue — the reader should feel that the author caught the value for them, not that the author is editorializing. The post is self-contained: once published it does not depend on the local report file.**
 
 Input is a report (`lucas-news-report`'s event reports, survey reports, research reports, industry analyses, …). Close the distance with **domain concerns** and **industry resonance**; keep the tone approachable with **self-questioning and light humour** (everyday analogies only to explain a specific concept). Deliver an accessible, publishable post whose paragraphs are short without losing substance. Stand on the **reader-value perspective**: the goal is for the reader to want to open it, finish it, carry away knowledge value and understand the matter — not to retell the report or to grade it academically.
+
+**Style standard — a real person's chat log, not a technical manual (personal-IP practices)**: the reference is not a particular author's voice but the transferable practices behind his 751 originals — ① **real-screenshot cover** (a screenshot from the actual process / result beats a designed marketing cover: it proves a person did the work); ② **everyday entry point** (a concrete pain point or a hot event, not a topic that only peers care about); ③ **writer went and did it** (buy / test / fall into the pit first, then share what was interesting or absurd — the writer's own hands-on process is the spine); ④ **chat-like delivery** (no "first / second / in summary" report voice; mixed long and short sentences, plain talk and light grumbles, like a friend showing you things one by one); ⑤ **lived social feedback** (real community comments and personal observations are often what spread most — keep them as evidence, not decoration). Apply these to the blog layer only; the fact layer stays faithful to the report.
 
 ## Division of labour with other skills in this ecosystem
 
@@ -77,9 +81,9 @@ locate → read → select → outline → write → polish → save
 
 1. **Locate the report**: parse `$ARGUMENTS`, `Read` the full report
 2. **Read it through + select**: extract six things — topic/background, core facts, key data/charts, the positions or reactions of each side, the report's own analysis/conclusions, caveats/uncertainties; **then select what is high-value and reader-relevant** — the report may be long with many modules, so the post presents only the parts the reader needs to know and actually cares about; there is no need to carry every module over. Build an image inventory and **copy** the images into the post's own `{slug}/imgs/`
-3. **Build the skeleton**: `Read` `assets/report-blog-template.md` and plan the sections against it. **Take "explain it + deliver value" as the organizing axis**: organize around **what the reader wants/needs to know** (not around the report's structure); how sections split is subordinate to explaining the matter (a continuous narrative or a viewpoint-based organization both work); **do not create** sections such as "my take" or "timeline" (see §Guiding principle); clarifications go inline at key points; the timeline is folded into a sentence of prose or dropped. Pick a lively title (report keyword + hook)
-4. **Write the post**: write section by section, paragraph by paragraph, following §Core guidelines — value-driven, accessible, explains the deep in plain terms, industry resonance, interactive tone, **author presence through clarification**, length, paragraph control
-5. **Polish the tone**: read the whole draft — cut officialese and filler paragraphs (every paragraph should add knowledge), add self-questioning and light humour (a garnish, not too dense), split long paragraphs, confirm every paragraph is ≤4-5 lines, confirm there is no "my take / timeline" section, confirm there are no local report paths, confirm the ending is "References"
+3. **Build the skeleton**: `Read` `assets/report-blog-template.md` and plan the sections against it. **Take "explain it + deliver value" as the organizing axis**: organize around **what the reader wants/needs to know** (not around the report's structure); how sections split is subordinate to explaining the matter (a continuous narrative or a viewpoint-based organization both work); **do not create** sections such as "my take" or "timeline" (see §Guiding principle); clarifications go inline at key points; the timeline is folded into a sentence of prose or dropped. Choose an **everyday entry point** and, where the report supports it, a **hands-on spine** (§Writer went and did it). Pick a lively title (report keyword + hook)
+4. **Write the post**: write section by section, paragraph by paragraph, following §Core guidelines — value-driven, accessible, explains the deep in plain terms, industry resonance, interactive tone, chat-like anti-manual voice, hands-on spine + real social feedback where supported, **author presence through clarification**, length, paragraph control
+5. **Polish the tone**: read the whole draft — cut officialese and filler paragraphs (every paragraph should add knowledge), **hunt down "first / second / in summary" report-speak and replace it with chat-like transitions**, add self-questioning and light humour (a garnish, not too dense), split long paragraphs, confirm every paragraph is ≤4-5 lines, confirm there is no "my take / timeline" section, confirm there are no local report paths, confirm the ending is "References"
 6. **Save**: write to `./outputs/lucas-report-blog/{slug}/{YYYYMMDDHHmmss}_{slug}.md` and **copy** the images to `{slug}/imgs/`; include frontmatter
 7. **Deliver**: path + title + one-line positioning; append the next-step handoff; **do not re-print the whole post inline**
 
@@ -119,9 +123,21 @@ First say **why the report is worth reading**, then the **core content**, and fi
 
 Open the intro with a domain pain point or a recent event related to the report's topic; everyday analogies are only for explaining concepts and never carry the resonance line; keep pain points specific to a direction / scenario / role.
 
-### Tone: self-questioning + light humour
+**Everyday entry point (don't have topic snobbery)**: the hook should be something a non-specialist actually meets — a concrete annoyance, a "what should I do about X" question, a recent event everyone has seen. A reportedly "basic" question that helps most readers beats a deep source-code analysis only peers applaud. The report's depth is still delivered in the body; only the *door* is easy to walk through.
+
+### Writer went and did it: the hands-on spine
+
+Where the report contains first-hand tests, measurements, screenshots, or the writer's own trials, make that the narrative spine: **what I did → what I saw → what was funny / absurd / unexpected → what it means**. Even when the report is second-hand, keep the writer visible as the person who went through the material ("I pulled the full thread and compared the numbers: …"). Never fabricate a hands-on process the report does not support — if the report has none, say "the report records …" and let the selection/clarification carry the author's presence instead.
+
+### Lived social feedback: keep real reactions, not sanitized consensus
+
+Community comments, personal emoticons and real-life observations are often the most-shared part of such posts. When the report carries community reactions, select 1–3 representative comments or reactions **verbatim or near-verbatim** (with source attribution and the report's credibility marking) and place them where they land hardest — a concrete complaint, a funny reply, a personal observation beats a paraphrased "users are divided". Keep the positive / neutral / negative distribution honest; do not cherry-pick only the extreme or the flattering. If the report has no community-reaction module, do not invent one.
+
+### Tone: self-questioning + light humour, written like a chat log
 
 Advance with "why is that? Because…"; use light humour at transitions to close the distance; boundary: stay restrained at serious points (numbers, unverified points, clarifications) — no jokes there.
+
+**Anti-manual voice (hard style rule)**: never write "first / second / in conclusion / to summarize" report-speak, and never present the post as a spec sheet. Write like a friend who went and tried something and is sending you voice messages: short sentences mixed with long ones, plain talk, an occasional grumble or self-deprecating aside. Section headings are topic phrases or questions, not "analysis / outlook / summary". The author's presence comes from *what I actually did and saw* (see §Writer went and did it) and inline clarifications — **not** from a "my take" section (that ban still holds).
 
 ### Author presence through clarification: weave clarifications in, do not create an opinion section
 
@@ -148,10 +164,13 @@ Target **2,000–4,500 characters**; every paragraph ≤4-5 lines; use subheads 
 
 Use easily recognized keywords (event name / product name / topic) and do not cram in the long full title; add a single hook; keep subheads (H2) clean and direct (a direct question or a topic phrase), **never "my take" or "timeline" style**, and no instructional parenthetical notes.
 
-### Images and visuals: one mood image + copy the report's own charts into imgs and embed where they help
+### Images and visuals: real screenshots first, decked-out stock art last
 
-- **One mood image (at the top)**: Bing image of the day (degrade to picsum.photos if unavailable), at the very start of the body after the H1, no caption; **embed it in the body directly via the external URL** (also download a copy to `imgs/cover.<ext>` as a backup), with frontmatter `cover` holding the **external URL**, `cover_backup` the local backup, and `cover_source` a source description (`Bing image of the day · <copyright>` or `picsum · seed=<slug>`)
-- **Copy the report's own images into the post's imgs and embed them where they help**: the report's data charts / key screenshots are the fact layer — **copy them into the post's own `imgs/`** (use `imgs/xxx.png`) and embed them in the body with a plain-language caption. Never write a bare text path, and never reference the original path inside the report directory (see §Output decoupling)
+Mainstream practice has shown that a **real screenshot from the process / result** (a product UI, a chat screenshot, a captured output) works better than a designed marketing cover: it signals a real person did the work, not a content mill. Rule: **cover priority = a genuine screenshot available in the report → a real screenshot from the writer's own process → Bing image of the day → picsum.photos**.
+
+- **Cover (at the top)**: at the very start of the body after the H1, no caption; **embed it in the body directly via the external URL** (also download a copy to `imgs/cover.<ext>` as a backup), with frontmatter `cover` holding the **external URL**, `cover_backup` the local backup, and `cover_source` a source description (`report screenshot · <source>` / `Bing image of the day · <copyright>` / `picsum · seed=<slug>`). A real screenshot needs a factual source note, not an invented one
+- **Copy the report's own images into the post's imgs and embed them where they help**: the report's data charts / key screenshots / community reaction screenshots are the fact layer — **copy them into the post's own `imgs/`** (use `imgs/xxx.png`) and embed them in the body with a plain-language caption. Never write a bare text path, and never reference the original path inside the report directory (see §Output decoupling)
+- **Social-reaction images are evidence, not decoration**: when the report's community module preserved a high-upvote comment screenshot / post screenshot, embed it beside the corresponding quoted comment (blur avatars / IDs if the report has not already done so). If upstream did not preserve such images, write the comment as text and flag the missing image once in delivery — do not fabricate a screenshot
 - **Emoji in moderation**: semantic emoji on H2s, relevant emoji on list keywords; none at serious points (numbers, caveats)
 
 ### Resource block: give References (external links) up front

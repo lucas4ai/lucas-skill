@@ -4,13 +4,14 @@ description: >-
   Runs deep multi-platform research on a news story or hot event and produces a complete event
   report: first verify the event actually exists (confirm with the user when there is no coverage,
   the reference is ambiguous, or it smells like a rumor), then gather platform reactions (official
-  statements and replies, authoritative media coverage, social platforms and user comments), and
-  integrate them into a full report with a timeline and modular analysis; optionally append a lay
-  blog version. Never fabricates unverified content, separates facts from assessment, grades
-  sources, marks uncertain items. Use when the user mentions news dive, event report, news research,
-  what happened with X, dig into this news story.
+  statements and replies, authoritative media coverage, social platforms and user comments) —
+  preserving verbatim community comments and their screenshots as evidence — and integrate them
+  into a full report with a timeline and modular analysis; optionally append a lay blog version.
+  Never fabricates unverified content, separates facts from assessment, grades sources, marks
+  uncertain items. Use when the user mentions news dive, event report, news research, what happened
+  with X, dig into this news story.
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
   author: lucas
   user-invocable: true
   command_hint: "[news event / topic / keyword / link]"
@@ -104,6 +105,7 @@ Collection rules:
 
 - **Official messaging vs. facts**: record them separately. What the official side "says" is its line; "what actually happened" follows first-hand / authoritative sources — when they conflict, list both in the report with credibility marks
 - **User reactions need a distribution**: do not just pick the most praised / most damning; give the positive / neutral / negative split plus representative views, avoiding over-generalization
+- **Preserve verbatim community comments (hard rule — the downstream blog needs them)**: in the reactions module, record **1–3 representative comments verbatim** (or near-verbatim with quotes marked) with platform, engagement rough level and source link. This is not decoration: these lived, personal reactions are often what readers care about most, and `lucas-report-blog` uses them as the "lived social feedback" layer. Do not flatten them into "users are divided"
 - **Official replies need provenance**: cite official statements with a clickable source where possible (notice link / Weibo link / screenshot caption), so the reader can trace them
 - **Trim platform coverage to the event**: technical events lean on HN / Reddit / V2EX / Zhihu; consumer events on Xiaohongshu / e-commerce / app stores; policy events on authoritative media / official channels — you need not sweep every platform, but state in the report "which were swept, which were not, and why"
 
@@ -115,7 +117,7 @@ A text-only report reads dry, and official screenshots / data charts are themsel
   - 📋 **Official screenshots**: notices, statements, apology letters, launch-event slides (proof that "the official side really said this")
   - 📊 **Data charts**: rating distributions, performance comparisons, sentiment trends (make numbers visual)
   - 🖼️ **Event / product photos**: the scene, the product UI, launch-event photos (let the reader "see" the event)
-  - 💬 **High-upvote social reactions**: screenshots of top comments / posts (as evidence of a slice of opinion; **blur avatars/IDs to protect privacy**)
+  - 💬 **High-upvote social reactions**: screenshots of top comments / posts (as evidence of a slice of opinion; **blur avatars/IDs to protect privacy**). **Treat these as required, not optional**: text-only reaction summaries leave the downstream blog with no image material — if the platform allows a screenshot, save it to `imgs/` alongside its verbatim quote. Record a one-line reason in the report when a platform could not be screenshotted ( login wall / no accessible image URL ) so the gap is explainable rather than silent
 - **How to get them**: watch for image URLs in WebFetch output; to extract every image on a page, scan addresses with `curl -sL "<url>" | grep -oiP '<img[^>]+src="\K[^"]+"'`, then download the relevant ones to `imgs/` with `curl -L -o imgs/<descriptive-name>.<ext> "<img-url>"`
 - **Embedding rules**: give every image a **factual caption** ("Figure: screenshot of X's official notice, source: [link] / [#]"), cross-referenced with the source index; **only download image URLs that really exist on the page, never invent an image address**; if a section has no usable image, leave the text alone rather than forcing one
 - **Cover image**: place one mood image after the report title (at the start of the blog body) — prefer the most representative photo / screenshot from collection; when none fits, use picsum.photos (`seed=<slug>-<timestamp>`, different every time): `curl -L -o imgs/cover.jpg "https://picsum.photos/seed/<slug>-<timestamp>/1200/600"`
@@ -163,6 +165,7 @@ The full report reads official and dense, suited to archiving and decisions; to 
 - **Trigger**: write it only when the user asks for "a blog version / WeChat post version / lay version / something I can publish"; by default deliver only the full report
 - **Keep the fact layer, change the expression layer**: the blog version's facts must match the full report (popularity is no license to fabricate or exaggerate); only the voice and structure change; keep `(uncertain)` marks
 - **Follow `assets/blog-post-template.md`**: mood image + one-line takeaway + relatable lede + the event in plain words + how each side sees it (lightweight) + simplified timeline + my read + a cool-down; for tone, borrow `lucas-paper-blog`'s popular / interactive / author-present style (the content object is an event, not a paper)
+- **Carry the community material into the blog version**: paste the verbatim comments recorded in the report and embed the saved reaction screenshots (blurred) beside them. Never throw away the reactions at the blog stage — the point of preserving them during collection is that the publishable version can show real people reacting, not just a summarized consensus. If a report predates this rule and lacks such material, say so once in delivery instead of inventing comments or screenshots
 
 ---
 
@@ -186,8 +189,8 @@ The full report reads official and dense, suited to archiving and decisions; to 
 
 After the full report is written — ordered by how often they apply:
 
-- **(if not yet produced) blog version**: when the report reads too official and needs to go out to a general audience, append a popular blog version based on it (publishable on WeChat Official Account / blog)
-- **`/lucas`**: retrospect the problems this research surfaced in the skill (verification judgment, platform coverage, source grading, quality of module analysis)
+- **(if not yet produced) blog version**: when the report reads too official and needs to go out to a general audience, append a popular blog version based on it (publishable on WeChat Official Account / blog); for the blog's writing layer, hand off to `lucas-report-blog` (personal-IP practices: real-screenshot cover, everyday entry point, hands-on spine, chat-like delivery, real community feedback as evidence)
+- **`/lucas`**: retrospect the problems this research surfaced in the skill (verification judgment, platform coverage, source grading, quality of module analysis, whether community comments and screenshots were preserved)
 - **`/lucas-paper-search`**: if the event involves academic / technical papers, search related papers for corroboration along the way (e.g. the technical report of an AI product)
 
 > Example wording: after the path + key points, add "if you want this on a WeChat Official Account, I can turn this report into a popular blog version; and if anything in this research fell short, `/lucas` can retrospect it."
