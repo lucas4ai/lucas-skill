@@ -1,0 +1,44 @@
+{
+  "$schema": "handoff contract between lucas-news-report@2.0.0 and lucas-report-blog",
+  "evidence.json": {
+    "event": "<full canonical event name>",
+    "slug": "<kebab-case slug>",
+    "report_file": "<report markdown filename only, no directory path>",
+    "generated_at": "<YYYY-MM-DD HH:MM:SS>",
+    "generator": "lucas-news-report@2.0.0",
+    "verification": {
+      "really_exists": "yes | no | partially",
+      "first_appearance": "<time / first source>",
+      "disambiguation": "<chosen event or n/a>",
+      "debunking_status": "not debunked | authoritatively debunked | unverified / suspected rumor"
+    },
+    "platforms": {
+      "swept": ["official", "authoritative media", "social platforms", "user reviews", "vertical and professional"],
+      "not_swept": ["<channel: reason>"]
+    },
+    "sources": [
+      {"id": 1, "name": "<source name>", "original_url": "https://<first/original publication>", "url": "https://...", "grade": "first-hand | authoritative media | vertical media | KOL | ordinary user | marketing / anonymous", "content": "<one-line>"}
+    ],
+    "key_claims": [
+      {"claim": "<load-bearing claim / exact quote>", "original_url": "https://...", "source_id": 1, "screenshot": "imgs/evidence-<short-name>.png | null", "captured_at": "<YYYY-MM-DD HH:MM:SS>"}
+    ],
+    "uncertain_items": ["<gap / uncertainty / conflict>"],
+    "verbatim_comments": [
+      {"quote": "<verbatim or near-verbatim, quotes marked>", "platform": "<platform>", "engagement": "<rough level>", "source_url": "https://...", "anonymized": true, "publishable": true, "screenshot": "imgs/<name>.png | null", "unavailable_reason": "<login wall / no accessible image URL / null>"}
+    ],
+    "cover": {"external_url": "https://... | null", "local_file": "imgs/cover.jpg", "is_scene_photo": true, "source": "<description>"}
+  },
+  "imgs/manifest.json": {
+    "images": [
+      {"file": "imgs/<name>.png", "source_url": "https://...", "caption": "<factual caption>", "quote": "<exact key line shown, or null>", "captured_at": "<YYYY-MM-DD HH:MM:SS>", "sha256": "<hex>", "type": "official | chart | event_photo | reaction | evidence | cover", "anonymized": true, "publishable": true, "is_scene_photo": true, "external_url": "https://... | null"}
+    ]
+  },
+  "rules": [
+    "trace quoted claims to the original / first publication (original_url), not a copy; attach key_claims[].screenshot and embed it beside the claim in the report",
+    "evidence screenshots must keep the key line legible plus publisher/account, timestamp and heading context; crop only to frame evidence, never retouch text; blur avatars/IDs only on personal/social screenshots",
+    "verbatim_comments must contain 1-3 entries and match the report's reactions module exactly",
+    "reaction screenshots must have anonymized=true and publishable=true to be reused in the blog; otherwise the blog keeps the text quote and reports the gap once",
+    "cover.external_url must be a real http(s) image URL (e.g. picsum URL when no scene photo exists); never fabricate one",
+    "is_scene_photo=false means a placeholder mood image and must not be captioned as an on-site photo"
+  ]
+}

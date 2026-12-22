@@ -5,14 +5,14 @@ subject: [<topic tags>]
 time_range: "<event start-end time, or N/A>"
 platforms: [official, authoritative media, social platforms, user reviews, vertical and professional]   # channels actually swept
 generated_at: "<YYYY-MM-DD HH:MM:SS>"
-generator: "lucas-news-report@1.2.1"
+generator: "lucas-news-report@2.0.0"
 uncertain_count: <N>
 ---
 
 # Event report: <event short name>
 
 ![Event image](imgs/cover.jpg)
-<!-- Cover: prefer the most representative photo / screenshot from collection; when none fits, picsum.photos (seed=slug-timestamp) -->
+<!-- Cover: prefer the most representative real photo / screenshot from collection, marked is_scene_photo: true in imgs/manifest.json; when none fits, picsum.photos (seed=slug-timestamp) with caption and manifest marked is_scene_photo: false so it is never mistaken for an on-site image; record the external cover_url in imgs/manifest.json -->
 
 > One-line overview: <1-2 sentences — what happened, current state, the single most important uncertainty / controversy>
 
@@ -32,7 +32,7 @@ uncertain_count: <N>
 ## 2. Background and core facts
 
 State objectively what happened, with each fact pointing at a source; mark anything unclear as `(uncertain)`.
-<!-- If on-scene / product screenshots or data charts exist, embed them here for visual immediacy; give each a factual caption + source; do not force an image where none fits -->
+<!-- If on-scene / product screenshots, original post/notice screenshots or data charts exist, embed them right next to the load-bearing claim; give each a factual caption + original source link [#], and record exact quote + captured_at + sha256 in imgs/manifest.json; do not force an image where none fits -->
 
 **Write 2-4 coherent paragraphs** (professional-reporter lede + body), weaving the 5W1H naturally into the narrative — not a Who:/What:/When: questionnaire; key facts carry source numbers (citing the source index `[#]`), and speculative content carries an "Assessment:" prefix.
 
@@ -64,7 +64,7 @@ Below the table / chart, add a **reading of the logic of events** (3-5 sentences
 Open each subsection with one sentence on that side's position / leaning, then weave representative views into a narrative with comparisons and tension (with attribution and credibility) — e.g. "the official side says X [1], media verification puts it at Y [2], and hands-on user tests land closer to Z [3]"; use a list only for genuinely parallel points (controversy focal points, clustered complaints), not one bullet per source.
 
 ### 4.1 Official (messaging + replies)
-<!-- If official notice / statement / launch-event slide screenshots exist, embed them here (with factual caption + source) -->
+<!-- If official notice / statement / launch-event slide screenshots exist, embed them right next to the quoted wording (with factual caption + original source link [#]) -->
 - Messaging: <how it was packaged, which talking points were fronted, which channels it was pushed through>
 - Official replies: <statements / apologies / remediation commitments, with links>
 - Shifts in the official line: <whether statements stayed consistent over time>
@@ -76,7 +76,7 @@ Open each subsection with one sentence on that side's position / leaning, then w
 ### 4.3 Social platforms / communities (user reactions)
 - Sentiment distribution: <rough positive/neutral/negative proportions and a sense of sample size>
 - Controversy focal points: <what people are arguing about>
-- Representative views: <1-2 high-upvote quotes per side, with attribution>
+- Representative views: <1-3 verbatim comments with platform, engagement rough level, source link, anonymized / publishable flags, matching evidence.json>
 
 ### 4.4 User reviews (real users)
 - Rating / feedback distribution: <ratings, typical praise / complaints>
@@ -114,9 +114,9 @@ Honestly list what was unclear, unverified, or in conflict between sources — a
 
 Grade per the table in `references/platforms.md`. Numbers serve the `[#]` citations in the body.
 
-| # | Source | Type / grade | Link | One-line content |
+| # | Source | Type / grade | Original source link | One-line content |
 |---|------|----------|------|-----------|
-| 1 | <source name> | First-hand / official | <url> | <> |
+| 1 | <source name> | First-hand / official | <original_url> | <> |
 | 2 | <source name> | Authoritative media | <url> | <> |
 | 3 | <source name> | Community / KOL | <url> | <> |
 
@@ -137,7 +137,11 @@ Grade per the table in `references/platforms.md`. Numbers serve the `[#]` citati
 <!-- [ ] Timeline nodes carry meaning / impact and sources, turning points marked explicitly; the reading explains the logic of events (triggers / phases / what to watch next), not empty summary -->
 <!-- [ ] Information gaps and uncertain items rounded up -->
 <!-- [ ] Source index carries credibility grading -->
-<!-- [ ] Key images collected and embedded (official screenshots / data charts / event photos) with factual captions; no forced images in image-less sections; cover image in place -->
+<!-- [ ] Evidence-first: every load-bearing claim carries its original/first-publication link; key screenshots embedded beside the claim with exact quote + captured_at + sha256 in imgs/manifest.json, original text never retouched -->
+<!-- [ ] Evidence pack written: evidence.json (with sources[].original_url + key_claims) + imgs/manifest.json -->
+<!-- [ ] Verbatim comments 1-3 recorded identically in §4.3 and evidence.json; reaction screenshots saved with blurred avatars/IDs unless publishable=false, with a one-line reason when unavailable -->
+<!-- [ ] Retrieval blocker reported honestly if WebSearch/WebFetch unavailable (no unchecked guesses); image extraction used portable Python, not GNU grep -P -->
+<!-- [ ] No blog version written here; blog conversion handed off to lucas-report-blog with the report directory + evidence pack -->
 <!-- [ ] One paragraph per line (no mid-sentence folding); three or more parallel points turned into lists -->
 <!-- [ ] frontmatter complete -->
 <!-- [ ] No disclaimer / special-note tail at the end ("views are for reference only, feedback welcome" etc.); the source boundary is carried by the source index -->

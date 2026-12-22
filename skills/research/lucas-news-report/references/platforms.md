@@ -76,7 +76,7 @@ Collect how industry insiders / analysts / professional reviewers see it.
 
 ## Image collection (common to all channels)
 
-While collecting text from any channel class, **watch for key downloadable images at the same time** — a text-only report reads dry, and official screenshots / data charts are themselves evidence:
+While collecting text from any channel class, **watch for key downloadable images at the same time** — a text-only report reads dry, and original-source / key-information screenshots are themselves evidence:
 
 | Channel | Priority image types |
 |------|-------------|
@@ -89,11 +89,12 @@ While collecting text from any channel class, **watch for key downloadable image
 **How to get them**:
 
 - Note image URLs appearing in WebFetch output and download the relevant ones with `curl -L -o imgs/<descriptive-name>.<ext> "<img-url>"`
-- To extract every image address on a page: `curl -sL "<page-url>" | grep -oiP '<img[^>]+src="\K[^"]+"'`, then filter by hand
+- To extract every image address on a page, use a portable Python snippet (`urllib.request` + `re.findall(r'<img[^>]+src=["\']([^"\']+)', html)`); avoid GNU-only `grep -P` on Windows
+- **Preserve original provenance**: for key claims, record the first/original publication URL (not a repost), and if the decisive wording sits in an image, a paywalled page, a short-lived post or a social comment, save `imgs/evidence-<short-name>.<ext>` with the key line legible plus publisher/account, timestamp and heading context; crop only to frame the evidence, never retouch the text; record `source_url`, `captured_at`, exact `quote` and `sha256` in `imgs/manifest.json`, and embed beside the claim
 - **Only download image URLs that really exist on the page, never invent an image address**
-- Mind privacy for social screenshots: blur personal avatars and user IDs before embedding, or quote the text without embedding an image
+- Mind privacy for social screenshots: blur personal avatars and user IDs before embedding (never the evidence text), or quote the text without embedding an image
 
-**Embedding rules**: give every image a **factual caption** ("Figure: screenshot of X's official notice, source: [link] / [#]"), cross-referenced with the text source index; if a section has no usable image, leave the text alone rather than forcing one.
+**Embedding rules**: give every image a **factual caption** ("Figure: screenshot of X's official notice, source: [original link] / [#]"), cross-referenced with the text source index; place key-evidence screenshots right next to the claim they prove; if a section has no usable image, leave the text alone rather than forcing one.
 
 ## Trimming platforms by event type
 

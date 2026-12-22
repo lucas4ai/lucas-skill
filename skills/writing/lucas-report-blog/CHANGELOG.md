@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.1.0] - 2026-12-22
+
+### Changed
+- **Personal read throughout, not only at the end**: after key descriptions (core facts, numbers, official lines, turning points, community reactions), add 1–3 sentences of grounded author take right there in a conversational, partly colloquial voice; keep one short bottom-line view near the end as well. Every take stays anchored to report facts, marks speculation `(speculation)`, and never prescribes what the reader should do.
+- `SKILL.md` (description, guiding principle, workflow, style, closure), `assets/report-blog-template.md` and self-check list aligned.
+
+## [3.0.0] - 2026-12-22
+
+### Added
+- **Grounded personal read**: the blog now states the author's own view on the event (1–3 paragraphs of real judgment, plus a dedicated short personal-read passage near the end), in a conversational, partly colloquial voice (e.g. "说白了…", "我反正是有点没看懂…", "这波我更倾向于…"); every judgment stays anchored to report facts/quotes/screenshots, speculation is marked `(speculation)`, and readers are never told what to do.
+
+### Changed
+- **MAJOR stance update**: retired the "curate and explain, do not argue" ban on personal opinion (v1.3.0–v2.0.0). Guiding principle is now "curate, explain, and offer a grounded personal read"; the "no my-take section" ban is gone while the "no timeline section", "no detached cool-down label", "References" ending, and output-decoupling rules remain.
+- Updated `SKILL.md`, description, main workflow, style rules, `assets/report-blog-template.md` and self-check list to match.
+
+## [2.0.0] - 2026-12-22
+
+### Added
+- **Handoff check** for reports from `lucas-news-report@2.0.0+`: consumes `evidence.json` and `imgs/manifest.json` (schema at `skills/research/lucas-news-report/assets/evidence.schema.json`) as the single source of truth for 1–3 verbatim comments, `sources[].original_url` + `key_claims` with key-information screenshots embedded beside the claim, source grades, uncertain items, swept/not-swept platforms, cover `external_url` + `is_scene_photo`, and `anonymized` / `publishable` image flags; reports any gap once in delivery without fabricating.
+
+### Changed
+- **MAJOR: sole blog conversion path for news reports** — `lucas-news-report` removed its built-in blog version and template, so the conflicting "What do I make of it?" + "Timeline" stance is gone; this skill owns the blog conversion standard (later updated to v3.0.0 to allow a grounded personal read).
+- Template self-check updated for evidence-pack cover URL, placeholder labeling, and privacy flags.
+
 ## [1.6.0] - 2026-12-15
 
 ### Added

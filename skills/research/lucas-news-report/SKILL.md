@@ -5,13 +5,11 @@ description: >-
   report: first verify the event actually exists (confirm with the user when there is no coverage,
   the reference is ambiguous, or it smells like a rumor), then gather platform reactions (official
   statements and replies, authoritative media coverage, social platforms and user comments) —
-  preserving verbatim community comments and their screenshots as evidence — and integrate them
-  into a full report with a timeline and modular analysis; optionally append a lay blog version.
-  Never fabricates unverified content, separates facts from assessment, grades sources, marks
+  preserving verbatim community comments, original source provenance, and key-information screenshots as evidence — and integrate them into a full report with a timeline and modular analysis plus a structured evidence pack for `lucas-report-blog`. Never fabricates unverified content, separates facts from assessment, grades sources, marks
   uncertain items. Use when the user mentions news dive, event report, news research, what happened
   with X, dig into this news story.
 metadata:
-  version: "1.3.0"
+  version: "2.0.0"
   author: lucas
   user-invocable: true
   command_hint: "[news event / topic / keyword / link]"
@@ -22,7 +20,7 @@ allowed-tools: Read Write Bash WebSearch WebFetch
 
 **Core idea: the value of researching an event lies in laying out the whole story, who stands where, and the credible evidence — but only if the event is real and you picked the right one. Wrapping vague information in a detailed report is worse than not writing one.**
 
-Take the event / topic / keyword / link the user describes, **verify the news actually exists and disambiguate it** (stop and confirm with the user when it cannot be located or is untrue), then **collect reactions across platforms** (official statements and replies, authoritative media, social platforms and user comments) and integrate them into a full event report with a **timeline + modular analysis**. The full report reads official, so for publishing you can **append a lay blog version**. Stay in the **reader's shoes**: someone who never followed the story should finish it knowing "what happened, how each side sees it, how reliable this is" — not a pile of links or a side taken.
+Take the event / topic / keyword / link the user describes, **verify the news actually exists and disambiguate it** (stop and confirm with the user when it cannot be located or is untrue), then **collect reactions across platforms** (official statements and replies, authoritative media, social platforms and user comments) and integrate them into a full event report with a **timeline + modular analysis**, plus a structured **evidence pack** for downstream publishing. Stay in the **reader's shoes**: someone who never followed the story should finish it knowing "what happened, how each side sees it, how reliable this is" — not a pile of links or a side taken. This skill stops at the report and evidence pack; **all blog versions are written by `lucas-report-blog`** (one blog path, one stance, no competing templates).
 
 ## Division of labor with other skills in this workspace
 
@@ -34,7 +32,7 @@ Take the event / topic / keyword / link the user describes, **verify the news ac
 | Turning a paper into a lay science blog post | `lucas-paper-blog` |
 | Retrospecting skill problems surfaced in this session | `lucas` |
 
-**Boundary with `lucas-paper-blog`**: `lucas-paper-blog` turns an "academic paper" into a blog post; this skill's blog version popularizes a "news story / event" — different content objects, neither replaces the other.
+**Boundary with `lucas-report-blog` and `lucas-paper-blog`**: this skill produces **only** the verified full event report + evidence pack. When the user wants a publishable blog version of the report, hand the report directory (including `evidence.json` and `imgs/manifest.json`) to `lucas-report-blog` — it owns the blog stance, structure, and frontmatter contract. `lucas-paper-blog` handles academic papers, not events.
 
 ---
 
@@ -62,7 +60,7 @@ Parse the event description from `$ARGUMENTS` and the context (event name / subj
 ## Main flow
 
 ```
-intake → verify (confirmation gates) → multi-platform collection → integrate & analyze → full report → (optional) blog version → save
+intake → verify (confirmation gates) → multi-platform collection → integrate & analyze → full report + evidence pack → save → (on request) hand off to lucas-report-blog
 ```
 
 1. **intake**: parse the event description and derive search keywords (Chinese and English, subject names, time window). Ask once when there is no information at all (the only follow-up that is not a confirmation gate)
@@ -70,12 +68,16 @@ intake → verify (confirmation gates) → multi-platform collection → integra
 3. **multi-platform collection**: `Read` `references/platforms.md` and search across the five channel classes "official / authoritative media / social platforms / user reviews / vertical and professional", collecting messaging, user reactions, and official replies
 4. **integrate & analyze**: fix the narrative spine first (how to tell this event clearly overall — see §Coherence), then gather material module by module (background / facts / timeline / reactions / impact / controversy / information gaps)
 5. **full report**: `Read` `assets/report-template.md` and write against the template structure — the modules are a retrieval skeleton, so weave the prose into a coherent narrative per §Coherence, then write it to disk
-6. **(optional) blog version**: when the user asks for "a blog version / WeChat post version / lay version", `Read` `assets/blog-post-template.md` and rewrite the full report into a popular, publishable blog post
-7. **save**: write the report to `./outputs/lucas-news-report/{slug}/{YYYYMMDDHHmmss}_{slug}.md` (the blog version goes in the same folder with a `_blog` suffix); deliver the path + one or two key points + follow-up handoffs; **never paste the full report inline again**
+6. **evidence pack**: write `evidence.json` (verified facts with source grade, 1–3 verbatim comments with platform/engagement/source link, swept/not-swept platforms, uncertain items, cover metadata) and `imgs/manifest.json` (one entry per image with source URL, caption, sha256, and `privacy: {anonymized, publishable}`). This is the single handoff contract to `lucas-report-blog`; do not rely on prose-only handoff
+7. **save**: write the report to `./outputs/lucas-news-report/{slug}/{YYYYMMDDHHmmss}_{slug}.md` alongside `evidence.json` and `imgs/manifest.json`; deliver the path + one or two key points + follow-up handoffs; **never paste the full report inline again**
+
+**Evidence-first rule (persuasion over paraphrase)**: reporting a claim without its original source or a screenshot of the key line weakens the report. For every load-bearing claim — official wording, a key number, a date, a user reaction — preserve the **original source link** (trace quoted claims to the first/original publication, not a copy) and, when the key text is an image, a paywalled page, a short-lived post, or a social comment, **keep the original screenshot with the key line legible** (crop only to frame the evidence plus publisher/account, timestamp and heading context, never alter the text) and embed it next to the claim with a factual caption linking the source index. Screenshots are the proof, not decoration; use the original URL + screenshot together wherever possible.
 
 ---
 
 ## Verification guardrails (core)
+
+**Tool fallback rule**: this skill depends on `WebSearch` / `WebFetch`. If neither is available (e.g. no search/fetch provider configured), **state the retrieval blocker explicitly, tell the user what could not be verified, and stop before writing a full report** — do not fill the gap with unchecked guesses. Any `curl`-based image extraction must use a portable Python snippet, not GNU-only `grep -P`.
 
 News research goes wrong most easily at the source: researching something that never happened, researching the wrong one of two same-name events, or treating marketing-account hype as real news and digging deeper. Hence two confirmation gates — **insufficient information means stop, ambiguity means ask, suspected rumor means flag**.
 
@@ -85,7 +87,7 @@ News research goes wrong most easily at the source: researching something that n
 
 **Suspected-rumor flag**: if the event appears only in marketing accounts / anonymous messages, or has already been authoritatively debunked, **do not dig into it as established fact** — mark clearly "this claim is currently unverified / has been debunked" and confirm with the user whether to continue on an "unverified" basis or abort.
 
-> Once past both gates, **do not ask question-by-question afterwards**; a conflict between individual sources is simply listed side by side in the report with its credibility marked.
+> Once past both gates, **do not ask question-by-question afterwards**; a conflict between individual sources is simply listed side by side in the report with its credibility marked, and any new debunking / conflict found during collection is written back into §1 Event verification and `evidence.json`.
 
 ---
 
@@ -106,7 +108,7 @@ Collection rules:
 - **Official messaging vs. facts**: record them separately. What the official side "says" is its line; "what actually happened" follows first-hand / authoritative sources — when they conflict, list both in the report with credibility marks
 - **User reactions need a distribution**: do not just pick the most praised / most damning; give the positive / neutral / negative split plus representative views, avoiding over-generalization
 - **Preserve verbatim community comments (hard rule — the downstream blog needs them)**: in the reactions module, record **1–3 representative comments verbatim** (or near-verbatim with quotes marked) with platform, engagement rough level and source link. This is not decoration: these lived, personal reactions are often what readers care about most, and `lucas-report-blog` uses them as the "lived social feedback" layer. Do not flatten them into "users are divided"
-- **Official replies need provenance**: cite official statements with a clickable source where possible (notice link / Weibo link / screenshot caption), so the reader can trace them
+- **Official replies need provenance**: cite official statements with a clickable source where possible (notice link / Weibo link / screenshot caption), so the reader can trace them; when the original notice is an image or the statement may be edited/deleted, save the original screenshot and embed it with a factual caption next to the quoted line
 - **Trim platform coverage to the event**: technical events lean on HN / Reddit / V2EX / Zhihu; consumer events on Xiaohongshu / e-commerce / app stores; policy events on authoritative media / official channels — you need not sweep every platform, but state in the report "which were swept, which were not, and why"
 
 ### Image collection (parallel to text, so the report "shows the evidence")
@@ -117,10 +119,11 @@ A text-only report reads dry, and official screenshots / data charts are themsel
   - 📋 **Official screenshots**: notices, statements, apology letters, launch-event slides (proof that "the official side really said this")
   - 📊 **Data charts**: rating distributions, performance comparisons, sentiment trends (make numbers visual)
   - 🖼️ **Event / product photos**: the scene, the product UI, launch-event photos (let the reader "see" the event)
-  - 💬 **High-upvote social reactions**: screenshots of top comments / posts (as evidence of a slice of opinion; **blur avatars/IDs to protect privacy**). **Treat these as required, not optional**: text-only reaction summaries leave the downstream blog with no image material — if the platform allows a screenshot, save it to `imgs/` alongside its verbatim quote. Record a one-line reason in the report when a platform could not be screenshotted ( login wall / no accessible image URL ) so the gap is explainable rather than silent
-- **How to get them**: watch for image URLs in WebFetch output; to extract every image on a page, scan addresses with `curl -sL "<url>" | grep -oiP '<img[^>]+src="\K[^"]+"'`, then download the relevant ones to `imgs/` with `curl -L -o imgs/<descriptive-name>.<ext> "<img-url>"`
-- **Embedding rules**: give every image a **factual caption** ("Figure: screenshot of X's official notice, source: [link] / [#]"), cross-referenced with the source index; **only download image URLs that really exist on the page, never invent an image address**; if a section has no usable image, leave the text alone rather than forcing one
-- **Cover image**: place one mood image after the report title (at the start of the blog body) — prefer the most representative photo / screenshot from collection; when none fits, use picsum.photos (`seed=<slug>-<timestamp>`, different every time): `curl -L -o imgs/cover.jpg "https://picsum.photos/seed/<slug>-<timestamp>/1200/600"`
+  - 💬 **High-upvote social reactions**: screenshots of top comments / posts (as evidence of a slice of opinion; **blur avatars/IDs to protect privacy**). **Treat these as required, not optional**: text-only reaction summaries leave the downstream blog with no image material — if the platform allows a screenshot, save it to `imgs/` alongside its verbatim quote, and mark `anonymized` / `publishable` in `imgs/manifest.json`. If a screenshot cannot be anonymized or republished, keep the verbatim text quote only and say so in the manifest rather than shipping an unsafe image. Record a one-line reason in the report when a platform could not be screenshotted (login wall / no accessible image URL) so the gap is explainable rather than silent
+- **How to get them**: watch for image URLs in WebFetch output; extract image addresses with a portable Python snippet (`urllib.request` + `re.findall(r'<img[^>]+src=["\']([^"\']+)', html)`) and download the relevant ones to `imgs/`; if a key claim lives only behind a login or in a rendered post, capture the visible page/screenshot directly rather than dropping the evidence. Avoid GNU-only `grep -P` on Windows. **Only download image URLs that really exist on the page, never invent an image address**
+- **Preserving key evidence screenshots**: when a page/post contains the decisive wording, save the original screenshot unaltered to `imgs/evidence-<short-name>.<ext>`; crop only to frame the key line plus its context (publisher/account, timestamp, heading) and never retouch the text. Record `source_url`, `captured_at`, `quote` (the exact key line) and `sha256` in `imgs/manifest.json`, and embed it in the article right next to the claim so the reader can check it without leaving the page. Blur avatars/IDs only for personal/social screenshots, never the evidence text.
+- **Embedding rules**: give every image a **factual caption** ("Figure: screenshot of X's official notice, source: [link] / [#]"), cross-referenced with the source index; if a section has no usable image, leave the text alone rather than forcing one
+- **Cover image**: place one mood image after the report title — prefer the most representative real photo / screenshot from collection. When none fits, use picsum.photos (`seed=<slug>-<timestamp>`, different every time): `curl -L -o imgs/cover.jpg "https://picsum.photos/seed/<slug>-<timestamp>/1200/600"`, and **label it explicitly as a non-scene placeholder in the caption and in `imgs/manifest.json` (`is_scene_photo: false`)** so no reader mistakes it for an on-site image. Record its public URL (e.g. the picsum URL) as the external `cover_url` in the manifest so the downstream blog can satisfy its external-link cover rule without fabricating one
 
 ---
 
@@ -158,14 +161,13 @@ Follow CLAUDE.md "Document output conventions": body paragraphs and list items a
 
 ---
 
-## Blog version (optional)
+## Blog handoff (no blog version in this skill)
 
-The full report reads official and dense, suited to archiving and decisions; to **publish for a general audience** (WeChat Official Account / blog / community) append a blog version: retell the event from the full report's fact layer in a popular, relatable, interactive voice — not an abridged report, but a story an ordinary reader wants to open, finish, and take something away from.
+This skill **does not write blog versions**. Its deliverable is the full report + `evidence.json` + `imgs/manifest.json` — the fact layer, evidence layer, and privacy/publishability flags. When the user asks for a blog / WeChat post / lay version, hand the whole report directory to `lucas-report-blog`:
 
-- **Trigger**: write it only when the user asks for "a blog version / WeChat post version / lay version / something I can publish"; by default deliver only the full report
-- **Keep the fact layer, change the expression layer**: the blog version's facts must match the full report (popularity is no license to fabricate or exaggerate); only the voice and structure change; keep `(uncertain)` marks
-- **Follow `assets/blog-post-template.md`**: mood image + one-line takeaway + relatable lede + the event in plain words + how each side sees it (lightweight) + simplified timeline + my read + a cool-down; for tone, borrow `lucas-paper-blog`'s popular / interactive / author-present style (the content object is an event, not a paper)
-- **Carry the community material into the blog version**: paste the verbatim comments recorded in the report and embed the saved reaction screenshots (blurred) beside them. Never throw away the reactions at the blog stage — the point of preserving them during collection is that the publishable version can show real people reacting, not just a summarized consensus. If a report predates this rule and lacks such material, say so once in delivery instead of inventing comments or screenshots
+- Pass the report path and explicitly tell it to consume `evidence.json` and `imgs/manifest.json` (verbatim comments, source grades, uncertain items, swept platforms, cover URL and privacy flags)
+- The downstream skill owns the blog stance ("curate and explain, do not argue"), section structure, TL;DR, frontmatter contract, and References block — there is no second blog template in this skill
+- If a report predates this evidence pack (or a platform blocked screenshots), state the gap in delivery and let `lucas-report-blog` report it once; never invent comments, screenshots, or cover URLs
 
 ---
 
@@ -175,25 +177,27 @@ The full report reads official and dense, suited to archiving and decisions; to 
   ```
   outputs/lucas-news-report/{slug}/
     ├── {YYYYMMDDHHmmss}_{slug}.md          # full event report
-    ├── {YYYYMMDDHHmmss}_{slug}_blog.md     # blog version (optional)
-    └── imgs/                                # key screenshots (official notices / data charts / social reactions / cover)
+    ├── evidence.json                        # structured fact/comment/platform/uncertainty handoff pack
+    └── imgs/
+        ├── *.png|jpg                        # official notices / data charts / anonymized social reactions / cover
+        └── manifest.json                    # source URL, caption, sha256, anonymized / publishable / is_scene_photo
   ```
 - **slug**: from the event's short name (kebab-case)
-- **frontmatter**: `title` / `event` (full event name) / `subject` (topic tags) / `time_range` / `platforms` (channels actually swept) / `generated_at` / `generator` (this skill's name and version) / `uncertain_count` (number of uncertain items) / `cover` (optional, cover image URL)
-- **No disclaimer / special-note tail**: follow CLAUDE.md — neither the report nor the blog version ends with a disclaimer such as "(The information above comes from public sources; the views are for reference only; feedback welcome.)"; the source boundary is carried by the "source index + credibility grading", and the body closes clean.
+- **frontmatter**: `title` / `event` (full event name) / `subject` (topic tags) / `time_range` / `platforms` (channels actually swept) / `generated_at` / `generator` (this skill's name and version, written dynamically on save) / `uncertain_count` (number of uncertain items) / `cover` (optional, external cover image URL) / `cover_is_scene_photo` (true/false)
+- **No disclaimer / special-note tail**: follow CLAUDE.md — the report ends clean; the source boundary is carried by the "source index + credibility grading"
 - **Lean delivery**: after writing to disk, return only the path + one or two key points (where the event landed + the most important finding / uncertainty); **do not paste the full report inline again** — the content is already on disk, re-pasting it is redundant noise
 
 ---
 
 ## Follow-up handoffs
 
-After the full report is written — ordered by how often they apply:
+After the full report and evidence pack are written — ordered by how often they apply:
 
-- **(if not yet produced) blog version**: when the report reads too official and needs to go out to a general audience, append a popular blog version based on it (publishable on WeChat Official Account / blog); for the blog's writing layer, hand off to `lucas-report-blog` (personal-IP practices: real-screenshot cover, everyday entry point, hands-on spine, chat-like delivery, real community feedback as evidence)
+- **(when the user wants a publishable post) `lucas-report-blog`**: the sole blog conversion path. Hand over the report directory with `evidence.json` and `imgs/manifest.json` so verbatim comments, source grades, uncertain items, and privacy flags travel intact
 - **`/lucas`**: retrospect the problems this research surfaced in the skill (verification judgment, platform coverage, source grading, quality of module analysis, whether community comments and screenshots were preserved)
 - **`/lucas-paper-search`**: if the event involves academic / technical papers, search related papers for corroboration along the way (e.g. the technical report of an AI product)
 
-> Example wording: after the path + key points, add "if you want this on a WeChat Official Account, I can turn this report into a popular blog version; and if anything in this research fell short, `/lucas` can retrospect it."
+> Example wording: after the path + key points, add "if you want this on a WeChat Official Account, I can pass the report and its evidence pack to `lucas-report-blog`; and if anything in this research fell short, `/lucas` can retrospect it."
 
 ---
 
@@ -203,7 +207,7 @@ After the full report is written — ordered by how often they apply:
 |------|-----------|
 | `references/platforms.md` | during multi-platform collection — query construction, typical entry points, caveats for the five channel classes + the source credibility grading table |
 | `assets/report-template.md` | when writing the full report — copy it as this report's skeleton (frontmatter + modules + timeline + source index + self-check list) |
-| `assets/blog-post-template.md` | when appending a blog version — copy it as the blog skeleton (popular voice, publish-oriented) |
+| `assets/evidence.schema.json` | when writing `evidence.json` and `imgs/manifest.json` — the shared handoff contract with `lucas-report-blog` |
 
 ---
 

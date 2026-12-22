@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.0.0] - 2026-12-22
+
+### Added
+- `assets/evidence.schema.json`: shared handoff contract (`evidence.json` + `imgs/manifest.json`) carrying verbatim comments with platform/engagement/source/anonymized/publishable flags, source grades, uncertain items, swept/not-swept platforms, and cover metadata (`external_url`, `is_scene_photo`).
+- Portable Python snippet for extracting image URLs (replaces GNU-only `grep -P`); explicit non-scene placeholder labeling for picsum covers; tool-fallback rule when `WebSearch`/`WebFetch` are unavailable.
+- **Evidence-first rule**: trace load-bearing claims to `sources[].original_url` (first/original publication, not a copy) and preserve `key_claims` with key-information screenshots (`imgs/evidence-*.png`, exact quote + `captured_at` + `sha256` in the manifest) embedded beside the claim; crop only to frame evidence plus publisher/account, timestamp and heading context, never retouch text.
+
+### Changed
+- **MAJOR: removed the built-in optional blog version**; `lucas-report-blog` is now the sole blog conversion path. Fixed the conflicting stances (own "What do I make of it?" + "Timeline" sections) by eliminating the second blog template.
+- Removed `assets/blog-post-template.md`; reference index now points to `assets/evidence.schema.json`.
+- Report frontmatter `generator` written dynamically (template no longer hardcodes 1.2.1); `report-template.md` aligned with 1–3 verbatim comments, privacy flags, and evidence-pack self-checks.
+- New debunking / conflicts found during collection are written back into §1 Event verification and `evidence.json`.
+
 ## [1.3.0] - 2026-12-15
 
 ### Added
