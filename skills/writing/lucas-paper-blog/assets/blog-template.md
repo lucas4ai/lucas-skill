@@ -53,11 +53,12 @@ cover_source: "<optional: image source description, e.g. Bing daily image · <co
 <!-- 2-3 short paragraphs, about 300-500 characters. You may open with a question or a half-joking complaint ("let me start with a question that may hit close to home ..."), staging the target reader's domain pain point as their own experience, then leading naturally into the paper. -->
 <!-- Avoid opening with the paper title and a pile of terminology. e.g. the ice-breaking pattern "that document-extraction pipeline of yours is running fine — are you sure it read the whole document?" — hits the pain point and asks a question at once. -->
 
-<!-- Project resource block: after the intro, before the body, a blockquote with paper/code/dataset/project-page links, led by a prompt like "want to try it yourself?". -->
+<!-- Project resource block: after the intro, before the body, a blockquote with paper/code/dataset/project-page links, led by a prompt like "want to try it yourself?" (e.g. 想自己翻原文，资源放这). -->
 <!-- One line each, markdown links [display text](URL), display text is the platform/resource name (e.g. GitHub · org/repo) — don't cram onto one line, don't paste long bare URLs. Omit when absent; never invent. -->
+<!-- The paper line MUST include the full original paper title (verbatim, matching frontmatter `paper`), so readers can search the original paper later. -->
 <!-- e.g.: -->
 <!-- > **Want to try it yourself?** -->
-<!-- > - 📄 Paper: [arXiv <id>](<url>) -->
+<!-- > - 📄 Paper: [arXiv <id>](<url>) — <full original paper title> -->
 <!-- > - 💻 Code: [GitHub · org/repo](<url>) -->
 <!-- > - 📊 Dataset: [HuggingFace · <name>](<url>) -->
 
@@ -118,6 +119,7 @@ cover_source: "<optional: image source description, e.g. Bing daily image · <co
 <!-- [ ] The results section has 1-3 concrete numbers + an everyday comparison -->
 <!-- [ ] There is a "why should you care" section (so-what lands on the reader's work), not just a paraphrase -->
 <!-- [ ] The resonance line is industry pain points (everyday analogies only explain concepts, never the main line) -->
+<!-- [ ] Resource block's paper line carries the full original paper title (verbatim, matching frontmatter `paper`) -->
 <!-- [ ] Emoji as light accents (resource-block platforms + H2 semantics + list keywords), none on numbers/caveats, not piled up -->
 <!-- [ ] Caveats are honest but not mood-killing -->
 <!-- [ ] Length 3500-6500 characters -->

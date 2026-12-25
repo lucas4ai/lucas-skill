@@ -3,7 +3,7 @@ name: lucas-paper-blog
 description: >-
   Turns one academic paper into a lay developer/tech-community blog post: plain-English, progressive, pain-point-resonant, with self-Q&A and light humor, 8-12 minute read, lively title (paper keyword/acronym + developer hook). Three input modes: lucas-pdf-parse result (default), lucas-paper-read notes, or a direct paper address (arXiv ID/URL/PDF/text). Never fabricates content the paper does not state; formulas are explained, not derived. Use when the user mentions paper to blog, explain this paper, paper explainer, turn this paper into a blog post.
 metadata:
-  version: "1.7.4"
+  version: "1.8.0"
   author: lucas
   user-invocable: true
   command_hint: "[parse result / reading notes / paper address / arXiv ID / URL / PDF / pasted text]"
@@ -161,6 +161,7 @@ The two kinds of image split the work; "one" constrains only the external mood i
 Developers click in often asking "can I try this" — don't make them scroll to the end for a link:
 
 - **Put a resource-link block after the intro and before the first body section**: paper (arXiv/PDF), code repo, dataset, project page/demo, in a blockquote, **one line each**, as **markdown links `[display text](URL)`**; display text uses the platform/resource name (e.g. `GitHub · org/repo`, `arXiv <id>`, `HuggingFace · <name>`) — do not cram them onto one line, do not paste long bare URLs
+- **The paper line must state the full original paper title** (plus `arXiv <id>` / link), so readers can search the original paper later: e.g. `- 📄 Paper: [arXiv <id>](<url>) — <full original paper title>`. The title must match frontmatter `paper` verbatim; do not shorten it or replace it with the blog title
 - Collect links from the paper's frontmatter / abstract / footnotes / appendix; **if it isn't there, don't invent it and don't leave a "to be added" placeholder** — list however many exist
 - Lead with a blog-voiced prompt ("want to try it yourself?", "resources are here") — a better fit than a dry "Related links"
 
